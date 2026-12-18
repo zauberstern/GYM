@@ -27,6 +27,38 @@ def canonical_hash(payload: dict) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def merkle_root(hashes: list[str]) -> str:
+    if not hashes:
+        return "0" * 64
+    layer = list(hashes)
+    while len(layer) > 1:
+        if len(layer) % 2 == 1:
+            layer.append(layer[-1])
+        layer = [
+            hashlib.sha256((layer[i] + layer[i + 1]).encode("utf-8")).hexdigest()
+            for i in range(0, len(layer), 2)
+        ]
+    return layer[0]
+
+
+def verify_trace(trace_rel: str, expected_merkle_prefix: str) -> tuple[bool, str]:
+    p = ROOT / trace_rel
+    if not p.exists():
+        return False, f"Missing brick-by-brick trace file: {trace_rel}"
+    tick_hashes = []
+    for i, raw in enumerate(ln.strip() for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()):
+        entry = json.loads(raw)
+        body = {k: v for k, v in entry.items() if k != "tick_hash"}
+        recomputed = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+        if entry.get("tick_hash") != recomputed:
+            return False, f"Tampered tick #{i} in {trace_rel}"
+        tick_hashes.append(recomputed)
+    root_hash = merkle_root(tick_hashes)
+    if not root_hash.startswith(expected_merkle_prefix):
+        return False, f"Merkle root mismatch in {trace_rel}: expected {expected_merkle_prefix}..., got {root_hash[:16]}..."
+    return True, f"{len(tick_hashes)} ticks verified"
+
+
 def verify() -> tuple[bool, str]:
     if not LEDGER_PATH.exists():
         return False, f"Ledger not found: {LEDGER_PATH}"
@@ -37,6 +69,7 @@ def verify() -> tuple[bool, str]:
 
     prev_hash = GENESIS_PREV_HASH
     prev_ts = ""
+    traces_verified = 0
 
     for expected_idx, raw in enumerate(lines):
         blk = json.loads(raw)
@@ -50,10 +83,17 @@ def verify() -> tuple[bool, str]:
         ts = blk.get("timestamp_utc", "")
         if prev_ts and ts < prev_ts:
             return False, f"Non-monotonic timestamp at Block #{expected_idx}: {ts} < {prev_ts}"
+        note = blk.get("note", "")
+        if "trace=" in note and "merkle=" in note:
+            parts = dict(seg.strip().split("=", 1) for seg in note.split("|") if "=" in seg)
+            ok_t, msg_t = verify_trace(parts["trace"], parts["merkle"])
+            if not ok_t:
+                return False, f"Block #{expected_idx}: {msg_t}"
+            traces_verified += 1
         prev_hash = blk["block_hash"]
         prev_ts = ts
 
-    return True, f"VERIFIED {len(lines)} block(s) | HEAD SHA-256: {prev_hash}"
+    return True, f"VERIFIED {len(lines)} block(s) + {traces_verified} Merkle trace(s) | HEAD SHA-256: {prev_hash}"
 
 
 if __name__ == "__main__":

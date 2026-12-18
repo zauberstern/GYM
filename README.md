@@ -65,17 +65,25 @@ Every session is chained via `block_hash = SHA256(prev_hash || timestamp_utc || 
 
 ---
 
+## 🛡️ Anti-AI-Slop Verification Architecture ("Brick by Brick")
+
+Anyone can paste LLM output into a repo and claim they studied it. `GYM` makes human authorship **falsifiable and auditable** across 4 orthogonal layers:
+1. **30-Second Merkle Micro-Snapshots (`scripts/gym_watch.py`):** Records file SHA-256, byte/line deltas, and deletions (`rev_ratio`) every 30s into `ledger/sessions/*.jsonl`, seals their Merkle Root into `ledger/chain.jsonl`, and **automatically flags paste bursts (`> 2,500 B` in a single 30s tick)**.
+2. **Append-Only SHA-256 Chain + GitHub Actions Witness:** Every push runs `scripts/verify_chain.py` on GitHub's immutable runners, checking monotonic UTC timestamps, block hashes, and every session's Merkle tree.
+3. **External Wall-Clock Proof:** Daily small commits (and optional `git commit -S` + OpenTimestamps) anchor work to GitHub's server push timestamps — impossible to backdate retroactively.
+4. **Adversarial & Live Proof:** Failing-to-passing test traces, timed closed-book exams, and unedited blank-sheet Twitch speedruns.
+
 ## ⚡ How to Log & Verify Sessions
 
 ```bash
-# 1. Start a live privacy-safe keystroke telemetry session (press Ctrl+D to seal SHA-256 block)
+# 1. RECOMMENDED: Watch homework/code brick-by-brick (30s Merkle snapshots + paste-burst detector)
+python3 scripts/gym_watch.py --course DBS-701 --zone A --artifact "WAL CRC32C" \
+  --watch path/to/file.rs --interval 30 --xp 150
+
+# 2. Live privacy-safe terminal keystroke cadence session (press Ctrl+D to seal SHA-256 block)
 python3 scripts/gym_tracker.py live --course CLD-502 --zone A --artifact "AWS Lab L01" --xp 150
 
-# 2. Or seal a completed IDE / AWS Console / German / Piano session
-python3 scripts/gym_tracker.py log --course CLD-502 --zone B --minutes 90 --keystrokes 4100 \
-  --artifact "VPC Gateway Endpoint Lab" --xp 150 --note "Zero NAT charges for S3/DDB traffic"
-
-# 3. Independently audit the entire cryptographic breadcrumb chain
+# 3. Independently audit the entire SHA-256 chain AND every 30s Merkle micro-trace
 python3 scripts/verify_chain.py
 ```
 
