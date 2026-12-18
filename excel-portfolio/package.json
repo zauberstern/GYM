@@ -1,0 +1,28 @@
+{
+  "name": "excel-finance-portfolio",
+  "version": "1.0.0",
+  "description": "Evidence-driven Excel finance portfolio with citation-grade models",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "fetch": "./.venv/bin/python scripts/fetch/fetch_all.py",
+    "build": "node scripts/build/build_all.js",
+    "build:01": "node scripts/build/build_model_01.js",
+    "build:02": "node scripts/build/build_model_02.js",
+    "build:03": "node scripts/build/build_model_03.js",
+    "build:04": "node scripts/build/build_model_04.js",
+    "build:05": "node scripts/build/build_model_05.js",
+    "build:06": "node scripts/build/build_model_06.js",
+    "build:07": "node scripts/build/build_model_07.js",
+    "build:08": "node scripts/build/build_model_08.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

@@ -1,0 +1,326 @@
+\documentclass[10.5pt, a4paper]{article}
+\usepackage{zitp_style}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE PAGE — INSTITUTIONAL NEO-UNIVERSITY COVER
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture, overlay]
+        % Top obsidian band
+        \fill[zitpObsidian] (current page.north west) rectangle ([yshift=-9.2cm]current page.north east);
+        % Gold accent rule
+        \fill[zitpGold] ([yshift=-9.2cm]current page.north west) rectangle ([yshift=-9.38cm]current page.north east);
+        % Subtle geometric seal (top-right)
+        \begin{scope}[shift={([xshift=-3.6cm, yshift=-4.6cm]current page.north east)}]
+            \draw[zitpGold, line width=1.4pt] (0,0) circle (2.2cm);
+            \draw[zitpGold, line width=0.6pt, dashed] (0,0) circle (1.92cm);
+            \foreach \a in {0,45,...,315} {
+                \draw[zitpGold!70, line width=0.6pt] (\a:1.05cm) -- (\a:1.85cm);
+            }
+            \draw[zitpGold, line width=1.1pt] (0,1.15) -- (1.0,0) -- (0,-1.15) -- (-1.0,0) -- cycle;
+            \node[text=white, font=\sffamily\bfseries\Large] at (0,0.18) {ZITP};
+            \node[text=zitpGold, font=\sffamily\tiny] at (0,-0.32) {MMXXVI};
+        \end{scope}
+        % Bottom obsidian footer bar
+        \fill[zitpObsidian] (current page.south west) rectangle ([yshift=1.4cm]current page.south east);
+        \node[text=zitpGold, font=\sffamily\footnotesize\bfseries] at ([yshift=0.7cm]current page.south)
+            {FRANKFURT AM MAIN \quad$\cdot$\quad ZAUBERSTERN HEADQUARTERS \quad$\cdot$\quad EDITION I (WINTER / SPRING INTENSIVE)};
+    \end{tikzpicture}
+
+    \vspace*{1.2cm}
+    {\sffamily\bfseries\color{zitpGold}\small OFFICIAL ACADEMIC CHARTER, COURSE CATALOG \& OPERATIONS MANUAL}\\[0.5cm]
+    {\sffamily\bfseries\color{white}\fontsize{27}{32}\selectfont ZAUBERSTERN INSTITUTE}\\[0.15cm]
+    {\sffamily\bfseries\color{white}\fontsize{20}{24}\selectfont OF TECHNOLOGY \& POLYMATHEMATICS}\\[0.6cm]
+    {\color{zitpRule}\large\itshape ``Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.''}\\[0.15cm]
+    {\color{zitpGold!85}\sffamily\footnotesize (No words without code; no theory without an invariant.)}
+
+    \vspace{3.8cm}
+
+    \begin{charterbox}{Institutional Mandate — Decades-Durable, AI-Proof Mastery}
+        Frameworks decay in 36 months. Boilerplate syntax is commoditized. \textbf{ZITP} exists to forge the five hard primitives that compound for 30 years and command undeniable, top-0.1\% hireability:
+        \begin{enumerate}
+            \item \textbf{Database Internals \& Open-Source Foundry (\texttt{DBS-701}):} Building a research-backed DBMS with Deterministic Simulation Testing (DST) alongside merged PRs in tier-1 open-source databases.
+            \item \textbf{Distributed Systems \& Adversarial SWE (\texttt{SYS-601}):} Staff-level architecture, tail-latency math, chaos spikes, and timed HackerRank SWE dominance.
+            \item \textbf{First-Principles Algorithmic Reasoning (\texttt{ALG-601}):} Proof-before-code invariants, amortized analysis, DP state-space design, and competitive synthesis.
+            \item \textbf{DACH Executive Linguistics (\texttt{GER-402}):} \textit{Wirtschafts- \& Technikdeutsch} (B2 Beruf $\rightarrow$ C1) for high-trust Frankfurt enterprise and FinTech leadership.
+            \item \textbf{Quantitative Craft \& Motor Consolidation (\texttt{FIN-501}, \texttt{MUS-101}, \texttt{CLD-502}):} Museum-grade financial models built live on Twitch in record time, daily 15-minute piano consolidation, and staged cloud/CFA gates.
+        \end{enumerate}
+    \end{charterbox}
+
+    \vspace{0.9cm}
+    \begin{tabularx}{\textwidth}{@{} L{4.2cm} Y @{}}
+        \toprule
+        \sffamily\bfseries Scholar & Kartik (Founding Fellow, ZITP) \\
+        \sffamily\bfseries Academic Mode & 100-Hour-Week High-Output War-Room Sprint (with Protected 7.5h Sleep Lock) \\
+        \sffamily\bfseries Governance & Zero Grade Inflation: \texttt{FAIL / PASS / DISTINCTION / SUMMA CUM LAUDE} \\
+        \sffamily\bfseries Primary Command Center & \texttt{50\_MASTERY\_AND\_LIFESTYLE/} (Markdown Brain + External GitHub Foundry) \\
+        \bottomrule
+    \end{tabularx}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% PART I: PEDAGOGICAL SCIENCE CONSTITUTION
+% ==============================================================================
+\section{Pedagogical Science Constitution}
+
+Passive re-reading, highlighting, and unexamined video consumption are formally prohibited at ZITP. Every hour invested in the 100-hour sprint must obey six empirically validated laws of human learning.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} L{3.4cm} L{3.1cm} Y @{}}
+\toprule
+\rowcolor{zitpObsidian}
+\color{white}\sffamily\bfseries Law & \color{white}\sffamily\bfseries Scientific Basis & \color{white}\sffamily\bfseries ZITP Operational Enforcement \\
+\midrule
+\textbf{1. Testing Effect} & Roediger \& Karpicke (2006) & Close every paper/book after 25 min; reconstruct the core invariant or recovery trace from a blank page. \\
+\rowcolor{zitpRowAlt}
+\textbf{2. Desirable Difficulty} & Bjork \& Bjork (2011) & Struggle for 15--25 min on every algorithm, design prompt, or DB bug before inspecting hints. \\
+\textbf{3. Deliberate Practice} & Ericsson (1993) & Operate strictly at the edge of failure. Log every miss in \texttt{ERROR\_LOG} and drill until 3 clean consecutive reps. \\
+\rowcolor{zitpRowAlt}
+\textbf{4. Spaced Repetition} & Ebbinghaus / Cepeda & Convert missed invariants, SQL edge cases, and German \textit{Redemittel} into Anki cards ($1\text{d}\to 3\text{d}\to 7\text{d}\to 21\text{d}$). \\
+\textbf{5. Interleaving} & Rohrer \& Taylor (2007) & Mix problem classes in every Friday Examination Hall so you train \emph{problem discrimination}, not pattern blocking. \\
+\rowcolor{zitpRowAlt}
+\textbf{6. Feynman Output} & Nestojko et al. (2014) & Learn with the obligation to teach: ship an RFC, benchmarked PR, devlog, or live Twitch speedrun every week. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The Standardized 5-Stage Mastery Pipeline}
+Every course directory mirrors an identical five-stage university pipeline so there is zero administrative friction:
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.45cm,
+    stage/.style={
+        rectangle, rounded corners=3pt, draw=zitpObsidian, fill=zitpRowAlt,
+        line width=0.9pt, minimum width=2.75cm, minimum height=1.35cm,
+        align=center, font=\sffamily\footnotesize
+    },
+    arrow/.style={-{Stealth[length=2.4mm]}, line width=1pt, color=zitpGold}
+]
+    \node[stage, fill=zitpObsidian, text=white] (s1) {\textbf{1. Readings}\\\scriptsize\texttt{01\_readings/}\\Papers \& Canon};
+    \node[stage, right=of s1] (s2) {\textbf{2. Lectures}\\\scriptsize\texttt{02\_lectures/}\\Feynman RFCs};
+    \node[stage, right=of s2] (s3) {\textbf{3. Recitations}\\\scriptsize\texttt{03\_recitations/}\\Timed Drills \& SRS};
+    \node[stage, right=of s3] (s4) {\textbf{4. Assignments}\\\scriptsize\texttt{04\_assignments/}\\OSS PRs \& Builds};
+    \node[stage, right=of s4, fill=zitpCrimsonLight, draw=zitpCrimson] (s5) {\textbf{5. Exams}\\\scriptsize\texttt{05\_exams/}\\Mocks \& DST Chaos};
+
+    \draw[arrow] (s1) -- (s2);
+    \draw[arrow] (s2) -- (s3);
+    \draw[arrow] (s3) -- (s4);
+    \draw[arrow] (s4) -- (s5);
+    \draw[arrow, color=zitpCobalt, dashed] (s5.south) -- ++(0,-0.55) -| node[pos=0.25, below, font=\sffamily\scriptsize\bfseries, text=zitpCobalt] {Error Log $\rightarrow$ Anki Spaced Re-Solve Loop} (s3.south);
+\end{tikzpicture}
+\end{center}
+
+% ==============================================================================
+% PART II: 100-HOUR-WEEK LOGISTICS & WEEKLY RITUALS
+% ==============================================================================
+\section{100-Hour-Week War-Room Logistics: Season I--III \& Zone A/B Split}
+
+Sustaining a \textbf{100-hour sprint week} ($\approx 14\text{ hours/day}$) without cognitive collapse requires two empirical guardrails: (1) \textbf{Ericsson's 5.5-hour Novel-Synthesis Cap} (Zone A), partitioning the remaining hours into lower-friction hands-on execution (Zone B), and (2) \textbf{3 Surgical Seasons} so AWS graduates off your plate permanently in 90 days. \textbf{14-Day Admin Freeze:} Zero meta-planning until 14 days of raw execution logs exist.
+
+\subsection{The 3-Season Zero-Fragmentation Macro Roadmap}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} L{3.3cm} C{1.7cm} L{4.2cm} Y @{}}
+\toprule
+\rowcolor{zitpObsidian}
+\color{white}\sffamily\bfseries Season & \color{white}\sffamily\bfseries Window & \color{white}\sffamily\bfseries Bandwidth Split & \color{white}\sffamily\bfseries Non-Negotiable Graduation Milestones \\
+\midrule
+\textbf{I: Hireability \& Cloud Blitz} & Days 1--45 & 40\% \texttt{SYS/ALG} $\cdot$ 35\% \texttt{CLD-502} $\cdot$ 15\% \texttt{GER} $\cdot$ 10\% \texttt{DBS} & \textbf{Pass \texttt{SAA-C03} ($\ge 800$) by Day 40}; 4 timed 90m OAs; 2 starter DB OSS PRs; 15+ live applications/referrals. \\
+\rowcolor{zitpRowAlt}
+\textbf{II: \texttt{SAP-C02} \& DBMS v0.1} & Days 46--90 & 35\% \texttt{DBS} v0.1 $\cdot$ 30\% \texttt{CLD-502} $\cdot$ 20\% \texttt{SYS/ALG} $\cdot$ 15\% \texttt{GER} & \textbf{Pass \texttt{SAP-C02} (Gate C $\ge 90\%$) at Day 90 (AWS DONE!)}; \textbf{Ship DBMS v0.1 (LSM+MVCC+100k DST) on Show HN}; \textit{telc} Mock $\ge 75\%$. \\
+\textbf{III: Sovereign Creator} & Days 91+ & 50\% \texttt{DBS} v0.2 \& OSS $\cdot$ 25\% Onsites $\cdot$ 15\% \texttt{GER} $\cdot$ 10\% Twitch & \textbf{1,000$\star$ Flagship DBMS} (Vectorized SQL + Raft); Flagship OSS Perf PR; Top-0.1\% Staff/Quant Offer; Twitch Excel PBs. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Daily Zone A / Zone B Energy Architecture}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} L{2.6cm} C{2.3cm} C{1.3cm} L{2.2cm} Y @{}}
+\toprule
+\rowcolor{zitpObsidian}
+\color{white}\sffamily\bfseries Zone / Block & \color{white}\sffamily\bfseries Window & \color{white}\sffamily\bfseries Hrs & \color{white}\sffamily\bfseries Course & \color{white}\sffamily\bfseries Cognitive Mode \& Exact Objective \\
+\midrule
+Morning SRS & \texttt{06:00--06:30} & 0.5h & All P0 & Phone-only Anki queue before Slack/GitHub/LinkedIn. \\
+\rowcolor{zitpGoldLight}
+\textbf{Zone A: Peak 1} & \texttt{06:30--09:30} & 3.0h & \texttt{SYS/ALG} & \textbf{Novel Synthesis Cap (5.5h total):} Hardest unseen algos \& Staff math. \\
+\rowcolor{zitpGoldLight}
+\textbf{Zone A: Peak 2} & \texttt{10:00--12:30} & 2.5h & \texttt{CLD-502} & \textbf{\#2 Priority AWS:} \texttt{SAA-C03} $\to$ \texttt{SAP-C02} scenario traps. \\
+\textbf{Zone B: Build} & \texttt{13:30--17:00} & 3.5h & \texttt{CLD/DBS} & \textbf{Hands-on Execution:} AWS \texttt{L01--L19} Labs + DBMS v0.1 / OSS coding. \\
+\rowcolor{zitpRowAlt}
+\textbf{Zone B: Output} & \texttt{17:15--18:45} & 1.5h & \texttt{GER/MKT} & \texttt{GER-402} emails/pitches + \texttt{40\_CAREER\_WARROOM} live referrals (5/wk). \\
+Conservatory & \texttt{18:45--19:00} & 0.25h & \texttt{MUS-101} & Daily 5-5-5 Piano isolation (cerebellar motor reset). \\
+\rowcolor{zitpRowAlt}
+\textbf{Zone B: Ship} & \texttt{19:45--22:15} & 2.5h & Creator & Feynman RFCs, benchmarks, GitHub READMEs, German audio, Twitch PBs. \\
+\rowcolor{zitpCrimsonLight}
+\textbf{Sleep Lock} & \texttt{22:45--06:00} & 7.25h+ & \textbf{LOCKED} & Zero screens after 22:30. Mandatory memory consolidation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{ritualbox}{Weekly Institutional Rituals \& Relational Safety Valve}
+\begin{itemize}
+    \item \textbf{Monday 06:00 — Convocation Contract:} Lock the week's 5 non-negotiable deliverables (1 DBMS milestone, 1 OSS PR/reproducer, 1 System Design RFC, 1 graded German output, 1 timed 90m OA).
+    \item \textbf{Wednesday Evening — Adversarial Paper Colloquium:} Closed-book oral defense with Jarvis acting as a hostile CMU/MIT thesis advisor.
+    \item \textbf{Friday Afternoon — Examination Hall:} Proctored 90m HackerRank OA + 45m Staff System Design Mock + 30m \textit{telc B2+ Beruf} timed section.
+    \item \textbf{Saturday — 6-Hour Open-Source Foundry:} Uninterrupted shipping on Flagship DBMS benchmarks and upstream DB PRs.
+    \item \textbf{Sunday Evening — Dean's Review \& Public Drop:} Grade the week (\texttt{FAIL / PASS / DISTINCTION / SUMMA}), update the Official Transcript, publish 1 public artifact, and strictly protect \textbf{Alina's Weekly Surprise Date Night} (\texttt{frankfurt\_date\_vault.yaml}).
+\end{itemize}
+\end{ritualbox}
+
+\newpage
+% ==============================================================================
+% PART III: MASTER COURSE CATALOG & SYLLABI
+% ==============================================================================
+\section{Master Course Catalog \& Detailed Syllabi}
+
+% --- DBS-701 ---
+\coursebanner{DBS-701}{P0-c (FLAGSHIP STAR)}{Database Internals, Tier-1 OSS \& Cutting-Edge DBMS Foundry}{Directory: \texttt{06\_dbms\_and\_oss\_creator/} \quad$\cdot$\quad 16-Week Intensive \quad$\cdot$\quad Rust / C++20}
+
+\textbf{Course Objective:} Construct an undeniable systems-engineering moat by simultaneously (a) landing substantive merged PRs in tier-1 open-source databases (\texttt{apache/datafusion}, \texttt{tursodatabase/limbo}, \texttt{duckdb}, \texttt{postgres}, \texttt{tikv}, or \texttt{ClickHouse}) and (b) building and launching your own research-backed HTAP DBMS featuring \textbf{MVCC/SSI}, \textbf{Vectorized Columnar Execution}, and \textbf{Deterministic Simulation Testing (DST)}.
+
+\begin{itemize}
+    \item \textbf{Canon Readings:} CMU 15-445 \& 15-721; Petrov \textit{Database Internals}; ARIES (Mohan '92); LSM \& WiscKey (FAST '16); LeanStore (ICDE '18); Serializable Snapshot Isolation (SIGMOD '08); MonetDB/X100; HyPer; Raft; FoundationDB DST (SIGMOD '21).
+    \item \textbf{Formal Quantitative Invariants:} Navigate the \textbf{RUM Conjecture} (Read, Update, Memory/Space amplification) explicitly; prove optimal Bloom filter sizing $m = -\frac{n \ln p}{(\ln 2)^2}$ and hash count $k = \frac{m}{n}\ln 2$; verify Adya isolation anomalies ($G0, G1a, G1b, G1c, P4, G2\text{-item}, G2$) via conflict-graph cycle detection; measure L1/L2 cache misses (\texttt{perf stat}) on vectorized $1024$-tuple batches vs.\ Volcano iterators.
+    \item \textbf{Ruthless v0.1 vs.\ v0.2 Scope Discipline:} \textbf{v0.1 (Days 1--90, Ship First!)} Embedded crash-safe LSM-Tree + MVCC/SSI KV Engine (Rust) + 100,000-seed DST Harness + Live Compaction Visualizer + YCSB Benchmarks + 3--5 upstream OSS PRs $\rightarrow$ \textbf{Show HN v0.1 Launch BEFORE touching SQL/Raft}. \textbf{v0.2 (Days 91+, Post-AWS Graduation)} Vectorized Columnar SQL Engine + Selinger DP Optimizer + Raft Consensus + Flagship OSS Perf PR.
+\end{itemize}
+
+\begin{gatebox}{DBS-701 — Jepsen / DST Chaos Audit \& Public Launch}
+Survive \textbf{100,000 simulated power losses}, torn page writes, and reordered \texttt{fsync} calls with \textbf{0 silent corruptions}; pass Elle/Jepsen SSI anomaly checks (0 G1/P4/G2-item anomalies); publish reproducible p50/p95/p99 benchmarks against SQLite/RocksDB/DuckDB; ship v0.1 publicly.
+\end{gatebox}
+
+% --- SYS-601 ---
+\coursebanner{SYS-601}{P0-a (CORE HIREABILITY)}{System Design \& HackerRank SWE Challenges}{Directory: \texttt{05\_system\_design\_and\_eng/} \quad$\cdot$\quad 12-Week Intensive \quad$\cdot$\quad 48-Book Library}
+
+\textbf{Course Objective:} Master Staff-level distributed architecture and production software engineering backed by back-of-the-envelope capacity math, failure-mode containment, and runnable chaos prototypes.
+
+\begin{itemize}
+    \item \textbf{Local Reading Spine:} Alex Xu Vol.\ 1 \& 2; Kleppmann \textit{DDIA}; Google \textit{Spanner}; \textit{Streaming Systems}; \textit{High Performance MySQL}; \textit{MySQL Concurrency}; \textit{Elasticsearch in Action}; \textit{Building Multi-Tenant SaaS}; \textit{SWE at Google}; \textit{Unit Testing Principles}.
+    \item \textbf{Quantitative Systems Math:} Apply \textbf{Little's Law} ($L = \lambda W$), \textbf{Universal Scalability Law} ($C(N) = \frac{N}{1 + \alpha(N-1) + \beta N(N-1)}$) to predict contention/coherency collapse, and \textbf{Tail-Latency Amplification} ($p_{\text{fanout}} = 1 - (1 - p)^k$) in every RFC.
+    \item \textbf{Recitation Method (4-Step Staff Loop):} Clarify \& Capacity Math (5m) $\rightarrow$ API \& Data Model (10m) $\rightarrow$ Bottlenecks \& Failure Modes (20m) $\rightarrow$ Trade-offs \& Observability (10m).
+    \item \textbf{Capstones:} Write-Skew/Lost-Update Reproducer (S01), Watermarked Streaming Aggregator (S02), Legacy Seam Extraction \& Zero-Downtime Migration (S03), plus companion GitHub Decore Repo (\textit{Production System Design \& Chaos Blueprints}).
+\end{itemize}
+
+\begin{gatebox}{SYS-601 — Staff Adversarial Mock Bar}
+Achieve \textbf{6 consecutive ``Strong Hire''} verdicts across 45--60 min adversarial Staff System Design mocks (Global Payment Ledger, Distributed Job Scheduler, 100k RPS Webhook Fan-Out, Metrics Pipeline).
+\end{gatebox}
+
+% --- ALG-601 ---
+\coursebanner{ALG-601}{P0-d (MATHEMATICAL CORE)}{First-Principles Algorithmic Thinker}{Directory: \texttt{07\_algorithmic\_thinker/} \quad$\cdot$\quad 12-Week Intensive \quad$\cdot$\quad Proof-Before-Code}
+
+\textbf{Course Objective:} Replace rote LeetCode memorization with invariant-driven mathematical derivation that crushes unseen HackerRank Hard OAs and directly feeds DBMS internals.
+
+\begin{itemize}
+    \item \textbf{12-Week Ladder:} W1--2 Monotonicity \& Binary Search on Answer $\rightarrow$ W3--4 Order-Statistic Trees, Heaps \& Tries $\rightarrow$ W5--6 Graphs, SCCs, Deadlock/Cycle Detection $\rightarrow$ W7--8 DP State-Space DAGs \& Greedy Exchange $\rightarrow$ W9--10 Probabilistic Sketches (Bloom, Cuckoo, HLL, Count-Min) $\rightarrow$ W11--12 Interleaved Speed Calibration.
+    \item \textbf{Systems Capstones:} Probabilistic Sketch Library with empirical vs.\ theoretical error plots; Selinger $O(3^n)$ Join-Order DP Optimizer; External-Memory $k$-Way Merge Sort (64MB RAM / 10GB data); Lock-Free SkipList.
+\end{itemize}
+
+\begin{gatebox}{ALG-601 — Timed HackerRank SWE OA Gate}
+Solve $\mathbf{\ge 2.5 / 3}$ unseen problems passing 100\% of hidden test cases within \textbf{90 minutes} across \textbf{4 consecutive proctored OAs}, with blind spaced re-solves logged at $D+1, D+4, D+14$.
+\end{gatebox}
+
+% --- GER-402 ---
+\coursebanner{GER-402}{P0-b (DACH MULTIPLIER)}{Deutsch B2 Beruf $\rightarrow$ C1 Executive Fluency}{Directory: \texttt{03\_deutsch\_b2\_beruf/} \quad$\cdot$\quad 12-Week Sprint \quad$\cdot$\quad 61-Item Sorted Library}
+
+\textbf{Course Objective:} Unlock high-compensation German and hybrid Senior/Staff roles across Frankfurt's enterprise technology and financial institutions.
+
+\begin{itemize}
+    \item \textbf{Library Progression:} \texttt{B1/Kontext B1+} (W1--3) $\rightarrow$ \texttt{B2\_C1\_beruf/Sicher! B2.1} \& \textit{Schreibtraining Deutsch f\"ur den Beruf B2} (W4--6) $\rightarrow$ \texttt{Kontext B2} \& \texttt{DUDEN Wortschatztrainer} (W7--9) $\rightarrow$ \texttt{Kontext C1} \& \textit{TestDaF Musterpr\"ufung 4} (W10--12).
+    \item \textbf{Weekly Micro-Modules:} Mon \textit{Schriftlicher Ausdruck} (150-word formal email/escalation), Tue \textit{H\"orverstehen} (5 \textit{Nomen-Verb-Verbindungen}), Wed \textit{Sprachbausteine} (\textit{Konjunktiv II}, \textit{Passiversatzformen}), Thu 2-min German Architecture Pitch \& Negotiation, Fri 25m timed \textit{telc} section.
+\end{itemize}
+
+\begin{gatebox}{GER-402 — telc Deutsch B2+ Beruf Simulation}
+Score $\mathbf{\ge 75\%}$ across \textbf{2 full timed \textit{telc Deutsch B2+ Beruf} mocks} (90m \textit{Lesen/Sprachbausteine} + 20m \textit{H\"oren} + 30m \textit{Schreiben} + 15m \textit{M\"undliche Pr\"ufung}) plus 1 full German \textit{Bewerbungsgespr\"ach}.
+\end{gatebox}
+
+% --- CLD-502 PROMOTED TO P0-#2 ---
+\coursebanner{CLD-502}{P0-\#2 (ACTIVE ASAP --- 90-DAY SPRINT)}{AWS Certified Solutions Architect (\texttt{SAA-C03} $\rightarrow$ \texttt{SAP-C02})}{Directory: \texttt{02\_aws\_solutions\_architect/} \quad$\cdot$\quad 90-Day Evidence-Based Sprint \quad$\cdot$\quad \texttt{L01--L19} Hands-On Labs}
+
+\textbf{Course Objective:} Earn immediate Frankfurt cloud-architecture credibility by sitting \texttt{SAA-C03} by Day 35--45 ($\ge 800/1000$) and graduating to \texttt{SAP-C02} near-ceiling mastery by Day 90, then reallocating 20+ hrs/week into \texttt{DBS-701}.
+
+\begin{itemize}
+    \item \textbf{Execution Spine:} Follow \texttt{plan/MASTER\_CHECKLIST.md} top-to-bottom, backed by 17 local PDFs/EPUBs (\texttt{prep material/}), \texttt{references/decision-tables/}, and \texttt{plan/ERROR\_LOG\_TEMPLATE.md}.
+    \item \textbf{Recitations \& Labs:} 4-option distractor elimination drills (\textit{``Why do the 3 wrong architectures fail on Cost, HA, Security, or Service Limits?''}) + 19 real AWS Console/CDK/Terraform builds (\texttt{labs/LAB\_CHECKLIST.md}).
+\end{itemize}
+
+\begin{gatebox}{CLD-502 — AWS Go / No-Go Gates A, B \& C}
+Sit \texttt{SAA-C03} only after $\ge 80\%$ on 3 consecutive 65Q timed mocks; sit \texttt{SAP-C02} strictly after \textbf{Gate C}: two consecutive quality 75Q timed mocks $\mathbf{\ge 90\%}$ with balanced domains.
+\end{gatebox}
+
+% --- P1 & P2 SUMMARY TABLE ---
+\subsection{P1 Maintenance, Showcase \& P2 Staged Courses}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} C{1.7cm} C{1.1cm} L{3.6cm} Y @{}}
+\toprule
+\rowcolor{zitpObsidian}
+\color{white}\sffamily\bfseries Code & \color{white}\sffamily\bfseries Tier & \color{white}\sffamily\bfseries Course & \color{white}\sffamily\bfseries Operational Mandate \& Gate \\
+\midrule
+\texttt{MUS-101} & P1 & Beginner Piano (\texttt{04\_piano\_beginner/}) & Daily 15m \textbf{5-5-5 Protocol} (5m sight/independence $\to$ 5m 2-bar isolation at 50--65 BPM $\to$ 5m playthrough). Gate: Phase 4 Live Mini-Recital for Alina. \\
+\rowcolor{zitpRowAlt}
+\texttt{FIN-501} & P1 & Institutional Excel \& Twitch Speedruns (\texttt{excel-portfolio/}) & 8 institutional models + 4-tier \textbf{Blank-Sheet Keyboard-Only Twitch Speedruns} (3-Statement DCF $<25\text{m}$, LBO $<30\text{m}$, Options/Greeks $<20\text{m}$, Full Integrated $<45\text{m}$). \\
+\texttt{FIN-501b} & P2 & CFA Level 1 (\texttt{01\_cfa\_level\_1/}) & Staged until 6m before exam window. Gate: $\ge 72\%$ overall \& $\ge 70\%$ Ethics across 4 full $2\times 135\text{m}$ mocks. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The Four Mandatory ZITP ``Hell Weeks'' (Crucible Schedule)}
+
+Every fourth week of the 16-week term is an unforgiving \textbf{Crucible (Hell Week)} designed to stress-test mastery under realistic, adversarial pressure. No scholar advances past a Crucible without clearing every gate; failed gates trigger an immediate 7-day \textit{Surgical Remediation Sprint}. See \texttt{03\_ZITP\_Hell\_Weeks\_and\_Oral\_Defense\_Rubric.pdf} for full hour-by-hour execution rules and oral defense prompts.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} C{1.4cm} L{3.6cm} Y @{}}
+\toprule
+\rowcolor{zitpCrimson}
+\color{white}\sffamily\bfseries Week & \color{white}\sffamily\bfseries Crucible Name & \color{white}\sffamily\bfseries Non-Negotiable Survival Gates \\
+\midrule
+\textbf{W4} & \textbf{Hell Week I:} Storage \& Recovery & 10,000 injected \texttt{SIGKILL} mid-write crashes with 0 lost commits (\texttt{DBS-701}); 2 merged starter OSS PRs; 3-hour 6-problem ICPC/HackerRank Hard marathon ($\ge 5/6$); 3 consecutive 45m Staff design mocks; 5 days of German-only technical logs. \\
+\rowcolor{zitpRowAlt}
+\textbf{W8} & \textbf{Hell Week II:} Concurrency \& Anomalies & Full MVCC + SSI passing custom Adya/Elle anomaly checker (0 Write Skew under 64 threads); 2 medium OSS bug/fuzz PRs; Split-Brain Fencing-Token chaos demo; Lock-Free SkipList + 10GB External Merge Sort in 64MB RAM; \textit{telc B2+ Beruf} Mock \#1 ($\ge 75\%$). \\
+\textbf{W12} & \textbf{Hell Week III:} Vectorized Engine \& Onsite Gauntlet & SQL Parser + Selinger DP Optimizer + Vectorized Engine ($\ge 5\times$ speedup over Volcano on TPC-H Q1/Q3/Q6); \textbf{1 flagship OSS perf/feature PR}; full \textbf{5-Round Single-Day Staff Mock Onsite} ($\ge 4/5$ Strong Hire); live Twitch blank-sheet DCF/LBO speedrun; 30m German Tech Interview. \\
+\rowcolor{zitpRowAlt}
+\textbf{W16} & \textbf{Hell Week IV:} Jepsen Defense \& Global Launch & \textbf{100,000-seed DST chaos campaign} (clock skew, dropped \texttt{fsync}, torn pages, partitions) with 0 corruptions; public \textbf{v0.1 Release + Show HN / Lobste.rs Launch}; \textit{telc B2+ Beruf} Mock \#2 ($\ge 80\%$); live Alina Mini-Recital. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+% PART IV: GITHUB CREATOR & HIREABILITY FLYWHEEL
+% ==============================================================================
+\section{GitHub Creator \& Hireability Operations Manual}
+
+Resumes are screened by keywords; \textbf{starred, benchmarked, battle-tested repositories bypass recruiting pipelines entirely}. All external repositories live outside \texttt{zauberstern} and are registered in \texttt{20\_VENTURES\_AND\_GITHUB/portfolio\_registry.yaml}.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} L{3.2cm} L{3.6cm} Y @{}}
+\toprule
+\rowcolor{zitpObsidian}
+\color{white}\sffamily\bfseries Portfolio Layer & \color{white}\sffamily\bfseries Target Artifact & \color{white}\sffamily\bfseries Star-Magnet Quality Standard \\
+\midrule
+\textbf{1. Flagship Star} & Science-Based HTAP DBMS (\texttt{DBS-701}) & 60s quickstart, live compaction/MVCC visualizer, 100k-seed DST CI badge, reproducible YCSB/TPC-H charts vs.\ SQLite/RocksDB. \\
+\rowcolor{zitpRowAlt}
+\textbf{2. Tier-1 OSS PRs} & DataFusion / Limbo / DuckDB / Postgres & Zero typo spam: progress strictly \textit{SQLLogicTest/Fuzzer $\to$ Wrong-Result Bug Fix $\to$ Benchmarked Optimizer/Storage PR}. \\
+\textbf{3. Companion Decore} & System Design Chaos, Algo Proofs, Excel Models & High-utility reference repos pinned on GitHub Profile README to compound followers and inbound Staff/Quant recruiter DMs. \\
+\rowcolor{zitpRowAlt}
+\textbf{4. Distribution} & Show HN, Lobste.rs, r/Database, Twitch & Every major milestone ships with a 1,500-word zero-fluff engineering post + benchmark SVG + live Twitch architecture/modeling stream. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

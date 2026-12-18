@@ -1,0 +1,18 @@
+.venv/
+node_modules/
+.research/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.log
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/provenance/*
+!data/provenance/.gitkeep
+# Keep processed templates that are part of the repo contract
+!data/processed/india_inputs_template.csv
+!data/processed/damodaran_erp_july2026.csv
+!data/processed/damodaran_erp_july2026.json

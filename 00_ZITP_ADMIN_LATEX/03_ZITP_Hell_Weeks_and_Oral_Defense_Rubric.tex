@@ -1,0 +1,123 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage{zitp_style}
+
+\fancyhead[R]{\footnotesize\sffamily\color{zitpCrimson}\bfseries CRUCIBLE OPERATIONS \& ORAL DEFENSE}
+
+\begin{document}
+
+% --- Crimson & Obsidian Crucible Banner ---
+\begin{tcolorbox}[
+    enhanced,
+    colback=zitpObsidian,
+    colframe=zitpCrimson,
+    arc=2pt,
+    boxrule=1.5pt,
+    top=12pt, bottom=12pt, left=14pt, right=14pt
+]
+    {\sffamily\bfseries\color{zitpGold}\small ZAUBERSTERN INSTITUTE OF TECHNOLOGY \& POLYMATHEMATICS (ZITP)}\\[4pt]
+    {\sffamily\bfseries\color{white}\Huge THE CRUCIBLE MANUAL}\\[3pt]
+    {\sffamily\bfseries\color{zitpRule}\large Hell Weeks I--IV, Adversarial Oral Defense Bank \& Surgical Remediation Protocol}\\[4pt]
+    {\sffamily\color{zitpGold!85}\footnotesize ``Amateurs practice until they get it right. ZITP Fellows torture their systems until they cannot break.''}
+\end{tcolorbox}
+
+\vspace{0.3cm}
+
+\begin{charterbox}{Laws of a ZITP Hell Week (W4, W8, W12, W16)}
+\begin{enumerate}
+    \item \textbf{Zero New Theory:} Hell Weeks are \textbf{100\% execution, adversarial testing, timed examination, and public shipping}. No passive reading.
+    \item \textbf{Closed-Book Enforcement:} All recitations, whiteboards, HackerRank OAs, and German outputs run under strict exam clock with zero AI/internet assistance.
+    \item \textbf{The 7.5-Hour Sleep Lock Still Holds:} You push \textbf{14+ focused hours/day} ($\sim 100\text{h/week}$), never by sacrificing sleep. Exhausted engineers write race conditions; rested killers ship DST-verified engines.
+    \item \textbf{Fail-Fast Remediation:} Failing any single gate halts advancement. You enter a mandatory \textbf{7-Day Surgical Remediation Sprint} targeting \emph{only} the failed invariant before re-sitting the gate.
+\end{enumerate}
+\end{charterbox}
+
+% ==============================================================================
+% SECTION 1: DAY-BY-DAY CRUCIBLE CADENCE
+% ==============================================================================
+\section{Day-by-Day Hell Week Battle Plan (100-Hour Crucible)}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} L{1.8cm} C{1.2cm} Y @{}}
+\toprule
+\rowcolor{zitpCrimson}
+\color{white}\sffamily\bfseries Day & \color{white}\sffamily\bfseries Hrs & \color{white}\sffamily\bfseries Mandatory Crucible Operations \\
+\midrule
+\textbf{Monday} & 14.5h & \textbf{Lock \& Freeze:} Freeze Flagship DBMS milestone scope; write adversarial test harness \emph{first} (crash scripts, Elle history generator, TPC-H queries); run 90m HackerRank OA \#1; 150-word German incident post-mortem. \\
+\rowcolor{zitpRowAlt}
+\textbf{Tuesday} & 14.5h & \textbf{Core Engine \& Upstream PRs:} Deep implementation sprint on DBMS milestone + address maintainer review feedback on Tier-1 DB OSS PRs; 45m Staff System Design Mock \#1; 45m German \textit{Sprachbausteine} \& \textit{Konjunktiv II}. \\
+\textbf{Wednesday} & 14.5h & \textbf{Adversarial Mid-Week Torture:} Run fault-injection / fuzzing campaign on DBMS; \textbf{60-min Hostile Oral Defense} with Jarvis (Section 3 below); 3-hour ICPC/HackerRank Hard derivation block; 10m unscripted German tech monologue. \\
+\rowcolor{zitpRowAlt}
+\textbf{Thursday} & 14.5h & \textbf{Profiling \& Optimization:} Flamegraphs (\texttt{perf} / \texttt{cargo flamegraph}), L1/L2 cache-miss elimination, p99.9 tail-latency fixes; 45m Staff Design Mock \#2; hostile German stakeholder negotiation roleplay. \\
+\textbf{Friday} & 14.5h & \textbf{The Examination Hall (Full Gauntlet):} Back-to-back proctored exams (W12 = full 5-round single-day Staff Onsite; W8/W16 = full timed \textit{telc Deutsch B2+ Beruf} mock + 90m OA). \\
+\rowcolor{zitpRowAlt}
+\textbf{Saturday} & 15.0h & \textbf{Benchmarking, Docs \& Launch Packaging:} Reproducible YCSB/TPC-H runs, SVG benchmark plots, zero-friction README quickstart, 1,500-word technical devlog, live Twitch Excel PB speedrun (W12). \\
+\textbf{Sunday} & 12.5h & \textbf{Public Drop \& Dean's Verdict:} Ship public release / Show HN / PRs; sign off Hell Week Survival Gate; update Official Transcript; \textbf{protect Evening Surprise Date Night with Alina}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+% SECTION 2: THE 16-QUESTION ADVERSARIAL ORAL DEFENSE BANK
+% ==============================================================================
+\section{Adversarial Oral Defense Question Bank (Closed-Book)}
+
+During every Hell Week Wednesday Colloquium, Jarvis selects \textbf{4 random questions} (one per P0 track). You have \textbf{10 minutes per question} on a blank whiteboard. Any hand-waving or vague buzzword (``just add Kafka'', ``just shard it'') is an automatic \texttt{FAIL}.
+
+\subsection{\texttt{DBS-701} — Database Internals \& Systems Proofs}
+\begin{enumerate}
+    \item \textbf{ARIES \& Torn Pages:} Your OS crashes mid-write of an 8KB slotted page (only 4KB hits NVMe). Why isn't the WAL alone enough if your WAL uses physiological logging? Explain double-write buffers vs.\ full-page writes after checkpoints.
+    \item \textbf{SSI Cycle Detection:} Prove why Snapshot Isolation prevents Lost Updates (P4) on first-committer-wins yet still permits Write Skew (G2-item). Draw the exact \texttt{rw-antidependency} ($T_1 \xrightarrow{rw} T_2 \xrightarrow{rw} T_3$) structure Cahill's SSI tracks, and explain why SSI can produce false-positive aborts.
+    \item \textbf{LSM RUM Trade-offs:} Derive the worst-case Write Amplification of Leveled Compaction with size ratio $T = 10$ and $L = 4$ levels. Why does WiscKey's key-value separation slash write amplification for 1KB values, and what does it break for range scans?
+    \item \textbf{Deterministic Simulation:} Why does a single non-deterministic \texttt{HashMap} iteration order or \texttt{SystemTime::now()} invalidate an entire DST harness? Design a simulated storage trait that injects reordered \texttt{fsync}s and bitflips reproducibly from a 64-bit seed.
+\end{enumerate}
+
+\subsection{\texttt{SYS-601} — Staff Distributed Systems}
+\begin{enumerate}
+    \item \textbf{Fencing Tokens:} A GC pause freezes Leader A for 15 seconds; its ZooKeeper/etcd lease expires and Leader B takes over. Leader A wakes up and sends a write to storage. Prove why a monotonic fencing token checked \emph{at the storage server} is mandatory, and why checking the lease in Leader A's memory fails.
+    \item \textbf{Tail-Latency Amplification:} A single user request fans out to $k = 50$ leaf shards, each with $p_{99} = 10\text{ms}$ and $p_{50} = 1\text{ms}$. Compute the probability that the root request hits at least one slow shard ($1 - 0.99^{50} \approx 39.5\%$) and design hedged requests with a bounded retry budget to prevent retry storms.
+    \item \textbf{Double-Entry Payment Ledger:} Design an idempotent global ledger handling 50k TPS. How do you prevent double-spends across retries, reconcile partial PSP failures, and avoid hot-account row lock contention on a merchant settlement account?
+    \item \textbf{Universal Scalability Law:} Given $\alpha = 0.02$ (serialization) and $\beta = 0.001$ (coherency/crosstalk), calculate the exact node count $N^*$ where throughput peaks and begins \emph{retrograding} ($N^* = \sqrt{(1-\alpha)/\beta}$). How do you eliminate $\beta$ architecturally?
+\end{enumerate}
+
+\subsection{\texttt{ALG-601} — First-Principles Algorithmic Reasoning}
+\begin{enumerate}
+    \item \textbf{Selinger Join-Order DP:} Prove why enumerating all left-deep join trees over $n$ tables takes $O(n \cdot 2^n)$ while bushy trees require $O(3^n)$ via subset partitioning. When does a greedy heuristic diverge arbitrarily from optimal?
+    \item \textbf{Amortized Potential Method:} Prove $O(1)$ amortized cost for dynamic array resizing (doubling on full, halving at $1/4$ capacity) using an explicit potential function $\Phi(D_i)$. Show why halving at $1/2$ capacity breaks amortized $O(1)$ into $\Theta(n)$ thrashing.
+    \item \textbf{External-Memory Lower Bound:} Derive the I/O complexity $\Theta\left(\frac{N}{B} \log_{M/B} \frac{N}{B}\right)$ of external merge sort for dataset size $N$, RAM $M$, and disk block size $B$.
+    \item \textbf{Probabilistic Cardinality:} Explain how HyperLogLog estimates distinct elements using the harmonic mean of leading-zero runs across $m$ registers, and derive why its standard error scales as $\approx 1.04 / \sqrt{m}$.
+\end{enumerate}
+
+\subsection{\texttt{GER-402} — Executive \textit{Fachdeutsch} Defense}
+\begin{enumerate}
+    \item \textbf{Architektur-Verteidigung (3 min):} Erkl\"aren Sie einem skeptischen deutschen CTO ohne Anglizismen-Flut, warum Sie f\"ur eine transaktionale Finanzdatenbank \textit{Serializable Snapshot Isolation} gegen\"uber reinem \textit{Read Committed} bevorzugen.
+    \item \textbf{Krisenkommunikation:} Ein fehlerhaftes Datenbank-Upgrade hat 18 Minuten Ausfallzeit verursacht. Formulieren Sie m\"undlich eine professionelle Stellungnahme mit Ursache, Sofortma\ss{}nahmen und langfristiger Pr\"avention (\textit{Passiversatzformen} + \textit{Konjunktiv II}).
+    \item \textbf{Verhandlung \& Kompromiss:} Der Produktleiter fordert ein riskantes Feature bis Freitag ohne Lasttests. Lehnen Sie diplomatisch ab und schlagen Sie einen begrenzten Pilotbetrieb vor.
+    \item \textbf{Pr\"azisions-Umbau:} Wandeln Sie 5 komplexe Verbal-S\"atze sofort in gehobenen \textit{Nominalstil} mit \textit{Partizipialattributen} und \textit{Nomen-Verb-Verbindungen} um.
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 3: HELL WEEK SURVIVAL SIGN-OFF CERTIFICATE
+% ==============================================================================
+\section{Official Hell Week Survival \& Remediation Ledger}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} C{1.3cm} L{3.8cm} C{1.6cm} C{2.2cm} Y C{1.8cm} @{}}
+\toprule
+\rowcolor{zitpObsidian}
+\color{white}\sffamily\bfseries Crucible & \color{white}\sffamily\bfseries Name & \color{white}\sffamily\bfseries Date & \color{white}\sffamily\bfseries Oral Defense & \color{white}\sffamily\bfseries Failed Gate / Remediation Note & \color{white}\sffamily\bfseries Verdict \\
+\midrule
+\textbf{W4} & Storage \& Recovery Crucible & \texttt{YYYY-MM-DD} & \rule{0.5cm}{0.4pt} / 4 & & $\square$ SURVIVED \\[6pt]
+\rowcolor{zitpRowAlt}
+\textbf{W8} & Concurrency \& Anomaly Crucible & \texttt{YYYY-MM-DD} & \rule{0.5cm}{0.4pt} / 4 & & $\square$ SURVIVED \\[6pt]
+\textbf{W12} & Vectorized Engine \& Staff Gauntlet & \texttt{YYYY-MM-DD} & \rule{0.5cm}{0.4pt} / 4 & & $\square$ SURVIVED \\[6pt]
+\rowcolor{zitpRowAlt}
+\textbf{W16} & Jepsen Defense \& Global Launch & \texttt{YYYY-MM-DD} & \rule{0.5cm}{0.4pt} / 4 & & $\square$ FELLOW \\[6pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

@@ -1,0 +1,140 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{zitp_style}[2026/12/18 Zauberstern Institute of Technology and Polymathematics Design System]
+
+% --- Page Geometry & Typography ---
+\RequirePackage[a4paper, top=2.2cm, bottom=2.2cm, left=2.0cm, right=2.0cm, headheight=16pt]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{colortbl}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{hyperref}
+\RequirePackage{multicol}
+\RequirePackage{amssymb}
+
+% --- Institutional Palette (Neo-University: Obsidian, Imperial Gold, Cobalt, Slate) ---
+\definecolor{zitpObsidian}{HTML}{0F172A}
+\definecolor{zitpNavy}{HTML}{1E293B}
+\definecolor{zitpGold}{HTML}{B48A3E}
+\definecolor{zitpGoldLight}{HTML}{FAF5E8}
+\definecolor{zitpCobalt}{HTML}{1D4ED8}
+\definecolor{zitpCobaltLight}{HTML}{EFF6FF}
+\definecolor{zitpSlate}{HTML}{334155}
+\definecolor{zitpMuted}{HTML}{64748B}
+\definecolor{zitpRule}{HTML}{CBD5E1}
+\definecolor{zitpRowAlt}{HTML}{F8FAFC}
+\definecolor{zitpCrimson}{HTML}{991B1B}
+\definecolor{zitpCrimsonLight}{HTML}{FEF2F2}
+
+% --- Fonts (Built-in macOS Editorial Typography) ---
+\setmainfont{Palatino}
+\setsansfont{Helvetica Neue}
+\setmonofont{Menlo}[Scale=0.84]
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=zitpCobalt,
+    urlcolor=zitpCobalt,
+    pdftitle={ZITP Neo-University Academic Charter \& Course Catalog},
+    pdfauthor={Zauberstern Institute of Technology \& Polymathematics}
+}
+
+% --- Section Styling ---
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{zitpObsidian}}
+  {\color{zitpGold}\thesection\quad}{0pt}{}[\vspace{2pt}{\color{zitpGold}\titlerule[1pt]}]
+
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{zitpNavy}}
+  {\color{zitpCobalt}\thesubsection\quad}{0pt}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\sffamily\bfseries\color{zitpSlate}}
+  {\thesubsubsection\quad}{0pt}{}
+
+% --- Running Headers & Footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{zitpMuted}\textsc{Zauberstern Institute of Technology \& Polymathematics (ZITP)}}
+\fancyhead[R]{\footnotesize\sffamily\color{zitpGold}\bfseries NEO-UNIVERSITY HANDBOOK}
+\fancyfoot[L]{\footnotesize\sffamily\color{zitpMuted}\textit{Nulla Verba Sine Codice, Nulla Theoria Sine Invariante}}
+\fancyfoot[R]{\footnotesize\sffamily\color{zitpObsidian}\bfseries Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{zitpRule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{zitpRule}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Custom Callout Boxes ---
+\newtcolorbox{charterbox}[1]{
+    enhanced,
+    colback=zitpGoldLight,
+    colframe=zitpGold,
+    coltitle=zitpObsidian,
+    fonttitle=\sffamily\bfseries,
+    title={#1},
+    arc=2pt,
+    boxrule=0.8pt,
+    leftrule=3.5pt,
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{gatebox}[1]{
+    enhanced,
+    colback=zitpCrimsonLight,
+    colframe=zitpCrimson,
+    coltitle=white,
+    fonttitle=\sffamily\bfseries,
+    title={GO / NO-GO GATE: #1},
+    arc=2pt,
+    boxrule=0.8pt,
+    leftrule=3.5pt,
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{ritualbox}[1]{
+    enhanced,
+    colback=zitpCobaltLight,
+    colframe=zitpCobalt,
+    coltitle=white,
+    fonttitle=\sffamily\bfseries,
+    title={#1},
+    arc=2pt,
+    boxrule=0.8pt,
+    leftrule=3.5pt,
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+% --- Course Banner Macro ---
+\newcommand{\coursebanner}[4]{%
+    \vspace{0.4cm}
+    \begin{tcolorbox}[
+        enhanced,
+        colback=zitpObsidian,
+        colframe=zitpGold,
+        arc=2pt,
+        boxrule=1pt,
+        top=8pt, bottom=8pt, left=10pt, right=10pt
+    ]
+        {\sffamily\bfseries\color{zitpGold}\large #1}\hfill{\sffamily\bfseries\color{white}\small PRIORITY: #2}\\[3pt]
+        {\sffamily\bfseries\color{white}\Large #3}\\[2pt]
+        {\sffamily\color{zitpRule}\small #4}
+    \end{tcolorbox}
+    \vspace{0.15cm}
+}
+
+% --- Table Column Helpers ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.28}
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2pt, topsep=3pt}

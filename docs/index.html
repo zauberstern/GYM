@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYM — ZITP Cryptographic Mastery Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --border: #1f2937;
+      --gold: #d4a853; --cobalt: #3b82f6; --green: #22c55e;
+      --text: #f1f5f9; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5; padding: 2rem;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    header {
+      border: 1px solid var(--gold); background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-radius: 12px; padding: 2rem; margin-bottom: 1.75rem;
+    }
+    .kicker { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.14em; font-weight: 700; text-transform: uppercase; }
+    h1 { font-size: 2rem; margin: 0.35rem 0; }
+    .motto { color: var(--muted); font-style: italic; font-size: 0.95rem; }
+    .chain-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem;
+      background: rgba(34, 197, 94, 0.12); border: 1px solid var(--green);
+      color: #86efac; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-family: ui-monospace, monospace;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .kpi-val { font-size: 1.65rem; font-weight: 700; color: var(--gold); margin-top: 0.2rem; }
+    .kpi-sub { color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
+    h2 { font-size: 1.2rem; margin: 1.5rem 0 0.9rem; color: var(--gold); letter-spacing: 0.04em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .course-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+    }
+    .course-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .code { font-family: ui-monospace, monospace; font-weight: 700; color: #93c5fd; font-size: 0.85rem; }
+    .badge { font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 700; }
+    .badge.p0 { background: rgba(212,168,83,0.18); color: var(--gold); border: 1px solid var(--gold); }
+    .badge.p1 { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .badge.p3 { background: rgba(148,163,184,0.15); color: #cbd5e1; }
+    .course-title { font-size: 0.94rem; font-weight: 600; margin-bottom: 0.65rem; }
+    .bar-bg { height: 7px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 0.5rem; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--cobalt), var(--gold)); }
+    .course-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, monospace; }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 0.85rem; }
+    th, td { padding: 0.7rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #0f172a; color: var(--gold); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .mono { font-family: ui-monospace, monospace; font-size: 0.8rem; }
+    .hash { color: #86efac; }
+    .filter-bar { margin-bottom: 0.75rem; }
+    input.search {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 0.5rem 0.85rem; border-radius: 8px; width: 300px; font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">Zauberstern Institute of Technology &amp; Polymathematics (ZITP) · Repo: GYM</div>
+      <h1>Cryptographic Mastery &amp; Keystroke Telemetry Console</h1>
+      <div class="motto">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</div>
+      <div class="chain-pill">● SHA-256 CHAIN VERIFIED · 1 BLOCK(S) · HEAD 478b876c74aea60357f7…</div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><div class="kpi-label">Verified Deep Work</div><div class="kpi-val">0.0h</div><div class="kpi-sub">Zone A: 0.0h · Zone B: 0.0h</div></div>
+      <div class="kpi"><div class="kpi-label">Verified Keystrokes</div><div class="kpi-val">0</div><div class="kpi-sub">Privacy-safe cadence count</div></div>
+      <div class="kpi"><div class="kpi-label">ZITP XP Earned</div><div class="kpi-val">0</div><div class="kpi-sub">0 sealed session(s)</div></div>
+      <div class="kpi"><div class="kpi-label">Active Days</div><div class="kpi-val">0</div><div class="kpi-sub">Latest: 2026-12-18T18:53:16Z</div></div>
+    </section>
+
+    <h2>Granular 12-Course Mastery Progression</h2>
+    <section class="grid">
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">SYS-601</span>
+            <span class="badge p0">P0-#1</span>
+          </div>
+          <div class="course-title">System Design &amp; HackerRank SWE</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 120h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">ALG-601</span>
+            <span class="badge p0">P0-#1</span>
+          </div>
+          <div class="course-title">First-Principles Algorithmic Thinker</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 100h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">CLD-502</span>
+            <span class="badge p0">P0-#2</span>
+          </div>
+          <div class="course-title">AWS Solutions Architect (SAA -&gt; SAP)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 180h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">GER-402</span>
+            <span class="badge p0">P0-#3</span>
+          </div>
+          <div class="course-title">Deutsch B2 Beruf -&gt; C1 Fluency</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 120h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">DBS-701</span>
+            <span class="badge p0">P0-#4</span>
+          </div>
+          <div class="course-title">Flagship DBMS v0.1, DST &amp; Tier-1 OSS</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 200h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">MUS-101</span>
+            <span class="badge p1">P1</span>
+          </div>
+          <div class="course-title">Beginner Piano (Daily 5-5-5 Motor)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 40h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">FIN-501</span>
+            <span class="badge p1">P1</span>
+          </div>
+          <div class="course-title">Institutional Excel &amp; Twitch Speedruns</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 60h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">FIN-501b</span>
+            <span class="badge p3">P2</span>
+          </div>
+          <div class="course-title">CFA Level 1 (Staged Exam Window)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 300h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">SIL-701</span>
+            <span class="badge p3">P3 Yao</span>
+          </div>
+          <div class="course-title">OS Kernels (rCore), Compilers &amp; Silicon</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 180h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">THY-801</span>
+            <span class="badge p3">P3 Yao</span>
+          </div>
+          <div class="course-title">Complexity, Lattice Crypto &amp; Quantum</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 160h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">QNT-801</span>
+            <span class="badge p3">P3 Yao</span>
+          </div>
+          <div class="course-title">Stochastic Calculus, Diffusion &amp; Deep RL</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 160h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="code">PHD-901</span>
+            <span class="badge p3">P3 Yao</span>
+          </div>
+          <div class="course-title">Direct-PhD Research &amp; 8-Reviewer Audit</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
+          <div class="course-meta">
+            <span>0.0h / 200h (0.0%)</span>
+            <span>0 keys · 0 XP</span>
+          </div>
+        </div></section>
+
+    <h2>Cryptographic Breadcrumb Trail (Append-Only SHA-256 Ledger)</h2>
+    <div class="filter-bar">
+      <input class="search" id="filter" type="text" placeholder="Filter by course code (e.g. CLD-502, DBS-701)..." />
+    </div>
+    <table>
+      <thead>
+        <tr><th>Block</th><th>UTC Timestamp</th><th>Course</th><th>Zone</th><th>Dur</th><th>Keystrokes</th><th>Artifact</th><th>SHA-256 Hash</th></tr>
+      </thead>
+      <tbody id="crumbs">
+        <tr data-course="GENESIS">
+          <td class="mono">#0</td>
+          <td class="mono">2026-12-18T18:53:16Z</td>
+          <td><span class="code">GENESIS</span></td>
+          <td class="mono">INIT</td>
+          <td class="mono">0.0m</td>
+          <td class="mono">0</td>
+          <td>ZITP Neo-University GYM Genesis</td>
+          <td class="mono hash" title="478b876c74aea60357f7dd3c70c21d9aca48cdd153f4d83ee1f50338287905c4">478b876c74aea603…</td>
+        </tr></tbody>
+    </table>
+  </div>
+  <script>
+    document.getElementById('filter').addEventListener('input', e => {
+      const q = e.target.value.trim().toUpperCase();
+      document.querySelectorAll('#crumbs tr').forEach(tr => {
+        tr.style.display = (!q || tr.dataset.course.includes(q)) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

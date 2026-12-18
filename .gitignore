@@ -1,0 +1,41 @@
+# ==============================================================================
+# GYM (ZITP Neo-University) — Strict Copyright, Binary & Privacy Ignore Rules
+# ==============================================================================
+
+# 1. OS & Editor Junk
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# 2. Private Personal Files (NEVER spoil Alina's surprise dates on GitHub!)
+frankfurt_date_vault.yaml
+
+# 3. Third-Party Copyrighted Textbooks, Courses & Large Binaries
+#    (Whitelist ONLY our custom ZITP LaTeX PDFs below!)
+*.pdf
+*.epub
+*.zip
+*.mp3
+*.mp4
+*.wav
+*.mov
+!00_ZITP_ADMIN_LATEX/*.pdf
+
+# 4. Python / Node / Build Artifacts
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+excel-portfolio/.venv/
+excel-portfolio/node_modules/
+excel-portfolio/.research/
+excel-portfolio/data/raw/
+excel-portfolio/resources/
+
+# 5. LaTeX Intermediates
+00_ZITP_ADMIN_LATEX/*.aux
+00_ZITP_ADMIN_LATEX/*.log
+00_ZITP_ADMIN_LATEX/*.out
+00_ZITP_ADMIN_LATEX/*.toc
