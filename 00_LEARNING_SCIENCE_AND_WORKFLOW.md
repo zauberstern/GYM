@@ -13,9 +13,10 @@ Every study block must obey these six empirically validated principles — passi
 | **1. Testing Effect (Active Recall)** | Roediger & Karpicke (2006) | Close the book/video after every 25 minutes and write down the core mechanism, invariant, or formula **from a blank page**. |
 | **2. Desirable Difficulty & Generation** | Bjork & Bjork (2011) | Struggle for **15–25 minutes** on every algorithm, design prompt, or DB bug before consulting hints. Attempting and failing wires stronger retrieval cues than reading the answer first. |
 | **3. Deliberate Practice** | Ericsson (1993) | Never grind what you already know. Work strictly at the **edge of failure**, log every miss in an `ERROR_LOG`, and isolate the exact sub-skill until 3 consecutive clean reps. |
-| **4. Spaced Repetition (SRS)** | Ebbinghaus / Cepeda et al. | Convert every missed invariant, SQL/DB edge case, algorithm trick, and German *Redemittel* into atomic Anki cards (`1d → 3d → 7d → 21d`). |
-| **5. Interleaving** | Rohrer & Taylor (2007) | Mix problem categories in every Friday/weekend recitation so your brain learns **problem discrimination** (*which* tool applies), not just execution. |
-| **6. Feynman Public Proof-of-Work** | Nestojko et al. (2014) | Learn with the expectation of teaching. Every major module ends with a public artifact: a benchmarked PR, a clean GitHub repo, an architecture RFC, a blog post, or a live Twitch build. |
+| **4. FSRS Spaced Repetition & Successive Relearning** | Ye et al. (KDD 2022) · Rawson & Dunlosky (2013/2018) | Run `scripts/gym_fsrs.py` (**DSR power-law model**: Difficulty, Stability, Retrievability targeting 90% retention with 20–30% fewer reviews) and require **3 consecutive clean spaced recalls** (`criterion_streak >= 3`, `S >= 21d`) before marking a concept `MASTERED`. |
+| **5. Pretesting & Interleaving** | Kornell, Hays & Bjork (2009) · Rohrer & Taylor (2007) | **Pretest for 3 minutes before opening any chapter/PDF** (even wrong guesses prime semantic encoding 1.5–2×), and interleave mixed problem classes every Friday. |
+| **6. Waking Micro-Rest (20× Neural Replay)** | Bönstrup et al. (*Current Biology* 2019) · Buch et al. (*Cell Reports* 2021) | During motor/procedural sprints (**Piano `MUS-101`** & **Twitch Keyboard Excel `FIN-501`**), take **10-second eyes-closed micro-breaks** every 10–30 seconds of intense drilling to trigger 20× compressed hippocampo-neocortical replay. |
+| **7. Feynman & TIL Public Proof-of-Work** | Nestojko et al. (2014) · `jbranchaud/til` · `build-your-own-x` | Ship daily atomic TILs (`scripts/gym_til.py`), 30-second Merkle-verified builds (`scripts/gym_watch.py`), benchmarked OSS PRs, and live Twitch speedruns. |
 
 ---
 
