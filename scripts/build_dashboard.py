@@ -80,6 +80,18 @@ def compute_stats(chain: list[dict]) -> dict:
         if len(ts) >= 10:
             active_days.add(ts[:10])
 
+    fsrs_path = ROOT / "ledger" / "fsrs_cards.jsonl"
+    fsrs_total = fsrs_mastered = 0
+    if fsrs_path.exists():
+        for ln in fsrs_path.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                fsrs_total += 1
+                if json.loads(ln).get("mastered"):
+                    fsrs_mastered += 1
+
+    til_dir = ROOT / "til"
+    til_count = sum(1 for p in til_dir.rglob("*.md") if p.name != "README.md") if til_dir.exists() else 0
+
     return {
         "blocks": len(chain),
         "sessions": len(sessions),
@@ -92,6 +104,9 @@ def compute_stats(chain: list[dict]) -> dict:
         "total_xp": total_xp,
         "total_lines": total_lines,
         "active_days": len(active_days),
+        "fsrs_total": fsrs_total,
+        "fsrs_mastered": fsrs_mastered,
+        "til_count": til_count,
         "by_course": by_course,
     }
 
@@ -141,6 +156,8 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 | **Verified Deep-Work Output** | `{stats['total_hours']} hrs` (`Zone A: {stats['zone_a_hours']}h` · `Zone B: {stats['zone_b_hours']}h`) | Monotonic UTC timestamps + GitHub Actions CI audit |
 | **Verified Keystrokes Logged** | `{stats['total_keys']:,}` | Privacy-safe cadence counter (counts keystrokes & WPM only — **zero plaintext stored**) |
 | **Active Training Days** | `{stats['active_days']} days` | Progressive daily breadcrumb proof |
+| **FSRS Memory Cards (90% Target)** | `{stats['fsrs_mastered']} mastered / {stats['fsrs_total']} total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
+| **Atomic Public TILs** | `{stats['til_count']} TIL(s)` | Indexed in [`til/README.md`](til/README.md) via `scripts/gym_til.py` |
 | **Cumulative ZITP XP** | `{stats['total_xp']:,} XP` | Earned via labs, timed OAs, OSS PRs, and Hell Weeks |
 
 ---
@@ -312,6 +329,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
       <div class="kpi"><div class="kpi-label">Verified Keystrokes</div><div class="kpi-val">{stats['total_keys']:,}</div><div class="kpi-sub">Privacy-safe cadence count</div></div>
       <div class="kpi"><div class="kpi-label">ZITP XP Earned</div><div class="kpi-val">{stats['total_xp']:,}</div><div class="kpi-sub">{stats['sessions']} sealed session(s)</div></div>
       <div class="kpi"><div class="kpi-label">Active Days</div><div class="kpi-val">{stats['active_days']}</div><div class="kpi-sub">Latest: {html.escape(stats['head_ts'])}</div></div>
+      <div class="kpi"><div class="kpi-label">FSRS &amp; TILs</div><div class="kpi-val">{stats['fsrs_mastered']}/{stats['fsrs_total']}</div><div class="kpi-sub">Mastered cards · {stats['til_count']} TIL(s)</div></div>
     </section>
 
     <h2>Granular 12-Course Mastery Progression</h2>

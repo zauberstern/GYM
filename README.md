@@ -22,6 +22,8 @@
 | **Verified Deep-Work Output** | `0.0 hrs` (`Zone A: 0.0h` · `Zone B: 0.0h`) | Monotonic UTC timestamps + GitHub Actions CI audit |
 | **Verified Keystrokes Logged** | `0` | Privacy-safe cadence counter (counts keystrokes & WPM only — **zero plaintext stored**) |
 | **Active Training Days** | `0 days` | Progressive daily breadcrumb proof |
+| **FSRS Memory Cards (90% Target)** | `0 mastered / 0 total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
+| **Atomic Public TILs** | `0 TIL(s)` | Indexed in [`til/README.md`](til/README.md) via `scripts/gym_til.py` |
 | **Cumulative ZITP XP** | `0 XP` | Earned via labs, timed OAs, OSS PRs, and Hell Weeks |
 
 ---

@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""
+GYM End-to-End Cryptographic & Learning-Science Test Suite (`scripts/test_gym.py`).
+Uses isolated temporary directories — NEVER mutates the real `ledger/chain.jsonl`.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+import gym_fsrs
+import verify_chain
+
+
+class TestGymSystem(unittest.TestCase):
+    def test_chain_integrity_and_tamper_detection(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_ledger = verify_chain.LEDGER_PATH
+            orig_root = verify_chain.ROOT
+            try:
+                tmp_path = Path(tmp)
+                verify_chain.ROOT = tmp_path
+                verify_chain.LEDGER_PATH = tmp_path / "chain.jsonl"
+
+                b0 = {
+                    "index": 0, "timestamp_utc": "2026-12-18T10:00:00Z",
+                    "prev_hash": "0" * 64, "course": "GENESIS", "zone": "INIT",
+                    "duration_min": 0.0, "keystrokes": 0, "artifact": "Genesis", "xp": 0, "note": "",
+                }
+                b0["block_hash"] = verify_chain.canonical_hash(b0)
+
+                b1 = {
+                    "index": 1, "timestamp_utc": "2026-12-18T11:00:00Z",
+                    "prev_hash": b0["block_hash"], "course": "CLD-502", "zone": "A",
+                    "duration_min": 60.0, "keystrokes": 3100, "artifact": "Lab L01", "xp": 150, "note": "clean",
+                }
+                b1["block_hash"] = verify_chain.canonical_hash(b1)
+
+                verify_chain.LEDGER_PATH.write_text(
+                    json.dumps(b0) + "\n" + json.dumps(b1) + "\n", encoding="utf-8"
+                )
+                ok, _ = verify_chain.verify()
+                self.assertTrue(ok)
+
+                # Tamper 1 field -> MUST fail
+                b1_tampered = dict(b1, keystrokes=99999)
+                verify_chain.LEDGER_PATH.write_text(
+                    json.dumps(b0) + "\n" + json.dumps(b1_tampered) + "\n", encoding="utf-8"
+                )
+                ok_tampered, msg = verify_chain.verify()
+                self.assertFalse(ok_tampered)
+                self.assertIn("Tampered payload", msg)
+
+                # Non-monotonic backdated timestamp -> MUST fail
+                b1_back = dict(b1, timestamp_utc="2026-12-18T09:00:00Z")
+                b1_back["block_hash"] = verify_chain.canonical_hash(b1_back)
+                verify_chain.LEDGER_PATH.write_text(
+                    json.dumps(b0) + "\n" + json.dumps(b1_back) + "\n", encoding="utf-8"
+                )
+                ok_back, msg_back = verify_chain.verify()
+                self.assertFalse(ok_back)
+                self.assertIn("Non-monotonic timestamp", msg_back)
+            finally:
+                verify_chain.LEDGER_PATH = orig_ledger
+                verify_chain.ROOT = orig_root
+
+    def test_merkle_trace_verification(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_root = verify_chain.ROOT
+            try:
+                tmp_path = Path(tmp)
+                verify_chain.ROOT = tmp_path
+                trace_file = tmp_path / "trace.jsonl"
+                ticks = []
+                hashes = []
+                for i in range(3):
+                    e = {"tick": i, "timestamp_utc": f"2026-12-18T10:0{i}:00Z", "total_bytes": 100 * (i + 1)}
+                    h = hashlib.sha256(json.dumps(e, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+                    e["tick_hash"] = h
+                    ticks.append(e)
+                    hashes.append(h)
+                trace_file.write_text("\n".join(json.dumps(t) for t in ticks) + "\n", encoding="utf-8")
+                root_hash = verify_chain.merkle_root(hashes)
+
+                ok, _ = verify_chain.verify_trace("trace.jsonl", root_hash[:16])
+                self.assertTrue(ok)
+
+                # Wrong Merkle prefix -> MUST fail
+                ok_bad, _ = verify_chain.verify_trace("trace.jsonl", "deadbeefdeadbeef")
+                self.assertFalse(ok_bad)
+            finally:
+                verify_chain.ROOT = orig_root
+
+    def test_fsrs_dsr_and_successive_relearning(self) -> None:
+        card = {"reps": 0, "difficulty": 5.0, "stability": 0.0, "criterion_streak": 0, "mastered": False}
+        # First Easy -> stability starts at 7.5d, streak = 1
+        card = gym_fsrs.update_dsr(card, rating=4, elapsed_days=0.0)
+        self.assertEqual(card["criterion_streak"], 1)
+        self.assertFalse(card["mastered"])
+
+        # Second Good after 7 days -> stability grows, streak = 2
+        card = gym_fsrs.update_dsr(card, rating=3, elapsed_days=7.0)
+        self.assertEqual(card["criterion_streak"], 2)
+        self.assertGreater(card["stability"], 7.5)
+
+        # Third Easy after 15 days -> streak = 3 & stability >= 21d -> MASTERED
+        card = gym_fsrs.update_dsr(card, rating=4, elapsed_days=15.0)
+        self.assertEqual(card["criterion_streak"], 3)
+        self.assertTrue(card["mastered"])
+
+        # Lapse (Again) -> streak resets to 0, mastered -> False
+        card = gym_fsrs.update_dsr(card, rating=1, elapsed_days=20.0)
+        self.assertEqual(card["criterion_streak"], 0)
+        self.assertFalse(card["mastered"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

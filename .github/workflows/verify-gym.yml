@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Run Cryptographic & FSRS End-to-End Tests
+        run: python3 scripts/test_gym.py
+
       - name: Verify SHA-256 Cryptographic Breadcrumb Chain
         run: python3 scripts/verify_chain.py
 

@@ -176,17 +176,23 @@ def cmd_review(_args: argparse.Namespace) -> None:
     if reviewed > 0:
         save_cards(cards)
         dur_min = max((time.time() - start_ts) / 60.0, 0.2)
+        course_counts: dict[str, int] = {}
+        for idx in due_indices[:reviewed]:
+            c_code = cards[idx]["course"]
+            course_counts[c_code] = course_counts.get(c_code, 0) + 1
+        primary_course = max(course_counts, key=course_counts.get)
+        breakdown = ", ".join(f"{k}:{v}" for k, v in sorted(course_counts.items()))
         blk = append_block(
-            course="CLD-502",
+            course=primary_course,
             zone="B",
             duration_min=dur_min,
             keystrokes=reviewed * 4,
             artifact=f"FSRS SRS Review ({reviewed} cards)",
             xp=reviewed * 5,
-            note=f"FSRS DSR review session: {reviewed} cards processed at 90% target retention.",
+            note=f"FSRS DSR review ({breakdown}) at 90% target retention.",
             mode="fsrs_review",
         )
-        print(f"[FSRS] Sealed Block #{blk['index']} -> {blk['block_hash'][:16]}...")
+        print(f"[FSRS] Sealed Block #{blk['index']} [{primary_course}] -> {blk['block_hash'][:16]}...")
         subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_chain.py")], check=True)
         subprocess.run([sys.executable, str(ROOT / "scripts" / "build_dashboard.py")], check=True)
 
