@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Guild of the Iron Log">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d58d"/><stop offset="100%" stop-color="#9a6b25"/>
+    </linearGradient>
+  </defs>
+  <polygon points="60,6 110,33 110,87 60,114 10,87 10,33" fill="#0f172a" stroke="url(#g1)" stroke-width="2.5"/>
+  <polygon points="60,16 100,38 100,82 60,104 20,82 20,38" fill="none" stroke="#991b1b" stroke-width="1.2" opacity="0.9"/>
+  <!-- LSM Levels / Append-Only Iron Log -->
+  <rect x="44" y="34" width="32" height="8" rx="1.5" fill="url(#g1)"/>
+  <rect x="36" y="48" width="48" height="9" rx="1.5" fill="#1e293b" stroke="url(#g1)" stroke-width="1.4"/>
+  <rect x="28" y="63" width="64" height="10" rx="1.5" fill="#1e293b" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="60" y="92" text-anchor="middle" fill="#f3d58d" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" letter-spacing="1.2">IRON LOG</text>
+</svg>

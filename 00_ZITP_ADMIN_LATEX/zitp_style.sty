@@ -1,8 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{zitp_style}[2026/12/18 Zauberstern Institute of Technology and Polymathematics Design System]
+\ProvidesPackage{zitp_style}[2026/12/18 Zauberstern Institute of Technology and Polymathematics Design System v2]
 
-% --- Page Geometry & Typography ---
-\RequirePackage[a4paper, top=2.2cm, bottom=2.2cm, left=2.0cm, right=2.0cm, headheight=16pt]{geometry}
+% --- Page Geometry & Editorial Typography ---
+\RequirePackage[a4paper, top=2.15cm, bottom=2.15cm, left=1.95cm, right=1.95cm, headheight=16pt]{geometry}
 \RequirePackage{fontspec}
 \RequirePackage{microtype}
 \RequirePackage{xcolor}
@@ -21,11 +21,16 @@
 \RequirePackage{multicol}
 \RequirePackage{amssymb}
 
-% --- Institutional Palette (Neo-University: Obsidian, Imperial Gold, Cobalt, Slate) ---
-\definecolor{zitpObsidian}{HTML}{0F172A}
-\definecolor{zitpNavy}{HTML}{1E293B}
-\definecolor{zitpGold}{HTML}{B48A3E}
-\definecolor{zitpGoldLight}{HTML}{FAF5E8}
+% --- Editorial Spacing & Overfull-Box Prevention ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\emergencystretch=3em
+
+% --- Institutional Palette (Dark Academia: Obsidian, Imperial Gold, Cobalt, Crimson) ---
+\definecolor{zitpObsidian}{HTML}{0B1120}
+\definecolor{zitpNavy}{HTML}{162033}
+\definecolor{zitpGold}{HTML}{C69749}
+\definecolor{zitpGoldLight}{HTML}{FBF7EE}
 \definecolor{zitpCobalt}{HTML}{1D4ED8}
 \definecolor{zitpCobaltLight}{HTML}{EFF6FF}
 \definecolor{zitpSlate}{HTML}{334155}
@@ -35,27 +40,29 @@
 \definecolor{zitpCrimson}{HTML}{991B1B}
 \definecolor{zitpCrimsonLight}{HTML}{FEF2F2}
 
-% --- Fonts (Built-in macOS Editorial Typography) ---
+% --- Built-in macOS Luxury Editorial Typography ---
 \setmainfont{Palatino}
 \setsansfont{Helvetica Neue}
-\setmonofont{Menlo}[Scale=0.84]
+\setmonofont{Menlo}[Scale=0.82]
 
 \hypersetup{
     colorlinks=true,
     linkcolor=zitpCobalt,
     urlcolor=zitpCobalt,
-    pdftitle={ZITP Neo-University Academic Charter \& Course Catalog},
+    pdftitle={ZITP Neo-University Academic Suite},
     pdfauthor={Zauberstern Institute of Technology \& Polymathematics}
 }
 
-% --- Section Styling ---
+% --- Section Styling (Imperial Gold Underlines & Clean Hierarchy) ---
 \titleformat{\section}
   {\Large\sffamily\bfseries\color{zitpObsidian}}
-  {\color{zitpGold}\thesection\quad}{0pt}{}[\vspace{2pt}{\color{zitpGold}\titlerule[1pt]}]
+  {\color{zitpGold}\thesection\quad}{0pt}{}[\vspace{2.5pt}{\color{zitpGold}\titlerule[1.1pt]}]
+\titlespacing*{\section}{0pt}{14pt}{7pt}
 
 \titleformat{\subsection}
   {\large\sffamily\bfseries\color{zitpNavy}}
   {\color{zitpCobalt}\thesubsection\quad}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
 
 \titleformat{\subsubsection}
   {\normalsize\sffamily\bfseries\color{zitpSlate}}
@@ -68,61 +75,65 @@
 \fancyhead[R]{\footnotesize\sffamily\color{zitpGold}\bfseries NEO-UNIVERSITY HANDBOOK}
 \fancyfoot[L]{\footnotesize\sffamily\color{zitpMuted}\textit{Nulla Verba Sine Codice, Nulla Theoria Sine Invariante}}
 \fancyfoot[R]{\footnotesize\sffamily\color{zitpObsidian}\bfseries Page \thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{zitpRule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{zitpGold!65}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{zitpRule}\leaders\hrule height \footrulewidth\hfill}}
 
-% --- Custom Callout Boxes ---
+% --- Custom Callout Boxes (With Subtle Editorial Drop Shadows) ---
 \newtcolorbox{charterbox}[1]{
     enhanced,
+    drop fuzzy shadow=zitpObsidian!15,
     colback=zitpGoldLight,
     colframe=zitpGold,
     coltitle=zitpObsidian,
     fonttitle=\sffamily\bfseries,
     title={#1},
-    arc=2pt,
+    arc=3pt,
     boxrule=0.8pt,
-    leftrule=3.5pt,
-    top=6pt, bottom=6pt, left=8pt, right=8pt
+    leftrule=4pt,
+    top=7pt, bottom=7pt, left=10pt, right=10pt
 }
 
 \newtcolorbox{gatebox}[1]{
     enhanced,
+    drop fuzzy shadow=zitpCrimson!15,
     colback=zitpCrimsonLight,
     colframe=zitpCrimson,
     coltitle=white,
     fonttitle=\sffamily\bfseries,
     title={GO / NO-GO GATE: #1},
-    arc=2pt,
+    arc=3pt,
     boxrule=0.8pt,
-    leftrule=3.5pt,
-    top=6pt, bottom=6pt, left=8pt, right=8pt
+    leftrule=4pt,
+    top=7pt, bottom=7pt, left=10pt, right=10pt
 }
 
 \newtcolorbox{ritualbox}[1]{
     enhanced,
+    drop fuzzy shadow=zitpCobalt!12,
     colback=zitpCobaltLight,
     colframe=zitpCobalt,
     coltitle=white,
     fonttitle=\sffamily\bfseries,
     title={#1},
-    arc=2pt,
+    arc=3pt,
     boxrule=0.8pt,
-    leftrule=3.5pt,
-    top=6pt, bottom=6pt, left=8pt, right=8pt
+    leftrule=4pt,
+    top=7pt, bottom=7pt, left=10pt, right=10pt
 }
 
 % --- Course Banner Macro ---
 \newcommand{\coursebanner}[4]{%
-    \vspace{0.4cm}
+    \vspace{0.45cm}
     \begin{tcolorbox}[
         enhanced,
+        drop fuzzy shadow=zitpObsidian!22,
         colback=zitpObsidian,
         colframe=zitpGold,
-        arc=2pt,
-        boxrule=1pt,
-        top=8pt, bottom=8pt, left=10pt, right=10pt
+        arc=3pt,
+        boxrule=1.1pt,
+        top=9pt, bottom=9pt, left=12pt, right=12pt
     ]
         {\sffamily\bfseries\color{zitpGold}\large #1}\hfill{\sffamily\bfseries\color{white}\small PRIORITY: #2}\\[3pt]
         {\sffamily\bfseries\color{white}\Large #3}\\[2pt]
@@ -135,6 +146,6 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\renewcommand{\arraystretch}{1.28}
-\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=3pt}
-\setlist[enumerate]{leftmargin=1.6em, itemsep=2pt, topsep=3pt}
+\renewcommand{\arraystretch}{1.32}
+\setlist[itemize]{leftmargin=1.4em, itemsep=2.5pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2.5pt, topsep=3pt}

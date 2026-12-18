@@ -1,16 +1,26 @@
-# 🏛️ GYM — Zauberstern Institute of Technology & Polymathematics (ZITP)
+<div align="center">
+  <img src="assets/sigils/zitp_grand_seal.svg" width="165" alt="ZITP Grand Institutional Seal" />
+  <h1>GYM — Zauberstern Institute of Technology &amp; Polymathematics (ZITP)</h1>
+  <p><em>Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</em></p>
+  <p><strong>A cryptographically verifiable, brick-by-brick Neo-University proving first-principles engineering mastery in public.</strong></p>
 
-> ***Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.***
-> A **cryptographically verifiable, keystroke-tracked Neo-University** proving progressive, first-principles engineering mastery in public — from AWS & Staff System Design to a science-based DBMS, Executive German, and Tsinghua Yao-Class frontiers.
+  <p>
+    <img src="https://img.shields.io/badge/SHA--256_CHAIN-VERIFIED-16a34a?style=for-the-badge" alt="Chain Verified" />
+    <img src="https://img.shields.io/badge/BLOCKS-1-0f172a?style=for-the-badge" alt="Blocks" />
+    <img src="https://img.shields.io/badge/KEYSTROKES-0-b48a3e?style=for-the-badge" alt="Keystrokes" />
+    <img src="https://img.shields.io/badge/VERIFIED_HOURS-0.0h-1d4ed8?style=for-the-badge" alt="Hours" />
+    <img src="https://img.shields.io/badge/ZITP_XP-0-7c3aed?style=for-the-badge" alt="XP" />
+  </p>
 
-![Chain Status](https://img.shields.io/badge/SHA--256_CHAIN-VERIFIED-16a34a?style=for-the-badge)
-![Blocks](https://img.shields.io/badge/BLOCKS-1-0f172a?style=for-the-badge)
-![Verified Keystrokes](https://img.shields.io/badge/KEYSTROKES-0-b48a3e?style=for-the-badge)
-![Deep Work](https://img.shields.io/badge/VERIFIED_HOURS-0.0h-1d4ed8?style=for-the-badge)
-![XP](https://img.shields.io/badge/ZITP_XP-0-7c3aed?style=for-the-badge)
+  <p><code>HEAD: 478b876c74aea60357f7dd3c70c21d9aca48cdd153f4d83ee1f50338287905c4</code> · <a href="docs/index.html"><strong>Launch Interactive Telemetry Console</strong></a> · <a href="00_START_TODAY_DAY_1.md"><strong>Day 1 Launchpad</strong></a></p>
+</div>
 
-**Cryptographic HEAD:** `478b876c74aea60357f7dd3c70c21d9aca48cdd153f4d83ee1f50338287905c4` (`2026-12-18T18:53:16Z`)
-**Verify Locally Anytime:** `python3 scripts/verify_chain.py` · **Interactive Dashboard:** [`docs/index.html`](docs/index.html)
+---
+
+## ⚜️ The Six Collegia & Secret Societies
+
+| <img src="assets/sigils/collegium_iron_log.svg" width="78" alt="Guild of the Iron Log"/><br/><sub><b>Guild of the Iron Log</b><br/>`DBS-701`</sub> | <img src="assets/sigils/collegium_invariant.svg" width="78" alt="Order of the Invariant"/><br/><sub><b>Order of the Invariant</b><br/>`ALG-601`</sub> | <img src="assets/sigils/collegium_relativity.svg" width="78" alt="Relativistic Systems"/><br/><sub><b>Relativistic Systems</b><br/>`SYS-601`</sub> | <img src="assets/sigils/collegium_cloud_citadel.svg" width="78" alt="The Cloud Citadel"/><br/><sub><b>The Cloud Citadel</b><br/>`CLD-502`</sub> | <img src="assets/sigils/collegium_frankfurter_kreis.svg" width="78" alt="Der Frankfurter Kreis"/><br/><sub><b>Der Frankfurter Kreis</b><br/>`GER-402`</sub> | <img src="assets/sigils/collegium_yao_foundry.svg" width="78" alt="Grand Yao Fellowship"/><br/><sub><b>Grand Yao Fellowship</b><br/>`PHD-901`</sub> |
+| :-: | :-: | :-: | :-: | :-: | :-: |
 
 ---
 
@@ -20,7 +30,7 @@
 | :--- | :---: | :--- |
 | **Cryptographic Chain Integrity** | `VERIFIED (1 blocks)` | Append-only SHA-256 hash chain in [`ledger/chain.jsonl`](ledger/chain.jsonl) |
 | **Verified Deep-Work Output** | `0.0 hrs` (`Zone A: 0.0h` · `Zone B: 0.0h`) | Monotonic UTC timestamps + GitHub Actions CI audit |
-| **Verified Keystrokes Logged** | `0` | Privacy-safe cadence counter (counts keystrokes & WPM only — **zero plaintext stored**) |
+| **Verified Keystrokes Logged** | `0` | Privacy-safe cadence counter (**zero plaintext stored**) |
 | **Active Training Days** | `0 days` | Progressive daily breadcrumb proof |
 | **FSRS Memory Cards (90% Target)** | `0 mastered / 0 total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
 | **Atomic Public TILs** | `0 TIL(s)` | Indexed in [`til/README.md`](til/README.md) via `scripts/gym_til.py` |
@@ -49,43 +59,37 @@
 
 ## 🔗 Cryptographic Breadcrumb Trail (Latest 10 Verified Blocks)
 
-Every session is chained via `block_hash = SHA256(prev_hash || timestamp_utc || telemetry_payload)`. Retroactive tampering breaks every downstream hash and fails GitHub Actions CI.
-
 | Block | UTC Timestamp | Course | Zone | Duration | Keystrokes | Artifact / Milestone | SHA-256 Proof |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 | `#0` | `2026-12-18T18:53:16Z` | **`GENESIS`** | `INIT` | `0.0m` | `0` | ZITP Neo-University GYM Genesis | `478b876c74ae...` |
 
 ---
 
-## 📜 Official ZITP Neo-University LaTeX Publications (`00_ZITP_ADMIN_LATEX/`)
+## 📜 Official 5-Volume ZITP LaTeX Publications (`00_ZITP_ADMIN_LATEX/`)
 
-- **[Vol I — Academic Charter, Season I–III Roadmap & Course Catalog](00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf)**
-- **[Vol II — Official Academic Transcript & Exam Sign-Off Ledger](00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf)**
-- **[Vol III — The Crucible Manual: Hell Weeks I–IV & 16-Question Oral Defense Bank](00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf)**
-- **[Vol IV — Codex Philosophia, Secret Collegia, Simulated Faculty & XP Economy](00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf)**
-- **[Vol V — Grand Yao Class (Tsinghua IIIS/DCST) Curriculum & Metaphysics](00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf)**
+- **[Vol I — Academic Charter, Season I–III & Catalog](00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf)**
+- **[Vol II — Official Transcript & Exam Sign-Off Ledger](00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf)**
+- **[Vol III — The Crucible: Hell Weeks I–IV & Oral Defense](00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf)**
+- **[Vol IV — Codex Philosophia, Collegia & XP Economy](00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf)**
+- **[Vol V — Grand Yao Class (Tsinghua) & Metaphysics](00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf)**
 
 ---
 
 ## 🛡️ Anti-AI-Slop Verification Architecture ("Brick by Brick")
 
-Anyone can paste LLM output into a repo and claim they studied it. `GYM` makes human authorship **falsifiable and auditable** across 4 orthogonal layers:
-1. **30-Second Merkle Micro-Snapshots (`scripts/gym_watch.py`):** Records file SHA-256, byte/line deltas, and deletions (`rev_ratio`) every 30s into `ledger/sessions/*.jsonl`, seals their Merkle Root into `ledger/chain.jsonl`, and **automatically flags paste bursts (`> 2,500 B` in a single 30s tick)**.
-2. **Append-Only SHA-256 Chain + GitHub Actions Witness:** Every push runs `scripts/verify_chain.py` on GitHub's immutable runners, checking monotonic UTC timestamps, block hashes, and every session's Merkle tree.
-3. **External Wall-Clock Proof:** Daily small commits (and optional `git commit -S` + OpenTimestamps) anchor work to GitHub's server push timestamps — impossible to backdate retroactively.
+1. **30-Second Merkle Micro-Snapshots (`scripts/gym_watch.py`):** Captures file SHA-256, byte/line deltas, and human deletions (`rev_ratio`) every 30s into `ledger/sessions/*.jsonl`, seals their Merkle Root into `ledger/chain.jsonl`, and **flags paste bursts (`> 2,500 B` in a single 30s tick)**.
+2. **Append-Only SHA-256 Chain + GitHub Actions Witness:** Every push runs `test_gym.py`, `verify_chain.py`, and `build_dashboard.py --verify` on GitHub's immutable runners.
+3. **External Wall-Clock Proof:** Daily small commits anchor work to GitHub server timestamps (impossible to backdate).
 4. **Adversarial & Live Proof:** Failing-to-passing test traces, timed closed-book exams, and unedited blank-sheet Twitch speedruns.
 
-## ⚡ How to Log & Verify Sessions
-
 ```bash
-# 1. RECOMMENDED: Watch homework/code brick-by-brick (30s Merkle snapshots + paste-burst detector)
-python3 scripts/gym_watch.py --course DBS-701 --zone A --artifact "WAL CRC32C" \
-  --watch path/to/file.rs --interval 30 --xp 150
+# Watch homework/code brick-by-brick (30s Merkle snapshots + paste-burst detector)
+python3 scripts/gym_watch.py --course CLD-502 --zone A --artifact "AWS Lab L01" --watch 02_aws_solutions_architect/labs/ --xp 150
 
-# 2. Live privacy-safe terminal keystroke cadence session (press Ctrl+D to seal SHA-256 block)
-python3 scripts/gym_tracker.py live --course CLD-502 --zone A --artifact "AWS Lab L01" --xp 150
+# Review FSRS DSR spaced-repetition queue (90% retention + 3x Successive Relearning)
+python3 scripts/gym_fsrs.py review
 
-# 3. Independently audit the entire SHA-256 chain AND every 30s Merkle micro-trace
+# Independently verify the SHA-256 chain & every 30s Merkle trace
 python3 scripts/verify_chain.py
 ```
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="The Cloud Citadel AWS">
+  <polygon points="60,6 110,33 110,87 60,114 10,87 10,33" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+  <!-- Multi-AZ Triad Nodes -->
+  <line x1="60" y1="30" x2="34" y2="74" stroke="#60a5fa" stroke-width="1.8"/>
+  <line x1="60" y1="30" x2="86" y2="74" stroke="#60a5fa" stroke-width="1.8"/>
+  <line x1="34" y1="74" x2="86" y2="74" stroke="#f59e0b" stroke-width="1.8"/>
+  <circle cx="60" cy="30" r="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="34" cy="74" r="8" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+  <circle cx="86" cy="74" r="8" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+  <text x="60" y="98" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="8" font-weight="700" letter-spacing="1.2">AWS CITADEL</text>
+</svg>

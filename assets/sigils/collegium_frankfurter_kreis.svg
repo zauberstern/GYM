@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Der Frankfurter Kreis">
+  <path d="M60 8 L104 24 L104 62 C104 88 84 104 60 113 C36 104 16 88 16 62 L16 24 Z" fill="#0f172a" stroke="#d4a853" stroke-width="2.5"/>
+  <!-- Minimalist Frankfurt Spire -->
+  <polygon points="60,22 68,46 68,82 52,82 52,46" fill="#1e293b" stroke="#d4a853" stroke-width="1.6"/>
+  <rect x="34" y="54" width="12" height="28" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="74" y="50" width="12" height="32" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="28" y1="82" x2="92" y2="82" stroke="#d4a853" stroke-width="1.6"/>
+  <text x="60" y="99" text-anchor="middle" fill="#f3d58d" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" letter-spacing="1">FFM KREIS</text>
+</svg>
