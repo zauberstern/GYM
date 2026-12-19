@@ -2,12 +2,13 @@
 # GYM (ZITP Neo-University) — Strict Copyright, Binary & Privacy Ignore Rules
 # ==============================================================================
 
-# 1. OS & Editor Junk
+# 1. OS, Editor & Tool Junk
 .DS_Store
 Thumbs.db
 *.swp
 .idea/
 .vscode/
+.licenses/
 
 # 2. Private / Non-Curriculum Files
 frankfurt_date_vault.yaml
@@ -18,6 +19,8 @@ youtube_studio/
 *.pdf
 *.epub
 *.zip
+*.djvu
+*.mobi
 *.mp3
 *.mp4
 *.wav

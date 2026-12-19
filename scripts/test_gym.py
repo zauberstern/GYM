@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -177,6 +179,61 @@ Example inside code block (MUST be ignored):
                 for token in forbidden:
                     self.assertNotIn(token, low_name, f"Forbidden token '{token}' in filename {md}")
                     self.assertNotIn(token, low_body, f"Forbidden token '{token}' in body of {md}")
+
+    def test_docs_html_assets_exist(self) -> None:
+        docs_dir = SCRIPTS_DIR.parent / "docs"
+        docs_html = docs_dir / "index.html"
+        if not docs_html.exists():
+            return
+        txt = docs_html.read_text(encoding="utf-8")
+        for attr in re.findall(r'(?:src|href)="([^"]+)"', txt):
+            if attr.startswith(("http://", "https://", "mailto:", "#", "data:")):
+                continue
+            target = (docs_dir / attr.split("#")[0]).resolve()
+            self.assertTrue(target.exists(), f"Missing GitHub Pages asset in docs/index.html: {attr}")
+
+    def test_zero_broken_relative_markdown_links(self) -> None:
+        root = SCRIPTS_DIR.parent
+        tracked = subprocess.check_output(["git", "-C", str(root), "ls-files"], text=True).splitlines()
+        link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+        for rel in tracked:
+            if not rel.endswith(".md"):
+                continue
+            p = root / rel
+            if not p.exists():
+                continue
+            txt = re.sub(r"```.*?```", "", p.read_text(encoding="utf-8", errors="ignore"), flags=re.S)
+            for m in link_re.finditer(txt):
+                target = m.group(1).strip().split()[0]
+                if target.startswith(("http://", "https://", "mailto:", "#", "file://")):
+                    continue
+                target_path = target.split("#")[0]
+                if not target_path:
+                    continue
+                resolved = (p.parent / target_path).resolve()
+                self.assertTrue(resolved.exists(), f"Broken markdown link in {rel}: {target}")
+
+    def test_zero_repo_wide_privacy_or_copyright_leaks(self) -> None:
+        root = SCRIPTS_DIR.parent
+        tracked = subprocess.check_output(["git", "-C", str(root), "ls-files"], text=True).splitlines()
+        forbidden_tokens = ("z-library", "z_library", "1lib.sk", "z-lib.", "alina", "frankfurt_date_vault")
+        for rel in tracked:
+            low = rel.lower()
+            # Never track raw copyrighted books or private studio directories
+            if low.endswith((".epub", ".zip", ".djvu", ".mobi")):
+                self.fail(f"Forbidden raw archive/book tracked in Git: {rel}")
+            if low.endswith(".pdf") and not (low.startswith("00_zitp_admin_latex/") or low.startswith("docs/monographs/")):
+                self.fail(f"Forbidden third-party PDF tracked in Git: {rel}")
+            for tok in ("youtube_studio", "date_vault", "alina", "z_library", "z-library", "1lib"):
+                self.assertNotIn(tok, low, f"Forbidden tracked path: {rel}")
+            if not low.endswith((".md", ".tex", ".html", ".yml", ".yaml")):
+                continue
+            p = root / rel
+            if not p.exists():
+                continue
+            body = p.read_text(encoding="utf-8", errors="ignore").lower()
+            for tok in forbidden_tokens:
+                self.assertNotIn(tok, body, f"Forbidden token '{tok}' leaked in {rel}")
 
 
 if __name__ == "__main__":

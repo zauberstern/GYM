@@ -4,7 +4,7 @@
 
 90-day, evidence-based path from **zero AWS certs** to **SAP-C02** near-ceiling readiness (`~18–25 hrs/week`).
 
-- **Target Exam Date:** `REPLACE_TARGET_DATE`
+- **Target Exam Cadence:** `Day 40 (SAA-C03)` → `Day 90 (SAP-C02)` (Priority #2 ASAP Sprint)
 - **Target Practice Exam Benchmark:** `>= 800 / 1000` (80%+) on `SAA-C03` and **Gate C** (`>= 90%` on two consecutive quality timed mocks) for `SAP-C02`.
 
 ---
@@ -13,7 +13,7 @@
 
 | Stage | Location | Purpose |
 | :--- | :--- | :--- |
-| **1. Readings** | [`prep material/`](prep%20material/), [`references/00_MATERIALS_INDEX.md`](references/00_MATERIALS_INDEX.md), [`references/summaries/`](references/summaries/) | Core exam guides, Jon Bonso/Tutorials Dojo, AWS in Action |
+| **1. Readings** | [`references/00_MATERIALS_INDEX.md`](references/00_MATERIALS_INDEX.md), [`references/summaries/`](references/summaries/) | **17/17 (100%)** Transformative summaries (Jon Bonso/Tutorials Dojo, Piper/Clinton, *AWS in Action*, *System Design on AWS*; raw books locally gitignored) |
 | **2. Lectures** | [`references/decision-tables/`](references/decision-tables/), [`02_lectures/`](02_lectures/) | High-yield *"When do I pick X over Y?"* architecture syntheses |
 | **3. Recitations** | [`03_recitations/`](03_recitations/), [`plan/ERROR_LOG_TEMPLATE.md`](plan/ERROR_LOG_TEMPLATE.md) | 4-option distractor elimination drills + spaced re-ask error log |
 | **4. Assignments** | [`labs/LAB_CHECKLIST.md`](labs/LAB_CHECKLIST.md) | Hands-on console/CDK/Terraform builds (`L01–L19`) |
