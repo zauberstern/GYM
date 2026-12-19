@@ -3,109 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GYM — ZITP Cryptographic Mastery Console</title>
+  <title>THE ATHENAEUM (GYM) — Observability &amp; Cryptographic Ledger</title>
   <style>
     :root {
-      --bg: #070b14; --panel: #0f172a; --panel-2: #111c33; --border: #1e293b;
-      --gold: #d4a853; --gold-soft: rgba(212, 168, 83, 0.14);
-      --cobalt: #3b82f6; --green: #22c55e; --violet: #a78bfa;
-      --text: #f8fafc; --muted: #94a3b8;
+      --bg: #07090D; --surface: #0C0F16; --line: #1C212B; --line-strong: #2A3140;
+      --ivory: #EDE8DC; --muted: #8892A2; --gold: #C69B53; --gold-dim: rgba(198,155,83,0.12);
+      --green: #2E8B57; --crimson: #B22222;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top center, #131d36 0%, var(--bg) 52%);
-      color: var(--text); line-height: 1.55; padding: 2rem 1.5rem 4rem;
+      background: var(--bg); color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+      font-size: 14px; line-height: 1.55; padding: 2.2rem 1.5rem 4rem;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1240px; margin: 0 auto; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 12px; }
+    .gold { color: var(--gold); }
+    .muted { color: var(--muted); }
+
+    /* Masthead */
     header {
-      display: grid; grid-template-columns: 150px 1fr; gap: 1.75rem; align-items: center;
-      border: 1px solid rgba(212,168,83,0.45);
-      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.75));
-      border-radius: 16px; padding: 1.85rem 2rem; margin-bottom: 1.75rem;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      display: grid; grid-template-columns: 128px 1fr auto; gap: 1.75rem; align-items: center;
+      border-top: 2px solid var(--gold); border-bottom: 1px solid var(--line-strong);
+      padding: 1.75rem 0; margin-bottom: 1.75rem;
     }
-    @media (max-width: 720px) { header { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
-    .seal { width: 155px; height: 155px; border-radius: 50%; border: 1px solid rgba(212,168,83,0.45); box-shadow: 0 12px 32px rgba(0,0,0,0.6); }
-    .kicker { color: var(--gold); font-size: 0.76rem; letter-spacing: 0.16em; font-weight: 700; text-transform: uppercase; }
-    h1 { font-size: 1.95rem; margin: 0.3rem 0; letter-spacing: -0.01em; }
-    .motto { color: var(--muted); font-style: italic; font-size: 0.95rem; font-family: Georgia, serif; }
-    .chain-pill {
-      display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.9rem;
-      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34,197,94,0.6);
-      color: #86efac; padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-family: ui-monospace, monospace;
+    @media (max-width: 820px) { header { grid-template-columns: 1fr; text-align: left; } }
+    .seal { width: 124px; height: 124px; border-radius: 50%; border: 1px solid var(--gold); display: block; }
+    .kicker { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 400; letter-spacing: 0.02em; margin: 0.25rem 0; }
+    .motto { font-family: Georgia, serif; font-style: italic; color: var(--muted); font-size: 14px; }
+    .status-col { text-align: right; }
+    @media (max-width: 820px) { .status-col { text-align: left; } }
+    .verdict {
+      display: inline-block; border: 1px solid var(--green); color: #7FD19E;
+      padding: 4px 10px; font-size: 11px; letter-spacing: 0.1em; font-weight: 600;
     }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-    .kpi {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+    .head-sha { margin-top: 6px; color: var(--muted); font-size: 11px; }
+
+    /* Telemetry Strip */
+    .strip {
+      display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--line);
+      background: var(--surface); margin-bottom: 2rem;
     }
-    .kpi:hover { transform: translateY(-2px); border-color: rgba(212,168,83,0.45); }
-    .kpi-label { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; }
-    .kpi-val { font-size: 1.7rem; font-weight: 700; color: var(--gold); margin-top: 0.2rem; }
-    .kpi-sub { color: var(--muted); font-size: 0.78rem; margin-top: 0.15rem; }
-    h2 { font-size: 1.1rem; margin: 2rem 0 0.95rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
-    .seasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
-    @media (max-width: 820px) { .seasons { grid-template-columns: 1fr; } }
-    .season { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.15rem; }
-    .season.active { border-color: var(--gold); background: linear-gradient(180deg, rgba(212,168,83,0.09), var(--panel)); }
-    .season-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
-    .season-title { font-weight: 700; margin: 0.25rem 0; font-size: 0.98rem; }
-    .season-desc { font-size: 0.82rem; color: var(--muted); }
-    .sigils { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.9rem; }
-    .sigil-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 0.85rem; text-align: center;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+    @media (max-width: 980px) { .strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .strip { grid-template-columns: repeat(2, 1fr); } }
+    .metric { padding: 1rem 1.1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .metric-k { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .metric-v { font-family: ui-monospace, Menlo, monospace; font-size: 20px; font-weight: 600; color: var(--ivory); margin: 4px 0 2px; }
+    .metric-s { font-size: 11px; color: var(--muted); }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid var(--line-strong); padding-bottom: 0.45rem; margin: 2.2rem 0 1rem;
     }
-    .sigil-card:hover { transform: translateY(-3px); border-color: var(--gold); }
-    .sigil-card img { width: 112px; height: 112px; object-fit: cover; border-radius: 10px; margin-bottom: 0.65rem; border: 1px solid rgba(212,168,83,0.28); }
-    .sigil-name { font-size: 0.86rem; font-weight: 700; }
-    .sigil-code { font-size: 0.72rem; color: var(--gold); font-family: ui-monospace, monospace; margin: 0.15rem 0 0.35rem; }
-    .sigil-gate { font-size: 0.73rem; color: var(--muted); }
-    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .sec-head h2 { font-family: Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+    .sec-head span { font-size: 11px; color: var(--muted); }
+
+    /* Observability Split (Heatmap + Zone/Integrity Panel) */
+    .obs-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; }
+    @media (max-width: 900px) { .obs-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--line); padding: 1.15rem 1.25rem; }
+    .panel-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .heatmap-wrap { overflow-x: auto; padding-bottom: 4px; }
+    .zone-bar { display: flex; height: 8px; background: #141923; border: 1px solid var(--line); margin: 0.5rem 0 0.75rem; }
+    .zone-a { background: var(--gold); }
+    .zone-b { background: #475569; }
+    .kv-list { display: grid; gap: 0.45rem; font-size: 12px; }
+    .kv { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); padding-bottom: 0.35rem; }
+
+    /* Accademie Grid */
+    .sigils { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    @media (max-width: 980px) { .sigils { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .sigils { grid-template-columns: repeat(2, 1fr); } }
+    .sigil-cell {
+      background: var(--surface); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 1rem 0.75rem; text-align: center;
+    }
+    .sigil-cell img { width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--line-strong); margin-bottom: 0.55rem; }
+    .sigil-name { font-family: Georgia, serif; font-size: 13px; color: var(--ivory); }
+    .sigil-code { font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: var(--gold); margin: 2px 0 4px; }
+    .sigil-gate { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    /* Filter Pills & Tables */
+    .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .pill {
-      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
-      padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--line-strong); color: var(--muted);
+      padding: 4px 11px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
     }
-    .pill.active, .pill:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    a.course-card {
-      display: block; text-decoration: none; color: inherit;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.05rem;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    a.course-card:hover { transform: translateY(-2px); border-color: var(--gold); }
-    .course-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
-    .code { font-family: ui-monospace, monospace; font-weight: 700; color: #93c5fd; font-size: 0.85rem; }
-    .badge { font-size: 0.7rem; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 700; }
-    .badge.p0 { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
-    .badge.p1 { background: rgba(59,130,246,0.16); color: #93c5fd; }
-    .badge.p2 { background: rgba(148,163,184,0.14); color: #cbd5e1; }
-    .badge.p3 { background: rgba(167,139,250,0.15); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.4); }
-    .course-title { font-size: 0.94rem; font-weight: 600; margin-bottom: 0.7rem; }
-    .bar-bg { height: 7px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 0.5rem; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--cobalt), var(--gold)); }
-    .course-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, monospace; }
-    .vols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
-    a.vol-card {
-      display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: var(--text);
-      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem;
-      transition: border-color 0.15s ease;
-    }
-    a.vol-card:hover { border-color: var(--gold); }
-    .vol-tag { font-size: 0.72rem; font-weight: 700; color: var(--gold); font-family: ui-monospace, monospace; }
-    .vol-title { font-size: 0.86rem; font-weight: 600; }
-    .vol-arrow { font-size: 0.74rem; color: #93c5fd; margin-top: auto; }
-    table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 0.84rem; }
-    th, td { padding: 0.72rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: #0b1222; color: var(--gold); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-    .mono { font-family: ui-monospace, monospace; font-size: 0.8rem; }
-    .hash { color: #86efac; cursor: pointer; }
-    .hash:hover { text-decoration: underline; }
-    .filter-bar { margin-bottom: 0.75rem; }
+    .pill.active, .pill:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
     input.search {
-      background: var(--panel); border: 1px solid var(--border); color: var(--text);
-      padding: 0.55rem 0.9rem; border-radius: 8px; width: 320px; font-size: 0.85rem;
+      background: var(--surface); border: 1px solid var(--line-strong); color: var(--ivory);
+      padding: 5px 10px; width: 280px; font-size: 12px; font-family: ui-monospace, Menlo, monospace;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.62rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { background: #090C12; color: var(--gold); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+    tr:hover td { background: #101520; }
+    .bar-cell { display: flex; align-items: center; gap: 8px; }
+    .mini-bar { width: 72px; height: 5px; background: #171D28; }
+    .mini-fill { height: 100%; background: var(--gold); }
+    .status-complete { color: #7FD19E; }
+    .status-active { color: var(--gold); }
+    .status-pending { color: var(--muted); }
+    .tag-ok { border: 1px solid var(--green); color: #7FD19E; padding: 1px 6px; font-size: 10px; font-family: ui-monospace, monospace; }
+    .tag-std { border: 1px solid var(--line-strong); color: var(--muted); padding: 1px 6px; font-size: 10px; font-family: ui-monospace, monospace; }
+    .tag-flag { border: 1px solid var(--crimson); color: #F87171; padding: 1px 6px; font-size: 10px; font-family: ui-monospace, monospace; }
+    .hash { color: #7FD19E; cursor: pointer; }
+    .hash:hover { text-decoration: underline; }
+
+    /* Monographs & Audit Footer */
+    .vols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    a.vol-row {
+      display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ivory);
+      background: var(--surface); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 0.9rem 1rem;
+    }
+    a.vol-row:hover { background: #111723; }
+    .vol-name { font-family: Georgia, serif; font-size: 13px; }
+    .audit-bar {
+      margin-top: 2rem; border: 1px solid var(--line-strong); background: var(--surface);
+      padding: 0.9rem 1.15rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
     }
   </style>
 </head>
@@ -114,284 +136,384 @@
     <header>
       <img class="seal" src="sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" />
       <div>
-      <div class="kicker">THE ATHENAEUM · Schola Polymathica · Repo: GYM (Gymnasion)</div>
-      <h1>Cryptographic Mastery &amp; Keystroke Telemetry Console</h1>
+        <div class="kicker">The Athenaeum · Schola Polymathica · Gymnasion (GYM)</div>
+        <h1>Cryptographic Mastery &amp; Observability Ledger</h1>
         <div class="motto">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</div>
-        <div class="chain-pill">● SHA-256 CHAIN VERIFIED · 1 BLOCK(S) · HEAD 478b876c74aea60357f7…</div>
+      </div>
+      <div class="status-col">
+        <div class="verdict mono">SHA-256 CHAIN VERIFIED · 1 BLOCK(S)</div>
+        <div class="head-sha mono">HEAD 478b876c74aea60357f7dd3c…</div>
+        <div class="head-sha mono">UTC 2026-12-18T18:53:16Z</div>
       </div>
     </header>
 
-    <section class="kpis">
-      <div class="kpi"><div class="kpi-label">Athenaeum Credits</div><div class="kpi-val">0.00<span style="font-size:0.9rem;color:var(--muted)">/108</span></div><div class="kpi-sub">68 Core · 40 Grand Yao</div></div>
-      <div class="kpi"><div class="kpi-label">Verified Deep Work</div><div class="kpi-val">0.0h</div><div class="kpi-sub">Zone A: 0.0h · Zone B: 0.0h</div></div>
-      <div class="kpi"><div class="kpi-label">Verified Keystrokes</div><div class="kpi-val">0</div><div class="kpi-sub">30s Merkle + cadence count</div></div>
-      <div class="kpi"><div class="kpi-label">ZITP XP Earned</div><div class="kpi-val">0</div><div class="kpi-sub">0 sealed session(s)</div></div>
-      <div class="kpi"><div class="kpi-label">Active Days</div><div class="kpi-val">0</div><div class="kpi-sub">Latest: 2026-12-18T18:53:16Z</div></div>
-      <div class="kpi"><div class="kpi-label">FSRS &amp; TILs</div><div class="kpi-val">0/0</div><div class="kpi-sub">Mastered cards · 0 TIL(s)</div></div>
+    <section class="strip">
+      <div class="metric"><div class="metric-k">Degree Credits</div><div class="metric-v">0.00<span class="muted" style="font-size:13px">/108</span></div><div class="metric-s">68 Core · 40 Grand Yao</div></div>
+      <div class="metric"><div class="metric-k">Verified Hours</div><div class="metric-v">0.0h</div><div class="metric-s">Zone A 0.0h · B 0.0h</div></div>
+      <div class="metric"><div class="metric-k">Merkle Coverage</div><div class="metric-v">0.0%</div><div class="metric-s">0/0 brick-by-brick</div></div>
+      <div class="metric"><div class="metric-k">Keystrokes &amp; LOC</div><div class="metric-v">0</div><div class="metric-s">+0 / -0 lines</div></div>
+      <div class="metric"><div class="metric-k">FSRS 3x Mastery</div><div class="metric-v">0/0</div><div class="metric-s">90% DSR · 0 TIL(s)</div></div>
+      <div class="metric"><div class="metric-k">Paste-Burst Audit</div><div class="metric-v" style="color:#2E8B57;font-size:15px;padding-top:4px">0 FLAGS</div><div class="metric-s">0 ANOMALIES (CLEAN ORGANIC)</div></div>
     </section>
 
-    <h2>3-Season Zero-Fragmentation Macro Roadmap</h2>
-    <section class="seasons">
-      <div class="season active"><div class="season-tag">Season I · Days 1–45 (ACTIVE)</div><div class="season-title">Hireability &amp; Cloud Blitz</div><div class="season-desc">40% SYS/ALG · 35% AWS (SAA-C03 by Day 40) · 15% Deutsch · 10% DBMS v0.1 + 5 live apps/wk.</div></div>
-      <div class="season"><div class="season-tag">Season II · Days 46–90</div><div class="season-title">SAP-C02 Graduation &amp; DBMS v0.1</div><div class="season-desc">Graduate SAP-C02 (Gate C ≥90%) permanently · Launch DBMS v0.1 (100k DST) on Show HN · telc Mock ≥75%.</div></div>
-      <div class="season"><div class="season-tag">Season III · Days 91+</div><div class="season-title">Sovereign Creator &amp; Grand Yao</div><div class="season-desc">1,000★ Flagship DBMS v0.2 · Tier-1 OSS Perf PR · Top-0.1% Offers · Unlock Tsinghua Yao Frontier.</div></div>
+    <div class="sec-head">
+      <h2>I. Deep-Work Cadence &amp; Integrity Observability</h2>
+      <span class="mono">112-DAY ROLLING MATRIX · ERICSSON 5.5H ZONE-A CAP</span>
+    </div>
+    <section class="obs-grid">
+      <div class="panel">
+        <div class="panel-title">16-Week Verified Output Heatmap (Hover Any Day)</div>
+        <div class="heatmap-wrap"><svg viewBox="0 0 256 112" width="256" height="112" role="img" aria-label="112-Day Verified Telemetry Heatmap"><rect x="0" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-08-29: 0m · 0 keys</title></rect><rect x="0" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-08-30: 0m · 0 keys</title></rect><rect x="0" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-08-31: 0m · 0 keys</title></rect><rect x="0" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-01: 0m · 0 keys</title></rect><rect x="0" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-02: 0m · 0 keys</title></rect><rect x="0" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-03: 0m · 0 keys</title></rect><rect x="0" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-04: 0m · 0 keys</title></rect><rect x="16" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-05: 0m · 0 keys</title></rect><rect x="16" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-06: 0m · 0 keys</title></rect><rect x="16" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-07: 0m · 0 keys</title></rect><rect x="16" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-08: 0m · 0 keys</title></rect><rect x="16" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-09: 0m · 0 keys</title></rect><rect x="16" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-10: 0m · 0 keys</title></rect><rect x="16" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-11: 0m · 0 keys</title></rect><rect x="32" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-12: 0m · 0 keys</title></rect><rect x="32" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-13: 0m · 0 keys</title></rect><rect x="32" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-14: 0m · 0 keys</title></rect><rect x="32" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-15: 0m · 0 keys</title></rect><rect x="32" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-16: 0m · 0 keys</title></rect><rect x="32" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-17: 0m · 0 keys</title></rect><rect x="32" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-18: 0m · 0 keys</title></rect><rect x="48" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-19: 0m · 0 keys</title></rect><rect x="48" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-20: 0m · 0 keys</title></rect><rect x="48" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-21: 0m · 0 keys</title></rect><rect x="48" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-22: 0m · 0 keys</title></rect><rect x="48" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-23: 0m · 0 keys</title></rect><rect x="48" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-24: 0m · 0 keys</title></rect><rect x="48" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-25: 0m · 0 keys</title></rect><rect x="64" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-26: 0m · 0 keys</title></rect><rect x="64" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-27: 0m · 0 keys</title></rect><rect x="64" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-28: 0m · 0 keys</title></rect><rect x="64" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-29: 0m · 0 keys</title></rect><rect x="64" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-09-30: 0m · 0 keys</title></rect><rect x="64" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-01: 0m · 0 keys</title></rect><rect x="64" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-02: 0m · 0 keys</title></rect><rect x="80" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-03: 0m · 0 keys</title></rect><rect x="80" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-04: 0m · 0 keys</title></rect><rect x="80" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-05: 0m · 0 keys</title></rect><rect x="80" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-06: 0m · 0 keys</title></rect><rect x="80" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-07: 0m · 0 keys</title></rect><rect x="80" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-08: 0m · 0 keys</title></rect><rect x="80" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-09: 0m · 0 keys</title></rect><rect x="96" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-10: 0m · 0 keys</title></rect><rect x="96" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-11: 0m · 0 keys</title></rect><rect x="96" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-12: 0m · 0 keys</title></rect><rect x="96" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-13: 0m · 0 keys</title></rect><rect x="96" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-14: 0m · 0 keys</title></rect><rect x="96" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-15: 0m · 0 keys</title></rect><rect x="96" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-16: 0m · 0 keys</title></rect><rect x="112" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-17: 0m · 0 keys</title></rect><rect x="112" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-18: 0m · 0 keys</title></rect><rect x="112" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-19: 0m · 0 keys</title></rect><rect x="112" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-20: 0m · 0 keys</title></rect><rect x="112" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-21: 0m · 0 keys</title></rect><rect x="112" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-22: 0m · 0 keys</title></rect><rect x="112" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-23: 0m · 0 keys</title></rect><rect x="128" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-24: 0m · 0 keys</title></rect><rect x="128" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-25: 0m · 0 keys</title></rect><rect x="128" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-26: 0m · 0 keys</title></rect><rect x="128" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-27: 0m · 0 keys</title></rect><rect x="128" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-28: 0m · 0 keys</title></rect><rect x="128" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-29: 0m · 0 keys</title></rect><rect x="128" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-30: 0m · 0 keys</title></rect><rect x="144" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-10-31: 0m · 0 keys</title></rect><rect x="144" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-01: 0m · 0 keys</title></rect><rect x="144" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-02: 0m · 0 keys</title></rect><rect x="144" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-03: 0m · 0 keys</title></rect><rect x="144" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-04: 0m · 0 keys</title></rect><rect x="144" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-05: 0m · 0 keys</title></rect><rect x="144" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-06: 0m · 0 keys</title></rect><rect x="160" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-07: 0m · 0 keys</title></rect><rect x="160" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-08: 0m · 0 keys</title></rect><rect x="160" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-09: 0m · 0 keys</title></rect><rect x="160" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-10: 0m · 0 keys</title></rect><rect x="160" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-11: 0m · 0 keys</title></rect><rect x="160" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-12: 0m · 0 keys</title></rect><rect x="160" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-13: 0m · 0 keys</title></rect><rect x="176" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-14: 0m · 0 keys</title></rect><rect x="176" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-15: 0m · 0 keys</title></rect><rect x="176" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-16: 0m · 0 keys</title></rect><rect x="176" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-17: 0m · 0 keys</title></rect><rect x="176" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-18: 0m · 0 keys</title></rect><rect x="176" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-19: 0m · 0 keys</title></rect><rect x="176" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-20: 0m · 0 keys</title></rect><rect x="192" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-21: 0m · 0 keys</title></rect><rect x="192" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-22: 0m · 0 keys</title></rect><rect x="192" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-23: 0m · 0 keys</title></rect><rect x="192" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-24: 0m · 0 keys</title></rect><rect x="192" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-25: 0m · 0 keys</title></rect><rect x="192" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-26: 0m · 0 keys</title></rect><rect x="192" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-27: 0m · 0 keys</title></rect><rect x="208" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-28: 0m · 0 keys</title></rect><rect x="208" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-29: 0m · 0 keys</title></rect><rect x="208" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-11-30: 0m · 0 keys</title></rect><rect x="208" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-01: 0m · 0 keys</title></rect><rect x="208" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-02: 0m · 0 keys</title></rect><rect x="208" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-03: 0m · 0 keys</title></rect><rect x="208" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-04: 0m · 0 keys</title></rect><rect x="224" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-05: 0m · 0 keys</title></rect><rect x="224" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-06: 0m · 0 keys</title></rect><rect x="224" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-07: 0m · 0 keys</title></rect><rect x="224" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-08: 0m · 0 keys</title></rect><rect x="224" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-09: 0m · 0 keys</title></rect><rect x="224" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-10: 0m · 0 keys</title></rect><rect x="224" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-11: 0m · 0 keys</title></rect><rect x="240" y="0" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-12: 0m · 0 keys</title></rect><rect x="240" y="16" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-13: 0m · 0 keys</title></rect><rect x="240" y="32" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-14: 0m · 0 keys</title></rect><rect x="240" y="48" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-15: 0m · 0 keys</title></rect><rect x="240" y="64" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-16: 0m · 0 keys</title></rect><rect x="240" y="80" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-17: 0m · 0 keys</title></rect><rect x="240" y="96" width="13" height="13" rx="2" fill="#12161F" stroke="#1C212B" stroke-width="0.6"><title>2026-12-18: 0m · 0 keys</title></rect></svg></div>
+        <div class="mono muted" style="margin-top:8px">Active Days: 0 · Sealed Sessions: 0 · Proctored Exams: 0</div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Cognitive Partition &amp; Anti-Slop Telemetry</div>
+        <div class="mono muted">Zone A Novel Synthesis (0.0%) vs. Zone B Execution</div>
+        <div class="zone-bar">
+          <div class="zone-a" style="width:0.0%"></div>
+          <div class="zone-b" style="width:0.0%"></div>
+        </div>
+        <div class="kv-list mono">
+          <div class="kv"><span class="muted">Active Macro-Season</span><span class="gold">SEASON I (Days 1–45 · Cloud &amp; SWE Blitz)</span></div>
+          <div class="kv"><span class="muted">Priority Stack</span><span>#1 SYS/ALG · #2 AWS · #3 GER · #4 DBMS</span></div>
+          <div class="kv"><span class="muted">Cumulative XP Standing</span><span>0 XP</span></div>
+          <div class="kv"><span class="muted">Paste-Burst Threshold</span><span>&gt; 2,500 B / 30s tick (Auto-Flagged)</span></div>
+        </div>
+      </div>
     </section>
 
-    <h2>The Six Renaissance Academies (Accademie)</h2>
+    <div class="sec-head">
+      <h2>II. Twelve-Course Granular Mastery Matrix</h2>
+      <span class="mono">BENCHMARKED TO TSINGHUA YAO CLASS · KAIST · SNU · ITMO</span>
+    </div>
+    <div class="controls">
+      <div class="pills">
+        <button class="pill active" onclick="filterTier('all', this)">All (12)</button>
+        <button class="pill" onclick="filterTier('p0', this)">P0 Active (5)</button>
+        <button class="pill" onclick="filterTier('p1', this)">P1 Showcase (2)</button>
+        <button class="pill" onclick="filterTier('p2', this)">P2 Staged (1)</button>
+        <button class="pill" onclick="filterTier('p3', this)">P3 Grand Yao (4)</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Code</th><th>Tier</th><th>Course</th><th>Credits</th><th>Verified Hours</th><th>Merkle</th><th>Keystrokes</th><th>FSRS</th><th>XP</th><th>Last Active</th><th>Standing</th></tr>
+        </thead>
+        <tbody id="course-rows">
+        <tr data-tier="p0">
+          <td class="mono gold">SYS-601</td>
+          <td class="mono muted">P0-#1</td>
+          <td><strong>System Design &amp; HackerRank SWE</strong></td>
+          <td class="mono">0.0/12</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 120h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p0">
+          <td class="mono gold">ALG-601</td>
+          <td class="mono muted">P0-#1</td>
+          <td><strong>Algorithmic Thinker &amp; ITMO Gauntlet</strong></td>
+          <td class="mono">0.0/12</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 100h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p0">
+          <td class="mono gold">CLD-502</td>
+          <td class="mono muted">P0-#2</td>
+          <td><strong>AWS Solutions Architect (SAA -&gt; SAP)</strong></td>
+          <td class="mono">0.0/10</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 180h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p0">
+          <td class="mono gold">GER-402</td>
+          <td class="mono muted">P0-#3</td>
+          <td><strong>Deutsch B2 Beruf -&gt; C1 Fluency</strong></td>
+          <td class="mono">0.0/8</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 120h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p0">
+          <td class="mono gold">DBS-701</td>
+          <td class="mono muted">P0-#4</td>
+          <td><strong>Flagship DBMS v0.1, DST &amp; Tier-1 OSS</strong></td>
+          <td class="mono">0.0/16</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 200h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p1">
+          <td class="mono gold">MUS-101</td>
+          <td class="mono muted">P1</td>
+          <td><strong>Beginner Piano (Daily 5-5-5 Motor)</strong></td>
+          <td class="mono">0.0/4</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 40h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p1">
+          <td class="mono gold">FIN-501</td>
+          <td class="mono muted">P1</td>
+          <td><strong>Institutional Excel &amp; Twitch Speedruns</strong></td>
+          <td class="mono">0.0/6</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 60h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p2">
+          <td class="mono gold">FIN-501b</td>
+          <td class="mono muted">P2</td>
+          <td><strong>CFA Level 1 (Staged Exam Window)</strong></td>
+          <td class="mono">0.0/—</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 300h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p3">
+          <td class="mono gold">SIL-701</td>
+          <td class="mono muted">P3 Yao</td>
+          <td><strong>OS Kernels (rCore), Compilers &amp; Silicon</strong></td>
+          <td class="mono">0.0/12</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 180h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p3">
+          <td class="mono gold">THY-801</td>
+          <td class="mono muted">P3 Yao</td>
+          <td><strong>Complexity, Lattice Crypto &amp; Quantum</strong></td>
+          <td class="mono">0.0/8</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 160h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p3">
+          <td class="mono gold">QNT-801</td>
+          <td class="mono muted">P3 Yao</td>
+          <td><strong>Stochastic Calculus, Diffusion &amp; Deep RL</strong></td>
+          <td class="mono">0.0/10</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 160h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr>
+        <tr data-tier="p3">
+          <td class="mono gold">PHD-901</td>
+          <td class="mono muted">P3 Yao</td>
+          <td><strong>Direct-PhD Research &amp; 8-Reviewer Audit</strong></td>
+          <td class="mono">0.0/10</td>
+          <td class="bar-cell">
+            <div class="mini-bar"><div class="mini-fill" style="width:0.0%"></div></div>
+            <span class="mono muted">0.0h / 200h</span>
+          </td>
+          <td class="mono">0%</td>
+          <td class="mono">0</td>
+          <td class="mono">0/0</td>
+          <td class="mono">0</td>
+          <td class="mono muted">—</td>
+          <td class="mono status-pending">PENDING</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <h2>III. The Six Renaissance Academies (Accademie)</h2>
+      <span class="mono">UNLOCKED STRICTLY BY FALSIFIABLE INITIATION GATES</span>
+    </div>
     <section class="sigils">
-        <div class="sigil-card" title="100k DST seeds + 3 Tier-1 DB OSS PRs">
+        <div class="sigil-cell" title="100k DST seeds + 3 Tier-1 DB OSS PRs">
           <img src="sigils/accademia_ferri.jpg" alt="Accademia Ferri" />
           <div class="sigil-name">Accademia Ferri</div>
           <div class="sigil-code">DBS-701 · LOCKED</div>
           <div class="sigil-gate">100k DST seeds + 3 Tier-1 DB OSS PRs</div>
         </div>
-        <div class="sigil-card" title="4x 90m HackerRank OAs + Sketch/SkipList">
+        <div class="sigil-cell" title="4x 90m HackerRank OAs + ITMO Stress Kit">
           <img src="sigils/accademia_euclidea.jpg" alt="Accademia Euclidea" />
           <div class="sigil-name">Accademia Euclidea</div>
           <div class="sigil-code">ALG-601 · LOCKED</div>
-          <div class="sigil-gate">4x 90m HackerRank OAs + Sketch/SkipList</div>
+          <div class="sigil-gate">4x 90m HackerRank OAs + ITMO Stress Kit</div>
         </div>
-        <div class="sigil-card" title="6x Staff Strong Hire + Fencing Chaos Lab">
+        <div class="sigil-cell" title="6x Staff Strong Hire + Fencing Chaos Lab">
           <img src="sigils/accademia_causalis.jpg" alt="Accademia Causalis" />
           <div class="sigil-name">Accademia Causalis</div>
           <div class="sigil-code">SYS-601 · LOCKED</div>
           <div class="sigil-gate">6x Staff Strong Hire + Fencing Chaos Lab</div>
         </div>
-        <div class="sigil-card" title="SAA-C03 (Day 40) + SAP-C02 Gate C &gt;=90%">
+        <div class="sigil-cell" title="SAA-C03 (Day 40) + SAP-C02 Gate C &gt;=90%">
           <img src="sigils/accademia_aetheria.jpg" alt="Accademia Aetheria" />
           <div class="sigil-name">Accademia Aetheria</div>
           <div class="sigil-code">CLD-502 · LOCKED</div>
           <div class="sigil-gate">SAA-C03 (Day 40) + SAP-C02 Gate C &gt;=90%</div>
         </div>
-        <div class="sigil-card" title="2x telc B2+ Beruf &gt;=75% + German CTO Pitch">
+        <div class="sigil-cell" title="2x telc B2+ Beruf &gt;=75% + German CTO Pitch">
           <img src="sigils/frankfurter_salon.jpg" alt="Der Frankfurter Salon" />
           <div class="sigil-name">Der Frankfurter Salon</div>
           <div class="sigil-code">GER-402 · LOCKED</div>
           <div class="sigil-gate">2x telc B2+ Beruf &gt;=75% + German CTO Pitch</div>
         </div>
-        <div class="sigil-card" title="rCore/minidecaf + 8-Reviewer Blind Audit">
+        <div class="sigil-cell" title="rCore/minidecaf + 8-Reviewer Blind Audit">
           <img src="sigils/accademia_linceorum.jpg" alt="Accademia Linceorum" />
           <div class="sigil-name">Accademia Linceorum</div>
           <div class="sigil-code">PHD-901 · LOCKED</div>
           <div class="sigil-gate">rCore/minidecaf + 8-Reviewer Blind Audit</div>
         </div></section>
 
-    <h2>Granular 12-Course Mastery Progression</h2>
-    <div class="pills">
-      <button class="pill active" onclick="filterTier('all', this)">All (12)</button>
-      <button class="pill" onclick="filterTier('p0', this)">P0 Active Sprint (5)</button>
-      <button class="pill" onclick="filterTier('p1', this)">P1 Showcase (2)</button>
-      <button class="pill" onclick="filterTier('p2', this)">P2 Staged (1)</button>
-      <button class="pill" onclick="filterTier('p3', this)">P3 Grand Yao (4)</button>
+    <div class="sec-head">
+      <h2>IV. Official Five-Volume LaTeX Monograph Suite</h2>
+      <span class="mono">COMPILED VIA TECTONIC · SELF-CONTAINED IN DOCS/MONOGRAPHS/</span>
     </div>
-    <section class="grid" id="courses">
-        <div class="course-card" data-tier="p0">
-          <div class="course-top">
-            <span class="code">SYS-601</span>
-            <span class="badge p0">P0-#1</span>
-          </div>
-          <div class="course-title">System Design &amp; HackerRank SWE</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 120h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p0">
-          <div class="course-top">
-            <span class="code">ALG-601</span>
-            <span class="badge p0">P0-#1</span>
-          </div>
-          <div class="course-title">First-Principles Algorithmic Thinker</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 100h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p0">
-          <div class="course-top">
-            <span class="code">CLD-502</span>
-            <span class="badge p0">P0-#2</span>
-          </div>
-          <div class="course-title">AWS Solutions Architect (SAA -&gt; SAP)</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 180h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p0">
-          <div class="course-top">
-            <span class="code">GER-402</span>
-            <span class="badge p0">P0-#3</span>
-          </div>
-          <div class="course-title">Deutsch B2 Beruf -&gt; C1 Fluency</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 120h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p0">
-          <div class="course-top">
-            <span class="code">DBS-701</span>
-            <span class="badge p0">P0-#4</span>
-          </div>
-          <div class="course-title">Flagship DBMS v0.1, DST &amp; Tier-1 OSS</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 200h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p1">
-          <div class="course-top">
-            <span class="code">MUS-101</span>
-            <span class="badge p1">P1</span>
-          </div>
-          <div class="course-title">Beginner Piano (Daily 5-5-5 Motor)</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 40h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p1">
-          <div class="course-top">
-            <span class="code">FIN-501</span>
-            <span class="badge p1">P1</span>
-          </div>
-          <div class="course-title">Institutional Excel &amp; Twitch Speedruns</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 60h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p2">
-          <div class="course-top">
-            <span class="code">FIN-501b</span>
-            <span class="badge p2">P2</span>
-          </div>
-          <div class="course-title">CFA Level 1 (Staged Exam Window)</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 300h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p3">
-          <div class="course-top">
-            <span class="code">SIL-701</span>
-            <span class="badge p3">P3 Yao</span>
-          </div>
-          <div class="course-title">OS Kernels (rCore), Compilers &amp; Silicon</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 180h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p3">
-          <div class="course-top">
-            <span class="code">THY-801</span>
-            <span class="badge p3">P3 Yao</span>
-          </div>
-          <div class="course-title">Complexity, Lattice Crypto &amp; Quantum</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 160h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p3">
-          <div class="course-top">
-            <span class="code">QNT-801</span>
-            <span class="badge p3">P3 Yao</span>
-          </div>
-          <div class="course-title">Stochastic Calculus, Diffusion &amp; Deep RL</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 160h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div>
-        <div class="course-card" data-tier="p3">
-          <div class="course-top">
-            <span class="code">PHD-901</span>
-            <span class="badge p3">P3 Yao</span>
-          </div>
-          <div class="course-title">Direct-PhD Research &amp; 8-Reviewer Audit</div>
-          <div class="bar-bg"><div class="bar-fill" style="width:0.0%"></div></div>
-          <div class="course-meta">
-            <span>0.0h / 200h (0.0%)</span>
-            <span>0 keys · 0 XP</span>
-          </div>
-        </div></section>
-
-    <h2>Official 5-Volume ZITP LaTeX Library</h2>
     <section class="vols">
-        <a class="vol-card" href="monographs/01_ZITP_Academic_Charter_and_Catalog.pdf" target="_blank">
-          <span class="vol-tag">Vol I</span>
-          <span class="vol-title">Academic Charter, Season I–III &amp; Catalog</span>
-          <span class="vol-arrow">PDF ↗</span>
+        <a class="vol-row" href="monographs/01_ZITP_Academic_Charter_and_Catalog.pdf" target="_blank">
+          <span class="mono gold">Vol. I</span>
+          <span class="vol-name">Academic Charter, Season I–III &amp; Catalog</span>
+          <span class="mono muted">PDF ↗</span>
         </a>
-        <a class="vol-card" href="monographs/02_ZITP_Official_Transcript_and_Exams.pdf" target="_blank">
-          <span class="vol-tag">Vol II</span>
-          <span class="vol-title">Official Transcript &amp; Exam Sign-Off Ledger</span>
-          <span class="vol-arrow">PDF ↗</span>
+        <a class="vol-row" href="monographs/02_ZITP_Official_Transcript_and_Exams.pdf" target="_blank">
+          <span class="mono gold">Vol. II</span>
+          <span class="vol-name">Official Transcript &amp; Exam Sign-Off Ledger</span>
+          <span class="mono muted">PDF ↗</span>
         </a>
-        <a class="vol-card" href="monographs/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf" target="_blank">
-          <span class="vol-tag">Vol III</span>
-          <span class="vol-title">The Crucible: Hell Weeks I–IV &amp; Oral Defense</span>
-          <span class="vol-arrow">PDF ↗</span>
+        <a class="vol-row" href="monographs/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf" target="_blank">
+          <span class="mono gold">Vol. III</span>
+          <span class="vol-name">The Crucible: Hell Weeks I–IV &amp; Oral Defense</span>
+          <span class="mono muted">PDF ↗</span>
         </a>
-        <a class="vol-card" href="monographs/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf" target="_blank">
-          <span class="vol-tag">Vol IV</span>
-          <span class="vol-title">Codex Philosophia, Collegia &amp; XP Economy</span>
-          <span class="vol-arrow">PDF ↗</span>
+        <a class="vol-row" href="monographs/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf" target="_blank">
+          <span class="mono gold">Vol. IV</span>
+          <span class="vol-name">Codex Philosophia, Accademie &amp; XP Economy</span>
+          <span class="mono muted">PDF ↗</span>
         </a>
-        <a class="vol-card" href="monographs/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf" target="_blank">
-          <span class="vol-tag">Vol V</span>
-          <span class="vol-title">Grand Yao Class (Tsinghua) &amp; Metaphysics</span>
-          <span class="vol-arrow">PDF ↗</span>
+        <a class="vol-row" href="monographs/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf" target="_blank">
+          <span class="mono gold">Vol. V</span>
+          <span class="vol-name">Grand Yao Class (Tsinghua) &amp; Metaphysics</span>
+          <span class="mono muted">PDF ↗</span>
         </a></section>
 
-    <h2>Cryptographic Breadcrumb Trail (Click Any Hash to Copy)</h2>
-    <div class="filter-bar">
-      <input class="search" id="filter" type="text" placeholder="Filter by course code (e.g. CLD-502, DBS-701)..." />
+    <div class="sec-head">
+      <h2>V. Append-Only Cryptographic Breadcrumb Trail</h2>
+      <span class="mono">CLICK ANY SHA-256 DIGEST TO COPY FULL 64-HEX HASH</span>
     </div>
-    <table>
-      <thead>
-        <tr><th>Block</th><th>UTC Timestamp</th><th>Course</th><th>Zone</th><th>Dur</th><th>Keystrokes</th><th>Artifact</th><th>SHA-256 Proof</th></tr>
-      </thead>
-      <tbody id="crumbs">
+    <div class="controls">
+      <input class="search" id="filter" type="text" placeholder="Filter by course (e.g. CLD-502, DBS-701)..." />
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Blk</th><th>UTC Timestamp</th><th>Course</th><th>Zone</th><th>Dur</th><th>Keystrokes</th><th>Artifact / Milestone</th><th>Proof</th><th>SHA-256 Digest</th></tr>
+        </thead>
+        <tbody id="crumbs">
         <tr data-course="GENESIS">
-          <td class="mono">#0</td>
+          <td class="mono muted">#0</td>
           <td class="mono">2026-12-18T18:53:16Z</td>
-          <td><span class="code">GENESIS</span></td>
+          <td class="mono gold">GENESIS</td>
           <td class="mono">INIT</td>
           <td class="mono">0.0m</td>
           <td class="mono">0</td>
           <td>ZITP Neo-University GYM Genesis</td>
+          <td><span class="tag-std">SEALED</span></td>
           <td class="mono hash" onclick="copyHash('478b876c74aea60357f7dd3c70c21d9aca48cdd153f4d83ee1f50338287905c4', this)" title="Click to copy full SHA-256">478b876c74aea603…</td>
         </tr></tbody>
-    </table>
+      </table>
+    </div>
+
+    <div class="audit-bar mono">
+      <span class="muted">INDEPENDENT THIRD-PARTY AUDIT (ZERO EXTERNAL DEPS):</span>
+      <span class="gold">git clone &lt;repo&gt; &amp;&amp; cd GYM &amp;&amp; make audit</span>
+    </div>
   </div>
   <script>
     function filterTier(tier, btn) {
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('#courses .course-card').forEach(card => {
-        card.style.display = (tier === 'all' || card.dataset.tier === tier) ? '' : 'none';
+      document.querySelectorAll('#course-rows tr').forEach(tr => {
+        tr.style.display = (tier === 'all' || tr.dataset.tier === tier) ? '' : 'none';
       });
     }
     function copyHash(fullHash, el) {
       navigator.clipboard?.writeText(fullHash);
       const prev = el.textContent;
-      el.textContent = 'COPIED ✓';
-      setTimeout(() => el.textContent = prev, 1100);
+      el.textContent = 'COPIED';
+      setTimeout(() => el.textContent = prev, 1000);
     }
     document.getElementById('filter').addEventListener('input', e => {
       const q = e.target.value.trim().toUpperCase();
