@@ -235,6 +235,18 @@ Example inside code block (MUST be ignored):
             for tok in forbidden_tokens:
                 self.assertNotIn(tok, body, f"Forbidden token '{tok}' leaked in {rel}")
 
+    def test_external_proofs_registry_integrity(self) -> None:
+        root = SCRIPTS_DIR.parent
+        reg_path = root / "ledger" / "external_proofs.json"
+        self.assertTrue(reg_path.exists(), "Missing ledger/external_proofs.json")
+        data = json.loads(reg_path.read_text(encoding="utf-8"))
+        tracks = data.get("tracks", {})
+        self.assertEqual(len(tracks), 11, "All 11 credit tracks must be registered in external_proofs.json")
+        for code, spec in tracks.items():
+            self.assertIn(spec.get("status"), ("PENDING", "VERIFIED"), f"Invalid status for {code}")
+            if spec.get("status") == "VERIFIED":
+                self.assertTrue(spec.get("proof_urls"), f"{code} marked VERIFIED without external proof URLs")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,10 +1,13 @@
-name: GYM Cryptographic Chain & Dashboard Verification
+name: GYM Cryptographic Chain, External-Judge & Nightly Witness CI
 
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  schedule:
+    # Nightly UTC cryptographic witness anchor (prevents backdating claims)
+    - cron: '0 3 * * *'
 
 jobs:
   verify-proof-of-work:
@@ -18,14 +21,19 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Cryptographic & FSRS End-to-End Tests
+      - name: Run All Cryptographic, Hygiene & Link Integrity Tests
         run: python3 scripts/test_gym.py
 
       - name: Verify SHA-256 Cryptographic Breadcrumb Chain & Merkle Traces
         run: python3 scripts/verify_chain.py
 
-      - name: Run 108-Credit Degree & Credibility Audit
+      - name: Run 108-Credit Degree, External-Judge & Standing Audit
         run: python3 scripts/gym_audit_degree.py
 
       - name: Verify Dashboard & README Consistency
         run: python3 scripts/build_dashboard.py --verify
+
+      - name: Immutable UTC Cryptographic Witness Stamp
+        run: |
+          echo "WITNESS_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          sha256sum ledger/chain.jsonl ledger/external_proofs.json ledger/fsrs_cards.jsonl

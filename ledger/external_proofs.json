@@ -1,0 +1,72 @@
+{
+  "protocol": "THE ATHENAEUM — Indifferent External Judge Registry (Zero Self-Grading)",
+  "rule": "No track reaches GRADUATED status on internal hours alone. Every track requires externally verifiable, non-gameable proof URLs, certificate IDs, merged upstream PRs, rated contest handles, or CI/formal-verification logs.",
+  "tracks": {
+    "SYS-601": {
+      "judge": "Public Chaos Repo + Hostile Engineer Review (Show HN / Lobste.rs)",
+      "requirement": "Runnable cascading-failure harness + perf/eBPF Flame-Graph postmortem + >= 6/8 Staff Strong Hire mocks",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "ALG-601": {
+      "judge": "Codeforces / AtCoder Rated Contests (Public Handle)",
+      "requirement": "Public rated profile >= 1900 (Core) -> >= 2100 (Titan) + ASan/UBSan stress_kit logs",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "CLD-502": {
+      "judge": "Pearson VUE / PSI Proctored AWS Certification (Credly) + Zero-ClickOps IaC CI",
+      "requirement": "Verified Credly URLs for SAA-C03 (Day 40) & SAP-C02 (Day 90) + Checkov-clean Terraform repo",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "GER-402": {
+      "judge": "Proctored telc / Goethe-Institut Examiners + Unedited German Broadcast",
+      "requirement": "Verified certificate IDs: telc B2+ Beruf -> Goethe C1 -> Goethe C2 GDS + 30m unedited German defense",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "DBS-701": {
+      "judge": "Tier-1 Upstream Maintainers + TLA+ TLC + 100k-Seed DST + Public Bug Bounty",
+      "requirement": ">= 5 merged PRs (DataFusion/DuckDB/Limbo/Postgres) + TLA+ 0-error log + 100k DST log + v0.1 public launch",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "FIN-501": {
+      "judge": "Unedited Live Twitch Blank-Sheet VOD + Institutional Audit == 0.00",
+      "requirement": "4 unedited blank-sheet Twitch speedrun VODs + GIPS Brinson-Fachler/Carino workbook",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "MUS-101": {
+      "judge": "Unedited Single-Take Video Recital",
+      "requirement": "Phase 4 unedited single-take solo recital recording (zero cuts/stops)",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "SIL-701": {
+      "judge": "Automated Tsinghua rCore / minidecaf / CS144 Suites + ThreadSanitizer",
+      "requirement": "CI-green rCore QEMU, minidecaf RISC-V, CS144 TCP, and C++20 SPSC ring buffer (0 TSan races)",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "THY-801": {
+      "judge": "Public LaTeX Proof Portfolio + Verified Rust ZK/LWE Repo",
+      "requirement": "12 typeset proof PSETs + property-tested Rust Schnorr/Ring-LWE repo + 30m unedited chalkboard proof",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "QNT-801": {
+      "judge": "Reproducible Deterministic Research Replication Repo",
+      "requirement": "Seed-locked PyTorch Rectified Flow / Deep RL replication with ablation & leakage audit",
+      "status": "PENDING",
+      "proof_urls": []
+    },
+    "PHD-901": {
+      "judge": "External Anonymous Peer Review & Cold-Machine Artifact Evaluation",
+      "requirement": "Public arXiv preprint + one-command Docker artifact + external conference/workshop peer reviews",
+      "status": "PENDING",
+      "proof_urls": []
+    }
+  }
+}
