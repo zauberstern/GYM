@@ -267,19 +267,19 @@ def render_readme_masthead_svg(stats: dict) -> str:
             f'<text x="{x}" y="154" fill="#6B6258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">{html.escape(sub)}</text>'
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" width="100%" role="img" aria-label="The Athenaeum Academic Progress Plate">
-  <rect width="960" height="176" rx="3" fill="#F6F1E7"/>
-  <rect x="1" y="1" width="958" height="174" rx="3" fill="none" stroke="#CFC5B4" stroke-width="1"/>
-  <line x1="20" y1="14" x2="940" y2="14" stroke="#2B2622" stroke-width="2.2"/>
-  <line x1="20" y1="18" x2="940" y2="18" stroke="#CFC5B4" stroke-width="1"/>
-  <text x="30" y="40" fill="#9E2A2B" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2">THE ATHENAEUM · GYM · FRANKFURT AM MAIN</text>
-  <text x="30" y="68" fill="#171513" font-family="Georgia, Palatino, serif" font-size="25" font-weight="700">Academic Progress &amp; Coursework Verification</text>
-  <text x="30" y="85" fill="#4F4941" font-family="Georgia, Palatino, serif" font-style="italic" font-size="12.5">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</text>
-  <rect x="742" y="30" width="196" height="48" fill="#EFE8DA" stroke="#CFC5B4" stroke-width="1"/>
+  <rect width="960" height="176" rx="3" fill="#FAF9F6"/>
+  <rect x="1" y="1" width="958" height="174" rx="3" fill="none" stroke="#DCDAD3" stroke-width="1"/>
+  <line x1="20" y1="14" x2="940" y2="14" stroke="#1E1E1E" stroke-width="2"/>
+  <line x1="20" y1="18" x2="940" y2="18" stroke="#DCDAD3" stroke-width="1"/>
+  <text x="30" y="40" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2">THE ATHENAEUM · GYM · FRANKFURT AM MAIN</text>
+  <text x="30" y="68" fill="#1E1E1E" font-family="Georgia, Palatino, serif" font-size="25" font-weight="700">Academic Progress &amp; Coursework Verification</text>
+  <text x="30" y="85" fill="#545450" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="12">108-Credit Systems, Algorithms, Cloud, Quantitative Finance &amp; German Curriculum</text>
+  <rect x="742" y="30" width="196" height="48" fill="#F3F2EE" stroke="#DCDAD3" stroke-width="1"/>
   <text x="754" y="49" fill="{flag_color}" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">{flag_text}</text>
-  <text x="754" y="66" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">11/11 CI · LIVE DASHBOARD →</text>
-  <line x1="20" y1="95" x2="940" y2="95" stroke="#CFC5B4" stroke-width="1"/>
+  <text x="754" y="66" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">11/11 CI · LIVE DASHBOARD →</text>
+  <line x1="20" y1="95" x2="940" y2="95" stroke="#DCDAD3" stroke-width="1"/>
   {''.join(cells)}
-  <line x1="20" y1="166" x2="940" y2="166" stroke="#2B2622" stroke-width="1.8"/>
+  <line x1="20" y1="166" x2="940" y2="166" stroke="#1E1E1E" stroke-width="1.5"/>
 </svg>
 """
 
@@ -292,7 +292,7 @@ def render_readme_heatmap_svg(stats: dict) -> str:
     except Exception:
         end_dt = datetime.now(timezone.utc).date()
     start_dt = end_dt - timedelta(days=111)
-    palette = ["#EFE8DA", "#DFD3BF", "#C89D7C", "#B65249", "#9E2A2B"]
+    palette = ["#EFECE6", "#D2DDE8", "#8BA9C7", "#436B95", "#1B365D"]
     x0, y0 = 30, 44
     cell = 20
     gap = 4
@@ -313,10 +313,10 @@ def render_readme_heatmap_svg(stats: dict) -> str:
         legend.append(f'<rect x="{lx}" y="190" width="14" height="14" rx="2" fill="{col}" stroke="#D8CEBE" stroke-width="0.7"/>')
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" width="100%" role="img" aria-label="16-Week Verified Study Activity Heatmap">
-  <rect width="960" height="224" rx="3" fill="#F6F1E7" stroke="#CFC5B4" stroke-width="1"/>
-  <text x="30" y="29" fill="#9E2A2B" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6">I. 16-WEEK VERIFIED STUDY ACTIVITY</text>
-  <text x="456" y="29" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6">VERIFICATION &amp; INTEGRITY SUMMARY</text>
-  <line x1="436" y1="20" x2="436" y2="206" stroke="#CFC5B4" stroke-width="1"/>
+  <rect width="960" height="224" rx="3" fill="#FAF9F6" stroke="#DCDAD3" stroke-width="1"/>
+  <text x="30" y="29" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6">I. 16-WEEK VERIFIED STUDY ACTIVITY</text>
+  <text x="456" y="29" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6">VERIFICATION &amp; INTEGRITY SUMMARY</text>
+  <line x1="436" y1="20" x2="436" y2="206" stroke="#DCDAD3" stroke-width="1"/>
   {''.join(rects)}
   <text x="456" y="64" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Active Days</text>
   <text x="926" y="64" text-anchor="end" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['active_days']} days</text>
@@ -343,7 +343,7 @@ def render_readme_progress_svg(stats: dict) -> str:
 
     def render_col(items: list, x_base: int, heading: str) -> str:
         out = [
-            f'<text x="{x_base}" y="30" fill="#9E2A2B" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">{heading}</text>'
+            f'<text x="{x_base}" y="30" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">{heading}</text>'
         ]
         bar_w = 420
         for idx, (code, tier, _cls, title, _link, target_hrs, max_cr) in enumerate(items):
@@ -358,15 +358,15 @@ def render_readme_progress_svg(stats: dict) -> str:
                 f'<text x="{x_base}" y="{y}" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{html.escape(code)}</text>'
                 f'<text x="{x_base + 66}" y="{y}" fill="#171513" font-family="Georgia, Palatino, serif" font-size="12.5">{html.escape(short_title)}</text>'
                 f'<text x="{x_base + bar_w}" y="{y}" text-anchor="end" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10">{hrs:.1f}/{target_hrs:.0f}h · {cr_txt}</text>'
-                f'<rect x="{x_base}" y="{y + 8}" width="{bar_w}" height="8" rx="1.5" fill="#E6DDD0"/>'
-                f'<rect x="{x_base}" y="{y + 8}" width="{fill_w}" height="8" rx="1.5" fill="#9E2A2B"/>'
+                f'<rect x="{x_base}" y="{y + 8}" width="{bar_w}" height="8" rx="1.5" fill="#E9E7E1"/>'
+                f'<rect x="{x_base}" y="{y + 8}" width="{fill_w}" height="8" rx="1.5" fill="#1B365D"/>'
             )
         return "".join(out)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="100%" role="img" aria-label="Twelve-Course Curriculum Progress">
-  <rect width="960" height="380" rx="3" fill="#F6F1E7" stroke="#CFC5B4" stroke-width="1"/>
+  <rect width="960" height="380" rx="3" fill="#FAF9F6" stroke="#DCDAD3" stroke-width="1"/>
   {render_col(left_courses, 30, "II-A. CORE INTENSIVE (PRIORITY P0–P1)")}
-  <line x1="480" y1="20" x2="480" y2="360" stroke="#CFC5B4" stroke-width="1"/>
+  <line x1="480" y1="20" x2="480" y2="360" stroke="#DCDAD3" stroke-width="1"/>
   {render_col(right_courses, 510, "II-B. SHOWCASE &amp; POST-GRADUATE FRONTIER")}
 </svg>
 """
@@ -464,7 +464,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 </details>
 
 <details>
-<summary><strong>Curriculum Handbooks &amp; Syllabi (5 Compiled LaTeX PDFs)</strong></summary>
+<summary><strong>Curriculum Handbooks &amp; Syllabi (PDF)</strong></summary>
 <br/>
 
 {vol_lines}
@@ -507,7 +507,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
           <div class="plate-frame"><img src="sigils/{html.escape(img_name)}" alt="{html.escape(name)}" /></div>
           <figcaption>
             <div class="plate-name">{html.escape(name)}</div>
-            <div class="plate-code mono">{html.escape(code)} · INITIATION LOCKED</div>
+            <div class="plate-code mono">{html.escape(code)} · PENDING</div>
             <div class="plate-gate">{html.escape(gate)}</div>
           </figcaption>
         </figure>""")
@@ -729,7 +729,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
 <body>
   <div class="folio">
     <div class="running-bar mono">
-      <span>FOLIO I · MMXXVI · FRANKFURT AM MAIN · REPO: GYM</span>
+      <span>FRANKFURT AM MAIN · 2026 · GITHUB.COM/ZAUBERSTERN/GYM</span>
       <span>108-CREDIT CURRICULUM · PUBLIC VERIFICATION</span>
     </div>
 
@@ -813,7 +813,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
 
     <div class="chapter">
       <h2><span class="num">IV.</span> Curriculum Handbooks &amp; Syllabi (PDF)</h2>
-      <span class="sub mono">Compiled via Tectonic LaTeX</span>
+      <span class="sub mono">Course Catalog, Transcript &amp; Examination Guides</span>
     </div>
     <section class="vols">{''.join(vol_links)}</section>
 
@@ -834,7 +834,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </div>
 
     <footer class="colophon">
-      <span><em>Colophon:</em> Set in Palatino &amp; SF Mono on Aldine Vellum. Independently verifiable with zero third-party dependencies.</span>
+      <span>Independently verifiable from <code>ledger/chain.jsonl</code> with zero third-party dependencies.</span>
       <span class="mono rubric">git clone &lt;repo&gt; &amp;&amp; cd GYM &amp;&amp; make audit</span>
     </footer>
   </div>

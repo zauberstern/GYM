@@ -1,5 +1,5 @@
 # 🏛️ THE ATHENAEUM — SCHOLA POLYMATHICA
-### *The Neo-University of First-Principles Systems, Quantitative Craft & Undeniable Proof-of-Work*
+### *108-Credit Self-Directed Curriculum in Systems, Algorithms, Cloud, Quantitative Finance & German*
 
 > **Motto:** *Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.* ("No words without code; no theory without an invariant.")
 > **Mandate:** Forge **decades-durable, AI-proof, top-0.1% engineering & analytical mastery** that makes you undeniably hireable at the highest technical levels in the world — backed by public, starred, benchmarked, battle-tested proof-of-work.

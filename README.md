@@ -81,7 +81,7 @@
 </details>
 
 <details>
-<summary><strong>Curriculum Handbooks &amp; Syllabi (5 Compiled LaTeX PDFs)</strong></summary>
+<summary><strong>Curriculum Handbooks &amp; Syllabi (PDF)</strong></summary>
 <br/>
 
 - **[Vol. I — Academic Charter & Course Catalog](00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf)**
