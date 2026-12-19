@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_iron_log.svg" align="right" width="68" alt="Collegium Databasorum" />
+
 # 🗄️ Track 6 (P0-c): Database Internals, Tier-1 OSS & Flagship DBMS Creator
 
 > **Mission:** Become an undeniable systems & database engineer by (1) landing serious merged PRs in tier-1 open-source databases and (2) building & launching your own **cutting-edge, research-backed DBMS** as a high-starred flagship GitHub repository.

@@ -1,3 +1,5 @@
+<img src="assets/sigils/zitp_grand_seal.svg" align="right" width="68" alt="ZITP Grand Seal" />
+
 # 🚀 START TODAY — ZITP Day 1 Execution Launchpad
 
 > **14-DAY ADMIN FREEZE RULE:** Zero new folders, zero new LaTeX edits, and zero re-planning until 14 consecutive days of raw execution are logged in [`00_TRANSCRIPT_AND_HONORS_LEDGER.md`](00_TRANSCRIPT_AND_HONORS_LEDGER.md). **Ship beats design.**

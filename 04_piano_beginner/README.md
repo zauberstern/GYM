@@ -12,7 +12,7 @@
 | **2. Lectures** | [`02_lectures/`](02_lectures/) | Technique guides (bench height, curved fingers, thumb-under, sustain pedal, voicing) |
 | **3. Recitations** | [`03_recitations/`](03_recitations/) | Daily `5-5-5` protocol & metronome isolation ([DAILY_5_5_5_DRILLS.md](03_recitations/DAILY_5_5_5_DRILLS.md)) |
 | **4. Assignments** | [`04_assignments/`](04_assignments/) | Weekly recorded BPM & clean-rep checkpoints ([WEEKLY_RECORDING_CHECKPOINTS.md](04_assignments/WEEKLY_RECORDING_CHECKPOINTS.md)) |
-| **5. Exams** | [`05_exams/`](05_exams/) | Phase 4 live mini-recital simulation for Alina ([ALINA_MINI_RECITAL_SIMULATION.md](05_exams/ALINA_MINI_RECITAL_SIMULATION.md)) |
+| **5. Exams** | [`05_exams/`](05_exams/) | Phase 4 unedited solo mini-recital exam ([SOLO_MINI_RECITAL_EXAM.md](05_exams/SOLO_MINI_RECITAL_EXAM.md)) |
 
 ---
 
@@ -23,7 +23,7 @@
 | **Phase 1** | 1–3 | Bench height, curved fingers, treble/bass landmarks (Middle C, Treble G, Bass F), C & G position | Simple 2-hand folk/classical etude (e.g. *Ode to Joy* / Bartók *Mikrokosmos* Vol. 1) | `68 BPM` | `ACTIVE` |
 | **Phase 2** | 4–6 | Thumb-under C Major & A Minor 1-octave scales; I–IV–V–I chord inversions (smooth voice leading!) | *Minuet in G* (Petzold/Bach — Section A) or favorite pop/film chord accompaniment | `76 BPM` | `UPCOMING` |
 | **Phase 3** | 7–9 | Sustain pedal timing (press *after* chord strike!), eighth-note rhythm subdivision against left-hand quarters | Satie *Gymnopédie No. 1* (opening 16 bars) or Einaudi beginner prelude | `72 BPM` | `UPCOMING` |
-| **Phase 4** | 10–12 | Dynamic shading (`p` vs `mf`, melody voicing louder than left hand) + full piece from start to finish for Alina! | **First Surprise Mini-Recital Piece for Alina** | `Performance` | `GOAL` |
+| **Phase 4** | 10–12 | Dynamic shading (`p` vs `mf`, melody voicing louder than left hand) + full piece from start to finish without stops | **Phase 4 Unedited Solo Mini-Recital Recording** | `Performance` | `GOAL` |
 
 ## Practice Streak & Tempo Log
 

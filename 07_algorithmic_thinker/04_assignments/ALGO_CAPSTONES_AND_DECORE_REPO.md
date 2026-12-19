@@ -1,3 +1,5 @@
+<img src="../../assets/sigils/collegium_invariant.svg" align="right" width="68" alt="Collegium Algorithmae" />
+
 # 🏗️ Algorithmic Capstones & High-Signal GitHub "Decore" Repo
 
 Turn algorithmic mastery into reusable systems code and a clean, star-worthy GitHub repository (hosted externally, registered in `20_VENTURES_AND_GITHUB/portfolio_registry.yaml`).

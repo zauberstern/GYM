@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_relativity.svg" align="right" width="68" alt="Collegium Distributorum" />
+
 # ⚙️ Track 5 (P0-a): System Design & HackerRank SWE Challenges
 
 > **Priority:** Tier-1 Hireability Sprint. Pairs your 48-book engineering library (Alex Xu Vol 1 & 2, Kleppmann *DDIA*, *Software Engineering at Google*, *Think Distributed Systems*, *Streaming Systems*, *High Performance MySQL*) with timed HackerRank SWE challenges, runnable chaos prototypes, and Staff-level mock interviews.

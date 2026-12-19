@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_frankfurter_kreis.svg" align="right" width="68" alt="Der Frankfurter Kreis" />
+
 # 🇩🇪 Track 3 (P0-b): Deutsch B2 Beruf → C1 Workplace Fluency
 
 > **Priority:** Tier-1 Frankfurt Market Multiplier. Unlocks high-compensation German/hybrid Senior & Staff engineering, FinTech, and architecture roles across Frankfurt & DACH.

@@ -1,3 +1,5 @@
+<img src="../../assets/sigils/collegium_frankfurter_kreis.svg" align="right" width="68" alt="Der Frankfurter Kreis" />
+
 # 💼 Deutsch B2 Beruf — Real-World Workplace Assignments
 
 Complete one real-world Frankfurt tech/finance deliverable each week using *Schreibtraining Deutsch für den Beruf B2* and *Perspektive Deutsch*.

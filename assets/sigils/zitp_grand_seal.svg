@@ -1,34 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="ZITP Grand Institutional Seal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" width="260" height="280" role="img" aria-label="ZITP Grand Heraldic Seal">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#090d16"/>
-    </radialGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f3d58d"/>
-      <stop offset="50%" stop-color="#c69749"/>
-      <stop offset="100%" stop-color="#8b6220"/>
+    <linearGradient id="antiqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dfa4"/>
+      <stop offset="50%" stop-color="#c89a45"/>
+      <stop offset="100%" stop-color="#7c561a"/>
     </linearGradient>
-    <linearGradient id="cobalt" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
+    <linearGradient id="waxCrimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8b1e24"/>
+      <stop offset="100%" stop-color="#4c0d11"/>
+    </linearGradient>
+    <linearGradient id="obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#090d16"/>
     </linearGradient>
   </defs>
-  <circle cx="120" cy="120" r="114" fill="url(#bg)" stroke="url(#gold)" stroke-width="3"/>
-  <circle cx="120" cy="120" r="102" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="3 4" opacity="0.8"/>
-  <circle cx="120" cy="120" r="82" fill="none" stroke="url(#gold)" stroke-width="1.4" opacity="0.9"/>
-  <!-- 8-Pointed Zauberstern Compass Star -->
-  <g stroke="url(#gold)" stroke-width="1.2" opacity="0.75">
-    <line x1="120" y1="22" x2="120" y2="218"/>
-    <line x1="22" y1="120" x2="218" y2="120"/>
-    <line x1="51" y1="51" x2="189" y2="189"/>
-    <line x1="189" y1="51" x2="51" y2="189"/>
+
+  <!-- Outer Classical Roman Medallion Ring -->
+  <circle cx="130" cy="128" r="118" fill="url(#obsidian)" stroke="url(#antiqueGold)" stroke-width="3.5"/>
+  <circle cx="130" cy="128" r="108" fill="none" stroke="url(#antiqueGold)" stroke-width="1" stroke-dasharray="2.5 3.5"/>
+
+  <!-- Greco-Roman Corona Triumphalis (Laurel Wreath) -->
+  <g fill="url(#antiqueGold)" opacity="0.92">
+    <!-- Left Laurel Branch -->
+    <ellipse cx="42" cy="158" rx="9" ry="4" transform="rotate(52 42 158)"/>
+    <ellipse cx="34" cy="138" rx="9.5" ry="4" transform="rotate(72 34 138)"/>
+    <ellipse cx="33" cy="116" rx="9.5" ry="4" transform="rotate(92 33 116)"/>
+    <ellipse cx="40" cy="94" rx="9.5" ry="4" transform="rotate(115 40 94)"/>
+    <ellipse cx="53" cy="74" rx="9" ry="4" transform="rotate(138 53 74)"/>
+    <ellipse cx="71" cy="58" rx="8.5" ry="3.8" transform="rotate(155 71 58)"/>
+    <ellipse cx="92" cy="48" rx="8" ry="3.6" transform="rotate(170 92 48)"/>
+    <!-- Right Laurel Branch -->
+    <ellipse cx="218" cy="158" rx="9" ry="4" transform="rotate(-52 218 158)"/>
+    <ellipse cx="226" cy="138" rx="9.5" ry="4" transform="rotate(-72 226 138)"/>
+    <ellipse cx="227" cy="116" rx="9.5" ry="4" transform="rotate(-92 227 116)"/>
+    <ellipse cx="220" cy="94" rx="9.5" ry="4" transform="rotate(-115 220 94)"/>
+    <ellipse cx="207" cy="74" rx="9" ry="4" transform="rotate(-138 207 74)"/>
+    <ellipse cx="189" cy="58" rx="8.5" ry="3.8" transform="rotate(-155 189 58)"/>
+    <ellipse cx="168" cy="48" rx="8" ry="3.6" transform="rotate(-170 168 48)"/>
   </g>
-  <!-- Sacred Octagram -->
-  <polygon points="120,38 142,98 202,120 142,142 120,202 98,142 38,120 98,98" fill="#0f172a" stroke="url(#gold)" stroke-width="2"/>
-  <polygon points="120,56 174,120 120,184 66,120" fill="none" stroke="url(#cobalt)" stroke-width="1.6" opacity="0.9"/>
-  <circle cx="120" cy="120" r="36" fill="#0b1120" stroke="url(#gold)" stroke-width="2"/>
-  <text x="120" y="118" text-anchor="middle" fill="#f8fafc" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="3">ZITP</text>
-  <text x="120" y="135" text-anchor="middle" fill="#d4a853" font-family="ui-monospace, monospace" font-size="9" letter-spacing="2.5">MMXXVI</text>
-  <text x="120" y="206" text-anchor="middle" fill="#d4a853" font-family="ui-monospace, monospace" font-size="7.5" letter-spacing="1.8">GYM · NEO-UNIVERSITY</text>
+
+  <!-- Imperial Crown / Classical Pediment Crest -->
+  <polygon points="104,42 114,26 123,36 130,22 137,36 146,26 156,42" fill="url(#antiqueGold)" stroke="#090d16" stroke-width="1"/>
+  <rect x="102" y="42" width="56" height="6" rx="1.5" fill="url(#antiqueGold)"/>
+
+  <!-- Medieval Norman/Gothic Quartered Heater Shield -->
+  <path d="M74 56 L186 56 L186 126 C186 168 158 194 130 208 C102 194 74 168 74 126 Z"
+        fill="url(#obsidian)" stroke="url(#antiqueGold)" stroke-width="3.2"/>
+  <!-- Quartered Crimson Fields (Top-Left & Bottom-Right) -->
+  <path d="M77 59 L130 59 L130 124 L77 124 Z" fill="url(#waxCrimson)"/>
+  <path d="M130 124 L183 124 L183 126 C183 165 157 190 130 204 Z" fill="url(#waxCrimson)"/>
+  <!-- Heraldic Cross Division -->
+  <line x1="130" y1="56" x2="130" y2="207" stroke="url(#antiqueGold)" stroke-width="2"/>
+  <line x1="74" y1="124" x2="186" y2="124" stroke="url(#antiqueGold)" stroke-width="2"/>
+
+  <!-- Q1 (Top-Left): Greek Doric Column -->
+  <g fill="#f6dfa4">
+    <rect x="95" y="72" width="18" height="3.5"/>
+    <rect x="98" y="75.5" width="3" height="33"/>
+    <rect x="102.5" y="75.5" width="3" height="33"/>
+    <rect x="107" y="75.5" width="3" height="33"/>
+    <rect x="95" y="108.5" width="18" height="4"/>
+  </g>
+  <!-- Q2 (Top-Right): Eight-Pointed Zauberstern Star -->
+  <polygon points="157,72 161,86 175,90 161,94 157,108 153,94 139,90 153,86" fill="url(#antiqueGold)"/>
+  <!-- Q3 (Bottom-Left): Euclidean Compass & Square -->
+  <path d="M104 136 L92 168 M104 136 L116 168" stroke="#f6dfa4" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="104" cy="136" r="3" fill="#f6dfa4"/>
+  <!-- Q4 (Bottom-Right): Roman Open Codex / Ledger -->
+  <path d="M140 144 Q150 140 156 146 Q162 140 172 144 L172 166 Q162 162 156 168 Q150 162 140 166 Z"
+        fill="none" stroke="#f6dfa4" stroke-width="1.8"/>
+  <line x1="156" y1="146" x2="156" y2="168" stroke="#f6dfa4" stroke-width="1.5"/>
+
+  <!-- Central Escutcheon Monogram -->
+  <circle cx="130" cy="124" r="21" fill="#090d16" stroke="url(#antiqueGold)" stroke-width="2.2"/>
+  <text x="130" y="129" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" letter-spacing="1.5">ZITP</text>
+
+  <!-- Latin Motto Scroll Ribbon -->
+  <path d="M26 232 Q130 214 234 232 L226 258 Q130 242 34 258 Z" fill="url(#waxCrimson)" stroke="url(#antiqueGold)" stroke-width="2"/>
+  <text x="130" y="245" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, 'Times New Roman', serif" font-size="9.5" font-weight="700" letter-spacing="1.6">NULLA VERBA SINE CODICE · MMXXVI</text>
 </svg>

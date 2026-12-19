@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_yao_foundry.svg" align="right" width="68" alt="Collegium Yao" />
+
 # 🔐 Track 9 (`THY-801` — P3 Yao Class Frontier): Complexity, Lattice Cryptography, Game Theory & Quantum CS
 
 > **Philosophical Grounding (*Gödel, Turing & Epistemic Separation*):** Computability and complexity theory draw the hard metaphysical boundary of what any physical universe can know. Zero-Knowledge Proofs (ZK-SNARKs) achieve an epistemological miracle: **decoupling Truth from Knowledge** — proving a statement holds with cryptographic certainty while leaking zero bits of the witness.

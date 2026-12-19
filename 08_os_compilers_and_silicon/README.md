@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_yao_foundry.svg" align="right" width="68" alt="Collegium Yao" />
+
 # 🔌 Track 8 (`SIL-701` — P3 Yao/DCST Frontier): OS Kernels, Compilers, Networks & Silicon
 
 > **Philosophical Grounding (*Aristotle's Hylomorphism & Plato's Cave Inverted*):** Matter (silicon gates & Verilog) receives Form (ISA, Rust OS kernel, 5-stage Compiler IR, hardware TCP/IP router). Building from FPGA gates to an OS kernel to a compiler destroys every abstraction illusion: *there is no magic — only electrons, clock edges, and invariants*.

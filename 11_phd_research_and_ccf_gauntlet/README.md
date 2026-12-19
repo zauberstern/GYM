@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_yao_foundry.svg" align="right" width="68" alt="Collegium Yao" />
+
 # 🎓 Track 11 (`PHD-901` — P3 Grand Yao Fellowship): Direct-PhD Research & 8-Reviewer CCF Gauntlet
 
 > **Philosophical Grounding (*Popperian Falsification & The Republic of Letters*):** Completing coursework makes you an apprentice; publishing falsifiable, novel work that survives hostile anonymous peer review makes you a producer of civilization's frontier knowledge.

@@ -1,3 +1,5 @@
+<img src="../../assets/sigils/collegium_iron_log.svg" align="right" width="68" alt="Collegium Databasorum" />
+
 # 🚀 Flagship DBMS Capstones, Tier-1 OSS Ladder & GitHub Star Playbook
 
 ## Part A: Your Flagship Science-Based DBMS (The Star Project)

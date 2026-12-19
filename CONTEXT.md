@@ -1,6 +1,6 @@
 # 50_MASTERY_AND_LIFESTYLE — Zauberstern Institute of Technology & Polymathematics (ZITP)
 
-Your personal **Neo-University & GitHub Creator HQ** — engineered for decades-durable, undeniable top-0.1% hireability alongside weekly Frankfurt/Rhein-Main adventures with Alina.
+Your personal **Neo-University & GitHub Creator HQ** — engineered for decades-durable, undeniable top-0.1% hireability and cryptographically verifiable proof-of-work.
 
 ## ⚡ START HERE (Zero-Admin Execution Mode)
 - **Day 1 Execution Launchpad (14-Day Admin Freeze):** [`00_START_TODAY_DAY_1.md`](00_START_TODAY_DAY_1.md)
@@ -11,7 +11,6 @@ Your personal **Neo-University & GitHub Creator HQ** — engineered for decades-
 - **Official Transcript & Proof-of-Work Ledger:** [`00_TRANSCRIPT_AND_HONORS_LEDGER.md`](00_TRANSCRIPT_AND_HONORS_LEDGER.md)
 - **Learning Science & GitHub Creator Flywheel:** [`00_LEARNING_SCIENCE_AND_WORKFLOW.md`](00_LEARNING_SCIENCE_AND_WORKFLOW.md)
 - **Neuro-Cognitive Priority Interleaving Matrix:** [`study_interleaving_matrix.md`](study_interleaving_matrix.md)
-- **Frankfurt & Rhein-Main Surprise Date Vault:** [`frankfurt_date_vault.yaml`](frankfurt_date_vault.yaml)
 
 ## P0 — Active Hireability Sprint Courses (Strict Priority Order)
 1. **`SYS-601` + `ALG-601` (P0-#1) System Design, HackerRank SWE & Algorithmic Thinker:** [`05_system_design_and_eng/README.md`](05_system_design_and_eng/README.md) · [`07_algorithmic_thinker/README.md`](07_algorithmic_thinker/README.md)

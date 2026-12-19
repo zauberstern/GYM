@@ -1,3 +1,5 @@
+<img src="../../assets/sigils/collegium_iron_log.svg" align="right" width="68" alt="Collegium Databasorum" />
+
 # 🧨 DBMS Final Exam — Jepsen/DST Chaos Audit & Benchmark Defense
 
 You "graduate" the Flagship DBMS milestone **only** when your engine passes all 4 adversarial gates:

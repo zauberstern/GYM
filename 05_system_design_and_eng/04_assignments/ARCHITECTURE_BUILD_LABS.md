@@ -1,3 +1,5 @@
+<img src="../../assets/sigils/collegium_relativity.svg" align="right" width="68" alt="Collegium Distributorum" />
+
 # 🛠️ System Design — Production Build Labs
 
 Turn book theory (*DDIA*, *Streaming Systems*, *Unit Testing Principles*, *Working Effectively with Legacy Code*) into runnable artifacts:

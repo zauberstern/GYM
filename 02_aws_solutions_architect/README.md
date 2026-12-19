@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_cloud_citadel.svg" align="right" width="68" alt="Citadella Nubium" />
+
 # ☁️ Track 2: AWS Certified Solutions Architect (`SAA-C03` / `SAP-C02`)
 
 90-day, evidence-based path from **zero AWS certs** to **SAP-C02** near-ceiling readiness (`~18–25 hrs/week`).

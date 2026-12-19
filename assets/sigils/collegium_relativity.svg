@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Roundtable of Relativistic Systems">
-  <circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#3b82f6" stroke-width="2.5"/>
-  <circle cx="60" cy="60" r="44" fill="none" stroke="#d4a853" stroke-width="1" stroke-dasharray="2 3"/>
-  <!-- Minkowski Light Cone -->
-  <polygon points="34,26 86,26 60,58" fill="rgba(59,130,246,0.22)" stroke="#60a5fa" stroke-width="1.8"/>
-  <polygon points="34,90 86,90 60,58" fill="rgba(212,168,83,0.18)" stroke="#d4a853" stroke-width="1.8"/>
-  <circle cx="60" cy="58" r="4.5" fill="#f8fafc"/>
-  <text x="60" y="106" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" letter-spacing="1.1">RELATIVITY</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" width="140" height="160" role="img" aria-label="Collegium Distributorum — Roundtable of Relativistic Systems">
+  <defs>
+    <linearGradient id="ag3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dfa4"/><stop offset="100%" stop-color="#8c6223"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 22 Q70 6 100 22" fill="none" stroke="url(#ag3)" stroke-width="2.2"/>
+  <text x="70" y="18" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, serif" font-size="11" font-weight="700">III</text>
+  <path d="M22 28 L118 28 L118 84 C118 118 94 138 70 148 C46 138 22 118 22 84 Z"
+        fill="#0f172a" stroke="url(#ag3)" stroke-width="3"/>
+  <!-- Classical Armillary / Minkowski Hourglass Light Cone -->
+  <circle cx="70" cy="76" r="32" fill="none" stroke="url(#ag3)" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <polygon points="46,46 94,46 70,76" fill="rgba(59,130,246,0.22)" stroke="#93c5fd" stroke-width="1.8"/>
+  <polygon points="46,106 94,106 70,76" fill="rgba(200,154,69,0.2)" stroke="#f6dfa4" stroke-width="1.8"/>
+  <circle cx="70" cy="76" r="4" fill="#f8fafc"/>
+  <text x="70" y="126" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="1.2">RELATIVITY</text>
 </svg>

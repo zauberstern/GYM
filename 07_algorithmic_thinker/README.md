@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_invariant.svg" align="right" width="68" alt="Collegium Algorithmae" />
+
 # 🧩 Track 7 (P0-d): First-Principles Algorithmic Thinker
 
 > **Philosophy:** Do **not** memorize 500 LeetCode solutions. Master **invariants, problem reductions, amortized bounds, and state-space modeling** so you can derive optimal solutions to *unseen* HackerRank SWE challenges, Staff coding rounds, and real DBMS/systems bottlenecks under time pressure.

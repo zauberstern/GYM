@@ -1,14 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Guild of the Iron Log">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" width="140" height="160" role="img" aria-label="Collegium Databasorum — Guild of the Iron Log">
   <defs>
-    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f3d58d"/><stop offset="100%" stop-color="#9a6b25"/>
+    <linearGradient id="ag1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dfa4"/><stop offset="100%" stop-color="#8c6223"/>
     </linearGradient>
   </defs>
-  <polygon points="60,6 110,33 110,87 60,114 10,87 10,33" fill="#0f172a" stroke="url(#g1)" stroke-width="2.5"/>
-  <polygon points="60,16 100,38 100,82 60,104 20,82 20,38" fill="none" stroke="#991b1b" stroke-width="1.2" opacity="0.9"/>
-  <!-- LSM Levels / Append-Only Iron Log -->
-  <rect x="44" y="34" width="32" height="8" rx="1.5" fill="url(#g1)"/>
-  <rect x="36" y="48" width="48" height="9" rx="1.5" fill="#1e293b" stroke="url(#g1)" stroke-width="1.4"/>
-  <rect x="28" y="63" width="64" height="10" rx="1.5" fill="#1e293b" stroke="#ef4444" stroke-width="1.4"/>
-  <text x="60" y="92" text-anchor="middle" fill="#f3d58d" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" letter-spacing="1.2">IRON LOG</text>
+  <!-- Laurel Crown -->
+  <path d="M40 22 Q70 6 100 22" fill="none" stroke="url(#ag1)" stroke-width="2.2"/>
+  <text x="70" y="18" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, serif" font-size="11" font-weight="700">I</text>
+  <!-- Gothic Heater Shield -->
+  <path d="M22 28 L118 28 L118 84 C118 118 94 138 70 148 C46 138 22 118 22 84 Z"
+        fill="#111827" stroke="url(#ag1)" stroke-width="3"/>
+  <!-- Heraldic Crimson Fess Band -->
+  <rect x="24" y="64" width="92" height="24" fill="#7f1d1d" stroke="url(#ag1)" stroke-width="1.2"/>
+  <!-- Roman Iron Ledger / LSM Tablets -->
+  <rect x="46" y="38" width="48" height="16" rx="2" fill="none" stroke="#f6dfa4" stroke-width="1.8"/>
+  <line x1="54" y1="44" x2="86" y2="44" stroke="#f6dfa4" stroke-width="1.2"/>
+  <line x1="54" y1="49" x2="80" y2="49" stroke="#f6dfa4" stroke-width="1.2"/>
+  <text x="70" y="80" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="1.3">IRON LOG</text>
+  <!-- Chained Seal Key below -->
+  <circle cx="70" cy="108" r="9" fill="none" stroke="#f6dfa4" stroke-width="2"/>
+  <line x1="70" y1="117" x2="70" y2="132" stroke="#f6dfa4" stroke-width="2"/>
+  <line x1="70" y1="126" x2="77" y2="126" stroke="#f6dfa4" stroke-width="2"/>
 </svg>

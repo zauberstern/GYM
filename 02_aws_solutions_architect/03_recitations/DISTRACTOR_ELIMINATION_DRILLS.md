@@ -1,3 +1,5 @@
+<img src="../../assets/sigils/collegium_cloud_citadel.svg" align="right" width="68" alt="Citadella Nubium" />
+
 # 🎯 AWS Solutions Architect — Distractor Elimination Recitations
 
 > **Method:** Every AWS exam question gives 4 plausible architectures. Never just pick the right answer — explicitly state **why each of the 3 distractors fails** (Cost, High Availability, Security, Operational Overhead, or Hard Service Limit).

@@ -1,3 +1,5 @@
+<img src="../assets/sigils/collegium_yao_foundry.svg" align="right" width="68" alt="Collegium Yao" />
+
 # 🌊 Track 10 (`QNT-801` — P3 Yao Class Frontier): Stochastic Calculus, Diffusion, ML Theory, Deep RL & Quant
 
 > **Philosophical Grounding (*Boltzmann, Shannon & The Reversal of Entropy*):** Score-based diffusion models literally run the Second Law of Thermodynamics in reverse via stochastic differential equations. Itô calculus and Girsanov's change-of-measure tame Knightian market uncertainty; Lyapunov drift proves stability inside chaotic stochastic queues.

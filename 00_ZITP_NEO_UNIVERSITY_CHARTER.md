@@ -24,7 +24,7 @@ Frameworks expire in 3 years. Syntax is commoditized by LLMs. What compounds for
 | **`SYS-601`** | **P0-a** | **College of Distributed Systems & SWE** | [`05_system_design_and_eng/`](05_system_design_and_eng/README.md) | 4-Step Staff Design RFCs + Runnable Chaos Labs + HackerRank SWE Assessments |
 | **`ALG-601`** | **P0-d** | **School of Algorithmic & Math Reasoning** | [`07_algorithmic_thinker/`](07_algorithmic_thinker/README.md) | Probabilistic Sketches, Selinger DP Optimizer, Lock-Free SkipList + Timed 90m OAs |
 | **`GER-402`** | **P0-b** | **Institute of DACH Executive Linguistics** | [`03_deutsch_b2_beruf/`](03_deutsch_b2_beruf/README.md) | *telc Deutsch B2+ Beruf* (`>=75%`) + German Tech-Architecture Pitch & *Bewerbungsgespräch* |
-| **`MUS-101`** | **P1** | **Conservatory of Motor Consolidation** | [`04_piano_beginner/`](04_piano_beginner/README.md) | Daily `15m` 5-5-5 Protocol → Live Mini-Recital for Alina |
+| **`MUS-101`** | **P1** | **Conservatory of Motor Consolidation** | [`04_piano_beginner/`](04_piano_beginner/README.md) | Daily `15m` 5-5-5 Protocol → Unedited Solo Mini-Recital |
 | **`FIN-501`** | **P1 / P2** | **Quantitative Finance & Live Modeling Studio** | [`excel-portfolio/`](excel-portfolio/README.md) + [`01_cfa_level_1/`](01_cfa_level_1/README.md) | Institutional 8-Model Suite + Blank-Sheet Twitch Speedrun PBs + CFA L1 Exam Gate |
 | **`CLD-502`** | **P2** | **Cloud Infrastructure Lab** | [`02_aws_solutions_architect/`](02_aws_solutions_architect/README.md) | 90-Day `SAP-C02` Mastery Plan + `L01–L19` Labs + Gate C (`>=90%`) |
 
@@ -47,7 +47,7 @@ Pulling **100-hour sprint weeks** (`~14.2 hrs/day`) only works if you engineer *
 | **Foundry / Ship** | `20:15 – 22:30` | `2.25h` | **GitHub Creator / Feynman Writing / Twitch Excel Prep / Paper Reading** | Synthesis & public distribution |
 | **Sleep Lock** | `22:45 – 06:00` | `7.25–7.5h` | **Non-Negotiable Consolidation** (Zero screens after 22:30) | Synaptic consolidation |
 
-> **Hard Safety Valve:** Protect **1 weekly Surprise Date Night with Alina** (`frankfurt_date_vault.yaml`) and **30m daily physical movement** so your 100-hour sprint engine stays razor-sharp for months, not just 10 days.
+> **Hard Safety Valve:** Protect **1 weekly full recovery block** and **30m daily physical movement** so your 100-hour sprint engine stays razor-sharp for months, not just 10 days.
 
 ---
 
