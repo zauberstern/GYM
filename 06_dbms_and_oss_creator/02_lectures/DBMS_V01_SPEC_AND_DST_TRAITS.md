@@ -33,3 +33,9 @@ Every file I/O, clock read, and PRNG call MUST pass through injected traits (zer
 
 <!-- Q: Why does a single unseeded HashMap iteration or SystemTime::now() break Deterministic Simulation Testing (DST)? -->
 <!-- A: Non-deterministic iteration order or wall-clock drift breaks bit-for-bit replay from a 64-bit seed, turning a 1-in-a-million crash bug back into an unreproducible Heisenbug. -->
+
+<!-- Q: In 2026-2030 systems engineering, how do Formal Verification (TLA+ / Kani / Miri) and Deterministic Simulation Testing (DST) complement each other? -->
+<!-- A: TLA+ / Kani mathematically model-check small state spaces to prove protocol invariants (no design-level split-brain or UB), while DST explores huge realistic execution traces with injected disk/network faults to catch implementation-level Heisenbugs. -->
+
+<!-- Q: Why do low-latency quant systems pad lock-free queue head/tail atomics with alignas(64) and use acquire-release ordering instead of seq_cst? -->
+<!-- A: 64-byte alignment prevents false sharing (cache-line bouncing between producer/consumer CPU cores), and acquire-release guarantees visibility of prior writes without the full hardware memory-fence stall of seq_cst. -->
