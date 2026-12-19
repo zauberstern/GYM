@@ -1,4 +1,4 @@
-<img src="../assets/sigils/collegium_cloud_citadel.svg" align="right" width="68" alt="Citadella Nubium" />
+<img src="../assets/sigils/accademia_aetheria.jpg" align="right" width="92" alt="Citadella Nubium" />
 
 # ☁️ Track 2: AWS Certified Solutions Architect (`SAA-C03` / `SAP-C02`)
 

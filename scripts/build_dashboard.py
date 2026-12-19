@@ -40,12 +40,12 @@ COURSES = [
 ]
 
 COLLEGIA = [
-    ("Accademia Ferri", "DBS-701", "assets/sigils/collegium_iron_log.svg", "100k DST seeds + 3 Tier-1 DB OSS PRs"),
-    ("Accademia Euclidea", "ALG-601", "assets/sigils/collegium_invariant.svg", "4x 90m HackerRank OAs + Sketch/SkipList"),
-    ("Accademia Causalis", "SYS-601", "assets/sigils/collegium_relativity.svg", "6x Staff Strong Hire + Fencing Chaos Lab"),
-    ("Accademia Aetheria", "CLD-502", "assets/sigils/collegium_cloud_citadel.svg", "SAA-C03 (Day 40) + SAP-C02 Gate C >=90%"),
-    ("Der Frankfurter Salon", "GER-402", "assets/sigils/collegium_frankfurter_kreis.svg", "2x telc B2+ Beruf >=75% + German CTO Pitch"),
-    ("Accademia Linceorum", "PHD-901", "assets/sigils/collegium_yao_foundry.svg", "rCore/minidecaf + 8-Reviewer Blind Audit"),
+    ("Accademia Ferri", "DBS-701", "assets/sigils/accademia_ferri.jpg", "100k DST seeds + 3 Tier-1 DB OSS PRs"),
+    ("Accademia Euclidea", "ALG-601", "assets/sigils/accademia_euclidea.jpg", "4x 90m HackerRank OAs + Sketch/SkipList"),
+    ("Accademia Causalis", "SYS-601", "assets/sigils/accademia_causalis.jpg", "6x Staff Strong Hire + Fencing Chaos Lab"),
+    ("Accademia Aetheria", "CLD-502", "assets/sigils/accademia_aetheria.jpg", "SAA-C03 (Day 40) + SAP-C02 Gate C >=90%"),
+    ("Der Frankfurter Salon", "GER-402", "assets/sigils/frankfurter_salon.jpg", "2x telc B2+ Beruf >=75% + German CTO Pitch"),
+    ("Accademia Linceorum", "PHD-901", "assets/sigils/accademia_linceorum.jpg", "rCore/minidecaf + 8-Reviewer Blind Audit"),
 ]
 
 VOLUMES = [
@@ -145,37 +145,31 @@ def render_readme(chain: list[dict], stats: dict) -> str:
     ]
     crumb_table = "\n".join(crumb_rows)
 
-    sigil_cells = " | ".join(f'<img src="{svg}" width="78" alt="{name}"/><br/><sub><b>{name}</b><br/>`{code}`</sub>' for name, code, svg, _ in COLLEGIA)
+    sigil_cells = " | ".join(f'<img src="{img}" width="112" alt="{name}"/><br/><sub><b>{name}</b><br/>`{code}`</sub>' for name, code, img, _ in COLLEGIA)
     sigil_align = " | ".join([":-:"] * len(COLLEGIA))
     vol_lines = "\n".join(f"- **[{v} — {title}]({path})**" for v, title, path in VOLUMES)
 
     return f"""<div align="center">
-  <img src="assets/sigils/zitp_grand_seal.svg" width="175" alt="The Athenaeum — Grand Seal" />
-  <h1>GYM — THE ATHENAEUM <sub>(Schola Polymathica)</sub></h1>
+  <img src="assets/sigils/athenaeum_grand_seal.jpg" width="210" alt="The Athenaeum — Grand Seal" />
+  <h1>THE ATHENAEUM — <em>Gymnasion</em> (<code>GYM</code>)</h1>
   <p><em>Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</em></p>
-  <p><strong>The Gymnasium of the Athenaeum — a Renaissance-rooted, cryptographically verifiable Neo-University proving first-principles engineering mastery in public.</strong></p>
+  <p>A Renaissance-rooted, cryptographically verifiable ledger of first-principles systems, algorithmic, linguistic, and quantitative mastery.</p>
 
-  <p>
-    <img src="https://img.shields.io/badge/SHA--256_CHAIN-VERIFIED-16a34a?style=for-the-badge" alt="Chain Verified" />
-    <img src="https://img.shields.io/badge/BLOCKS-{stats['blocks']}-0f172a?style=for-the-badge" alt="Blocks" />
-    <img src="https://img.shields.io/badge/KEYSTROKES-{stats['total_keys']:,}-b48a3e?style=for-the-badge" alt="Keystrokes" />
-    <img src="https://img.shields.io/badge/VERIFIED_HOURS-{stats['total_hours']}h-1d4ed8?style=for-the-badge" alt="Hours" />
-    <img src="https://img.shields.io/badge/ZITP_XP-{stats['total_xp']:,}-7c3aed?style=for-the-badge" alt="XP" />
-  </p>
-
-  <p><code>HEAD: {stats['head_hash']}</code> · <a href="docs/index.html"><strong>Launch Interactive Telemetry Console</strong></a> · <a href="00_START_TODAY_DAY_1.md"><strong>Day 1 Launchpad</strong></a></p>
+  <p><code>CHAIN: VERIFIED ({stats['blocks']} blocks)</code> &nbsp;·&nbsp; <code>HOURS: {stats['total_hours']}h</code> &nbsp;·&nbsp; <code>KEYSTROKES: {stats['total_keys']:,}</code> &nbsp;·&nbsp; <code>FSRS: {stats['fsrs_mastered']}/{stats['fsrs_total']}</code> &nbsp;·&nbsp; <code>XP: {stats['total_xp']:,}</code></p>
+  <p><code>HEAD: {stats['head_hash']}</code></p>
+  <p><a href="docs/index.html"><strong>Telemetry Console</strong></a> &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day I Launchpad</strong></a> &nbsp;·&nbsp; <a href="00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"><strong>Academic Charter (PDF)</strong></a></p>
 </div>
 
 ---
 
-## ⚜️ The Six Renaissance Academies (*Accademie*)
+## I. The Six Academies (*Accademie*)
 
 | {sigil_cells} |
 | {sigil_align} |
 
 ---
 
-## 📊 Live Mastery Telemetry Snapshot
+## II. Verified Telemetry Ledger
 
 | Metric | Verified Value | Audit Mechanism |
 | :--- | :---: | :--- |
@@ -185,11 +179,11 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 | **Active Training Days** | `{stats['active_days']} days` | Progressive daily breadcrumb proof |
 | **FSRS Memory Cards (90% Target)** | `{stats['fsrs_mastered']} mastered / {stats['fsrs_total']} total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
 | **Atomic Public TILs** | `{stats['til_count']} TIL(s)` | Indexed in [`til/README.md`](til/README.md) via `scripts/gym_til.py` |
-| **Cumulative ZITP XP** | `{stats['total_xp']:,} XP` | Earned via labs, timed OAs, OSS PRs, and Hell Weeks |
+| **Cumulative Standing** | `{stats['total_xp']:,} XP` | Earned via labs, timed OAs, OSS PRs, and Hell Weeks |
 
 ---
 
-## 🎯 Granular 12-Course Mastery Progression
+## III. Twelve-Course Mastery Progression
 
 | Code | Priority | Course & Syllabus | Progress | Hours | Keystrokes | XP |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
@@ -197,7 +191,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## 🔗 Cryptographic Breadcrumb Trail (Latest 10 Verified Blocks)
+## IV. Cryptographic Breadcrumb Trail (Latest 10 Verified Blocks)
 
 | Block | UTC Timestamp | Course | Zone | Duration | Keystrokes | Artifact / Milestone | SHA-256 Proof |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -205,13 +199,13 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## 📜 Official 5-Volume ZITP LaTeX Publications (`00_ZITP_ADMIN_LATEX/`)
+## V. Official Five-Volume LaTeX Monograph Suite (`00_ZITP_ADMIN_LATEX/`)
 
 {vol_lines}
 
 ---
 
-## 🛡️ Anti-AI-Slop Verification Architecture ("Brick by Brick")
+## VI. Anti-AI-Slop Verification Architecture ("Brick by Brick")
 
 1. **30-Second Merkle Micro-Snapshots (`scripts/gym_watch.py`):** Captures file SHA-256, byte/line deltas, and human deletions (`rev_ratio`) every 30s into `ledger/sessions/*.jsonl`, seals their Merkle Root into `ledger/chain.jsonl`, and **flags paste bursts (`> 2,500 B` in a single 30s tick)**.
 2. **Append-Only SHA-256 Chain + GitHub Actions Witness:** Every push runs `test_gym.py`, `verify_chain.py`, and `build_dashboard.py --verify` on GitHub's immutable runners.
@@ -317,7 +311,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
       box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     }}
     @media (max-width: 720px) {{ header {{ grid-template-columns: 1fr; text-align: center; justify-items: center; }} }}
-    .seal {{ width: 140px; height: 140px; filter: drop-shadow(0 0 18px rgba(212,168,83,0.28)); }}
+    .seal {{ width: 155px; height: 155px; border-radius: 50%; border: 1px solid rgba(212,168,83,0.45); box-shadow: 0 12px 32px rgba(0,0,0,0.6); }}
     .kicker {{ color: var(--gold); font-size: 0.76rem; letter-spacing: 0.16em; font-weight: 700; text-transform: uppercase; }}
     h1 {{ font-size: 1.95rem; margin: 0.3rem 0; letter-spacing: -0.01em; }}
     .motto {{ color: var(--muted); font-style: italic; font-size: 0.95rem; font-family: Georgia, serif; }}
@@ -349,7 +343,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
       transition: transform 0.18s ease, border-color 0.18s ease;
     }}
     .sigil-card:hover {{ transform: translateY(-3px); border-color: var(--gold); }}
-    .sigil-card img {{ width: 78px; height: 78px; margin-bottom: 0.5rem; filter: drop-shadow(0 0 10px rgba(212,168,83,0.2)); }}
+    .sigil-card img {{ width: 112px; height: 112px; object-fit: cover; border-radius: 10px; margin-bottom: 0.65rem; border: 1px solid rgba(212,168,83,0.28); }}
     .sigil-name {{ font-size: 0.86rem; font-weight: 700; }}
     .sigil-code {{ font-size: 0.72rem; color: var(--gold); font-family: ui-monospace, monospace; margin: 0.15rem 0 0.35rem; }}
     .sigil-gate {{ font-size: 0.73rem; color: var(--muted); }}
@@ -403,7 +397,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
 <body>
   <div class="wrap">
     <header>
-      <img class="seal" src="../assets/sigils/zitp_grand_seal.svg" alt="ZITP Grand Institutional Seal" />
+      <img class="seal" src="../assets/sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" />
       <div>
       <div class="kicker">THE ATHENAEUM · Schola Polymathica · Repo: GYM (Gymnasion)</div>
       <h1>Cryptographic Mastery &amp; Keystroke Telemetry Console</h1>

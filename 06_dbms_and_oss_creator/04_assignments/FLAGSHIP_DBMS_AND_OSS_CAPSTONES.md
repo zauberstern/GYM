@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/collegium_iron_log.svg" align="right" width="68" alt="Collegium Databasorum" />
+<img src="../../assets/sigils/accademia_ferri.jpg" align="right" width="92" alt="Collegium Databasorum" />
 
 # 🚀 Flagship DBMS Capstones, Tier-1 OSS Ladder & GitHub Star Playbook
 

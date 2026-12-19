@@ -1,30 +1,24 @@
 <div align="center">
-  <img src="assets/sigils/zitp_grand_seal.svg" width="175" alt="The Athenaeum — Grand Seal" />
-  <h1>GYM — THE ATHENAEUM <sub>(Schola Polymathica)</sub></h1>
+  <img src="assets/sigils/athenaeum_grand_seal.jpg" width="210" alt="The Athenaeum — Grand Seal" />
+  <h1>THE ATHENAEUM — <em>Gymnasion</em> (<code>GYM</code>)</h1>
   <p><em>Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</em></p>
-  <p><strong>The Gymnasium of the Athenaeum — a Renaissance-rooted, cryptographically verifiable Neo-University proving first-principles engineering mastery in public.</strong></p>
+  <p>A Renaissance-rooted, cryptographically verifiable ledger of first-principles systems, algorithmic, linguistic, and quantitative mastery.</p>
 
-  <p>
-    <img src="https://img.shields.io/badge/SHA--256_CHAIN-VERIFIED-16a34a?style=for-the-badge" alt="Chain Verified" />
-    <img src="https://img.shields.io/badge/BLOCKS-1-0f172a?style=for-the-badge" alt="Blocks" />
-    <img src="https://img.shields.io/badge/KEYSTROKES-0-b48a3e?style=for-the-badge" alt="Keystrokes" />
-    <img src="https://img.shields.io/badge/VERIFIED_HOURS-0.0h-1d4ed8?style=for-the-badge" alt="Hours" />
-    <img src="https://img.shields.io/badge/ZITP_XP-0-7c3aed?style=for-the-badge" alt="XP" />
-  </p>
-
-  <p><code>HEAD: 478b876c74aea60357f7dd3c70c21d9aca48cdd153f4d83ee1f50338287905c4</code> · <a href="docs/index.html"><strong>Launch Interactive Telemetry Console</strong></a> · <a href="00_START_TODAY_DAY_1.md"><strong>Day 1 Launchpad</strong></a></p>
+  <p><code>CHAIN: VERIFIED (1 blocks)</code> &nbsp;·&nbsp; <code>HOURS: 0.0h</code> &nbsp;·&nbsp; <code>KEYSTROKES: 0</code> &nbsp;·&nbsp; <code>FSRS: 0/0</code> &nbsp;·&nbsp; <code>XP: 0</code></p>
+  <p><code>HEAD: 478b876c74aea60357f7dd3c70c21d9aca48cdd153f4d83ee1f50338287905c4</code></p>
+  <p><a href="docs/index.html"><strong>Telemetry Console</strong></a> &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day I Launchpad</strong></a> &nbsp;·&nbsp; <a href="00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"><strong>Academic Charter (PDF)</strong></a></p>
 </div>
 
 ---
 
-## ⚜️ The Six Renaissance Academies (*Accademie*)
+## I. The Six Academies (*Accademie*)
 
-| <img src="assets/sigils/collegium_iron_log.svg" width="78" alt="Accademia Ferri"/><br/><sub><b>Accademia Ferri</b><br/>`DBS-701`</sub> | <img src="assets/sigils/collegium_invariant.svg" width="78" alt="Accademia Euclidea"/><br/><sub><b>Accademia Euclidea</b><br/>`ALG-601`</sub> | <img src="assets/sigils/collegium_relativity.svg" width="78" alt="Accademia Causalis"/><br/><sub><b>Accademia Causalis</b><br/>`SYS-601`</sub> | <img src="assets/sigils/collegium_cloud_citadel.svg" width="78" alt="Accademia Aetheria"/><br/><sub><b>Accademia Aetheria</b><br/>`CLD-502`</sub> | <img src="assets/sigils/collegium_frankfurter_kreis.svg" width="78" alt="Der Frankfurter Salon"/><br/><sub><b>Der Frankfurter Salon</b><br/>`GER-402`</sub> | <img src="assets/sigils/collegium_yao_foundry.svg" width="78" alt="Accademia Linceorum"/><br/><sub><b>Accademia Linceorum</b><br/>`PHD-901`</sub> |
+| <img src="assets/sigils/accademia_ferri.jpg" width="112" alt="Accademia Ferri"/><br/><sub><b>Accademia Ferri</b><br/>`DBS-701`</sub> | <img src="assets/sigils/accademia_euclidea.jpg" width="112" alt="Accademia Euclidea"/><br/><sub><b>Accademia Euclidea</b><br/>`ALG-601`</sub> | <img src="assets/sigils/accademia_causalis.jpg" width="112" alt="Accademia Causalis"/><br/><sub><b>Accademia Causalis</b><br/>`SYS-601`</sub> | <img src="assets/sigils/accademia_aetheria.jpg" width="112" alt="Accademia Aetheria"/><br/><sub><b>Accademia Aetheria</b><br/>`CLD-502`</sub> | <img src="assets/sigils/frankfurter_salon.jpg" width="112" alt="Der Frankfurter Salon"/><br/><sub><b>Der Frankfurter Salon</b><br/>`GER-402`</sub> | <img src="assets/sigils/accademia_linceorum.jpg" width="112" alt="Accademia Linceorum"/><br/><sub><b>Accademia Linceorum</b><br/>`PHD-901`</sub> |
 | :-: | :-: | :-: | :-: | :-: | :-: |
 
 ---
 
-## 📊 Live Mastery Telemetry Snapshot
+## II. Verified Telemetry Ledger
 
 | Metric | Verified Value | Audit Mechanism |
 | :--- | :---: | :--- |
@@ -34,11 +28,11 @@
 | **Active Training Days** | `0 days` | Progressive daily breadcrumb proof |
 | **FSRS Memory Cards (90% Target)** | `0 mastered / 0 total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
 | **Atomic Public TILs** | `0 TIL(s)` | Indexed in [`til/README.md`](til/README.md) via `scripts/gym_til.py` |
-| **Cumulative ZITP XP** | `0 XP` | Earned via labs, timed OAs, OSS PRs, and Hell Weeks |
+| **Cumulative Standing** | `0 XP` | Earned via labs, timed OAs, OSS PRs, and Hell Weeks |
 
 ---
 
-## 🎯 Granular 12-Course Mastery Progression
+## III. Twelve-Course Mastery Progression
 
 | Code | Priority | Course & Syllabus | Progress | Hours | Keystrokes | XP |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: |
@@ -57,7 +51,7 @@
 
 ---
 
-## 🔗 Cryptographic Breadcrumb Trail (Latest 10 Verified Blocks)
+## IV. Cryptographic Breadcrumb Trail (Latest 10 Verified Blocks)
 
 | Block | UTC Timestamp | Course | Zone | Duration | Keystrokes | Artifact / Milestone | SHA-256 Proof |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -65,7 +59,7 @@
 
 ---
 
-## 📜 Official 5-Volume ZITP LaTeX Publications (`00_ZITP_ADMIN_LATEX/`)
+## V. Official Five-Volume LaTeX Monograph Suite (`00_ZITP_ADMIN_LATEX/`)
 
 - **[Vol I — Academic Charter, Season I–III & Catalog](00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf)**
 - **[Vol II — Official Transcript & Exam Sign-Off Ledger](00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf)**
@@ -75,7 +69,7 @@
 
 ---
 
-## 🛡️ Anti-AI-Slop Verification Architecture ("Brick by Brick")
+## VI. Anti-AI-Slop Verification Architecture ("Brick by Brick")
 
 1. **30-Second Merkle Micro-Snapshots (`scripts/gym_watch.py`):** Captures file SHA-256, byte/line deltas, and human deletions (`rev_ratio`) every 30s into `ledger/sessions/*.jsonl`, seals their Merkle Root into `ledger/chain.jsonl`, and **flags paste bursts (`> 2,500 B` in a single 30s tick)**.
 2. **Append-Only SHA-256 Chain + GitHub Actions Witness:** Every push runs `test_gym.py`, `verify_chain.py`, and `build_dashboard.py --verify` on GitHub's immutable runners.

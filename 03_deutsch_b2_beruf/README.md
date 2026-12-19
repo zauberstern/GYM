@@ -1,4 +1,4 @@
-<img src="../assets/sigils/collegium_frankfurter_kreis.svg" align="right" width="68" alt="Der Frankfurter Kreis" />
+<img src="../assets/sigils/frankfurter_salon.jpg" align="right" width="92" alt="Der Frankfurter Kreis" />
 
 # 🇩🇪 Track 3 (P0-b): Deutsch B2 Beruf → C1 Workplace Fluency
 

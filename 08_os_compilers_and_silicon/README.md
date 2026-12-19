@@ -1,4 +1,4 @@
-<img src="../assets/sigils/collegium_yao_foundry.svg" align="right" width="68" alt="Collegium Yao" />
+<img src="../assets/sigils/accademia_linceorum.jpg" align="right" width="92" alt="Collegium Yao" />
 
 # 🔌 Track 8 (`SIL-701` — P3 Yao/DCST Frontier): OS Kernels, Compilers, Networks & Silicon
 

@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/collegium_relativity.svg" align="right" width="68" alt="Collegium Distributorum" />
+<img src="../../assets/sigils/accademia_causalis.jpg" align="right" width="92" alt="Collegium Distributorum" />
 
 # 🛠️ System Design — Production Build Labs
 

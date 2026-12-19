@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/collegium_invariant.svg" align="right" width="68" alt="Collegium Algorithmae" />
+<img src="../../assets/sigils/accademia_euclidea.jpg" align="right" width="92" alt="Collegium Algorithmae" />
 
 # 🏗️ Algorithmic Capstones & High-Signal GitHub "Decore" Repo
 

@@ -1,4 +1,4 @@
-<img src="assets/sigils/zitp_grand_seal.svg" align="right" width="68" alt="ATHENAEUM Grand Seal" />
+<img src="assets/sigils/athenaeum_grand_seal.jpg" align="right" width="92" alt="ATHENAEUM Grand Seal" />
 
 # 🚀 START TODAY — ATHENAEUM Day 1 Execution Launchpad
 

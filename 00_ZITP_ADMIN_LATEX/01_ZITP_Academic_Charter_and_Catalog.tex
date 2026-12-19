@@ -13,17 +13,9 @@
         \fill[zitpObsidian] (current page.north west) rectangle ([yshift=-9.2cm]current page.north east);
         % Gold accent rule
         \fill[zitpGold] ([yshift=-9.2cm]current page.north west) rectangle ([yshift=-9.38cm]current page.north east);
-        % Subtle geometric seal (top-right)
-        \begin{scope}[shift={([xshift=-3.6cm, yshift=-4.6cm]current page.north east)}]
-            \draw[zitpGold, line width=1.4pt] (0,0) circle (2.2cm);
-            \draw[zitpGold, line width=0.6pt, dashed] (0,0) circle (1.92cm);
-            \foreach \a in {0,45,...,315} {
-                \draw[zitpGold!70, line width=0.6pt] (\a:1.05cm) -- (\a:1.85cm);
-            }
-            \draw[zitpGold, line width=1.1pt] (0,1.15) -- (1.0,0) -- (0,-1.15) -- (-1.0,0) -- cycle;
-            \node[text=white, font=\sffamily\bfseries\Large] at (0,0.18) {ATHENAEUM};
-            \node[text=zitpGold, font=\sffamily\tiny] at (0,-0.32) {MMXXVI};
-        \end{scope}
+        % Authentic Renaissance Engraved Grand Seal (top-right)
+        \node[anchor=center] at ([xshift=-3.6cm, yshift=-4.6cm]current page.north east)
+            {\includegraphics[width=4.6cm]{../assets/sigils/athenaeum_grand_seal.jpg}};
         % Bottom obsidian footer bar
         \fill[zitpObsidian] (current page.south west) rectangle ([yshift=1.4cm]current page.south east);
         \node[text=zitpGold, font=\sffamily\footnotesize\bfseries] at ([yshift=0.7cm]current page.south)
