@@ -1,12 +1,12 @@
 <img src="assets/sigils/athenaeum_grand_seal.jpg" align="right" width="92" alt="ATHENAEUM Grand Seal" />
 
-# 🚀 START TODAY — ATHENAEUM Day 1 Execution Launchpad
+# Day 1 Quickstart Checklist
 
 > **14-DAY ADMIN FREEZE RULE:** Zero new folders, zero new LaTeX edits, and zero re-planning until 14 consecutive days of raw execution are logged in [`00_TRANSCRIPT_AND_HONORS_LEDGER.md`](00_TRANSCRIPT_AND_HONORS_LEDGER.md). **Ship beats design.**
 
 ---
 
-## Today's 5 Non-Negotiable First-Blood Actions
+## Day 1 Core Tasks
 
 - [ ] **1. `CLD-502` (AWS #2 Priority — ASAP):** Open [`02_aws_solutions_architect/plan/MASTER_CHECKLIST.md`](02_aws_solutions_architect/plan/MASTER_CHECKLIST.md) → complete **Day 1**, answer **5 distractor-elimination drills** with Jarvis, and spin up **Lab `L01`** from [`labs/LAB_CHECKLIST.md`](02_aws_solutions_architect/labs/LAB_CHECKLIST.md).
 - [ ] **2. `SYS-601` + `ALG-601` (#1 Priority):** Complete **1 timed 45-min HackerRank SWE / Algorithmic diagnostic** (struggle 20m zero-hint!) and log the exact missed invariant in [`07_algorithmic_thinker/03_recitations/INVARIANT_AND_ERROR_LOG.md`](07_algorithmic_thinker/03_recitations/INVARIANT_AND_ERROR_LOG.md).

@@ -1,4 +1,4 @@
-# 📜 ATHENAEUM Official Academic Transcript & Proof-of-Work Ledger
+# Academic Transcript & Completed Work
 
 **Scholar:** Kartik
 **Institution:** The Athenaeum (Schola Polymathica)
@@ -20,7 +20,7 @@
 
 ---
 
-## 2. Undeniable Hireability Proof-of-Work Counter
+## 2. Completed Projects, Exams & Open-Source Contributions
 
 | Metric | Target (16-Week Term) | Current |
 | :--- | :---: | :---: |

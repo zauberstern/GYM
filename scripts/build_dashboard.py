@@ -270,7 +270,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## I. The Six Academies (*Accademie*)
+## I. Core Specializations & Distinctions
 
 | {sigil_cells} |
 | {sigil_align} |
@@ -292,7 +292,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## III. Twelve-Course Mastery Matrix
+## III. Coursework & Credit Progress (12 Tracks)
 
 | Code | Priority | Course & Syllabus | Credits | Progress | Hours | Keystrokes | XP |
 | :---: | :---: | :--- | :---: | :--- | :---: | :---: | :---: |
@@ -300,7 +300,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## IV. Verified Session & Examination Log (Latest 10 Entries)
+## IV. Verified Study & Exam History (Latest 10 Entries)
 
 | Block | UTC Timestamp | Course | Zone | Duration | Keystrokes | Artifact / Milestone | SHA-256 Proof |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -308,7 +308,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## V. Official Five-Volume LaTeX Monograph Suite (`00_ZITP_ADMIN_LATEX/`)
+## V. Curriculum Handbooks & Syllabi (PDF — `00_ZITP_ADMIN_LATEX/`)
 
 {vol_lines}
 
@@ -410,7 +410,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE ATHENAEUM — Official Academic Record &amp; Verification Register</title>
+  <title>THE ATHENAEUM — Academic Progress &amp; Coursework Verification</title>
   <style>
     /* =========================================================================
        ALDINE PRESS & VERMILION LEDGER — Human Printmaking & Tufte Aesthetic
@@ -586,7 +586,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
       <div class="seal-frame"><img src="sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" /></div>
       <div>
         <div class="edition mono">The Athenaeum · Schola Polymathica · Gymnasion</div>
-        <h1>Official Academic Record &amp; Verification Register</h1>
+        <h1>Academic Progress &amp; Coursework Verification</h1>
         <div class="motto">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</div>
       </div>
       <div class="marginalia-box mono">
@@ -603,21 +603,21 @@ def render_html(chain: list[dict], stats: dict) -> str:
       <div class="cell"><div class="cell-k mono">Merkle Traces</div><div class="cell-v">{stats['merkle_pct']}%</div><div class="cell-s">{stats['merkle_sessions']}/{stats['sessions']} brick-by-brick</div></div>
       <div class="cell"><div class="cell-k mono">Keystrokes &amp; LOC</div><div class="cell-v">{stats['total_keys']:,}</div><div class="cell-s">+{stats['total_added']} / -{stats['total_deleted']} lines</div></div>
       <div class="cell"><div class="cell-k mono">FSRS 3× Mastery</div><div class="cell-v">{stats['fsrs_mastered']}/{stats['fsrs_total']}</div><div class="cell-s">90% DSR · {stats['til_count']} TIL(s)</div></div>
-      <div class="cell"><div class="cell-k mono">Standing XP</div><div class="cell-v">{stats['total_xp']:,}</div><div class="cell-s">{stats['exam_sessions']} proctored exam(s)</div></div>
+      <div class="cell"><div class="cell-k mono">Assessment Score</div><div class="cell-v">{stats['total_xp']:,}</div><div class="cell-s">{stats['exam_sessions']} proctored exam(s)</div></div>
     </section>
 
     <div class="chapter">
-      <h2><span class="num">I.</span> Study Cadence &amp; Integrity Verification</h2>
-      <span class="sub mono">112-Day Letterpress Heatmap · Ericsson 5.5h Zone-A Cap</span>
+      <h2><span class="num">I.</span> Study Activity &amp; Session Verification</h2>
+      <span class="sub mono">16-Week Activity Heatmap · 5.5h Daily Deep-Work Target</span>
     </div>
     <section class="spread">
       <div class="vellum-box">
-        <div class="kicker-sm mono">Sixteen-Week Verified Output Matrix (Hover Any Day)</div>
+        <div class="kicker-sm mono">16-Week Daily Activity (Hover Any Day)</div>
         <div class="heatmap-wrap">{heatmap_svg}</div>
         <div class="mono muted" style="margin-top:8px">Active Days: {stats['active_days']} · Sealed Sessions: {stats['sessions']} · Proctored Exams: {stats['exam_sessions']}</div>
       </div>
       <div class="vellum-box">
-        <div class="kicker-sm mono">Cognitive Allocation &amp; Audit Parameters</div>
+        <div class="kicker-sm mono">Focus Split &amp; Verification Rules</div>
         <div class="mono muted">Zone A Novel Synthesis ({stats['zone_a_pct']}%) vs. Zone B Execution</div>
         <div class="zone-bar">
           <div class="zone-a" style="width:{stats['zone_a_pct']}%"></div>
@@ -633,7 +633,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </section>
 
     <div class="chapter">
-      <h2><span class="num">II.</span> Twelve-Course Curriculum &amp; Credit Transcript</h2>
+      <h2><span class="num">II.</span> Coursework &amp; Credit Progress (12 Tracks)</h2>
       <span class="sub mono">Tsinghua Yao Class · KAIST · SNU · ITMO Standard</span>
     </div>
     <div class="controls">
@@ -655,20 +655,20 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </div>
 
     <div class="chapter">
-      <h2><span class="num">III.</span> The Six Renaissance Academies (Accademie)</h2>
-      <span class="sub mono">Tipped-In Heraldic Plates · Unlocked Strictly by Proof</span>
+      <h2><span class="num">III.</span> Core Specializations &amp; Distinctions</h2>
+      <span class="sub mono">Track Distinctions · Earned via Exam &amp; Artifact Proof</span>
     </div>
     <section class="plates">{''.join(sigil_cards)}</section>
 
     <div class="chapter">
-      <h2><span class="num">IV.</span> Five-Volume LaTeX Monograph Suite</h2>
-      <span class="sub mono">Aldine Press Edition · Compiled via Tectonic</span>
+      <h2><span class="num">IV.</span> Curriculum Handbooks &amp; Syllabi (PDF)</h2>
+      <span class="sub mono">Compiled via Tectonic LaTeX</span>
     </div>
     <section class="vols">{''.join(vol_links)}</section>
 
     <div class="chapter">
-      <h2><span class="num">V.</span> Verified Session &amp; Examination Log</h2>
-      <span class="sub mono">Click Any Digest to Copy Full 64-Hex SHA-256</span>
+      <h2><span class="num">V.</span> Verified Study &amp; Exam History</h2>
+      <span class="sub mono">Click Any Hash to Copy Full SHA-256 Digest</span>
     </div>
     <div class="controls">
       <input class="search" id="filter" type="text" placeholder="Filter by course (e.g. CLD-502, DBS-701)..." />

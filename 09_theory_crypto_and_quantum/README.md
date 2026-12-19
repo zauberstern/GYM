@@ -16,5 +16,5 @@
 | **3. Algorithmic Game Theory** | IIIS `30470154` / `80470223` · [Game Theory w/ Costly Computation](https://conference.iiis.tsinghua.edu.cn/ICS2010/content/paper/Paper_11.pdf) | Nisan, Roughgarden, Tardos & Vazirani · Roughgarden *20 Lectures* | Mechanism design proofs (Myerson's Lemma, VCG auctions, Price of Anarchy, Nash vs. PPAD) |
 | **4. Quantum Computer Science** | IIIS `40470284` (Compulsory Yao Core) · `80470242` Quantum Complexity | Nielsen & Chuang · Watrous · Aaronson *Quantum Computing Since Democritus* | Simulate Grover, Shor period-finding & Bell inequality violation from scratch in linear algebra |
 
-## Go / No-Go Gate (*The Zero-Knowledge Order — Arcanum Cryptographiae*)
+## Graduation Requirements
 Pass a 2-hour closed-book Yao-Class Theory & Crypto comprehensive exam **AND** ship a working Rust ZK/LWE proof-of-concept with formal soundness/zero-knowledge reduction notes in `02_lectures/`.

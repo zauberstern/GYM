@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Why a Neo-University? (The Decades-Durable Edge)
+## 1. Program Overview & Objectives
 Frameworks expire in 3 years. Syntax is commoditized by LLMs. What compounds for **30 years** are the hard primitives almost nobody has the discipline to master:
 1. **Storage, Concurrency & Consensus Internals** (building a real DBMS + shipping Tier-1 DB OSS PRs)
 2. **Distributed Architecture Under Failure** (Staff-level System Design, tail-latency math, chaos engineering)
@@ -30,7 +30,7 @@ Frameworks expire in 3 years. Syntax is commoditized by LLMs. What compounds for
 
 ---
 
-## 3. The 100-Hour-Week War-Room Protocol (High-Intensity, Zero-Decay)
+## 3. Weekly Schedule & Workload Allocation
 
 Pulling **100-hour sprint weeks** (`~14.2 hrs/day`) only works if you engineer **neurobiological sustainability**. Cutting sleep below 7.5 hours destroys slow-wave memory consolidation and turns 100 hours into 40 hours of bugs.
 
@@ -51,7 +51,7 @@ Pulling **100-hour sprint weeks** (`~14.2 hrs/day`) only works if you engineer *
 
 ---
 
-## 4. Weekly Neo-University Rituals
+## 4. Weekly Review & Assessment Cadence
 
 1. **Monday 06:00 — Convocation & Weekly Contract:** Lock your 5 non-negotiable weekly deliverables in [`00_TRANSCRIPT_AND_HONORS_LEDGER.md`](00_TRANSCRIPT_AND_HONORS_LEDGER.md):
    - `1` Flagship DBMS milestone commit + benchmark

@@ -1,4 +1,4 @@
-# 🧠 Learning Science Constitution & GitHub Creator Hireability Engine
+# Study Methodology & Weekly Workflow
 
 This document defines the **non-negotiable pedagogical engine** and **career-leverage flywheel** governing every track in `50_MASTERY_AND_LIFESTYLE/`.
 
@@ -42,7 +42,7 @@ flowchart LR
 
 ---
 
-## 3. The High-Starred GitHub Creator & Hireability Flywheel
+## 3. Open-Source Portfolio & Public Proof of Work
 
 In a hyper-competitive SWE / Staff / Quant market, resumes get filtered; **public engineering artifacts that engineers actually star, fork, and cite** bypass ATS filters completely.
 

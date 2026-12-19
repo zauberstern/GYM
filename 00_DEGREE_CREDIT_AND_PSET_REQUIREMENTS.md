@@ -1,6 +1,6 @@
 <img src="assets/sigils/athenaeum_grand_seal.jpg" align="right" width="92" alt="The Athenaeum — Grand Seal" />
 
-# 🏛️ THE ATHENAEUM — 108-Credit Degree & PSET Volume Standard
+# Degree Requirements & Credit Breakdown (108 Credits)
 ### *Benchmarked to Tsinghua (Yao Class / DCST), KAIST (School of Computing) & SNU (CSE)*
 
 > **Why top Chinese & Korean CS programs command global respect:** Not because of lecture slides, but because of **unrelenting, audited volume** — weekly proof-heavy Problem Sets (PSETs), brutal from-scratch systems labs (Tsinghua `rCore`/`minidecaf`, KAIST `CS330 Pintos`, SNU `4190.307/308`), closed-book midterms/finals, and zero hand-waving.

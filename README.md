@@ -11,7 +11,7 @@
 
 ---
 
-## I. The Six Academies (*Accademie*)
+## I. Core Specializations & Distinctions
 
 | <img src="assets/sigils/accademia_ferri.jpg" width="112" alt="Accademia Ferri"/><br/><sub><b>Accademia Ferri</b><br/>`DBS-701`</sub> | <img src="assets/sigils/accademia_euclidea.jpg" width="112" alt="Accademia Euclidea"/><br/><sub><b>Accademia Euclidea</b><br/>`ALG-601`</sub> | <img src="assets/sigils/accademia_causalis.jpg" width="112" alt="Accademia Causalis"/><br/><sub><b>Accademia Causalis</b><br/>`SYS-601`</sub> | <img src="assets/sigils/accademia_aetheria.jpg" width="112" alt="Accademia Aetheria"/><br/><sub><b>Accademia Aetheria</b><br/>`CLD-502`</sub> | <img src="assets/sigils/frankfurter_salon.jpg" width="112" alt="Der Frankfurter Salon"/><br/><sub><b>Der Frankfurter Salon</b><br/>`GER-402`</sub> | <img src="assets/sigils/accademia_linceorum.jpg" width="112" alt="Accademia Linceorum"/><br/><sub><b>Accademia Linceorum</b><br/>`PHD-901`</sub> |
 | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -33,7 +33,7 @@
 
 ---
 
-## III. Twelve-Course Mastery Matrix
+## III. Coursework & Credit Progress (12 Tracks)
 
 | Code | Priority | Course & Syllabus | Credits | Progress | Hours | Keystrokes | XP |
 | :---: | :---: | :--- | :---: | :--- | :---: | :---: | :---: |
@@ -52,7 +52,7 @@
 
 ---
 
-## IV. Verified Session & Examination Log (Latest 10 Entries)
+## IV. Verified Study & Exam History (Latest 10 Entries)
 
 | Block | UTC Timestamp | Course | Zone | Duration | Keystrokes | Artifact / Milestone | SHA-256 Proof |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -60,7 +60,7 @@
 
 ---
 
-## V. Official Five-Volume LaTeX Monograph Suite (`00_ZITP_ADMIN_LATEX/`)
+## V. Curriculum Handbooks & Syllabi (PDF — `00_ZITP_ADMIN_LATEX/`)
 
 - **[Vol. I — Academic Charter, Season I–III & Catalog](00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf)**
 - **[Vol. II — Official Transcript & Exam Sign-Off Ledger](00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf)**

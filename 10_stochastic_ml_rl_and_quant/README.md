@@ -17,5 +17,5 @@
 | **4. Stochastic Network Optimization** | [Stochastic Network Opt (`80470084`)](http://people.iiis.tsinghua.edu.cn/~huang/sno.html) (Prof. Longbo Huang) | M. J. Neely (2010) · Bertsekas & Gallager | Prove Lyapunov drift-plus-penalty bounds & simulate Max-Weight backpressure scheduler |
 | **5. Deep Reinforcement Learning** | IIIS `80470253` (Prof. Huazhe Xu) · [CoAI RL Slides](https://coai.cs.tsinghua.edu.cn/hml/media/files/RL-part1.pdf) · [UC Berkeley CS 285](https://rail.eecs.berkeley.edu/deeprlcourse/) | IIIS Frontier Papers: *DrM* (ICLR '24), *ACE* (ICML '24), *Uni-O4* (ICLR '24), *MENTOR* (ICML '25) | Reproduce Dormant Ratio Minimization (*DrM*) or Offline-to-Online RL benchmark cleanly |
 
-## Go / No-Go Gate (*The Stochastic Syndicate — Collegium Entropiae*)
+## Graduation Requirements
 Derive Itô's Lemma, Girsanov's Theorem, and Lyapunov Drift stability closed-book **AND** publish a reproducible benchmarked Rectified Flow / Stochastic Control / Quant ML repository.

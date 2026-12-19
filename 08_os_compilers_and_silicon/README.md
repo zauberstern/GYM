@@ -21,5 +21,5 @@
 - [PKUanonym/REKCARC-TSC-UHT](https://github.com/PKUanonym/REKCARC-TSC-UHT) — Complete Tsinghua DCST archive, exams & bibliography.
 - [iiisthu on GitHub](https://github.com/iiisthu) — IIIS labs (`OS2021_Fall`, `gpupool`, `llm_course_public`).
 
-## Go / No-Go Gate (*The Silicon Foundry — Collegium Silicii*)
+## Graduation Requirements
 Boot your own Rust RISC-V kernel on QEMU passing all 9 `rCore` lab suites, compile a non-trivial program through your own 5-stage `minidecaf` compiler to RISC-V assembly, **AND** pass a Brendan Gregg USE/Flame-Graph bottleneck kill + lock-free C++20 SPSC ring buffer audit under ThreadSanitizer.
