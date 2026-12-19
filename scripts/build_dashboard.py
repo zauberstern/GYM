@@ -412,6 +412,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
     <a href="https://zauberstern.github.io/GYM/"><strong>Live Interactive Dashboard</strong></a>
     &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day 1 Checklist</strong></a>
     &nbsp;·&nbsp; <a href="00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md"><strong>108-Credit Requirements</strong></a>
+    &nbsp;·&nbsp; <a href="00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md"><strong>Advanced Challenges</strong></a>
     &nbsp;·&nbsp; <a href="ledger/external_proofs.json"><strong>External Proofs</strong></a>
     &nbsp;·&nbsp; <a href="00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md"><strong>Verification Model</strong></a>
     &nbsp;·&nbsp; <a href="https://github.com/zauberstern/GYM/actions"><strong>CI Audit</strong></a>

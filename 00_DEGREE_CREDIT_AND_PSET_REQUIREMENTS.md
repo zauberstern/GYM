@@ -33,5 +33,6 @@
 
 ---
 
-## III. Automated Credibility Verification
-Run `python3 scripts/gym_audit_degree.py` at any time to generate a **zero-grade-inflation Credibility & Degree Audit** directly from `ledger/chain.jsonl`, `ledger/sessions/`, and `ledger/fsrs_cards.jsonl`.
+## III. Automated Credibility Verification & Advanced Depth Bank
+- Run `python3 scripts/gym_audit_degree.py` at any time to generate a **zero-grade-inflation Credibility & Degree Audit** directly from `ledger/chain.jsonl`, `ledger/sessions/`, `ledger/external_proofs.json`, and `ledger/fsrs_cards.jsonl`.
+- Complete the mandatory second-order failure-mode and edge-case capstones in [`00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md`](00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md) across all 11 credit tracks.
