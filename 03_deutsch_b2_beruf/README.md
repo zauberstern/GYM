@@ -29,7 +29,7 @@
 ---
 
 ## III. Five-Stage Course Architecture
-- **1. Readings:** [`01_readings/`](01_readings/) (Sorted: `A1_A2/`, `B1/`, `B2_C1_beruf/`, `grammar_vocab/`, `audio_courses/`, `literature_history/`)
+- **1. Readings:** [`01_readings/digests/00_COMPENDIUM_INDEX.md`](01_readings/digests/00_COMPENDIUM_INDEX.md) (**61/61 — 100%** chapter-level extracted digests across `A1_A2/`, `B1/`, `B2_C1_beruf/`, `grammar_vocab/`, `audio_courses/`, `literature_history/`)
 - **2. Lectures:** [`02_lectures/FACHDEUTSCH_GRAMMAR_AND_REDEMITTEL.md`](02_lectures/FACHDEUTSCH_GRAMMAR_AND_REDEMITTEL.md) (Grammar precision, Shadowing protocol & Mnemonic Medium FSRS cards)
 - **3. Recitations:** [`03_recitations/REDEMITTEL_AND_GRAMMAR_DRILLS.md`](03_recitations/REDEMITTEL_AND_GRAMMAR_DRILLS.md)
 - **4. Assignments:** [`04_assignments/WORKPLACE_SIMULATIONS.md`](04_assignments/WORKPLACE_SIMULATIONS.md)

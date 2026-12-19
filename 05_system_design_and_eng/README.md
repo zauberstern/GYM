@@ -10,7 +10,7 @@
 
 | Stage | Folder | Purpose |
 | :--- | :--- | :--- |
-| **1. Readings** | [`01_readings/`](01_readings/) | 48 curated books (Alex Xu Vol 1–2, DDIA, Spanner, Streaming Systems, MySQL, Elasticsearch, Python/TS/PHP/React) |
+| **1. Readings** | [`01_readings/digests/00_COMPENDIUM_INDEX.md`](01_readings/digests/00_COMPENDIUM_INDEX.md) | **48/48 (100%)** chapter-level extracted digests (Alex Xu Vol 1–2, DDIA, Spanner, Streaming, MySQL, Elasticsearch, Python/TS/PHP/React) |
 | **2. Lectures** | [`02_lectures/`](02_lectures/) | 1-page Feynman Architecture RFCs & trade-off decision matrices |
 | **3. Recitations** | [`03_recitations/WHITEBOARD_DRILLS.md`](03_recitations/WHITEBOARD_DRILLS.md) | 45-min timed 4-Step Staff Loop whiteboard drills + HackerRank SWE debugging/SQL/API drills |
 | **4. Assignments** | [`04_assignments/ARCHITECTURE_BUILD_LABS.md`](04_assignments/ARCHITECTURE_BUILD_LABS.md) | Runnable chaos spikes + public GitHub "System Design Blueprints & Chaos Labs" decore repo |

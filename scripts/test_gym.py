@@ -156,6 +156,25 @@ Example inside code block (MUST be ignored):
             self.assertNotIn('src="../', txt)
             self.assertNotIn('href="../', txt)
 
+    def test_public_distribution_hygiene(self) -> None:
+        root = SCRIPTS_DIR.parent
+        forbidden = ("z-library", "z_library", "1lib.sk", "z-lib.", "copyright act", "all rights reserved")
+        digest_dirs = [
+            root / "02_aws_solutions_architect" / "references" / "summaries",
+            root / "03_deutsch_b2_beruf" / "01_readings" / "digests",
+            root / "05_system_design_and_eng" / "01_readings" / "digests",
+            root / "excel-portfolio" / "docs" / "resources",
+        ]
+        for d in digest_dirs:
+            if not d.exists():
+                continue
+            for md in d.glob("*.md"):
+                low_name = md.name.lower()
+                low_body = md.read_text(encoding="utf-8").lower()
+                for token in forbidden:
+                    self.assertNotIn(token, low_name, f"Forbidden token '{token}' in filename {md}")
+                    self.assertNotIn(token, low_body, f"Forbidden token '{token}' in body of {md}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
