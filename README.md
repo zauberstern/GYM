@@ -28,7 +28,7 @@
 | **Paste-Burst Anomaly Detector** | `0 (CLEAN)` | Permanently flags any single 30s burst `> 2,500 B` ([Threat Model](00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md)) |
 | **Verified Deep-Work Output** | `0.0 hrs` (`Zone A: 0.0h` · `Zone B: 0.0h`) | Ericsson 5.5h/day novel-synthesis cap + monotonic UTC timestamps |
 | **Verified Keystrokes & Diffs** | `0 keys` (`+0 / -0 LOC`) | Privacy-safe cadence counter (**zero plaintext stored**) |
-| **FSRS Memory Cards (90% Target)** | `0 mastered / 118 total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
+| **FSRS Memory Cards (90% Target)** | `0 mastered / 137 total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
 | **Atomic Public TILs & Exams** | `0 TIL(s)` · `0 Exam(s)` | Indexed in [`til/README.md`](til/README.md) & CI verified |
 
 ---

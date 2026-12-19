@@ -1,6 +1,6 @@
 # 00 — Transformative Compendium Synthesis Index (DEUTSCH)
 
-- **Total Local Sources Synthesized:** `61 / 61 (100.0%)`
+- **Total Local Sources Synthesized:** `62 / 62 (100.0%)`
 - **Public Distribution Hygiene:** Raw `.pdf`/`.epub`/`.zip` files remain strictly `.gitignore`d. Every digest below is 100% original transformative synthesis (Problem Space, Solution Space, End-to-End Pros/Cons Trade-Offs, Thematic Mastery Map, and FSRS Recall Cards) — zero verbatim excerpts and zero shadow-library tags.
 
 | # | Track / Level | Transformative Digest | Type | Scope | Mastery Units |
@@ -58,11 +58,12 @@
 | `51` | `GER-402 (A1–B1 (High-Frequency Lexical Core))` | [german wortbuch pics](51_german_wortbuch_pics.md) | `PDF` | `396 pages` | `3` |
 | `52` | `GER-402 (A2–B2 (Active Lexical Retrieval & Wordplay))` | [PONS - 250 Rätsel Deutsch als Fremdsprache-PONS Verlag (2015)](52_pons_250_raetsel_deutsch_als_fremdsprache_pons_verlag_2015.md) | `PDF` | `174 pages` | `3` |
 | `53` | `GER-402 (A2–B1 (Graded Extensive Reading))` | [Andre Klein - Learning German through Storytelling Die Dritte Hand - a detective s](53_andre_klein_learning_german_through_storytelling_die_dritte_hand_a_d.md) | `EPUB` | `69 EPUB spine items` | `4` |
-| `54` | `GER-402 (C1–C2 (Bildungsdeutsch & Historiography))` | [Der lange Weg nach Westen - Deutsche Geschichte I Vom Ende des Alten Reiches bis z](54_der_lange_weg_nach_westen_deutsche_geschichte_i_vom_ende_des_alten_r.md) | `PDF` | `1211 pages` | `5` |
-| `55` | `GER-402 (C1–C2 (Bildungsdeutsch & Historiography))` | [Der lange Weg nach Westen - Deutsche Geschichte II Vom ’Dritten Reich’ bis zur Wie](55_der_lange_weg_nach_westen_deutsche_geschichte_ii_vom_dritten_reich_b.md) | `PDF` | `1413 pages` | `5` |
-| `56` | `GER-402 (C1–C2 (Socio-Economic History & Industrial Mastery))` | [Deutsche Geschichte, Bd.9 - Das Deutsche Kaiserreich 1871-1918 (Hans-Ulrich Wehler](56_deutsche_geschichte_bd_9_das_deutsche_kaiserreich_1871_1918_hans_ulr.md) | `PDF` | `256 pages` | `4` |
-| `57` | `GER-402 (B2–C1 (Essayistic Cultural History))` | [Die Germanen Geschichte und Mythos (Norbert F. Pötzl)](57_die_germanen_geschichte_und_mythos_norbert_f_poetzl.md) | `PDF` | `227 pages` | `4` |
-| `58` | `GER-402 (B2–C1 (Structured Cultural Literacy))` | [Duden Allgemeinbildung Deutsche Geschichte (2., aktualisierte Auflage) (Alexander ](58_duden_allgemeinbildung_deutsche_geschichte_2_aktualisierte_auflage_a.md) | `PDF` | `292 pages` | `4` |
-| `59` | `GER-402 (B2–C1 (Literary Prose & Emotional Register))` | [Im Westen nichts Neues (Remarque, Erich Maria)](59_im_westen_nichts_neues_remarque_erich_maria.md) | `EPUB` | `76 EPUB spine items` | `4` |
-| `60` | `GER-402 (A2–B1 (Graded Extensive Reading))` | [Klein, André - Learning German through Storytelling · Mord Am Morgen · a detective](60_klein_andr_learning_german_through_storytelling_mord_am_morgen_a_det.md) | `EPUB` | `77 EPUB spine items` | `4` |
-| `61` | `GER-402 (B2–C1 (Magazine Historiography & Feuilleton))` | [Spiegel GESCHICHTE 012021 - Napoleon und die Deutschen (Spiegel Verlag)](61_spiegel_geschichte_012021_napoleon_und_die_deutschen_spiegel_verlag.md) | `PDF` | `148 pages` | `4` |
+| `54` | `GER-402 (C2 (Bildungsdeutsch, Classical Philosophy & Der Frankfurter Salon))` | [Aphorismen zur Lebensweisheit (Arthur Schopenhauer [Schopenhauer, Arthur])](54_aphorismen_zur_lebensweisheit_arthur_schopenhauer_schopenhauer_arthu.md) | `EPUB` | `18 EPUB spine items` | `5` |
+| `55` | `GER-402 (C1–C2 (Bildungsdeutsch & Historiography))` | [Der lange Weg nach Westen - Deutsche Geschichte I Vom Ende des Alten Reiches bis z](55_der_lange_weg_nach_westen_deutsche_geschichte_i_vom_ende_des_alten_r.md) | `PDF` | `1211 pages` | `5` |
+| `56` | `GER-402 (C1–C2 (Bildungsdeutsch & Historiography))` | [Der lange Weg nach Westen - Deutsche Geschichte II Vom ’Dritten Reich’ bis zur Wie](56_der_lange_weg_nach_westen_deutsche_geschichte_ii_vom_dritten_reich_b.md) | `PDF` | `1413 pages` | `5` |
+| `57` | `GER-402 (C1–C2 (Socio-Economic History & Industrial Mastery))` | [Deutsche Geschichte, Bd.9 - Das Deutsche Kaiserreich 1871-1918 (Hans-Ulrich Wehler](57_deutsche_geschichte_bd_9_das_deutsche_kaiserreich_1871_1918_hans_ulr.md) | `PDF` | `256 pages` | `4` |
+| `58` | `GER-402 (B2–C1 (Essayistic Cultural History))` | [Die Germanen Geschichte und Mythos (Norbert F. Pötzl)](58_die_germanen_geschichte_und_mythos_norbert_f_poetzl.md) | `PDF` | `227 pages` | `4` |
+| `59` | `GER-402 (B2–C1 (Structured Cultural Literacy))` | [Duden Allgemeinbildung Deutsche Geschichte (2., aktualisierte Auflage) (Alexander ](59_duden_allgemeinbildung_deutsche_geschichte_2_aktualisierte_auflage_a.md) | `PDF` | `292 pages` | `4` |
+| `60` | `GER-402 (B2–C1 (Literary Prose & Emotional Register))` | [Im Westen nichts Neues (Remarque, Erich Maria)](60_im_westen_nichts_neues_remarque_erich_maria.md) | `EPUB` | `76 EPUB spine items` | `4` |
+| `61` | `GER-402 (A2–B1 (Graded Extensive Reading))` | [Klein, André - Learning German through Storytelling · Mord Am Morgen · a detective](61_klein_andr_learning_german_through_storytelling_mord_am_morgen_a_det.md) | `EPUB` | `77 EPUB spine items` | `4` |
+| `62` | `GER-402 (B2–C1 (Magazine Historiography & Feuilleton))` | [Spiegel GESCHICHTE 012021 - Napoleon und die Deutschen (Spiegel Verlag)](62_spiegel_geschichte_012021_napoleon_und_die_deutschen_spiegel_verlag.md) | `PDF` | `148 pages` | `4` |

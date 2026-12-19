@@ -862,4 +862,33 @@ DE_CATALOG: list[dict] = [
              "Overlap across A1–A2 series exceeds 85%; redoing known basics produces an illusion of fluency while starving the brain of the i+1 lexical density and complex syntax required to reach B2–C2."),
         ],
     },
+    {
+        "match": "aphorismen zur lebensweisheit",
+        "title": "Aphorismen zur Lebensweisheit (Parerga und Paralipomena)",
+        "authors": "Arthur Schopenhauer (Frankfurt am Main, 1851)",
+        "level": "C2 (Bildungsdeutsch, Classical Philosophy & Der Frankfurter Salon)",
+        "role": "Primary Frankfurt philosophical prose — dry aristocratic irony, aphoristic precision & C2 style model",
+        "problem": [
+            "Modern corporate German and news broadcasts are flat, bureaucratic, and stripped of wit; achieving a truly distinctive, Stephen-Fry-meets-19th-century-Frankfurt voice requires absorbing the finest German philosophical stylist who literally lived and wrote in Frankfurt am Main.",
+        ],
+        "solution": [
+            "**Primary-Source C2 Stylistic Imitation:** Study Schopenhauer's crystalline, anti-obscurantist German prose (*Was einer ist*, *Was einer hat*, *Was einer vorstellt*), harvesting aphoristic cadence, devastatingly polite understatement, and classical metaphors for *Der Frankfurter Salon* commentary.",
+        ],
+        "tradeoffs": [
+            ("19th-Century Classical Philosophical Prose (Schopenhauer)", "Unmatched syntactic elegance, rhetorical bite, and direct Frankfurt cultural prestige (far clearer than Hegel/Kant).", "Contains occasional 19th-century lexical archaisms and long periodic sentences that must be calibrated carefully for spoken video pacing.", "Mine exact aphorisms and periodic rhythm for *Philosophisches Intermezzo* segments; pair with crisp modern spoken delivery."),
+        ],
+        "units": [
+            "Grundeinteilung: Was einer ist, was einer hat, was einer vorstellt",
+            "Eudämonologie, Geistiger Reichtum & die Ökonomie der Aufmerksamkeit",
+            "Von dem, was einer vorstellt: Ehre, Rang, Ruhm & Gesellschaftliche Eitelkeit",
+            "Paränesen und Maximen: Lebensklugheit, Einsamkeit & Charakterstärke",
+            "Stilanalyse: Schopenhauers Periodenbau, Ironie & Mündliche Rhetorik-Adaption",
+        ],
+        "qa": [
+            ("What are Schopenhauer's three fundamental categories of human fate in *Aphorismen zur Lebensweisheit*, and which does he rank highest?",
+             "(1) *Was einer ist* (personality, intellect, health, character), (2) *Was einer hat* (property/possessions), and (3) *Was einer vorstellt* (reputation, rank, opinion of others). He ranks *Was einer ist* decisively highest because external fortune is fragile and filtered entirely through one's own consciousness."),
+            ("Why is Schopenhauer uniquely valuable as a C2 German prose model compared to Hegel?",
+             "Schopenhauer fiercely attacked pompous academic obscurity (*Schwulst*) and wrote in razor-sharp, logical, rhythmically balanced German sentences—making his prose directly transferable to witty, high-status modern rhetoric."),
+        ],
+    },
 ]

@@ -1354,4 +1354,36 @@ SYS_CATALOG: list[dict] = [
              "A Characterization Test documents and locks down what legacy code *actually does today* (bugs and all) rather than what a spec says it *should* do—creating a safety net against unintended regressions during refactoring."),
         ],
     },
+    {
+        "match": "release it",
+        "title": "Release It!: Design and Deploy Production-Ready Software (2nd Ed.)",
+        "authors": "Michael T. Nygard",
+        "course": "SYS-601",
+        "role": "Production survivability, cascading-failure anatomy & stability patterns",
+        "problem": [
+            "Systems that pass 100% of unit and staging tests still collapse in production when an upstream dependency slows from 20ms to 30s — exhausting thread pools, triggering retry storms, and cascading across every healthy service in the fleet.",
+        ],
+        "solution": [
+            "**Stability Antipattern Forensics:** Recognize Integration Points, Chain Reactions, Cascading Failures, Blocked Threads, Unbounded Result Sets, and SLA Inversion *before* they page you at 3 AM.",
+            "**Hardened Stability Patterns:** Enforce explicit timeouts on every socket/RPC, Circuit Breakers (Closed → Open → Half-Open), Bulkheads (isolated thread/connection pools per dependency), Shed Load (fast-fail 503 with `Retry-After`), Backpressure, and Chaos Engineering.",
+        ],
+        "tradeoffs": [
+            ("Circuit Breakers + Aggressive Timeouts", "Prevents slow downstream dependencies from draining upstream worker pools and stops cascading outages.", "Poorly tuned thresholds can trip prematurely on normal traffic bursts or hide partial degradations if fallback paths are untested.", "Combine adaptive concurrency limits (Little's Law / Vegas) with jittered exponential backoff and synthetic canary probes."),
+            ("Bulkhead Isolation (Separate Pools per Dependency)", "Contains failure of a low-priority dependency (e.g., recommendations) so checkout stays 100% online.", "Reduces global pool utilization efficiency compared to a single shared pool.", "Mandatory for Tier-1 revenue paths; optional for non-critical background batch workers."),
+        ],
+        "units": [
+            "Anatomy of Production Outages & Stability Antipatterns",
+            "Integration Points, Blocked Threads & Cascading Failures",
+            "Stability Patterns: Timeouts, Circuit Breakers & Bulkheads",
+            "Steady State, Fail Fast, Handshaking & Load Shedding",
+            "Capacity Planning, Pool Sizing & Queueing Theory Under Load",
+            "Zero-Downtime Releases, Feature Flags & Production Telemetry",
+        ],
+        "qa": [
+            ("Why can adding naive automatic retries to a failing microservice turn a minor slowdown into a total fleet outage?",
+             "When a downstream service is already overloaded, naive immediate retries multiply incoming QPS by 3–5× (a retry storm), pinning CPU/connections at 100% even after the original spike passes. Mitigate with retry budgets, exponential backoff + full jitter, and circuit breakers."),
+            ("What is SLA Inversion and how do Bulkheads + Fallbacks break it?",
+             "SLA Inversion occurs when a critical service synchronously depends on a less-reliable service, making its effective availability the *product* of all downstream SLAs (`0.999 * 0.99 = 0.989`). Isolate non-critical calls in bounded Bulkheads with degraded static/cached fallbacks."),
+        ],
+    },
 ]

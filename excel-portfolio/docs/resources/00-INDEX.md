@@ -14,6 +14,7 @@ Cross-map for building and reviewing portfolio artifacts. Digests live alongside
 | [allman-reverse-engineering.md](allman-reverse-engineering.md) | `Allman2009` | Waterfalls, CE, prospectus discipline |
 | [griffiths-excel-cookbook.md](griffiths-excel-cookbook.md) | `Griffiths2024` | Modern Excel craft |
 | [mount-modern-data-analytics.md](mount-modern-data-analytics.md) | `Mount2024` | PQ / PP / DAX / Python assist |
+| [09-bacon-portfolio-performance-attribution.md](09-bacon-portfolio-performance-attribution.md) | `Bacon2023` | TWRR/MWRR, GIPS, Information/Sortino & Brinson-Fachler multi-period attribution |
 
 ## Technique → implementation
 
@@ -36,7 +37,7 @@ Cross-map for building and reviewing portfolio artifacts. Digests live alongside
 | Live option chains | — | 02 | **Deferred** (honest limit) |
 | LBO / sources-uses / returns / sensitivity | Proctor; Holden; Allman | **03** | Done (filled grid) |
 | Liability waterfall / CE | Allman 4–6 | **03**, **07** | Done (07 = 12 periods) |
-| Mean-variance frontier / VaR / style | Jackson 6–8; FF5 | **04** | Done |
+| Mean-variance frontier / VaR / style / Brinson-Fachler attribution | Jackson 6–8; Bacon 2–5; FF5 | **04** | Done (extend w/ GIPS TWRR + Carino linking) |
 | Country risk premium | Damodaran CRP | **05** | Done (parsed) |
 | Crypto diagnostics (MVRV etc.) | External; not S2F | **06** | Done |
 | Structured reverse engineer | Allman 1–8 | **07** | Done |

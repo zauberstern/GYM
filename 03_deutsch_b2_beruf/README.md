@@ -17,19 +17,19 @@
 
 ---
 
-## II. Complete `A2 → C2` Progression Ladder (Mapped to Your 61-File Local Library)
+## II. Complete `A2 → C2` Progression Ladder (Mapped to Your 62-File Local Library)
 
 | Stage | Target | Local Anchor Texts (`01_readings/`) | Core Linguistic Mastery | Viral Salon Integration |
 | :--- | :---: | :--- | :--- | :--- |
 | **Stage 1: Structural Seal** | **`A2 → B1+`** | `A1_A2/Begegnungen A2+`, `B1/Kontext B1+`, `Perspektive Deutsch A2-B1`, `grammar_vocab/Verb Tenses` | Zero case/gender hesitation, subordinate clauses, *Präteritum* vs *Perfekt*, clean *Sie*-register | 30s tightly scripted, prosody-shadowed deadpan reels (memorized to native cadence) |
 | **Stage 2: Workplace Command** | **`B2 Beruf`** | `B2_C1_beruf/Sicher! B2.1`, `Schreibtraining Deutsch für den Beruf B2`, `Kontext B2` | *Konjunktiv II*, *Passiversatzformen*, *Nomen-Verb-Verbindungen*, formal escalations & negotiations | 60s original *Feuilleton* comedy scripts + live German comment-section sparring |
 | **Stage 3: Executive Eloquence** | **`C1`** | `B2_C1_beruf/Kontext C1`, `erkundungen/`, `TestDaF Musterprüfung 4`, `DUDEN Wortschatztrainer` | *Nominalstil*, *Partizipialattribute*, *Modalpartikeln* (*doch, halt, eben, wohl*), nuanced debate | 3–5 min YouTube essays + bilingual LinkedIn thought-leadership posts |
-| **Stage 4: *Bildungsbürger* Mastery** | **`C2 (GDS)`** | `literature_history/Der lange Weg nach Westen I & II` (Winkler), `Das Deutsche Kaiserreich` (Wehler), `Im Westen nichts Neues` (Remarque) | Literary irony, *Konjunktiv I* (indirect speech), classical allusions (Goethe/Kant/Loriot), spontaneous wit | Improvised Stephen-Fry-grade commentary, live podcasts & panel interviews |
+| **Stage 4: *Bildungsbürger* Mastery** | **`C2 (GDS)`** | `literature_history/Aphorismen zur Lebensweisheit` (Schopenhauer, Frankfurt 1851), `Der lange Weg nach Westen I & II` (Winkler), `Das Deutsche Kaiserreich` (Wehler), `Im Westen nichts Neues` (Remarque) | Literary irony, *Konjunktiv I* (indirect speech), Schopenhauerian aphoristic cadence & classical allusions (Goethe/Kant/Loriot) | Improvised Stephen-Fry-grade *Philosophisches Intermezzo*, live podcasts & panel interviews |
 
 ---
 
 ## III. Five-Stage Course Architecture
-- **1. Readings:** [`01_readings/digests/00_COMPENDIUM_INDEX.md`](01_readings/digests/00_COMPENDIUM_INDEX.md) (**61/61 — 100%** chapter-level extracted digests across `A1_A2/`, `B1/`, `B2_C1_beruf/`, `grammar_vocab/`, `audio_courses/`, `literature_history/`)
+- **1. Readings:** [`01_readings/digests/00_COMPENDIUM_INDEX.md`](01_readings/digests/00_COMPENDIUM_INDEX.md) (**62/62 — 100%** transformative digests with Problem/Solution/Trade-Off matrices across `A1_A2/`, `B1/`, `B2_C1_beruf/`, `grammar_vocab/`, `audio_courses/`, `literature_history/`)
 - **2. Lectures:** [`02_lectures/FACHDEUTSCH_GRAMMAR_AND_REDEMITTEL.md`](02_lectures/FACHDEUTSCH_GRAMMAR_AND_REDEMITTEL.md) (Grammar precision, Shadowing protocol & Mnemonic Medium FSRS cards)
 - **3. Recitations:** [`03_recitations/REDEMITTEL_AND_GRAMMAR_DRILLS.md`](03_recitations/REDEMITTEL_AND_GRAMMAR_DRILLS.md)
 - **4. Assignments:** [`04_assignments/WORKPLACE_SIMULATIONS.md`](04_assignments/WORKPLACE_SIMULATIONS.md)

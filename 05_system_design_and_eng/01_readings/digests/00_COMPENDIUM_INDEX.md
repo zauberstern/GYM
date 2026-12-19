@@ -1,6 +1,6 @@
 # 00 — Transformative Compendium Synthesis Index (SYSDESIGN_ENG)
 
-- **Total Local Sources Synthesized:** `48 / 48 (100.0%)`
+- **Total Local Sources Synthesized:** `49 / 49 (100.0%)`
 - **Public Distribution Hygiene:** Raw `.pdf`/`.epub`/`.zip` files remain strictly `.gitignore`d. Every digest below is 100% original transformative synthesis (Problem Space, Solution Space, End-to-End Pros/Cons Trade-Offs, Thematic Mastery Map, and FSRS Recall Cards) — zero verbatim excerpts and zero shadow-library tags.
 
 | # | Track / Level | Transformative Digest | Type | Scope | Mastery Units |
@@ -35,21 +35,22 @@
 | `28` | `SYS-601` | [PHP Programming in the AI Era (Doug Bierer, Rainier Sarabia)](28_php_programming_in_the_ai_era_doug_bierer_rainier_sarabia.md) | `EPUB` | `69 EPUB spine items` | `4` |
 | `29` | `SYS-601` | [Prompting PHP and Symfony for Web Development Build Production-Ready Symfony 8 App](29_prompting_php_and_symfony_for_web_development_build_production_ready.md) | `PDF` | `308 pages` | `5` |
 | `30` | `SYS-601` | [Python Microservices Development Build, test, deploy, and scale microservices in P](30_python_microservices_development_build_test_deploy_and_scale_microse.md) | `PDF` | `333 pages` | `5` |
-| `31` | `SYS-601` | [Saurabh Shrivastava, Neelanjali Srivastav - Solutions Architect's Handbook_ Kick-s](31_saurabh_shrivastava_neelanjali_srivastav_solutions_architect_s_handb.md) | `EPUB` | `218 EPUB spine items` | `6` |
-| `32` | `SYS-601` | [Seriously Good Software - Code that Works, Survives, and Wins (Java). (Marco Faell](32_seriously_good_software_code_that_works_survives_and_wins_java_marco.md) | `PDF` | `330 pages` | `5` |
-| `33` | `SYS-601` | [Software Architecture Metrics Case Studies to Improve the Quality of Your Architec](33_software_architecture_metrics_case_studies_to_improve_the_quality_of.md) | `PDF` | `218 pages` | `5` |
-| `34` | `SYS-601` | [Software Architecture in Practice (SEI Series in Software Engineering) (Len Bass, ](34_software_architecture_in_practice_sei_series_in_software_engineering.md) | `PDF` | `687 pages` | `6` |
-| `35` | `SYS-601` | [Software Engineering at Google Lessons Learned from Programming Over Time (Titus W](35_software_engineering_at_google_lessons_learned_from_programming_over.md) | `PDF` | `602 pages` | `5` |
-| `36` | `DBS-701 / SYS-601` | [Spanner- Google’s Globally-Distributed Database](36_spanner_google_s_globally_distributed_database.md) | `PDF` | `14 pages` | `5` |
-| `37` | `DBS-701 / SYS-601` | [Streaming Systems](37_streaming_systems.md) | `PDF` | `351 pages` | `5` |
-| `38` | `SYS-601` | [SvelteKit Up and Running Leverage the Power of a Next-generation Web Framework to ](38_sveltekit_up_and_running_leverage_the_power_of_a_next_generation_web.md) | `PDF` | `166 pages` | `4` |
-| `39` | `SYS-601` | [System Design & Software Architecture Intensive Interview Workbook](39_system_design_software_architecture_intensive_interview_workbook.md) | `PDF` | `3 pages` | `4` |
-| `40` | `SYS-601` | [System-Design-Alex-Xu-Vol-1](40_system_design_alex_xu_vol_1.md) | `PDF` | `269 pages` | `5` |
-| `41` | `SYS-601` | [System-Design-Alex-Xu-Vol-2](41_system_design_alex_xu_vol_2.md) | `PDF` | `427 pages` | `6` |
-| `42` | `SYS-601` | [The Art of Code The surprising power of beauty in software development (Sandrine B](42_the_art_of_code_the_surprising_power_of_beauty_in_software_developme.md) | `PDF` | `248 pages` | `4` |
-| `43` | `DBS-701 / SYS-601` | [The Data Warehouse Lifecycle Toolkit, 2nd Ed (Ralph Kimball, Margy Ross, Warren Th](43_the_data_warehouse_lifecycle_toolkit_2nd_ed_ralph_kimball_margy_ross.md) | `PDF` | `675 pages` | `5` |
-| `44` | `SYS-601` | [The Product-Minded Engineer (Drew Hoskins)](44_the_product_minded_engineer_drew_hoskins.md) | `EPUB` | `67 EPUB spine items` | `4` |
-| `45` | `SYS-601` | [Think Distributed Systems (Dominik Tornow)](45_think_distributed_systems_dominik_tornow.md) | `PDF` | `194 pages` | `5` |
-| `46` | `SYS-601` | [Unit Testing Principles, Practices, and Patterns (Vladimir Khorikov)](46_unit_testing_principles_practices_and_patterns_vladimir_khorikov.md) | `PDF` | `305 pages` | `5` |
-| `47` | `DBS-701 / SYS-601` | [Web Programming with PHP and MySQL A Practical Guide (Max Bramer)](47_web_programming_with_php_and_mysql_a_practical_guide_max_bramer.md) | `PDF` | `435 pages` | `4` |
-| `48` | `SYS-601` | [Working effectively with legacy code (Feathers, Michael C)](48_working_effectively_with_legacy_code_feathers_michael_c.md) | `PDF` | `457 pages` | `5` |
+| `31` | `SYS-601` | [Release It - Design and Deploy Production-Ready Software (Michael T. Nygard)](31_release_it_design_and_deploy_production_ready_software_michael_t_nyg.md) | `PDF` | `366 pages` | `6` |
+| `32` | `SYS-601` | [Saurabh Shrivastava, Neelanjali Srivastav - Solutions Architect's Handbook_ Kick-s](32_saurabh_shrivastava_neelanjali_srivastav_solutions_architect_s_handb.md) | `EPUB` | `218 EPUB spine items` | `6` |
+| `33` | `SYS-601` | [Seriously Good Software - Code that Works, Survives, and Wins (Java). (Marco Faell](33_seriously_good_software_code_that_works_survives_and_wins_java_marco.md) | `PDF` | `330 pages` | `5` |
+| `34` | `SYS-601` | [Software Architecture Metrics Case Studies to Improve the Quality of Your Architec](34_software_architecture_metrics_case_studies_to_improve_the_quality_of.md) | `PDF` | `218 pages` | `5` |
+| `35` | `SYS-601` | [Software Architecture in Practice (SEI Series in Software Engineering) (Len Bass, ](35_software_architecture_in_practice_sei_series_in_software_engineering.md) | `PDF` | `687 pages` | `6` |
+| `36` | `SYS-601` | [Software Engineering at Google Lessons Learned from Programming Over Time (Titus W](36_software_engineering_at_google_lessons_learned_from_programming_over.md) | `PDF` | `602 pages` | `5` |
+| `37` | `DBS-701 / SYS-601` | [Spanner- Google’s Globally-Distributed Database](37_spanner_google_s_globally_distributed_database.md) | `PDF` | `14 pages` | `5` |
+| `38` | `DBS-701 / SYS-601` | [Streaming Systems](38_streaming_systems.md) | `PDF` | `351 pages` | `5` |
+| `39` | `SYS-601` | [SvelteKit Up and Running Leverage the Power of a Next-generation Web Framework to ](39_sveltekit_up_and_running_leverage_the_power_of_a_next_generation_web.md) | `PDF` | `166 pages` | `4` |
+| `40` | `SYS-601` | [System Design & Software Architecture Intensive Interview Workbook](40_system_design_software_architecture_intensive_interview_workbook.md) | `PDF` | `3 pages` | `4` |
+| `41` | `SYS-601` | [System-Design-Alex-Xu-Vol-1](41_system_design_alex_xu_vol_1.md) | `PDF` | `269 pages` | `5` |
+| `42` | `SYS-601` | [System-Design-Alex-Xu-Vol-2](42_system_design_alex_xu_vol_2.md) | `PDF` | `427 pages` | `6` |
+| `43` | `SYS-601` | [The Art of Code The surprising power of beauty in software development (Sandrine B](43_the_art_of_code_the_surprising_power_of_beauty_in_software_developme.md) | `PDF` | `248 pages` | `4` |
+| `44` | `DBS-701 / SYS-601` | [The Data Warehouse Lifecycle Toolkit, 2nd Ed (Ralph Kimball, Margy Ross, Warren Th](44_the_data_warehouse_lifecycle_toolkit_2nd_ed_ralph_kimball_margy_ross.md) | `PDF` | `675 pages` | `5` |
+| `45` | `SYS-601` | [The Product-Minded Engineer (Drew Hoskins)](45_the_product_minded_engineer_drew_hoskins.md) | `EPUB` | `67 EPUB spine items` | `4` |
+| `46` | `SYS-601` | [Think Distributed Systems (Dominik Tornow)](46_think_distributed_systems_dominik_tornow.md) | `PDF` | `194 pages` | `5` |
+| `47` | `SYS-601` | [Unit Testing Principles, Practices, and Patterns (Vladimir Khorikov)](47_unit_testing_principles_practices_and_patterns_vladimir_khorikov.md) | `PDF` | `305 pages` | `5` |
+| `48` | `DBS-701 / SYS-601` | [Web Programming with PHP and MySQL A Practical Guide (Max Bramer)](48_web_programming_with_php_and_mysql_a_practical_guide_max_bramer.md) | `PDF` | `435 pages` | `4` |
+| `49` | `SYS-601` | [Working effectively with legacy code (Feathers, Michael C)](49_working_effectively_with_legacy_code_feathers_michael_c.md) | `PDF` | `457 pages` | `5` |

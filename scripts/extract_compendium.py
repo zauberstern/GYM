@@ -23,6 +23,7 @@ import unicodedata
 import zipfile
 from pathlib import Path
 
+from compendium_catalog_core import ALG_CATALOG, DBMS_CATALOG, SIL_CATALOG
 from compendium_catalog_de import DE_CATALOG
 from compendium_catalog_sys import SYS_CATALOG
 
@@ -228,20 +229,41 @@ def main() -> None:
         "deutsch",
         DE_CATALOG,
     )
+    dbms_recs = process_compendium(
+        ROOT / "06_dbms_and_oss_creator" / "01_readings",
+        ROOT / "06_dbms_and_oss_creator" / "01_readings" / "digests",
+        "dbms_formal_methods",
+        DBMS_CATALOG,
+    )
+    alg_recs = process_compendium(
+        ROOT / "07_algorithmic_thinker" / "01_readings",
+        ROOT / "07_algorithmic_thinker" / "01_readings" / "digests",
+        "algorithms_icpc",
+        ALG_CATALOG,
+    )
+    sil_recs = process_compendium(
+        ROOT / "08_os_compilers_and_silicon" / "01_readings",
+        ROOT / "08_os_compilers_and_silicon" / "01_readings" / "digests",
+        "systems_silicon_perf",
+        SIL_CATALOG,
+    )
 
     aws_raw = len([f for f in (ROOT / "02_aws_solutions_architect" / "prep material").rglob("*") if f.is_file() and f.suffix.lower() in {".pdf", ".epub"}])
     aws_sum = len([f for f in (ROOT / "02_aws_solutions_architect" / "references" / "summaries").glob("*.md")])
     xl_raw = len([f for f in (ROOT / "excel-portfolio" / "resources").rglob("*") if f.is_file() and f.suffix.lower() in {".pdf", ".epub"}])
     xl_sum = len([f for f in (ROOT / "excel-portfolio" / "docs" / "resources").glob("*.md") if f.name != "00-INDEX.md"])
 
-    total_raw = aws_raw + xl_raw + len(sys_recs) + len(de_recs)
-    total_digests = min(aws_raw, aws_sum) + min(xl_raw, xl_sum) + len(sys_recs) + len(de_recs)
+    total_raw = aws_raw + xl_raw + len(sys_recs) + len(de_recs) + len(dbms_recs) + len(alg_recs) + len(sil_recs)
+    total_digests = min(aws_raw, aws_sum) + min(xl_raw, xl_sum) + len(sys_recs) + len(de_recs) + len(dbms_recs) + len(alg_recs) + len(sil_recs)
     pct = (total_digests / max(total_raw, 1)) * 100.0
 
     print(f"[EXTRACTOR] AWS       : {aws_sum} summaries / {aws_raw} raw books")
-    print(f"[EXTRACTOR] Excel     : {xl_sum} digests   / {xl_raw} raw books")
+    print(f"[EXTRACTOR] Excel/Fin : {xl_sum} digests   / {xl_raw} raw books")
     print(f"[EXTRACTOR] SysDesign : {len(sys_recs)} digests  / {len(sys_recs)} raw books")
     print(f"[EXTRACTOR] Deutsch   : {len(de_recs)} digests  / {len(de_recs)} raw books")
+    print(f"[EXTRACTOR] DBMS/TLA+ : {len(dbms_recs)} digests   / {len(dbms_recs)} raw books")
+    print(f"[EXTRACTOR] Alg/ICPC  : {len(alg_recs)} digests   / {len(alg_recs)} raw books")
+    print(f"[EXTRACTOR] Sys/Perf  : {len(sil_recs)} digests   / {len(sil_recs)} raw books")
     print(f"[EXTRACTOR] TOTAL TRANSFORMATIVE COVERAGE: {total_digests} / {total_raw} ({pct:.1f}%)")
 
 

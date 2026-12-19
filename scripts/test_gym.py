@@ -163,6 +163,9 @@ Example inside code block (MUST be ignored):
             root / "02_aws_solutions_architect" / "references" / "summaries",
             root / "03_deutsch_b2_beruf" / "01_readings" / "digests",
             root / "05_system_design_and_eng" / "01_readings" / "digests",
+            root / "06_dbms_and_oss_creator" / "01_readings" / "digests",
+            root / "07_algorithmic_thinker" / "01_readings" / "digests",
+            root / "08_os_compilers_and_silicon" / "01_readings" / "digests",
             root / "excel-portfolio" / "docs" / "resources",
         ]
         for d in digest_dirs:
