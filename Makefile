@@ -1,4 +1,4 @@
-.PHONY: audit sync review due pdfs test verify dashboard
+.PHONY: audit sync review due pdfs test verify dashboard telemetry
 
 audit:
 	python3 scripts/test_gym.py
@@ -28,3 +28,6 @@ verify:
 
 pdfs:
 	make -C 00_ZITP_ADMIN_LATEX all
+
+telemetry:
+	python3 scripts/gym_telemetry.py

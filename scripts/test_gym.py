@@ -20,6 +20,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 
 import gym_fsrs
 import gym_mnemonic
+import gym_telemetry
 import gym_watch
 import verify_chain
 
@@ -266,6 +267,19 @@ Example inside code block (MUST be ignored):
                 for idx, ln in enumerate(body.splitlines(), 1):
                     if not ln.lstrip().startswith("%") and "---" in ln:
                         self.fail(f"LaTeX em dash '---' found in {rel}:{idx}")
+
+    def test_cognitive_telemetry_and_forgetting_curve(self) -> None:
+        # Exact FSRS power-law calibration: R(0, S) = 1.0 and R(S, S) = 0.90
+        self.assertAlmostEqual(gym_fsrs.retrievability(0.0, 10.0), 1.0, places=6)
+        self.assertAlmostEqual(gym_fsrs.retrievability(10.0, 10.0), 0.90, places=6)
+        self.assertLess(gym_fsrs.retrievability(20.0, 10.0), gym_fsrs.retrievability(10.0, 10.0))
+
+        metrics = gym_telemetry.compute_telemetry()
+        self.assertGreaterEqual(metrics["total_cards"], 1)
+        self.assertEqual(len(metrics["forecast_30d"]), 30)
+        svg = gym_telemetry.render_forgetting_curve_svg(metrics)
+        self.assertIn("<svg", svg)
+        self.assertNotIn("\u2014", svg)
 
 
 if __name__ == "__main__":

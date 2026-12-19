@@ -20,6 +20,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from gym_telemetry import compute_telemetry, parse_utc, render_forgetting_curve_svg
 from verify_chain import verify
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -435,6 +436,12 @@ def render_readme(chain: list[dict], stats: dict) -> str:
   </a>
 </p>
 
+<p align="center">
+  <a href="https://zauberstern.github.io/GYM/">
+    <img src="assets/telemetry/forgetting_curve.svg" width="100%" alt="Ebbinghaus vs. FSRS Power-Law Forgetting Curve and Cognitive Telemetry" />
+  </a>
+</p>
+
 ---
 
 ### Core Specializations & Distinctions
@@ -495,10 +502,27 @@ make audit   # Runs all 11 CI invariants: SHA-256 chain, Merkle traces, link int
 """
 
 
-def render_html(chain: list[dict], stats: dict) -> str:
+def render_html(chain: list[dict], stats: dict, telemetry: dict) -> str:
     heatmap_svg = build_heatmap_svg(stats["by_day"], stats["head_ts"])
+    forgetting_svg = render_forgetting_curve_svg(telemetry)
     flag_color = "#2D5A4C" if stats["paste_flags"] == 0 else "#9E2A2B"
     flag_label = "0 ANOMALIES · ORGANIC" if stats["paste_flags"] == 0 else f"{stats['paste_flags']} FLAGGED BURST(S)"
+
+    telemetry_rows = []
+    for t in telemetry["tracks"]:
+        risk_cls = "tag-flag" if t["at_risk"] > 0 else "tag-ok"
+        telemetry_rows.append(
+            f'<tr>'
+            f'<td class="mono"><strong>{html.escape(t["course"])}</strong></td>'
+            f'<td class="mono">{t["total"]}</td>'
+            f'<td class="mono">{t["reviewed"]}</td>'
+            f'<td class="mono">{t["mastered"]}</td>'
+            f'<td class="mono">{t["mean_r_pct"]:.1f}%</td>'
+            f'<td class="mono">{t["median_s_days"]:.1f}d</td>'
+            f'<td class="mono">{t["mean_difficulty"]:.2f} / 10</td>'
+            f'<td><span class="{risk_cls}">{t["at_risk"]} at-risk</span></td>'
+            f'</tr>'
+        )
 
     sigil_cards = []
     for name, code, img, gate in COLLEGIA:
@@ -785,7 +809,21 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </section>
 
     <div class="chapter">
-      <h2><span class="num">II.</span> Coursework &amp; Credit Progress (12 Tracks)</h2>
+      <h2><span class="num">II.</span> Cognitive Telemetry &amp; Memory Decay Analytics</h2>
+      <span class="sub mono">Ebbinghaus vs. FSRS Power-Law · Per-Track Retrievability &amp; Forecast</span>
+    </div>
+    <div style="margin-bottom:1.25rem">{forgetting_svg}</div>
+    <div class="table-wrap" style="margin-bottom:1.5rem">
+      <table>
+        <thead>
+          <tr><th>Track</th><th>Concepts</th><th>Reviewed</th><th>Mastered (3x)</th><th>Mean R(t)</th><th>Median Stability (S50)</th><th>Mean Difficulty</th><th>Decay Status</th></tr>
+        </thead>
+        <tbody>{''.join(telemetry_rows)}</tbody>
+      </table>
+    </div>
+
+    <div class="chapter">
+      <h2><span class="num">III.</span> Coursework &amp; Credit Progress (12 Tracks)</h2>
       <span class="sub mono">68 Core Credits · 40 Post-Graduate Credits</span>
     </div>
     <div class="controls">
@@ -807,19 +845,19 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </div>
 
     <div class="chapter">
-      <h2><span class="num">III.</span> Core Specializations &amp; Distinctions</h2>
+      <h2><span class="num">IV.</span> Core Specializations &amp; Distinctions</h2>
       <span class="sub mono">Track Distinctions · Earned via Exam &amp; Artifact Proof</span>
     </div>
     <section class="plates">{''.join(sigil_cards)}</section>
 
     <div class="chapter">
-      <h2><span class="num">IV.</span> Curriculum Handbooks &amp; Syllabi (PDF)</h2>
+      <h2><span class="num">V.</span> Curriculum Handbooks &amp; Syllabi (PDF)</h2>
       <span class="sub mono">Course Catalog, Transcript &amp; Examination Guides</span>
     </div>
     <section class="vols">{''.join(vol_links)}</section>
 
     <div class="chapter">
-      <h2><span class="num">V.</span> Verified Study &amp; Exam History</h2>
+      <h2><span class="num">VI.</span> Verified Study &amp; Exam History</h2>
       <span class="sub mono">Click Any Hash to Copy Full SHA-256 Digest</span>
     </div>
     <div class="controls">
@@ -877,12 +915,15 @@ def main() -> None:
 
     chain = load_chain()
     stats = compute_stats(chain)
+    ref_dt = parse_utc(stats["head_ts"]) or datetime.now(timezone.utc)
+    telemetry = compute_telemetry(ref_dt)
     readme_text = render_readme(chain, stats)
-    html_text = render_html(chain, stats)
+    html_text = render_html(chain, stats, telemetry)
     svgs = {
         TELEMETRY_DIR / "masthead.svg": render_readme_masthead_svg(stats),
         TELEMETRY_DIR / "heatmap.svg": render_readme_heatmap_svg(stats),
         TELEMETRY_DIR / "progress.svg": render_readme_progress_svg(stats),
+        TELEMETRY_DIR / "forgetting_curve.svg": render_forgetting_curve_svg(telemetry),
     }
 
     if args.verify:

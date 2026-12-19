@@ -31,6 +31,12 @@
   </a>
 </p>
 
+<p align="center">
+  <a href="https://zauberstern.github.io/GYM/">
+    <img src="assets/telemetry/forgetting_curve.svg" width="100%" alt="Ebbinghaus vs. FSRS Power-Law Forgetting Curve and Cognitive Telemetry" />
+  </a>
+</p>
+
 ---
 
 ### Core Specializations & Distinctions
