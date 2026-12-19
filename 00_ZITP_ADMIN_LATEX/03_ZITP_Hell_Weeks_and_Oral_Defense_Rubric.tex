@@ -1,24 +1,11 @@
 \documentclass[10pt, a4paper]{article}
 \usepackage{zitp_style}
 
-\fancyhead[R]{\footnotesize\sffamily\color{zitpCrimson}\bfseries CRUCIBLE OPERATIONS \& ORAL DEFENSE}
+\fancyhead[R]{\footnotesize\sffamily\color{zitpMuted}VOLUME III \enspace$\cdot$\enspace EXAMINATIONS \& ORAL DEFENSE}
 
 \begin{document}
 
-% --- Crimson & Obsidian Crucible Banner ---
-\begin{tcolorbox}[
-    enhanced,
-    colback=zitpObsidian,
-    colframe=zitpCrimson,
-    arc=2pt,
-    boxrule=1.5pt,
-    top=12pt, bottom=12pt, left=14pt, right=14pt
-]
-    {\sffamily\bfseries\color{zitpGold}\small THE ATHENAEUM --- SCHOLA POLYMATHICA}\\[4pt]
-    {\sffamily\bfseries\color{white}\Huge THE CRUCIBLE MANUAL}\\[3pt]
-    {\sffamily\bfseries\color{zitpRule}\large Hell Weeks I--IV, Adversarial Oral Defense Bank \& Surgical Remediation Protocol}\\[4pt]
-    {\sffamily\color{zitpGold!85}\footnotesize ``Amateurs practice until they get it right. ATHENAEUM Fellows torture their systems until they cannot break.''}
-\end{tcolorbox}
+\docheader{VOLUME III \enspace$\cdot$\enspace INTENSIVE ASSESSMENT \& ORAL DEFENSE}{Intensive Assessment Weeks \& Oral Defense Rubric}{Timed Examination Cadence, Closed-Book Question Bank, and Remediation Protocol}{Frankfurt am Main \enspace$\cdot$\enspace Edition 2026}
 
 \vspace{0.3cm}
 
@@ -34,24 +21,20 @@
 % ==============================================================================
 % SECTION 1: DAY-BY-DAY CRUCIBLE CADENCE
 % ==============================================================================
-\section{Day-by-Day Hell Week Battle Plan (100-Hour Crucible)}
+\section{Day-by-Day Intensive Assessment Schedule}
 
 \begin{table}[h!]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{} L{1.8cm} C{1.2cm} Y @{}}
 \toprule
-\rowcolor{zitpCrimson}
-\color{white}\sffamily\bfseries Day & \color{white}\sffamily\bfseries Hrs & \color{white}\sffamily\bfseries Mandatory Crucible Operations \\
+\sffamily\bfseries\color{zitpObsidian} Day & \sffamily\bfseries\color{zitpObsidian} Hrs & \sffamily\bfseries\color{zitpObsidian} Mandatory Crucible Operations \\
 \midrule
 \textbf{Monday} & 14.5h & \textbf{Lock \& Freeze:} Freeze Flagship DBMS milestone scope; write adversarial test harness \emph{first} (crash scripts, Elle history generator, TPC-H queries); run 90m HackerRank OA \#1; 150-word German incident post-mortem. \\
-\rowcolor{zitpRowAlt}
 \textbf{Tuesday} & 14.5h & \textbf{Core Engine \& Upstream PRs:} Deep implementation sprint on DBMS milestone + address maintainer review feedback on Tier-1 DB OSS PRs; 45m Staff System Design Mock \#1; 45m German \textit{Sprachbausteine} \& \textit{Konjunktiv II}. \\
 \textbf{Wednesday} & 14.5h & \textbf{Adversarial Mid-Week Torture:} Run fault-injection / fuzzing campaign on DBMS; \textbf{60-min Hostile Oral Defense} with Jarvis (Section 3 below); 3-hour ICPC/HackerRank Hard derivation block; 10m unscripted German tech monologue. \\
-\rowcolor{zitpRowAlt}
 \textbf{Thursday} & 14.5h & \textbf{Profiling \& Optimization:} Flamegraphs (\texttt{perf} / \texttt{cargo flamegraph}), L1/L2 cache-miss elimination, p99.9 tail-latency fixes; 45m Staff Design Mock \#2; hostile German stakeholder negotiation roleplay. \\
 \textbf{Friday} & 14.5h & \textbf{The Examination Hall (Full Gauntlet):} Back-to-back proctored exams (W12 = full 5-round single-day Staff Onsite; W8/W16 = full timed \textit{telc Deutsch B2+ Beruf} mock + 90m OA). \\
-\rowcolor{zitpRowAlt}
 \textbf{Saturday} & 15.0h & \textbf{Benchmarking, Docs \& Launch Packaging:} Reproducible YCSB/TPC-H runs, SVG benchmark plots, zero-friction README quickstart, 1,500-word technical devlog, live Twitch Excel PB speedrun (W12). \\
 \textbf{Sunday} & 12.5h & \textbf{Public Drop \& Dean's Verdict:} Ship public release / Show HN / PRs; sign off Hell Week Survival Gate; update Official Transcript; \textbf{protect evening physical \& cognitive recovery}. \\
 \bottomrule
@@ -107,14 +90,11 @@ During every Hell Week Wednesday Colloquium, Jarvis selects \textbf{4 random que
 \small
 \begin{tabularx}{\textwidth}{@{} C{1.3cm} L{3.8cm} C{1.6cm} C{2.2cm} Y C{1.8cm} @{}}
 \toprule
-\rowcolor{zitpObsidian}
-\color{white}\sffamily\bfseries Crucible & \color{white}\sffamily\bfseries Name & \color{white}\sffamily\bfseries Date & \color{white}\sffamily\bfseries Oral Defense & \color{white}\sffamily\bfseries Failed Gate / Remediation Note & \color{white}\sffamily\bfseries Verdict \\
+\sffamily\bfseries\color{zitpObsidian} Crucible & \sffamily\bfseries\color{zitpObsidian} Name & \sffamily\bfseries\color{zitpObsidian} Date & \sffamily\bfseries\color{zitpObsidian} Oral Defense & \sffamily\bfseries\color{zitpObsidian} Failed Gate / Remediation Note & \sffamily\bfseries\color{zitpObsidian} Verdict \\
 \midrule
 \textbf{W4} & Storage \& Recovery Crucible & \texttt{YYYY-MM-DD} & \rule{0.5cm}{0.4pt} / 4 & & $\square$ SURVIVED \\[6pt]
-\rowcolor{zitpRowAlt}
 \textbf{W8} & Concurrency \& Anomaly Crucible & \texttt{YYYY-MM-DD} & \rule{0.5cm}{0.4pt} / 4 & & $\square$ SURVIVED \\[6pt]
 \textbf{W12} & Vectorized Engine \& Staff Gauntlet & \texttt{YYYY-MM-DD} & \rule{0.5cm}{0.4pt} / 4 & & $\square$ SURVIVED \\[6pt]
-\rowcolor{zitpRowAlt}
 \textbf{W16} & Jepsen Defense \& Global Launch & \texttt{YYYY-MM-DD} & \rule{0.5cm}{0.4pt} / 4 & & $\square$ FELLOW \\[6pt]
 \bottomrule
 \end{tabularx}

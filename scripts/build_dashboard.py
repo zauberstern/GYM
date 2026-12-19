@@ -55,11 +55,11 @@ COLLEGIA = [
 ]
 
 VOLUMES = [
-    ("Vol. I", "Academic Charter, Season I–III & Catalog", "00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"),
-    ("Vol. II", "Official Transcript & Exam Sign-Off Ledger", "00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf"),
-    ("Vol. III", "The Crucible: Hell Weeks I–IV & Oral Defense", "00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf"),
-    ("Vol. IV", "Codex Philosophia, Accademie & XP Economy", "00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf"),
-    ("Vol. V", "Grand Yao Class (Tsinghua) & Metaphysics", "00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf"),
+    ("Vol. I", "Academic Charter & Course Catalog", "00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"),
+    ("Vol. II", "Official Transcript & Exam Sign-Off", "00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf"),
+    ("Vol. III", "Intensive Assessments & Oral Defense Rubric", "00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf"),
+    ("Vol. IV", "Theoretical Foundations & External Verification", "00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf"),
+    ("Vol. V", "Post-Graduate Curriculum (Tsinghua / KAIST / MIT)", "00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf"),
 ]
 
 

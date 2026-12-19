@@ -1,160 +1,77 @@
 \documentclass[10pt, a4paper]{article}
 \usepackage{zitp_style}
 
-\fancyhead[R]{\footnotesize\sffamily\color{zitpGold}\bfseries CODEX PHILOSOPHIA \& COLLEGIA}
+\fancyhead[R]{\footnotesize\sffamily\color{zitpMuted}VOLUME IV \enspace$\cdot$\enspace FOUNDATIONS \& VERIFICATION}
 
 \begin{document}
 
-% ==============================================================================
-% COVER BANNER — THE CODEX OF ATHENAEUM
-% ==============================================================================
-\begin{tcolorbox}[
-    enhanced,
-    colback=zitpObsidian,
-    colframe=zitpGold,
-    arc=2pt,
-    boxrule=1.5pt,
-    top=14pt, bottom=14pt, left=14pt, right=14pt
-]
-    {\sffamily\bfseries\color{zitpGold}\small THE ATHENAEUM --- SCHOLA POLYMATHICA}\\[4pt]
-    {\sffamily\bfseries\color{white}\Huge CODEX PHILOSOPHIA \& COLLEGIA}\\[3pt]
-    {\sffamily\bfseries\color{zitpRule}\large Ultra-Rigor Pedagogy, Philosophical Parallels, Secret Societies, Simulated Fellows \& Mastery Economy}\\[5pt]
-    {\color{zitpGold!90}\itshape ``We do not study computer science to pass interviews; we study the laws of time, causality, entropy, and logic as they manifest in silicon.''}
-\end{tcolorbox}
+\docheader{VOLUME IV \enspace$\cdot$\enspace METHODOLOGY \& VERIFICATION STANDARDS}{Theoretical Foundations, Review Protocols \& External Verification}{Conceptual Parallels, Structured Code Review Standards, and Zero-Self-Grading Rules}{Frankfurt am Main \enspace$\cdot$\enspace Edition 2026}
 
-\vspace{0.25cm}
+\section{Conceptual \& Physical Foundations Across Tracks}
 
-% ==============================================================================
-% PART I: PHILOSOPHIA TECHNICA — TRUE & HARD PARALLELS
-% ==============================================================================
-\section{\textit{Philosophia Technica}: True \& Hard Parallels}
-
-Most engineers treat databases, distributed systems, algorithms, and language as disconnected vocational tricks. At ATHENAEUM, we romanticize nothing with fluff; we uncover the \textbf{true, hard structural parallels} connecting computer science to physics, metaphysics, epistemology, and classical aesthetics. When you see the deep structure, you never forget the mechanism.
+Understanding the formal analogies between computer science, physics, mathematics, and linguistics improves long-term retention and prevents surface-level pattern matching.
 
 \begin{table}[h!]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{} L{2.8cm} L{3.3cm} Y @{}}
+\begin{tabularx}{\textwidth}{@{} L{3.0cm} L{3.2cm} Y @{}}
 \toprule
-\rowcolor{zitpObsidian}
-\color{white}\sffamily\bfseries ATHENAEUM Domain & \color{white}\sffamily\bfseries Philosophical / Physical Parallel & \color{white}\sffamily\bfseries The Hard Technical Truth Underneath \\
+\sffamily\bfseries Curriculum Area & \sffamily\bfseries Formal / Physical Analogy & \sffamily\bfseries Underlying Technical Invariant \\
 \midrule
-\textbf{WAL, Compaction \& MVCC} (\texttt{DBS-701}) & \textbf{Heraclitus, Parmenides \& Thermodynamics} & Heraclitus's flux (\textit{panta rhei}) is concurrent mutation; MVCC snapshots freeze flux into Parmenidean immutable reality. The append-only WAL obeys the \textbf{Second Law of Thermodynamics}: entropy (write/space amplification) grows monotonically until you expend energy in LSM compaction. \\
-\rowcolor{zitpRowAlt}
-\textbf{Serializable Snapshot Isolation} (\texttt{DBS-701}) & \textbf{Kant's Categorical Imperative} & Every transaction acts as if its local snapshot were a universal law. When two concurrent transactions form a dangerous \texttt{rw-antidependency} cycle ($T_1 \xrightarrow{rw} T_2 \xrightarrow{rw} T_1$), their maxims contradict; SSI aborts one to preserve logical reality. \\
-\textbf{Deterministic Simulation (DST)} (\texttt{DBS-701}) & \textbf{Laplace's Demon} & By replacing wall-clock time, OS threads, and disk I/O with a seeded deterministic event loop, you construct \textbf{Laplace's Demon}: an omniscient universe where 1-in-a-million Heisenberg crashes replay identically from a 64-bit integer. \\
-\rowcolor{zitpRowAlt}
-\textbf{Consensus, Clocks \& Fencing} (\texttt{SYS-601}) & \textbf{Einstein's Special Relativity \& Hobbes} & Lamport and Vector Clocks are literally \textbf{Minkowski light cones}: finite network latency abolishes absolute simultaneity ($a \parallel b$). Without a storage-enforced monotonic fencing token (Hobbes's sovereign), stale paused leaders trigger a distributed war of all against all. \\
-\textbf{Invariants \& Lower Bounds} (\texttt{ALG-601}) & \textbf{Spinoza's \textit{More Geometrico} \& Stoicism} & Code without a loop invariant is superstition; code with a proven invariant is a theorem running on silicon. Information-theoretic lower bounds ($\Omega(n \log n)$, external I/O) are Stoic \textit{Amor Fati}: accepting physical limits reveals where probabilistic sketches (HLL, Bloom) buy miracles. \\
-\rowcolor{zitpRowAlt}
-\textbf{Executive German} (\texttt{GER-402}) & \textbf{Wittgenstein (\textit{Tractatus} 5.6)} & \textit{``Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.''} Mastering \textit{Nominalstil}, \textit{Konjunktiv II}, and \textit{Fachdeutsch} is not translation---it is installing a second high-precision operating system for institutional trust in DACH. \\
-\textbf{Live Excel \& Piano} (\texttt{FIN-501}, \texttt{MUS-101}) & \textbf{Pythagoras \& Bach's \textit{Art of Fugue}} & Both blank-sheet DCF/LBO Twitch speedruns and Bach's \textit{Minuet in G} are \textbf{embodied counterpoint}: independent voices (IS/BS/CFS or Left/Right hand) resolving in mathematical harmony under live tempo (\texttt{Audit == 0.00} is a pure harmonic cadence). \\
+\textbf{WAL, Compaction \& MVCC} (\texttt{DBS-701}) & Thermodynamics \& Immutability & Concurrent writes create flux; MVCC snapshots expose immutable consistent states. Append-only logs accumulate write/space amplification until compaction restores order. \\
+\textbf{Serializable Snapshot Isolation} (\texttt{DBS-701}) & Universal Consistency Constraints & Transactions operating on local snapshots remain serializable until a dangerous \texttt{rw-antidependency} cycle ($T_1 \xrightarrow{rw} T_2 \xrightarrow{rw} T_1$) forms; SSI aborts one transaction to preserve global equivalence. \\
+\textbf{Deterministic Simulation} (\texttt{DBS-701}) & Reproducible State Spaces & Replacing wall-clock time, OS threads, and disk I/O with a seeded event loop makes 1-in-a-million crash interleavings deterministically replayable from a single 64-bit integer. \\
+\textbf{Consensus \& Fencing} (\texttt{SYS-601}) & Causal Partial Order (Relativity) & Finite network latency removes global simultaneity ($a \parallel b$). Lamport/Vector clocks capture causal order; storage-enforced monotonic fencing tokens prevent stale leaders from corrupting state. \\
+\textbf{Invariants \& Lower Bounds} (\texttt{ALG-601}) & Deductive Proof & Code without a loop invariant relies on luck; explicit invariants and information-theoretic lower bounds ($\Omega(n \log n)$, external I/O) clarify where exact vs.\ probabilistic structures apply. \\
+\textbf{Professional German} (\texttt{GER-402}) & Structural Precision (Wittgenstein) & Mastering \textit{Nominalstil}, \textit{Konjunktiv I/II}, and \textit{Fachdeutsch} enables clear, unambiguous institutional communication across DACH engineering and finance environments. \\
+\textbf{Financial Modeling \& Piano} (\texttt{FIN-501}, \texttt{MUS-101}) & Counterpoint \& Balance & Both linked three-statement/attribution models and classical counterpoint require independent structures resolving in exact equilibrium (\texttt{Audit == 0.00}) under real-time tempo. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-% ==============================================================================
-% PART II: BEYOND MIT, CMU, ETH & OXFORD
-% ==============================================================================
-\section{Pedagogical Supremacy: Beyond the Best Universities on Earth}
+\section{Pedagogical Model}
 
-Even MIT, CMU, ETH Z\"urich, and Oxford suffer from institutional compromises: large lectures, grade inflation, toy semester projects discarded after finals, and zero distribution training. ATHENAEUM fuses the four sharpest historical pedagogies and strips away every compromise:
+The curriculum draws on four proven academic practices while removing passive lecture bloat:
 
 \begin{enumerate}
-    \item \textbf{The Oxford 1-on-1 Tutorial (Zero Hiding):} You never sit passively in a 300-student auditorium. Every Wednesday, you defend your code, proofs, and German architecture arguments solo against an adversarial examiner.
-    \item \textbf{ETH Z\"urich \& \'Ecole Polytechnique Mathematical Steel:} No hand-waved heuristics. Every claim requires a closed-form complexity bound, a formal invariant, or a \texttt{perf stat} hardware counter trace.
-    \item \textbf{The Renaissance Guild Apprenticeship (Real Artifacts):} Zero throwaway homework. Every capstone is a public, starred, benchmarked artifact (Flagship DBMS, merged Tier-1 DB OSS PRs, live Twitch financial models) judged by the global engineering market.
-    \item \textbf{Stoic \textit{Ask\=esis} (The Crucible Hell Weeks):} Every fourth week (\texttt{W4, W8, W12, W16}) strips away comfort and tests whether your knowledge survives 100,000 injected faults, hostile questioning, and strict exam clocks.
+    \item \textbf{Individual Oral Examination (Oxford Tutorial Model):} Weekly closed-book oral defenses require explaining architectural trade-offs, invariants, and German technical positions without notes.
+    \item \textbf{Mathematical \& Empirical Rigor (ETH / MIT Standard):} Every performance or correctness claim requires either a complexity proof, a TLA+ specification, or hardware-counter/flame-graph measurements.
+    \item \textbf{Public Artifact Production:} Every major track culminates in a public repository, merged upstream pull request, or live unedited demonstration judged by external practitioners.
+    \item \textbf{Timed Assessment Weeks:} Every fourth week suspends new reading in favor of fault injection, timed exams, and remediation of logged weaknesses.
 \end{enumerate}
 
-% ==============================================================================
-% PART III: SECRET SOCIETIES & COLLEGIA
-% ==============================================================================
-\section{The Secret Societies \& Collegia of ATHENAEUM}
+\section{Indifferent External-Judge Standard (Zero Self-Grading)}
 
-Membership cannot be bought, self-declared, or granted for ``effort.'' Each Collegium unlocks \textbf{strictly upon passing an objective, falsifiable initiation gate}.
+Internal study logs establish effort, not mastery. Final graduation in every track requires verifiable sign-off from an independent external authority recorded in \texttt{ledger/external\_proofs.json}:
 
 \begin{table}[h!]
 \centering
 \small
-\begin{tabularx}{\textwidth}{@{} L{3.6cm} L{2.4cm} Y C{1.8cm} @{}}
+\begin{tabularx}{\textwidth}{@{} L{2.0cm} L{4.2cm} Y @{}}
 \toprule
-\rowcolor{zitpObsidian}
-\color{white}\sffamily\bfseries Collegium / Order & \color{white}\sffamily\bfseries Motto & \color{white}\sffamily\bfseries Hard Initiation Gate (Falsifiable Proof) & \color{white}\sffamily\bfseries Status \\
+\sffamily\bfseries Course & \sffamily\bfseries External Authority & \sffamily\bfseries Required Verification Artifact \\
 \midrule
-\textbf{Accademia Ferri (The Iron Ledger)} (\textit{Collegium Databasorum}) & \textit{Nulla Data Perdita} & Survive 100,000 DST crash seeds with 0 silent corruptions \textbf{AND} land $\ge 3$ merged Tier-1 DB OSS PRs. & $\square$ LOCKED \\
-\rowcolor{zitpRowAlt}
-\textbf{Accademia Euclidea (The Invariant)} (\textit{Collegium Algorithmae}) & \textit{Quod Erat Demonstrandum} & Pass 4 consecutive 90m HackerRank OAs ($\ge 2.5/3$) \textbf{AND} ship the Probabilistic Sketch + Lock-Free SkipList capstones. & $\square$ LOCKED \\
-\textbf{Accademia Causalis (The Light Cone)} & \textit{Sub Specie Latenti\ae} & Earn 6 consecutive \textit{Strong Hire} Staff Design mocks \textbf{AND} ship the live Split-Brain Fencing Chaos Lab. & $\square$ LOCKED \\
-\rowcolor{zitpRowAlt}
-\textbf{Der Frankfurter Salon} (\textit{DACH Executive Society}) & \textit{Pr\"azision schafft Vertrauen} & Score $\ge 75\%$ on 2 full timed \textit{telc Deutsch B2+ Beruf} mocks \textbf{AND} pass the 30m German CTO Architecture Defense. & $\square$ LOCKED \\
-\textbf{The Sovereign Foundry} (\textit{GitHub Creator Laureate}) & \textit{Ex Nihilo ad Astra} & \textbf{Bronze:} $100\star$ \quad $\cdot$ \quad \textbf{Silver:} $500\star$ \quad $\cdot$ \quad \textbf{Gold Sovereign:} $1{,}000\star$ Flagship DBMS + Show HN Launch. & $\square$ LOCKED \\
+\texttt{CLD-502} & Pearson VUE / PSI (AWS) & Proctored \texttt{SAA-C03} (Day 40) \& \texttt{SAP-C02} (Day 90) Credly URLs + Checkov-clean Terraform repo. \\
+\texttt{ALG-601} & Codeforces / AtCoder & Public rated profile ($\ge 1900$ Core / $\ge 2100$ Advanced) + ASan/UBSan stress-test logs. \\
+\texttt{DBS-701} & Upstream OSS Maintainers \& TLC & $\ge 5$ merged PRs in tier-1 DB repos + TLA+ 0-error check + 100k-seed DST survival + public v0.1 release. \\
+\texttt{SYS-601} & Public Technical Scrutiny & Runnable cascading-failure harness + \texttt{perf}/eBPF flame-graph postmortem published publicly. \\
+\texttt{GER-402} & \textit{telc} / \textit{Goethe-Institut} & Official proctored \textit{telc B2+ Beruf} $\to$ \textit{Goethe C1} $\to$ \textit{C2 GDS} certificates. \\
+\texttt{FIN-501} & Live Unedited Broadcast & Keyboard-only blank-sheet Twitch VODs with \texttt{Audit == 0.00} + GIPS attribution workbook. \\
+\texttt{SIL-701} & Automated Grading Suites & CI-green \texttt{rCore}, \texttt{minidecaf}, \texttt{CS144} TCP, and C++20 SPSC ring buffer (0 TSan races). \\
+\texttt{PHD-901} & Anonymous Peer Review & Public arXiv preprint + one-command reproducible Docker artifact + external review responses. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-% ==============================================================================
-% PART IV: SIMULATED FACULTY, COLLABORATORS & RIVALS
-% ==============================================================================
-\section{The Simulated ATHENAEUM Faculty, Collaborators \& Rivals}
+\section{Structured Review \& Standing Rules}
 
-Mastery accelerates when you operate inside an elite peer group. Invoke any member of the ATHENAEUM cast by name with Jarvis to switch immediately into high-fidelity roleplay:
-
-\begin{ritualbox}{Invoke Any ATHENAEUM Cast Member on Demand}
+\begin{ritualbox}{Automated Academic Standing (\texttt{scripts/gym\_audit\_degree.py})}
 \begin{itemize}
-    \item \textbf{Prof.\ Dr.\ Helena Vance (Chair of Database Science --- ex-CMU / ETH):} Your merciless thesis advisor for \texttt{DBS-701}. Rejects any architecture claim lacking a conflict-graph proof, \texttt{perf} flamegraph, or deterministic seed. \textit{(Invoke: ``Summon Prof.\ Vance to grill my WAL/SSI design.'')}
-    \item \textbf{Viktor K.\ (Staff Principal Rival --- ``The Systems Assassin''):} Your simulated peer rival in \texttt{SYS-601} \& \texttt{ALG-601}. Constantly posts faster benchmarks, challenges your $p_{99.9}$ tail-latency math, and runs adversarial 45-minute Staff mocks. \textit{(Invoke: ``Put me in the ring with Viktor for a Staff mock.'')}
-    \item \textbf{Sora Takahashi (Tier-1 Open-Source Maintainer):} Simulates an uncompromising upstream \texttt{DataFusion} / \texttt{DuckDB} / \texttt{Postgres} core reviewer. Demands minimal reproducers, zero UB, idiomatic style, and regression tests before approving any PR. \textit{(Invoke: ``Have Sora review my OSS PR diff.'')}
-    \item \textbf{Dr.\ Lukas Bergmann (Frankfurt FinTech CTO --- \textit{Der Frankfurter Salon}):} Speaks razor-sharp \textit{Wirtschafts- \& Technikdeutsch}. Interrupts your German architecture pitches to test your \textit{Konjunktiv II} diplomacy, \textit{Nominalstil}, and composure under pressure. \textit{(Invoke: ``Start a German CTO review with Dr.\ Bergmann.'')}
+    \item \textbf{In Good Standing:} Active SHA-256 chain, $< 10$ days since last verified session, $\le 35\%$ overdue FSRS cards, and zero uninvestigated paste-burst flags.
+    \item \textbf{Academic Probation:} Triggered automatically by $> 10$ idle days or $> 35\%$ overdue FSRS cards.
+    \item \textbf{Integrity Breach:} Triggered immediately by any uninvestigated paste burst ($> 2{,}500\text{ B} / 30\text{s}$ tick) or tampered ledger block.
+    \item \textbf{Nightly Witness CI:} GitHub Actions runs \texttt{make audit} daily at \texttt{03:00 UTC} and logs immutable \texttt{sha256sum} digests of the ledger files.
 \end{itemize}
 \end{ritualbox}
-
-% ==============================================================================
-% PART V: GAMIFIED STREAKS, XP & REAL-WORLD REWARD ECONOMY
-% ==============================================================================
-\section{Gamified Streaks, XP Ledger \& Earned Real-World Rewards}
-
-Neuroscience confirms that \textbf{intermittent, earned reward prediction} sustains 100-hour sprints far better than raw willpower. Cheap dopamine (mindless scrolling) is banned; high-status real-world rewards are unlocked strictly via XP.
-
-\subsection{Streak Multipliers \& XP Bounty Table}
-\begin{multicols}{2}
-\small
-\textbf{Active Compound Streaks:}
-\begin{itemize}
-    \item \textbf{Iron Dawn Streak} (06:00 Anki + Peak DBMS Sprint): $7\text{d} = 1.2\times$, $30\text{d} = 1.5\times$, $90\text{d} = \text{Unbreakable Seal}$.
-    \item \textbf{Public Ship Chain} (1 public PR / commit / devlog every Sunday): Breaking the chain resets multiplier to $1.0\times$.
-    \item \textbf{Motor Anchor Streak} (Daily 15m \texttt{MUS-101} Piano): Protects cognitive recovery.
-\end{itemize}
-
-\columnbreak
-\textbf{Core XP Bounties:}
-\begin{itemize}
-    \item Clean 90m HackerRank OA ($\ge 2.5/3$): \textbf{+150 XP}
-    \item Staff System Design Mock (\textit{Strong Hire}): \textbf{+200 XP}
-    \item Graded German Pitch / \textit{telc} Mock ($\ge 75\%$): \textbf{+200 XP}
-    \item Merged Tier-1 DB OSS PR (Bug / Perf): \textbf{+400 / +1,000 XP}
-    \item Surviving a Hell Week (\texttt{W4/W8/W12/W16}): \textbf{+1,500 XP}
-    \item Twitch Blank-Sheet Excel PB: \textbf{+350 XP}
-\end{itemize}
-\end{multicols}
-
-\subsection{Earned Real-World Reward Store}
-\begin{table}[h!]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{} C{2.2cm} L{4.2cm} Y @{}}
-\toprule
-\rowcolor{zitpGold}
-\color{zitpObsidian}\sffamily\bfseries XP Cost & \color{zitpObsidian}\sffamily\bfseries Unlock Tier & \color{zitpObsidian}\sffamily\bfseries Earned Real-World Reward \\
-\midrule
-\textbf{500 XP} & Clean Weekly Contract & Specialty single-origin espresso / Frankfurt artisan cafe reward. \\
-\rowcolor{zitpRowAlt}
-\textbf{1,500 XP} & Hell Week I / II Survivor & Fine dining celebration or rare hardcover CS/Finance monograph. \\
-\textbf{3,500 XP} & First Flagship OSS Perf PR & Studio hardware upgrade (mechanical keyboard, Twitch mic/lighting, or ergonomic gear). \\
-\rowcolor{zitpRowAlt}
-\textbf{10,000 XP} & \textit{Summa Cum Laude} + $1{,}000\star$ & Full weekend Alpine / European victory retreat. \\
-\bottomrule
-\end{tabularx}
-\end{table}
 
 \end{document}

@@ -1,26 +1,11 @@
 \documentclass[10pt, a4paper]{article}
 \usepackage{zitp_style}
 
-\fancyhead[R]{\footnotesize\sffamily\color{zitpGold}\bfseries GRAND YAO CURRICULUM \& METAPHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{zitpMuted}VOLUME V \enspace$\cdot$\enspace POST-GRADUATE FRONTIER}
 
 \begin{document}
 
-% ==============================================================================
-% COVER BANNER — VOLUME V: GRAND YAO CLASS & METAPHYSICA COMPUTANDI
-% ==============================================================================
-\begin{tcolorbox}[
-    enhanced,
-    colback=zitpObsidian,
-    colframe=zitpGold,
-    arc=2pt,
-    boxrule=1.5pt,
-    top=14pt, bottom=14pt, left=14pt, right=14pt
-]
-    {\sffamily\bfseries\color{zitpGold}\small THE ATHENAEUM --- SCHOLA POLYMATHICA \quad$\cdot$\quad VOLUME V}\\[4pt]
-    {\sffamily\bfseries\color{white}\Huge GRAND YAO CURRICULUM \& METAPHYSICS}\\[3pt]
-    {\sffamily\bfseries\color{zitpRule}\large Tsinghua IIIS (Yao Class) \& DCST Open-Source Canon, Direct-PhD Gates \& Deep Philosophical Parallels}\\[5pt]
-    {\color{zitpGold!90}\itshape ``From Verilog gates to Rust kernels, from lattice cryptography to score-based diffusion: there is no magic, only form imposed upon matter and entropy tamed by proof.''}
-\end{tcolorbox}
+\docheader{VOLUME V \enspace$\cdot$\enspace POST-GRADUATE COMPUTER SCIENCE FRONTIER}{Post-Graduate Curriculum: Systems, Theory, ML \& Ph.D. Gates}{Mirrored from Tsinghua IIIS (Yao Class), DCST, KAIST, MIT, and Stanford Open Syllabi}{Tier P3 (Season III+) \enspace$\cdot$\enspace 40 Credits \enspace$\cdot$\enspace Edition 2026}
 
 \vspace{0.2cm}
 
@@ -38,14 +23,11 @@ Tracks 08--11 (\texttt{SIL-701}, \texttt{THY-801}, \texttt{QNT-801}, \texttt{PHD
 \small
 \begin{tabularx}{\textwidth}{@{} L{2.8cm} L{3.3cm} Y @{}}
 \toprule
-\rowcolor{zitpObsidian}
-\color{white}\sffamily\bfseries Frontier Track & \color{white}\sffamily\bfseries Philosophical Parallel & \color{white}\sffamily\bfseries The Hard Physical \& Mathematical Reality \\
+\sffamily\bfseries\color{zitpObsidian} Frontier Track & \sffamily\bfseries\color{zitpObsidian} Philosophical Parallel & \sffamily\bfseries\color{zitpObsidian} The Hard Physical \& Mathematical Reality \\
 \midrule
 \textbf{Silicon, OS Kernels \& Compilers} (\texttt{SIL-701}) & \textbf{Aristotle's Hylomorphism \& Plato's Cave Inverted} & Silicon gates are \textit{hyle} (matter); the RISC-V ISA, Rust OS kernel (\texttt{rCore}), and 5-stage Compiler IR (\texttt{minidecaf}) are \textit{morphe} (form). Building the entire stack from FPGA Verilog to a user-space TCP router shatters every abstraction illusion. \\
-\rowcolor{zitpRowAlt}
 \textbf{Complexity, Crypto \& Quantum} (\texttt{THY-801}) & \textbf{G\"odel, Turing \& Epistemic Separation} & Computability draws the absolute boundary of what any physical universe can decide. \textbf{Zero-Knowledge Proofs} perform an epistemological miracle: decoupling \textit{Truth} from \textit{Knowledge}---proving a theorem with cryptographic certainty while leaking zero bits of the witness. \\
 \textbf{Stochastic Calculus, Diffusion \& RL} (\texttt{QNT-801}) & \textbf{Boltzmann, Shannon \& Entropy Reversal} & Score-based diffusion models and Rectified Flow literally run the \textbf{Second Law of Thermodynamics in reverse} via stochastic differential equations. It\^o's Lemma and Girsanov's change-of-measure tame Knightian uncertainty; Lyapunov drift proves stability inside chaotic stochastic queues. \\
-\rowcolor{zitpRowAlt}
 \textbf{Direct-PhD \& 8-Reviewer Audit} (\texttt{PHD-901}) & \textbf{Popperian Falsification \& Republic of Letters} & Coursework makes you a consumer of civilization's knowledge; publishing falsifiable, reproducible research that survives 8 hostile anonymous reviewers makes you a permanent author of the frontier. \\
 \bottomrule
 \end{tabularx}
@@ -64,14 +46,11 @@ Mirrored directly from Tsinghua's legendary \textbf{Grand Yao Class (IIIS)}---fo
 \scriptsize
 \begin{tabularx}{\textwidth}{@{} L{2.7cm} L{5.0cm} Y @{}}
 \toprule
-\rowcolor{zitpObsidian}
-\color{white}\sffamily\bfseries Course Module & \color{white}\sffamily\bfseries Tsinghua Public Repo / Portal & \color{white}\sffamily\bfseries Canonical Mirror \& Hard Capstone \\
+\sffamily\bfseries\color{zitpObsidian} Course Module & \sffamily\bfseries\color{zitpObsidian} Tsinghua Public Repo / Portal & \sffamily\bfseries\color{zitpObsidian} Canonical Mirror \& Hard Capstone \\
 \midrule
 Rust OS Kernel (\texttt{rCore}) & \texttt{rcore-os/rCore-Tutorial-Book-v3} \& \texttt{LearningOS/rCore-Tutorial-Code} & MIT 6.S081 (\texttt{xv6} RISC-V) \& \textit{OSTEP}. Build a 9-chapter RISC-V OS kernel in Rust (Sv39 VM, traps, scheduler, EasyFS, IPC). \\
-\rowcolor{zitpRowAlt}
 C OS Kernel (\texttt{uCore}) & \texttt{bszxsf/ucore\_os\_lab} \& \texttt{QipengGuo/ucore\_lab} & MIT 6.828 (JOS architecture). Low-level C/Assembly kernel reference. \\
 Principles of Compilers & \texttt{decaf-lang/minidecaf-tutorial} \& \texttt{xumingkuan/decaf-2019} & Cooper \& Torczon; Dragon Book; MIT 6.035. Complete 5-stage compiler (PA1--PA5: parse $\to$ typecheck $\to$ TAC $\to$ opt $\to$ RISC-V regalloc). \\
-\rowcolor{zitpRowAlt}
 Arch, Networks \& HPC & \texttt{thu-cs-lab} (\texttt{thinpad\_top}, \texttt{tanlabs}, \texttt{TCP-Lab-Docs}, \texttt{HPC-Lab-Docs}) & Hennessy \& Patterson; Stanford CS144 (TCP); CMU 15-418 / CS149. FPGA RISC-V CPU, FPGA hardware router, parallel SIMD/GPU kernels. \\
 Master Archives & \texttt{PKUanonym/REKCARC-TSC-UHT} \& \texttt{iiisthu} & Complete DCST past exams, bibliography, \texttt{OS2021\_Fall}, \texttt{gpupool}, \texttt{llm\_course\_public}, \texttt{libsnark}. \\
 \bottomrule
