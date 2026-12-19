@@ -107,6 +107,17 @@ def compute_stats(chain: list[dict]) -> dict:
     til_dir = ROOT / "til"
     til_count = sum(1 for p in til_dir.rglob("*.md") if p.name != "README.md") if til_dir.exists() else 0
 
+    credit_map = {
+        "SYS-601": (12, 120.0), "ALG-601": (12, 100.0), "CLD-502": (10, 180.0),
+        "GER-402": (8, 120.0), "DBS-701": (16, 200.0), "FIN-501": (6, 60.0),
+        "MUS-101": (4, 40.0), "SIL-701": (12, 180.0), "THY-801": (8, 160.0),
+        "QNT-801": (10, 160.0), "PHD-901": (10, 200.0),
+    }
+    credits_earned = round(sum(
+        max_cr * min(1.0, (by_course[c]["minutes"] / 60.0) / req_h)
+        for c, (max_cr, req_h) in credit_map.items()
+    ), 2)
+
     return {
         "blocks": len(chain),
         "sessions": len(sessions),
@@ -117,6 +128,7 @@ def compute_stats(chain: list[dict]) -> dict:
         "zone_b_hours": round((zone_min["B"] + zone_min["LAB"] + zone_min["EXAM"]) / 60.0, 2),
         "total_keys": total_keys,
         "total_xp": total_xp,
+        "credits_earned": credits_earned,
         "active_days": len(active_days),
         "fsrs_total": fsrs_total,
         "fsrs_mastered": fsrs_mastered,
@@ -155,9 +167,9 @@ def render_readme(chain: list[dict], stats: dict) -> str:
   <p><em>Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</em></p>
   <p>A Renaissance-rooted, cryptographically verifiable ledger of first-principles systems, algorithmic, linguistic, and quantitative mastery.</p>
 
-  <p><code>CHAIN: VERIFIED ({stats['blocks']} blocks)</code> &nbsp;·&nbsp; <code>HOURS: {stats['total_hours']}h</code> &nbsp;·&nbsp; <code>KEYSTROKES: {stats['total_keys']:,}</code> &nbsp;·&nbsp; <code>FSRS: {stats['fsrs_mastered']}/{stats['fsrs_total']}</code> &nbsp;·&nbsp; <code>XP: {stats['total_xp']:,}</code></p>
+  <p><code>CHAIN: VERIFIED ({stats['blocks']} blocks)</code> &nbsp;·&nbsp; <code>CREDITS: {stats['credits_earned']:.2f}/108</code> &nbsp;·&nbsp; <code>HOURS: {stats['total_hours']}h</code> &nbsp;·&nbsp; <code>KEYSTROKES: {stats['total_keys']:,}</code> &nbsp;·&nbsp; <code>FSRS: {stats['fsrs_mastered']}/{stats['fsrs_total']}</code> &nbsp;·&nbsp; <code>XP: {stats['total_xp']:,}</code></p>
   <p><code>HEAD: {stats['head_hash']}</code></p>
-  <p><a href="docs/index.html"><strong>Telemetry Console</strong></a> &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day I Launchpad</strong></a> &nbsp;·&nbsp; <a href="00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"><strong>Academic Charter (PDF)</strong></a></p>
+  <p><a href="docs/index.html"><strong>Telemetry Console</strong></a> &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day I Launchpad</strong></a> &nbsp;·&nbsp; <a href="00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md"><strong>108-Credit Standard</strong></a> &nbsp;·&nbsp; <a href="00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"><strong>Academic Charter (PDF)</strong></a></p>
 </div>
 
 ---
@@ -407,6 +419,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </header>
 
     <section class="kpis">
+      <div class="kpi"><div class="kpi-label">Athenaeum Credits</div><div class="kpi-val">{stats['credits_earned']:.2f}<span style="font-size:0.9rem;color:var(--muted)">/108</span></div><div class="kpi-sub">68 Core · 40 Grand Yao</div></div>
       <div class="kpi"><div class="kpi-label">Verified Deep Work</div><div class="kpi-val">{stats['total_hours']}h</div><div class="kpi-sub">Zone A: {stats['zone_a_hours']}h · Zone B: {stats['zone_b_hours']}h</div></div>
       <div class="kpi"><div class="kpi-label">Verified Keystrokes</div><div class="kpi-val">{stats['total_keys']:,}</div><div class="kpi-sub">30s Merkle + cadence count</div></div>
       <div class="kpi"><div class="kpi-label">ZITP XP Earned</div><div class="kpi-val">{stats['total_xp']:,}</div><div class="kpi-sub">{stats['sessions']} sealed session(s)</div></div>

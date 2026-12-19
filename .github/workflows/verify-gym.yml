@@ -21,8 +21,11 @@ jobs:
       - name: Run Cryptographic & FSRS End-to-End Tests
         run: python3 scripts/test_gym.py
 
-      - name: Verify SHA-256 Cryptographic Breadcrumb Chain
+      - name: Verify SHA-256 Cryptographic Breadcrumb Chain & Merkle Traces
         run: python3 scripts/verify_chain.py
+
+      - name: Run 108-Credit Degree & Credibility Audit
+        run: python3 scripts/gym_audit_degree.py
 
       - name: Verify Dashboard & README Consistency
         run: python3 scripts/build_dashboard.py --verify

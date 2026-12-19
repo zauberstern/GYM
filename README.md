@@ -4,9 +4,9 @@
   <p><em>Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</em></p>
   <p>A Renaissance-rooted, cryptographically verifiable ledger of first-principles systems, algorithmic, linguistic, and quantitative mastery.</p>
 
-  <p><code>CHAIN: VERIFIED (1 blocks)</code> &nbsp;·&nbsp; <code>HOURS: 0.0h</code> &nbsp;·&nbsp; <code>KEYSTROKES: 0</code> &nbsp;·&nbsp; <code>FSRS: 0/0</code> &nbsp;·&nbsp; <code>XP: 0</code></p>
+  <p><code>CHAIN: VERIFIED (1 blocks)</code> &nbsp;·&nbsp; <code>CREDITS: 0.00/108</code> &nbsp;·&nbsp; <code>HOURS: 0.0h</code> &nbsp;·&nbsp; <code>KEYSTROKES: 0</code> &nbsp;·&nbsp; <code>FSRS: 0/0</code> &nbsp;·&nbsp; <code>XP: 0</code></p>
   <p><code>HEAD: 478b876c74aea60357f7dd3c70c21d9aca48cdd153f4d83ee1f50338287905c4</code></p>
-  <p><a href="docs/index.html"><strong>Telemetry Console</strong></a> &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day I Launchpad</strong></a> &nbsp;·&nbsp; <a href="00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"><strong>Academic Charter (PDF)</strong></a></p>
+  <p><a href="docs/index.html"><strong>Telemetry Console</strong></a> &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day I Launchpad</strong></a> &nbsp;·&nbsp; <a href="00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md"><strong>108-Credit Standard</strong></a> &nbsp;·&nbsp; <a href="00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"><strong>Academic Charter (PDF)</strong></a></p>
 </div>
 
 ---
