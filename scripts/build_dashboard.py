@@ -195,22 +195,22 @@ def build_heatmap_svg(by_day: dict[str, dict[str, float]], head_ts: str) -> str:
         mins = by_day[key]["minutes"] if key in by_day else 0.0
         keys = int(by_day[key]["keystrokes"]) if key in by_day else 0
         if mins == 0:
-            fill = "#12161F"
+            fill = "#EAE2D3"
         elif mins < 60:
-            fill = "#4A3A1E"
+            fill = "#D9B9A6"
         elif mins < 180:
-            fill = "#7D612F"
+            fill = "#C2826E"
         elif mins < 360:
-            fill = "#AD8744"
+            fill = "#A84A3E"
         else:
-            fill = "#DFB76B"
+            fill = "#8A1F21"
         col = idx // 7
         row = idx % 7
         x = col * (cell + gap)
         y = row * (cell + gap)
         title = f"{key}: {mins:.0f}m · {keys:,} keys"
         rects.append(
-            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{fill}" stroke="#1C212B" stroke-width="0.6">'
+            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1" fill="{fill}" stroke="#D5CBB8" stroke-width="0.6">'
             f"<title>{title}</title></rect>"
         )
     w = 16 * (cell + gap)
@@ -334,19 +334,21 @@ make sync && make review
 
 def render_html(chain: list[dict], stats: dict) -> str:
     heatmap_svg = build_heatmap_svg(stats["by_day"], stats["head_ts"])
-    flag_color = "#2E8B57" if stats["paste_flags"] == 0 else "#C53030"
-    flag_label = "0 ANOMALIES (CLEAN ORGANIC)" if stats["paste_flags"] == 0 else f"{stats['paste_flags']} FLAGGED BURST(S)"
+    flag_color = "#2D5A4C" if stats["paste_flags"] == 0 else "#9E2A2B"
+    flag_label = "0 ANOMALIES · ORGANIC" if stats["paste_flags"] == 0 else f"{stats['paste_flags']} FLAGGED BURST(S)"
 
     sigil_cards = []
     for name, code, img, gate in COLLEGIA:
         img_name = Path(img).name
         sigil_cards.append(f"""
-        <div class="sigil-cell" title="{html.escape(gate)}">
-          <img src="sigils/{html.escape(img_name)}" alt="{html.escape(name)}" />
-          <div class="sigil-name">{html.escape(name)}</div>
-          <div class="sigil-code">{html.escape(code)} · LOCKED</div>
-          <div class="sigil-gate">{html.escape(gate)}</div>
-        </div>""")
+        <figure class="plate" title="{html.escape(gate)}">
+          <div class="plate-frame"><img src="sigils/{html.escape(img_name)}" alt="{html.escape(name)}" /></div>
+          <figcaption>
+            <div class="plate-name">{html.escape(name)}</div>
+            <div class="plate-code mono">{html.escape(code)} · INITIATION LOCKED</div>
+            <div class="plate-gate">{html.escape(gate)}</div>
+          </figcaption>
+        </figure>""")
 
     course_rows = []
     for code, tier, tier_cls, title, _link, target_hrs, max_cr in COURSES:
@@ -358,9 +360,9 @@ def render_html(chain: list[dict], stats: dict) -> str:
         standing = "COMPLETE" if pct >= 100.0 else ("ACTIVE" if hrs > 0 else "PENDING")
         course_rows.append(f"""
         <tr data-tier="{tier_cls}">
-          <td class="mono gold">{html.escape(code)}</td>
+          <td class="mono rubric">{html.escape(code)}</td>
           <td class="mono muted">{html.escape(tier)}</td>
-          <td><strong>{html.escape(title)}</strong></td>
+          <td class="serif-cell">{html.escape(title)}</td>
           <td class="mono">{cr_earned:.1f}/{max_cr if max_cr else '—'}</td>
           <td class="bar-cell">
             <div class="mini-bar"><div class="mini-fill" style="width:{pct:.1f}%"></div></div>
@@ -379,9 +381,9 @@ def render_html(chain: list[dict], stats: dict) -> str:
         pdf_name = Path(path).name
         vol_links.append(f"""
         <a class="vol-row" href="monographs/{html.escape(pdf_name)}" target="_blank">
-          <span class="mono gold">{html.escape(v)}</span>
+          <span class="mono rubric">{html.escape(v)}</span>
           <span class="vol-name">{html.escape(title)}</span>
-          <span class="mono muted">PDF ↗</span>
+          <span class="mono muted">FOLIO PDF ↗</span>
         </a>""")
 
     crumb_items = []
@@ -392,9 +394,9 @@ def render_html(chain: list[dict], stats: dict) -> str:
         audit_tag = '<span class="tag-flag">BURST</span>' if is_flagged else ('<span class="tag-ok">MERKLE</span>' if has_merkle else '<span class="tag-std">SEALED</span>')
         crumb_items.append(f"""
         <tr data-course="{html.escape(b['course'])}">
-          <td class="mono muted">#{b['index']}</td>
+          <td class="mono muted">№ {b['index']}</td>
           <td class="mono">{html.escape(b['timestamp_utc'])}</td>
-          <td class="mono gold">{html.escape(b['course'])}</td>
+          <td class="mono rubric">{html.escape(b['course'])}</td>
           <td class="mono">{html.escape(b['zone'])}</td>
           <td class="mono">{b['duration_min']}m</td>
           <td class="mono">{b['keystrokes']:,}</td>
@@ -408,191 +410,234 @@ def render_html(chain: list[dict], stats: dict) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE ATHENAEUM (GYM) — Observability &amp; Cryptographic Ledger</title>
+  <title>THE ATHENAEUM (GYM) — Aldine Cryptographic Ledger</title>
   <style>
+    /* =========================================================================
+       ALDINE PRESS & VERMILION LEDGER — Human Printmaking & Tufte Aesthetic
+       Inspired by Aldus Manutius (Venice, 1501), Robert Bringhurst & Ed Tufte.
+       ========================================================================= */
     :root {{
-      --bg: #07090D; --surface: #0C0F16; --line: #1C212B; --line-strong: #2A3140;
-      --ivory: #EDE8DC; --muted: #8892A2; --gold: #C69B53; --gold-dim: rgba(198,155,83,0.12);
-      --green: #2E8B57; --crimson: #B22222;
+      --paper: #F6F1E7; --paper-2: #EFE8DA; --paper-3: #E6DDD0;
+      --ink: #171513; --ink-soft: #4F4941; --rule: #CFC5B4; --rule-dark: #2B2622;
+      --rubric: #9E2A2B; --verdigris: #2D5A4C; --brass: #8C6A2B;
+    }}
+    body.nocturne {{
+      --paper: #141210; --paper-2: #1B1815; --paper-3: #24201C;
+      --ink: #EDE6D9; --ink-soft: #A59B8C; --rule: #342E27; --rule-dark: #C69B53;
+      --rubric: #D1605A; --verdigris: #6BA390; --brass: #C69B53;
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
-      background: var(--bg); color: var(--ivory);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
-      font-size: 14px; line-height: 1.55; padding: 2.2rem 1.5rem 4rem;
+      background: var(--paper); color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
+      font-size: 15px; line-height: 1.6; padding: 2.5rem 1.75rem 5rem;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }}
-    .wrap {{ max-width: 1280px; margin: 0 auto; }}
-    .serif {{ font-family: Georgia, "Times New Roman", serif; }}
-    .mono {{ font-family: ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 12px; }}
-    .gold {{ color: var(--gold); }}
-    .muted {{ color: var(--muted); }}
+    .folio {{ max-width: 1220px; margin: 0 auto; }}
+    .mono {{ font-family: "SF Mono", Menlo, Consolas, ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 11.5px; }}
+    .rubric {{ color: var(--rubric); }}
+    .verdigris {{ color: var(--verdigris); }}
+    .muted {{ color: var(--ink-soft); }}
 
-    /* Masthead */
+    /* Top Folio Running Bar */
+    .running-bar {{
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-soft); padding-bottom: 0.75rem; margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }}
+    .mode-btn {{
+      background: transparent; border: 1px solid var(--rule-dark); color: var(--ink);
+      padding: 3px 10px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; font-family: inherit;
+    }}
+    .mode-btn:hover {{ background: var(--ink); color: var(--paper); }}
+
+    /* Aldine Double-Rule Masthead */
     header {{
-      display: grid; grid-template-columns: 128px 1fr auto; gap: 1.75rem; align-items: center;
-      border-top: 2px solid var(--gold); border-bottom: 1px solid var(--line-strong);
-      padding: 1.75rem 0; margin-bottom: 1.75rem;
+      display: grid; grid-template-columns: 146px 1fr 270px; gap: 2rem; align-items: center;
+      border-top: 2.5px solid var(--rule-dark); border-bottom: 2.5px solid var(--rule-dark);
+      padding: 1.85rem 0; margin-bottom: 2rem; position: relative;
     }}
-    @media (max-width: 820px) {{ header {{ grid-template-columns: 1fr; text-align: left; }} }}
-    .seal {{ width: 124px; height: 124px; border-radius: 50%; border: 1px solid var(--gold); display: block; }}
-    .kicker {{ font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }}
-    h1 {{ font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 400; letter-spacing: 0.02em; margin: 0.25rem 0; }}
-    .motto {{ font-family: Georgia, serif; font-style: italic; color: var(--muted); font-size: 14px; }}
-    .status-col {{ text-align: right; }}
-    @media (max-width: 820px) {{ .status-col {{ text-align: left; }} }}
-    .verdict {{
-      display: inline-block; border: 1px solid var(--green); color: #7FD19E;
-      padding: 4px 10px; font-size: 11px; letter-spacing: 0.1em; font-weight: 600;
+    header::before, header::after {{
+      content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--rule);
     }}
-    .head-sha {{ margin-top: 6px; color: var(--muted); font-size: 11px; }}
+    header::before {{ top: 4px; }}
+    header::after {{ bottom: 4px; }}
+    @media (max-width: 880px) {{ header {{ grid-template-columns: 1fr; gap: 1.25rem; }} }}
+    .seal-frame {{
+      width: 140px; height: 140px; padding: 5px; border: 1px solid var(--rule-dark);
+      background: #0B0E14; border-radius: 50%;
+    }}
+    .seal-frame img {{ width: 100%; height: 100%; border-radius: 50%; display: block; }}
+    .edition {{ font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rubric); font-weight: 600; }}
+    h1 {{ font-size: 34px; font-weight: 400; letter-spacing: 0.04em; line-height: 1.15; margin: 0.25rem 0 0.4rem; }}
+    .motto {{ font-style: italic; color: var(--ink-soft); font-size: 15.5px; }}
+    .marginalia-box {{
+      border-left: 2px solid var(--rubric); padding-left: 1rem; font-size: 12px;
+    }}
+    .stamp {{
+      display: inline-block; border: 1.5px solid var(--verdigris); color: var(--verdigris);
+      padding: 2px 8px; font-size: 10.5px; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 6px;
+    }}
 
-    /* Telemetry Strip */
-    .strip {{
-      display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--line);
-      background: var(--surface); margin-bottom: 2rem;
+    /* Ledger Summary Band (No Boxes — Pure Hairline Rules) */
+    .ledger-band {{
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark);
+      background: var(--paper-2); margin-bottom: 2.25rem;
     }}
-    @media (max-width: 980px) {{ .strip {{ grid-template-columns: repeat(3, 1fr); }} }}
-    @media (max-width: 560px) {{ .strip {{ grid-template-columns: repeat(2, 1fr); }} }}
-    .metric {{ padding: 1rem 1.1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }}
-    .metric-k {{ font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }}
-    .metric-v {{ font-family: ui-monospace, Menlo, monospace; font-size: 20px; font-weight: 600; color: var(--ivory); margin: 4px 0 2px; }}
-    .metric-s {{ font-size: 11px; color: var(--muted); }}
+    @media (max-width: 960px) {{ .ledger-band {{ grid-template-columns: repeat(3, 1fr); }} }}
+    @media (max-width: 560px) {{ .ledger-band {{ grid-template-columns: repeat(2, 1fr); }} }}
+    .cell {{ padding: 0.95rem 1rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }}
+    .cell:last-child {{ border-right: none; }}
+    .cell-k {{ font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }}
+    .cell-v {{ font-family: "SF Mono", Menlo, monospace; font-size: 20px; font-weight: 600; color: var(--ink); margin: 4px 0 2px; }}
+    .cell-s {{ font-size: 11px; color: var(--ink-soft); }}
 
-    /* Section Headings */
-    .sec-head {{
+    /* Classical Chapter Headings */
+    .chapter {{
       display: flex; justify-content: space-between; align-items: baseline;
-      border-bottom: 1px solid var(--line-strong); padding-bottom: 0.45rem; margin: 2.2rem 0 1rem;
+      border-bottom: 1px solid var(--rule-dark); padding-bottom: 0.35rem; margin: 2.4rem 0 1rem;
     }}
-    .sec-head h2 {{ font-family: Georgia, serif; font-size: 16px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }}
-    .sec-head span {{ font-size: 11px; color: var(--muted); }}
+    .chapter h2 {{ font-size: 18px; font-weight: 400; letter-spacing: 0.06em; font-variant: small-caps; }}
+    .chapter h2 .num {{ color: var(--rubric); margin-right: 0.5rem; font-style: italic; }}
+    .chapter .sub {{ font-size: 10.5px; letter-spacing: 0.1em; color: var(--ink-soft); text-transform: uppercase; }}
 
-    /* Observability Split (Heatmap + Zone/Integrity Panel) */
-    .obs-grid {{ display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; }}
-    @media (max-width: 900px) {{ .obs-grid {{ grid-template-columns: 1fr; }} }}
-    .panel {{ background: var(--surface); border: 1px solid var(--line); padding: 1.15rem 1.25rem; }}
-    .panel-title {{ font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }}
+    /* Tufte Asymmetric Spread (Heatmap + Sidenotes) */
+    .spread {{ display: grid; grid-template-columns: 1.45fr 1fr; gap: 2rem; align-items: start; }}
+    @media (max-width: 880px) {{ .spread {{ grid-template-columns: 1fr; }} }}
+    .vellum-box {{ background: var(--paper-2); border: 1px solid var(--rule); padding: 1.2rem 1.35rem; }}
+    .kicker-sm {{ font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rubric); margin-bottom: 0.7rem; font-weight: 600; }}
     .heatmap-wrap {{ overflow-x: auto; padding-bottom: 4px; }}
-    .zone-bar {{ display: flex; height: 8px; background: #141923; border: 1px solid var(--line); margin: 0.5rem 0 0.75rem; }}
-    .zone-a {{ background: var(--gold); }}
-    .zone-b {{ background: #475569; }}
-    .kv-list {{ display: grid; gap: 0.45rem; font-size: 12px; }}
-    .kv {{ display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); padding-bottom: 0.35rem; }}
+    .zone-bar {{ display: flex; height: 7px; background: var(--paper-3); border: 1px solid var(--rule); margin: 0.5rem 0 0.85rem; }}
+    .zone-a {{ background: var(--rubric); }}
+    .zone-b {{ background: var(--verdigris); }}
+    .kv {{ display: flex; justify-content: space-between; border-bottom: 1px dotted var(--rule); padding: 0.35rem 0; font-size: 12px; }}
 
-    /* Accademie Grid */
-    .sigils {{ display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }}
-    @media (max-width: 980px) {{ .sigils {{ grid-template-columns: repeat(3, 1fr); }} }}
-    @media (max-width: 560px) {{ .sigils {{ grid-template-columns: repeat(2, 1fr); }} }}
-    .sigil-cell {{
-      background: var(--surface); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      padding: 1rem 0.75rem; text-align: center;
+    /* Hand-Tipped Bookplates (The Six Accademie) */
+    .plates {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }}
+    @media (max-width: 980px) {{ .plates {{ grid-template-columns: repeat(3, 1fr); }} }}
+    @media (max-width: 560px) {{ .plates {{ grid-template-columns: repeat(2, 1fr); }} }}
+    .plate {{ text-align: center; }}
+    .plate-frame {{
+      padding: 6px; border: 1px solid var(--rule-dark); background: #0B0E14; margin-bottom: 0.55rem;
     }}
-    .sigil-cell img {{ width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--line-strong); margin-bottom: 0.55rem; }}
-    .sigil-name {{ font-family: Georgia, serif; font-size: 13px; color: var(--ivory); }}
-    .sigil-code {{ font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: var(--gold); margin: 2px 0 4px; }}
-    .sigil-gate {{ font-size: 11px; color: var(--muted); line-height: 1.35; }}
+    .plate-frame img {{ width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }}
+    .plate-name {{ font-size: 13.5px; font-weight: 600; color: var(--ink); }}
+    .plate-code {{ font-size: 9.5px; color: var(--rubric); margin: 2px 0 3px; }}
+    .plate-gate {{ font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; font-style: italic; }}
 
-    /* Filter Pills & Tables */
-    .controls {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }}
-    .pills {{ display: flex; gap: 0.4rem; flex-wrap: wrap; }}
+    /* Controls & Editorial Ledger Tables */
+    .controls {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; }}
+    .pills {{ display: flex; gap: 0.35rem; flex-wrap: wrap; }}
     .pill {{
-      background: var(--surface); border: 1px solid var(--line-strong); color: var(--muted);
-      padding: 4px 11px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      background: transparent; border: 1px solid var(--rule); color: var(--ink-soft);
+      padding: 3px 10px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
     }}
-    .pill.active, .pill:hover {{ border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }}
+    .pill.active, .pill:hover {{ border-color: var(--rubric); color: var(--rubric); background: var(--paper-2); }}
     input.search {{
-      background: var(--surface); border: 1px solid var(--line-strong); color: var(--ivory);
-      padding: 5px 10px; width: 280px; font-size: 12px; font-family: ui-monospace, Menlo, monospace;
+      background: var(--paper-2); border: 1px solid var(--rule-dark); color: var(--ink);
+      padding: 5px 10px; width: 290px; font-size: 12px; font-family: "SF Mono", Menlo, monospace;
     }}
-    .table-wrap {{ overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }}
+    .table-wrap {{ overflow-x: auto; border-top: 1.5px solid var(--rule-dark); border-bottom: 1.5px solid var(--rule-dark); }}
     table {{ width: 100%; border-collapse: collapse; }}
-    th, td {{ padding: 0.62rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }}
-    th {{ background: #090C12; color: var(--gold); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }}
-    tr:hover td {{ background: #101520; }}
+    th, td {{ padding: 0.62rem 0.7rem; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }}
+    th {{ background: var(--paper-2); color: var(--ink); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }}
+    tr:hover td {{ background: var(--paper-2); }}
+    .serif-cell {{ font-size: 14px; }}
     .bar-cell {{ display: flex; align-items: center; gap: 8px; }}
-    .mini-bar {{ width: 72px; height: 5px; background: #171D28; }}
-    .mini-fill {{ height: 100%; background: var(--gold); }}
-    .status-complete {{ color: #7FD19E; }}
-    .status-active {{ color: var(--gold); }}
-    .status-pending {{ color: var(--muted); }}
-    .tag-ok {{ border: 1px solid var(--green); color: #7FD19E; padding: 1px 6px; font-size: 10px; font-family: ui-monospace, monospace; }}
-    .tag-std {{ border: 1px solid var(--line-strong); color: var(--muted); padding: 1px 6px; font-size: 10px; font-family: ui-monospace, monospace; }}
-    .tag-flag {{ border: 1px solid var(--crimson); color: #F87171; padding: 1px 6px; font-size: 10px; font-family: ui-monospace, monospace; }}
-    .hash {{ color: #7FD19E; cursor: pointer; }}
+    .mini-bar {{ width: 68px; height: 5px; background: var(--paper-3); border: 1px solid var(--rule); }}
+    .mini-fill {{ height: 100%; background: var(--rubric); }}
+    .status-complete {{ color: var(--verdigris); font-weight: 700; }}
+    .status-active {{ color: var(--rubric); font-weight: 700; }}
+    .status-pending {{ color: var(--ink-soft); }}
+    .tag-ok {{ border: 1px solid var(--verdigris); color: var(--verdigris); padding: 1px 6px; font-size: 10px; font-family: "SF Mono", Menlo, monospace; }}
+    .tag-std {{ border: 1px solid var(--rule); color: var(--ink-soft); padding: 1px 6px; font-size: 10px; font-family: "SF Mono", Menlo, monospace; }}
+    .tag-flag {{ border: 1px solid var(--rubric); color: var(--rubric); font-weight: 700; padding: 1px 6px; font-size: 10px; font-family: "SF Mono", Menlo, monospace; }}
+    .hash {{ color: var(--verdigris); cursor: pointer; }}
     .hash:hover {{ text-decoration: underline; }}
 
-    /* Monographs & Audit Footer */
-    .vols {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }}
+    /* Monographs & Colophon */
+    .vols {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid var(--rule-dark); border-left: 1px solid var(--rule); }}
     a.vol-row {{
-      display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ivory);
-      background: var(--surface); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink);
+      background: var(--paper-2); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
       padding: 0.9rem 1rem;
     }}
-    a.vol-row:hover {{ background: #111723; }}
-    .vol-name {{ font-family: Georgia, serif; font-size: 13px; }}
-    .audit-bar {{
-      margin-top: 2rem; border: 1px solid var(--line-strong); background: var(--surface);
-      padding: 0.9rem 1.15rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    a.vol-row:hover {{ background: var(--paper-3); }}
+    .vol-name {{ font-size: 14px; }}
+    footer.colophon {{
+      margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule-dark);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: 12px; color: var(--ink-soft);
     }}
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="folio">
+    <div class="running-bar mono">
+      <span>FOLIO I · MMXXVI · FRANKFURT AM MAIN · REPO: GYM</span>
+      <button class="mode-btn" onclick="toggleNocturne()" id="themeBtn">NOCTURNE MODE</button>
+    </div>
+
     <header>
-      <img class="seal" src="sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" />
+      <div class="seal-frame"><img src="sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" /></div>
       <div>
-        <div class="kicker">The Athenaeum · Schola Polymathica · Gymnasion (GYM)</div>
+        <div class="edition mono">The Athenaeum · Schola Polymathica · Gymnasion</div>
         <h1>Cryptographic Mastery &amp; Observability Ledger</h1>
         <div class="motto">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</div>
       </div>
-      <div class="status-col">
-        <div class="verdict mono">SHA-256 CHAIN VERIFIED · {stats['blocks']} BLOCK(S)</div>
-        <div class="head-sha mono">HEAD {html.escape(stats['head_hash'][:24])}…</div>
-        <div class="head-sha mono">UTC {html.escape(stats['head_ts'])}</div>
+      <div class="marginalia-box mono">
+        <div class="stamp">SHA-256 VERIFIED · {stats['blocks']} BLK</div>
+        <div class="muted">HEAD: {html.escape(stats['head_hash'][:20])}…</div>
+        <div class="muted">UTC : {html.escape(stats['head_ts'])}</div>
+        <div style="margin-top:4px;color:{flag_color};font-weight:700">{flag_label}</div>
       </div>
     </header>
 
-    <section class="strip">
-      <div class="metric"><div class="metric-k">Degree Credits</div><div class="metric-v">{stats['credits_earned']:.2f}<span class="muted" style="font-size:13px">/108</span></div><div class="metric-s">68 Core · 40 Grand Yao</div></div>
-      <div class="metric"><div class="metric-k">Verified Hours</div><div class="metric-v">{stats['total_hours']}h</div><div class="metric-s">Zone A {stats['zone_a_hours']}h · B {stats['zone_b_hours']}h</div></div>
-      <div class="metric"><div class="metric-k">Merkle Coverage</div><div class="metric-v">{stats['merkle_pct']}%</div><div class="metric-s">{stats['merkle_sessions']}/{stats['sessions']} brick-by-brick</div></div>
-      <div class="metric"><div class="metric-k">Keystrokes &amp; LOC</div><div class="metric-v">{stats['total_keys']:,}</div><div class="metric-s">+{stats['total_added']} / -{stats['total_deleted']} lines</div></div>
-      <div class="metric"><div class="metric-k">FSRS 3x Mastery</div><div class="metric-v">{stats['fsrs_mastered']}/{stats['fsrs_total']}</div><div class="metric-s">90% DSR · {stats['til_count']} TIL(s)</div></div>
-      <div class="metric"><div class="metric-k">Paste-Burst Audit</div><div class="metric-v" style="color:{flag_color};font-size:15px;padding-top:4px">{stats['paste_flags']} FLAGS</div><div class="metric-s">{flag_label}</div></div>
+    <section class="ledger-band">
+      <div class="cell"><div class="cell-k mono">Degree Credits</div><div class="cell-v">{stats['credits_earned']:.2f}<span class="muted" style="font-size:12px">/108</span></div><div class="cell-s">68 Core · 40 Grand Yao</div></div>
+      <div class="cell"><div class="cell-k mono">Verified Hours</div><div class="cell-v">{stats['total_hours']}h</div><div class="cell-s">Zone A {stats['zone_a_hours']}h · B {stats['zone_b_hours']}h</div></div>
+      <div class="cell"><div class="cell-k mono">Merkle Traces</div><div class="cell-v">{stats['merkle_pct']}%</div><div class="cell-s">{stats['merkle_sessions']}/{stats['sessions']} brick-by-brick</div></div>
+      <div class="cell"><div class="cell-k mono">Keystrokes &amp; LOC</div><div class="cell-v">{stats['total_keys']:,}</div><div class="cell-s">+{stats['total_added']} / -{stats['total_deleted']} lines</div></div>
+      <div class="cell"><div class="cell-k mono">FSRS 3× Mastery</div><div class="cell-v">{stats['fsrs_mastered']}/{stats['fsrs_total']}</div><div class="cell-s">90% DSR · {stats['til_count']} TIL(s)</div></div>
+      <div class="cell"><div class="cell-k mono">Standing XP</div><div class="cell-v">{stats['total_xp']:,}</div><div class="cell-s">{stats['exam_sessions']} proctored exam(s)</div></div>
     </section>
 
-    <div class="sec-head">
-      <h2>I. Deep-Work Cadence &amp; Integrity Observability</h2>
-      <span class="mono">112-DAY ROLLING MATRIX · ERICSSON 5.5H ZONE-A CAP</span>
+    <div class="chapter">
+      <h2><span class="num">I.</span> Deep-Work Cadence &amp; Integrity Observability</h2>
+      <span class="sub mono">112-Day Letterpress Heatmap · Ericsson 5.5h Zone-A Cap</span>
     </div>
-    <section class="obs-grid">
-      <div class="panel">
-        <div class="panel-title">16-Week Verified Output Heatmap (Hover Any Day)</div>
+    <section class="spread">
+      <div class="vellum-box">
+        <div class="kicker-sm mono">Sixteen-Week Verified Output Matrix (Hover Any Day)</div>
         <div class="heatmap-wrap">{heatmap_svg}</div>
         <div class="mono muted" style="margin-top:8px">Active Days: {stats['active_days']} · Sealed Sessions: {stats['sessions']} · Proctored Exams: {stats['exam_sessions']}</div>
       </div>
-      <div class="panel">
-        <div class="panel-title">Cognitive Partition &amp; Anti-Slop Telemetry</div>
+      <div class="vellum-box">
+        <div class="kicker-sm mono">Cognitive Partition &amp; Anti-Slop Marginalia</div>
         <div class="mono muted">Zone A Novel Synthesis ({stats['zone_a_pct']}%) vs. Zone B Execution</div>
         <div class="zone-bar">
           <div class="zone-a" style="width:{stats['zone_a_pct']}%"></div>
           <div class="zone-b" style="width:{max(0.0, 100.0 - stats['zone_a_pct']) if stats['sessions'] > 0 else 0.0}%"></div>
         </div>
-        <div class="kv-list mono">
-          <div class="kv"><span class="muted">Active Macro-Season</span><span class="gold">SEASON I (Days 1–45 · Cloud &amp; SWE Blitz)</span></div>
+        <div class="mono">
+          <div class="kv"><span class="muted">Active Macro-Season</span><span class="rubric">SEASON I (Days 1–45)</span></div>
           <div class="kv"><span class="muted">Priority Stack</span><span>#1 SYS/ALG · #2 AWS · #3 GER · #4 DBMS</span></div>
-          <div class="kv"><span class="muted">Cumulative XP Standing</span><span>{stats['total_xp']:,} XP</span></div>
-          <div class="kv"><span class="muted">Paste-Burst Threshold</span><span>&gt; 2,500 B / 30s tick (Auto-Flagged)</span></div>
+          <div class="kv"><span class="muted">Paste-Burst Threshold</span><span>&gt; 2,500 B / 30s tick</span></div>
+          <div class="kv"><span class="muted">Independent Audit</span><span class="verdigris">make audit (6/6 CI)</span></div>
         </div>
       </div>
     </section>
 
-    <div class="sec-head">
-      <h2>II. Twelve-Course Granular Mastery Matrix</h2>
-      <span class="mono">BENCHMARKED TO TSINGHUA YAO CLASS · KAIST · SNU · ITMO</span>
+    <div class="chapter">
+      <h2><span class="num">II.</span> Twelve-Course Mastery Ledger</h2>
+      <span class="sub mono">Tsinghua Yao Class · KAIST · SNU · ITMO Standard</span>
     </div>
     <div class="controls">
-      <div class="pills">
+      <div class="pills mono">
         <button class="pill active" onclick="filterTier('all', this)">All (12)</button>
         <button class="pill" onclick="filterTier('p0', this)">P0 Active (5)</button>
         <button class="pill" onclick="filterTier('p1', this)">P1 Showcase (2)</button>
@@ -609,21 +654,21 @@ def render_html(chain: list[dict], stats: dict) -> str:
       </table>
     </div>
 
-    <div class="sec-head">
-      <h2>III. The Six Renaissance Academies (Accademie)</h2>
-      <span class="mono">UNLOCKED STRICTLY BY FALSIFIABLE INITIATION GATES</span>
+    <div class="chapter">
+      <h2><span class="num">III.</span> The Six Renaissance Academies (Accademie)</h2>
+      <span class="sub mono">Tipped-In Heraldic Plates · Unlocked Strictly by Proof</span>
     </div>
-    <section class="sigils">{''.join(sigil_cards)}</section>
+    <section class="plates">{''.join(sigil_cards)}</section>
 
-    <div class="sec-head">
-      <h2>IV. Official Five-Volume LaTeX Monograph Suite</h2>
-      <span class="mono">COMPILED VIA TECTONIC · SELF-CONTAINED IN DOCS/MONOGRAPHS/</span>
+    <div class="chapter">
+      <h2><span class="num">IV.</span> Five-Volume LaTeX Monograph Suite</h2>
+      <span class="sub mono">Aldine Press Edition · Compiled via Tectonic</span>
     </div>
     <section class="vols">{''.join(vol_links)}</section>
 
-    <div class="sec-head">
-      <h2>V. Append-Only Cryptographic Breadcrumb Trail</h2>
-      <span class="mono">CLICK ANY SHA-256 DIGEST TO COPY FULL 64-HEX HASH</span>
+    <div class="chapter">
+      <h2><span class="num">V.</span> Append-Only Cryptographic Breadcrumb Trail</h2>
+      <span class="sub mono">Click Any Digest to Copy Full 64-Hex SHA-256</span>
     </div>
     <div class="controls">
       <input class="search" id="filter" type="text" placeholder="Filter by course (e.g. CLD-502, DBS-701)..." />
@@ -637,12 +682,17 @@ def render_html(chain: list[dict], stats: dict) -> str:
       </table>
     </div>
 
-    <div class="audit-bar mono">
-      <span class="muted">INDEPENDENT THIRD-PARTY AUDIT (ZERO EXTERNAL DEPS):</span>
-      <span class="gold">git clone &lt;repo&gt; &amp;&amp; cd GYM &amp;&amp; make audit</span>
-    </div>
+    <footer class="colophon">
+      <span><em>Colophon:</em> Set in Palatino &amp; SF Mono on Aldine Vellum. Independently verifiable with zero third-party dependencies.</span>
+      <span class="mono rubric">git clone &lt;repo&gt; &amp;&amp; cd GYM &amp;&amp; make audit</span>
+    </footer>
   </div>
   <script>
+    function toggleNocturne() {{
+      document.body.classList.toggle('nocturne');
+      document.getElementById('themeBtn').textContent =
+        document.body.classList.contains('nocturne') ? 'VELLUM MODE' : 'NOCTURNE MODE';
+    }}
     function filterTier(tier, btn) {{
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');

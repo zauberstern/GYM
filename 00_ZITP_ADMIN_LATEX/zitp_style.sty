@@ -1,8 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{zitp_style}[2026/12/18 Zauberstern Institute of Technology and Polymathematics Design System v2]
+\ProvidesPackage{zitp_style}[2026/12/19 THE ATHENAEUM — Aldine Press & Vermilion Ledger Design System v3]
 
-% --- Page Geometry & Editorial Typography ---
-\RequirePackage[a4paper, top=2.15cm, bottom=2.15cm, left=1.95cm, right=1.95cm, headheight=16pt]{geometry}
+% --- Page Geometry & Classical Book Proportions ---
+\RequirePackage[a4paper, top=2.2cm, bottom=2.2cm, left=2.05cm, right=2.05cm, headheight=16pt]{geometry}
 \RequirePackage{fontspec}
 \RequirePackage{microtype}
 \RequirePackage{xcolor}
@@ -23,121 +23,120 @@
 
 % --- Editorial Spacing & Overfull-Box Prevention ---
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{4.5pt}
 \emergencystretch=3em
 
-% --- Institutional Palette (Dark Academia: Obsidian, Imperial Gold, Cobalt, Crimson) ---
-\definecolor{zitpObsidian}{HTML}{0B1120}
-\definecolor{zitpNavy}{HTML}{162033}
-\definecolor{zitpGold}{HTML}{C69749}
-\definecolor{zitpGoldLight}{HTML}{FBF7EE}
-\definecolor{zitpCobalt}{HTML}{1D4ED8}
-\definecolor{zitpCobaltLight}{HTML}{EFF6FF}
-\definecolor{zitpSlate}{HTML}{334155}
-\definecolor{zitpMuted}{HTML}{64748B}
-\definecolor{zitpRule}{HTML}{CBD5E1}
-\definecolor{zitpRowAlt}{HTML}{F8FAFC}
-\definecolor{zitpCrimson}{HTML}{991B1B}
-\definecolor{zitpCrimsonLight}{HTML}{FEF2F2}
+% --- Aldine Press & Vermilion Ledger Palette (Zero Generic SaaS Blue) ---
+\definecolor{zitpObsidian}{HTML}{171513}      % Carbon Letterpress Ink
+\definecolor{zitpNavy}{HTML}{2B2622}          % Deep Umber Ink
+\definecolor{zitpGold}{HTML}{9E2A2B}          % Venetian Vermilion Rubrication
+\definecolor{zitpGoldLight}{HTML}{F6F1E7}     % Warm Unbleached Rag Vellum
+\definecolor{zitpCobalt}{HTML}{2D5A4C}        % Aged Verdigris Patina
+\definecolor{zitpCobaltLight}{HTML}{F0F4F2}   % Soft Verdigris Paper Wash
+\definecolor{zitpSlate}{HTML}{4F4941}         % Warm Sepia Ink
+\definecolor{zitpMuted}{HTML}{6F665B}         % Marginalia Grey-Umber
+\definecolor{zitpRule}{HTML}{CFC5B4}          % Hairline Rag Rule
+\definecolor{zitpRowAlt}{HTML}{FAF7F1}        % Subtle Vellum Ledger Tint
+\definecolor{zitpCrimson}{HTML}{8A1F21}       % Deep Cinnabar Wax Seal
+\definecolor{zitpCrimsonLight}{HTML}{FBF3F2}  % Soft Rubric Wash
 
-% --- Built-in macOS Luxury Editorial Typography ---
+% --- Classical Editorial Typography (Palatino + Menlo Tabular Figures) ---
 \setmainfont{Palatino}
-\setsansfont{Helvetica Neue}
-\setmonofont{Menlo}[Scale=0.82]
+\setsansfont{Palatino}
+\setmonofont{Menlo}[Scale=0.80]
 
 \hypersetup{
     colorlinks=true,
-    linkcolor=zitpCobalt,
+    linkcolor=zitpGold,
     urlcolor=zitpCobalt,
-    pdftitle={ATHENAEUM Neo-University Academic Suite},
-    pdfauthor={The Athenaeum --- Schola Polymathica}
+    pdftitle={THE ATHENAEUM — Aldine Monograph Suite},
+    pdfauthor={The Athenaeum — Schola Polymathica}
 }
 
-% --- Section Styling (Imperial Gold Underlines & Clean Hierarchy) ---
+% --- Classical Aldine Section Styling (Vermilion Numerals + Hairline Rule) ---
 \titleformat{\section}
-  {\Large\sffamily\bfseries\color{zitpObsidian}}
-  {\color{zitpGold}\thesection\quad}{0pt}{}[\vspace{2.5pt}{\color{zitpGold}\titlerule[1.1pt]}]
-\titlespacing*{\section}{0pt}{14pt}{7pt}
+  {\Large\rmfamily\bfseries\color{zitpObsidian}}
+  {\color{zitpGold}\thesection.\quad}{0pt}{}[\vspace{2.5pt}{\color{zitpObsidian}\titlerule[0.9pt]}\vspace{1pt}{\color{zitpRule}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{15pt}{8pt}
 
 \titleformat{\subsection}
-  {\large\sffamily\bfseries\color{zitpNavy}}
-  {\color{zitpCobalt}\thesubsection\quad}{0pt}{}
+  {\large\rmfamily\bfseries\color{zitpNavy}}
+  {\color{zitpGold}\thesubsection\quad}{0pt}{}
 \titlespacing*{\subsection}{0pt}{10pt}{4pt}
 
 \titleformat{\subsubsection}
-  {\normalsize\sffamily\bfseries\color{zitpSlate}}
+  {\normalsize\rmfamily\itshape\bfseries\color{zitpSlate}}
   {\thesubsubsection\quad}{0pt}{}
 
-% --- Running Headers & Footers ---
+% --- Running Headers & Footers (Folio Book Style) ---
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{zitpMuted}\textsc{The Athenaeum (Schola Polymathica)}}
-\fancyhead[R]{\footnotesize\sffamily\color{zitpGold}\bfseries NEO-UNIVERSITY HANDBOOK}
-\fancyfoot[L]{\footnotesize\sffamily\color{zitpMuted}\textit{Nulla Verba Sine Codice, Nulla Theoria Sine Invariante}}
-\fancyfoot[R]{\footnotesize\sffamily\color{zitpObsidian}\bfseries Page \thepage}
+\fancyhead[L]{\footnotesize\rmfamily\color{zitpMuted}\textsc{The Athenaeum --- Schola Polymathica (Gymnasion)}}
+\fancyhead[R]{\footnotesize\rmfamily\color{zitpGold}\textsc{Aldine Edition · MMXXVI}}
+\fancyfoot[L]{\footnotesize\rmfamily\color{zitpMuted}\textit{Nulla Verba Sine Codice, Nulla Theoria Sine Invariante}}
+\fancyfoot[R]{\footnotesize\rmfamily\color{zitpObsidian}\bfseries Folio \thepage}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\footrulewidth}{0.5pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{zitpGold!65}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{zitpRule}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{zitpRule}\leaders\hrule height \footrulewidth\hfill}}
 
-% --- Custom Callout Boxes (With Subtle Editorial Drop Shadows) ---
+% --- Unboxed Flat Letterpress Callouts (Zero Drop Shadows, Pure Ink & Rule) ---
 \newtcolorbox{charterbox}[1]{
     enhanced,
-    drop fuzzy shadow=zitpObsidian!15,
     colback=zitpGoldLight,
-    colframe=zitpGold,
+    colframe=zitpRule,
     coltitle=zitpObsidian,
-    fonttitle=\sffamily\bfseries,
+    colbacktitle=zitpGoldLight,
+    fonttitle=\rmfamily\bfseries\scshape,
     title={#1},
-    arc=3pt,
-    boxrule=0.8pt,
-    leftrule=4pt,
+    arc=0pt,
+    boxrule=0.6pt,
+    leftrule=3pt,
+    borderline west={3pt}{0pt}{zitpGold},
     top=7pt, bottom=7pt, left=10pt, right=10pt
 }
 
 \newtcolorbox{gatebox}[1]{
     enhanced,
-    drop fuzzy shadow=zitpCrimson!15,
     colback=zitpCrimsonLight,
     colframe=zitpCrimson,
     coltitle=white,
-    fonttitle=\sffamily\bfseries,
-    title={GO / NO-GO GATE: #1},
-    arc=3pt,
-    boxrule=0.8pt,
-    leftrule=4pt,
+    fonttitle=\rmfamily\bfseries\scshape,
+    title={EXAMINATION GATE --- #1},
+    arc=0pt,
+    boxrule=0.7pt,
+    leftrule=3.5pt,
     top=7pt, bottom=7pt, left=10pt, right=10pt
 }
 
 \newtcolorbox{ritualbox}[1]{
     enhanced,
-    drop fuzzy shadow=zitpCobalt!12,
     colback=zitpCobaltLight,
     colframe=zitpCobalt,
     coltitle=white,
-    fonttitle=\sffamily\bfseries,
+    fonttitle=\rmfamily\bfseries\scshape,
     title={#1},
-    arc=3pt,
-    boxrule=0.8pt,
-    leftrule=4pt,
+    arc=0pt,
+    boxrule=0.7pt,
+    leftrule=3.5pt,
     top=7pt, bottom=7pt, left=10pt, right=10pt
 }
 
-% --- Course Banner Macro ---
+% --- Classical Course Rubric Banner ---
 \newcommand{\coursebanner}[4]{%
     \vspace{0.45cm}
     \begin{tcolorbox}[
         enhanced,
-        drop fuzzy shadow=zitpObsidian!22,
         colback=zitpObsidian,
         colframe=zitpGold,
-        arc=3pt,
-        boxrule=1.1pt,
+        arc=0pt,
+        boxrule=0.8pt,
+        leftrule=4pt,
         top=9pt, bottom=9pt, left=12pt, right=12pt
     ]
-        {\sffamily\bfseries\color{zitpGold}\large #1}\hfill{\sffamily\bfseries\color{white}\small PRIORITY: #2}\\[3pt]
-        {\sffamily\bfseries\color{white}\Large #3}\\[2pt]
-        {\sffamily\color{zitpRule}\small #4}
+        {\rmfamily\bfseries\color{zitpGoldLight}\large #1}\hfill{\rmfamily\itshape\color{zitpRule}\small PRIORITY: #2}\\[3pt]
+        {\rmfamily\bfseries\color{white}\Large #3}\\[2pt]
+        {\rmfamily\color{zitpRule}\small #4}
     \end{tcolorbox}
     \vspace{0.15cm}
 }
