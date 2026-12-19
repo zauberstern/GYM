@@ -12,7 +12,7 @@
 
 1. **From Consumer to Producer of Knowledge:** Coursework validates mastery of known results; research validates the ability to formulate an unsolved problem, prove or measure a novel contribution, and withstand adversarial peer scrutiny.
 2. **Reproducibility & Negative-Result Honesty:** Top systems and ML venues reject cherry-picked benchmarks. Every artifact ships with a one-command Docker/Nix harness regenerating all figures from raw data alongside an explicit Threats-to-Validity section documenting exact workload regimes where baselines win.
-3. **Calibrated to Tsinghua IIIS / DCST Direct-PhD Gates:** Mirrors the four non-coursework gates that define elite doctoral rigor: Admission Comprehensive, Oral Qualification, Cold-Machine Artifact Pre-Defense, and 8-Reviewer Blind Audit.
+3. **Four Independent Verification Gates:** Structured around four non-coursework doctoral milestones: Admission Comprehensive, Oral Qualification, Cold-Machine Artifact Pre-Defense, and External Peer Review.
 
 ---
 

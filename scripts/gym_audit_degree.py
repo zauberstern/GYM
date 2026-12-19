@@ -33,10 +33,10 @@ CREDIT_SPEC = [
     ("DBS-701", 16, 200.0, "Core"),
     ("FIN-501", 6, 60.0, "Core"),
     ("MUS-101", 4, 40.0, "Core"),
-    ("SIL-701", 12, 180.0, "Yao"),
-    ("THY-801", 8, 160.0, "Yao"),
-    ("QNT-801", 10, 160.0, "Yao"),
-    ("PHD-901", 10, 200.0, "Yao"),
+    ("SIL-701", 12, 180.0, "Adv"),
+    ("THY-801", 8, 160.0, "Adv"),
+    ("QNT-801", 10, 160.0, "Adv"),
+    ("PHD-901", 10, 200.0, "Adv"),
 ]
 
 
@@ -148,7 +148,7 @@ def main() -> None:
 
     print("-" * 84)
     print(f"  CORE INTENSIVE (Seasons I-II) : {core_earned:5.2f} / 68.00 credits")
-    print(f"  GRAND YAO FRONTIER (Season III): {yao_earned:5.2f} / 40.00 credits")
+    print(f"  POST-GRADUATE TRACK (Season III): {yao_earned:5.2f} / 40.00 credits")
     print(f"  TOTAL ATHENAEUM DEGREE        : {core_earned + yao_earned:5.2f} / 108.00 credits")
     print("=" * 84)
 

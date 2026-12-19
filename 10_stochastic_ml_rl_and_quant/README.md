@@ -28,7 +28,7 @@
 
 ---
 
-## III. Tsinghua IIIS Graduate Seminar Spine
+## III. Stochastic, ML & Deep RL Seminar Spine
 
 | Module | Tsinghua IIIS Public Source | Canonical Texts & Primary Papers | Verifiable Implementation |
 | :--- | :--- | :--- | :--- |

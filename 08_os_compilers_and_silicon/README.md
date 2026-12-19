@@ -28,7 +28,7 @@
 
 ---
 
-## III. Tsinghua DCST & Open-Source Mirror Spine
+## III. Open-Source Labs & Reference Spine
 
 | Module | Tsinghua Public Source | Open-Access Mirror & Canon | Verifiable Capstone |
 | :--- | :--- | :--- | :--- |

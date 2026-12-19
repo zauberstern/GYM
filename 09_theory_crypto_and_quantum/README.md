@@ -28,7 +28,7 @@
 
 ---
 
-## III. Tsinghua IIIS (Yao Class) Curriculum Spine
+## III. Core Theory & Cryptography Spine
 
 | Module | Tsinghua IIIS Source | Canonical Literature | Proof / Implementation Artifact |
 | :--- | :--- | :--- | :--- |

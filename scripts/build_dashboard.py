@@ -32,22 +32,22 @@ DOCS_HTML_PATH = ROOT / "docs" / "index.html"
 # (code, priority_label, tier_cls, title, syllabus_link, target_hours, max_credits)
 COURSES = [
     ("SYS-601", "P0-#1", "p0", "System Design & HackerRank SWE", "05_system_design_and_eng/README.md", 120.0, 12),
-    ("ALG-601", "P0-#1", "p0", "Algorithmic Thinker & ITMO Gauntlet", "07_algorithmic_thinker/README.md", 100.0, 12),
+    ("ALG-601", "P0-#1", "p0", "Algorithmic Reasoning & Competitive Programming", "07_algorithmic_thinker/README.md", 100.0, 12),
     ("CLD-502", "P0-#2", "p0", "AWS Solutions Architect (SAA -> SAP)", "02_aws_solutions_architect/README.md", 180.0, 10),
     ("GER-402", "P0-#3", "p0", "Deutsch A2 -> C2 (GDS) Mastery", "03_deutsch_b2_beruf/README.md", 120.0, 8),
     ("DBS-701", "P0-#4", "p0", "Flagship DBMS v0.1, DST & Tier-1 OSS", "06_dbms_and_oss_creator/README.md", 200.0, 16),
     ("MUS-101", "P1", "p1", "Beginner Piano (Daily 5-5-5 Motor)", "04_piano_beginner/README.md", 40.0, 4),
     ("FIN-501", "P1", "p1", "Institutional Excel & Twitch Speedruns", "excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md", 60.0, 6),
     ("FIN-501b", "P2", "p2", "CFA Level 1 (Staged Exam Window)", "01_cfa_level_1/README.md", 300.0, 0),
-    ("SIL-701", "P3 Yao", "p3", "OS Kernels (rCore), Compilers & Silicon", "08_os_compilers_and_silicon/README.md", 180.0, 12),
-    ("THY-801", "P3 Yao", "p3", "Complexity, Lattice Crypto & Quantum", "09_theory_crypto_and_quantum/README.md", 160.0, 8),
-    ("QNT-801", "P3 Yao", "p3", "Stochastic Calculus, Diffusion & Deep RL", "10_stochastic_ml_rl_and_quant/README.md", 160.0, 10),
-    ("PHD-901", "P3 Yao", "p3", "Direct-PhD Research & 8-Reviewer Audit", "11_phd_research_and_ccf_gauntlet/README.md", 200.0, 10),
+    ("SIL-701", "P3 Adv", "p3", "OS Kernels (rCore), Compilers & Performance", "08_os_compilers_and_silicon/README.md", 180.0, 12),
+    ("THY-801", "P3 Adv", "p3", "Complexity, Lattice Crypto & Quantum", "09_theory_crypto_and_quantum/README.md", 160.0, 8),
+    ("QNT-801", "P3 Adv", "p3", "Stochastic Calculus, Diffusion & Deep RL", "10_stochastic_ml_rl_and_quant/README.md", 160.0, 10),
+    ("PHD-901", "P3 Adv", "p3", "Original Research & External Peer Review", "11_phd_research_and_ccf_gauntlet/README.md", 200.0, 10),
 ]
 
 COLLEGIA = [
     ("Accademia Ferri", "DBS-701", "assets/sigils/accademia_ferri.png", "100k DST seeds + 3 Tier-1 DB OSS PRs"),
-    ("Accademia Euclidea", "ALG-601", "assets/sigils/accademia_euclidea.png", "4x 90m HackerRank OAs + ITMO Stress Kit"),
+    ("Accademia Euclidea", "ALG-601", "assets/sigils/accademia_euclidea.png", "4x 90m HackerRank OAs + C++20 Stress Kit"),
     ("Accademia Causalis", "SYS-601", "assets/sigils/accademia_causalis.png", "6x Staff Strong Hire + Fencing Chaos Lab"),
     ("Accademia Aetheria", "CLD-502", "assets/sigils/accademia_aetheria.png", "SAA-C03 (Day 40) + SAP-C02 Gate C >=90%"),
     ("Der Frankfurter Salon", "GER-402", "assets/sigils/frankfurter_salon.png", "2x telc B2+ Beruf >=75% + German CTO Pitch"),
@@ -59,7 +59,7 @@ VOLUMES = [
     ("Vol. II", "Official Transcript & Exam Sign-Off", "00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf"),
     ("Vol. III", "Intensive Assessments & Oral Defense Rubric", "00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf"),
     ("Vol. IV", "Theoretical Foundations & External Verification", "00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf"),
-    ("Vol. V", "Post-Graduate Curriculum (Tsinghua / KAIST / MIT)", "00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf"),
+    ("Vol. V", "Post-Graduate Curriculum: Systems, Theory & Research", "00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf"),
 ]
 
 
@@ -419,7 +419,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
   </p>
 </div>
 
-> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum engineered to **Tsinghua Yao Class / KAIST / MIT / ITMO** rigor: backed by `146` transformative book digests, `137` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
+> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum backed by `146` transformative book digests, `144` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
 
 <br/>
 
@@ -750,7 +750,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </header>
 
     <section class="ledger-band">
-      <div class="cell"><div class="cell-k mono">Degree Credits</div><div class="cell-v">{stats['credits_earned']:.2f}<span class="muted" style="font-size:12px">/108</span></div><div class="cell-s">68 Core · 40 Grand Yao</div></div>
+      <div class="cell"><div class="cell-k mono">Degree Credits</div><div class="cell-v">{stats['credits_earned']:.2f}<span class="muted" style="font-size:12px">/108</span></div><div class="cell-s">68 Core · 40 Advanced</div></div>
       <div class="cell"><div class="cell-k mono">Verified Hours</div><div class="cell-v">{stats['total_hours']}h</div><div class="cell-s">Zone A {stats['zone_a_hours']}h · B {stats['zone_b_hours']}h</div></div>
       <div class="cell"><div class="cell-k mono">Merkle Traces</div><div class="cell-v">{stats['merkle_pct']}%</div><div class="cell-s">{stats['merkle_sessions']}/{stats['sessions']} brick-by-brick</div></div>
       <div class="cell"><div class="cell-k mono">Keystrokes &amp; LOC</div><div class="cell-v">{stats['total_keys']:,}</div><div class="cell-s">+{stats['total_added']} / -{stats['total_deleted']} lines</div></div>
@@ -786,7 +786,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
 
     <div class="chapter">
       <h2><span class="num">II.</span> Coursework &amp; Credit Progress (12 Tracks)</h2>
-      <span class="sub mono">Tsinghua Yao Class · KAIST · SNU · ITMO Standard</span>
+      <span class="sub mono">68 Core Credits · 40 Post-Graduate Credits</span>
     </div>
     <div class="controls">
       <div class="pills mono">
@@ -794,7 +794,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
         <button class="pill" onclick="filterTier('p0', this)">P0 Active (5)</button>
         <button class="pill" onclick="filterTier('p1', this)">P1 Showcase (2)</button>
         <button class="pill" onclick="filterTier('p2', this)">P2 Staged (1)</button>
-        <button class="pill" onclick="filterTier('p3', this)">P3 Grand Yao (4)</button>
+        <button class="pill" onclick="filterTier('p3', this)">P3 Advanced (4)</button>
       </div>
     </div>
     <div class="table-wrap">

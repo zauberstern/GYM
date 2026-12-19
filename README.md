@@ -15,7 +15,7 @@
   </p>
 </div>
 
-> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum engineered to **Tsinghua Yao Class / KAIST / MIT / ITMO** rigor: backed by `146` transformative book digests, `137` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
+> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum backed by `146` transformative book digests, `144` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
 
 <br/>
 
@@ -47,17 +47,17 @@
 | Code | Priority | Course &amp; Syllabus | Credits | Verified Hours | External Judge |
 | :---: | :---: | :--- | :---: | :---: | :---: |
 | **`SYS-601`** | `P0-#1` | [System Design & HackerRank SWE](05_system_design_and_eng/README.md) | `0.0/12` | `0.0h / 120h` | `PENDING` |
-| **`ALG-601`** | `P0-#1` | [Algorithmic Thinker & ITMO Gauntlet](07_algorithmic_thinker/README.md) | `0.0/12` | `0.0h / 100h` | `PENDING` |
+| **`ALG-601`** | `P0-#1` | [Algorithmic Reasoning & Competitive Programming](07_algorithmic_thinker/README.md) | `0.0/12` | `0.0h / 100h` | `PENDING` |
 | **`CLD-502`** | `P0-#2` | [AWS Solutions Architect (SAA -> SAP)](02_aws_solutions_architect/README.md) | `0.0/10` | `0.0h / 180h` | `PENDING` |
 | **`GER-402`** | `P0-#3` | [Deutsch A2 -> C2 (GDS) Mastery](03_deutsch_b2_beruf/README.md) | `0.0/8` | `0.0h / 120h` | `PENDING` |
 | **`DBS-701`** | `P0-#4` | [Flagship DBMS v0.1, DST & Tier-1 OSS](06_dbms_and_oss_creator/README.md) | `0.0/16` | `0.0h / 200h` | `PENDING` |
 | **`MUS-101`** | `P1` | [Beginner Piano (Daily 5-5-5 Motor)](04_piano_beginner/README.md) | `0.0/4` | `0.0h / 40h` | `PENDING` |
 | **`FIN-501`** | `P1` | [Institutional Excel & Twitch Speedruns](excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md) | `0.0/6` | `0.0h / 60h` | `PENDING` |
 | **`FIN-501b`** | `P2` | [CFA Level 1 (Staged Exam Window)](01_cfa_level_1/README.md) | `-` | `0.0h / 300h` | `-` |
-| **`SIL-701`** | `P3 Yao` | [OS Kernels (rCore), Compilers & Silicon](08_os_compilers_and_silicon/README.md) | `0.0/12` | `0.0h / 180h` | `PENDING` |
-| **`THY-801`** | `P3 Yao` | [Complexity, Lattice Crypto & Quantum](09_theory_crypto_and_quantum/README.md) | `0.0/8` | `0.0h / 160h` | `PENDING` |
-| **`QNT-801`** | `P3 Yao` | [Stochastic Calculus, Diffusion & Deep RL](10_stochastic_ml_rl_and_quant/README.md) | `0.0/10` | `0.0h / 160h` | `PENDING` |
-| **`PHD-901`** | `P3 Yao` | [Direct-PhD Research & 8-Reviewer Audit](11_phd_research_and_ccf_gauntlet/README.md) | `0.0/10` | `0.0h / 200h` | `PENDING` |
+| **`SIL-701`** | `P3 Adv` | [OS Kernels (rCore), Compilers & Performance](08_os_compilers_and_silicon/README.md) | `0.0/12` | `0.0h / 180h` | `PENDING` |
+| **`THY-801`** | `P3 Adv` | [Complexity, Lattice Crypto & Quantum](09_theory_crypto_and_quantum/README.md) | `0.0/8` | `0.0h / 160h` | `PENDING` |
+| **`QNT-801`** | `P3 Adv` | [Stochastic Calculus, Diffusion & Deep RL](10_stochastic_ml_rl_and_quant/README.md) | `0.0/10` | `0.0h / 160h` | `PENDING` |
+| **`PHD-901`** | `P3 Adv` | [Original Research & External Peer Review](11_phd_research_and_ccf_gauntlet/README.md) | `0.0/10` | `0.0h / 200h` | `PENDING` |
 
 </details>
 
@@ -89,7 +89,7 @@
 - **[Vol. II: Official Transcript & Exam Sign-Off](00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf)**
 - **[Vol. III: Intensive Assessments & Oral Defense Rubric](00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf)**
 - **[Vol. IV: Theoretical Foundations & External Verification](00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf)**
-- **[Vol. V: Post-Graduate Curriculum (Tsinghua / KAIST / MIT)](00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf)**
+- **[Vol. V: Post-Graduate Curriculum: Systems, Theory & Research](00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf)**
 
 </details>
 

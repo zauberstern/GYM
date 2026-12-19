@@ -1,9 +1,9 @@
 <img src="assets/sigils/athenaeum_grand_seal.png" align="right" width="92" alt="The Athenaeum: Grand Seal" />
 
 # Degree Requirements & Credit Breakdown (108 Credits)
-### *Benchmarked to Tsinghua (Yao Class / DCST), KAIST (School of Computing) & SNU (CSE)*
+### *108-Credit Self-Directed Curriculum: Audited Volume, Formal Verification & External Examinations*
 
-> **Why top Chinese & Korean CS programs command global respect:** Not because of lecture slides, but because of **unrelenting, audited volume**: weekly proof-heavy Problem Sets (PSETs), brutal from-scratch systems labs (Tsinghua `rCore`/`minidecaf`, KAIST `CS330 Pintos`, SNU `4190.307/308`), closed-book midterms/finals, and zero hand-waving.
+> **Core Standard:** Coursework credibility comes from **audited volume and external verification**: proof-heavy problem sets, from-scratch systems implementations (`rCore`, `minidecaf`, custom Rust DBMS), closed-book examinations, and independent third-party evaluation.
 > **The Athenaeum Standard:** Every single credit below requires **cryptographically verified hours, 30-second Merkle brick-by-brick traces (`0` unflagged paste bursts), failing-to-passing test evidence, and closed-book examination gates**.
 
 ---
@@ -22,14 +22,14 @@
 
 ---
 
-## II. Grand Yao / KAIST / SNU Post-Graduate Frontier (`40` Credits: Season III+)
+## II. Post-Graduate Frontier (`40` Credits: Season III+)
 
-| Code | Credits | Mirror Programs | Mandatory Volume & Hard Graduation Gate |
+| Code | Credits | Primary Open-Source / Literature Spine | Mandatory Volume & Hard Graduation Gate |
 | :---: | :-: | :--- | :--- |
-| **`SIL-701`** | **12** | Tsinghua DCST (`rCore` / `minidecaf` / `thu-cs-lab`) · KAIST `CS330` Pintos · MIT `6.S081` · Stanford `CS144` | `9` Rust RISC-V OS Kernel Labs + `5` Compiler Stages (`PA1–PA5`) + User-Space TCP Stack passing all test suites |
-| **`THY-801`** | **8** | Tsinghua IIIS Yao Class (`30470134` / `40470024` / `40470284`) · KAIST `CS500` | `12` Proof-Based PSETs (Complexity, Lattice LWE/ZK, Game Theory, Quantum) + Rust ZK/LWE PoC + 2h Closed Comp Exam |
-| **`QNT-801`** | **10** | Tsinghua IIIS ATCS (Prof. Jian Li) · SNO (Prof. Longbo Huang) · Deep RL (Prof. Huazhe Xu) | `10` Paper Replications/Proofs (Itô, Girsanov, Lyapunov, PAC-Bayes) + Benchmarked Rectified Flow / Deep RL Repo |
-| **`PHD-901`** | **10** | Tsinghua IIIS/DCST Direct-PhD · KAIST PhD Quals | Admission Comp (`>= 85%`) + 10-Page LaTeX Proposal + Top-Tier Preprint/Artifact + **8-Reviewer Blind Audit (`>= 6/8` Accept)** |
+| **`SIL-701`** | **12** | `rCore`, `minidecaf`, `xv6`, `OSTEP`, `CS144`, *Systems Performance*, *C++ Concurrency* | `9` Rust RISC-V OS Kernel Labs + `5` Compiler Stages (`PA1-PA5`) + User-Space TCP Stack + TSan SPSC Ring Buffer |
+| **`THY-801`** | **8** | Arora & Barak, Boneh & Shoup, Nisan/Roughgarden, Nielsen & Chuang | `12` Proof-Based PSETs (Complexity, Lattice LWE/ZK, Game Theory, Quantum) + Rust ZK/LWE PoC + 2h Closed Comp Exam |
+| **`QNT-801`** | **10** | Vershynin, Hazan, Neely, López de Prado, *Rectified Flow*, *DrM* | `10` Paper Replications/Proofs (Itô, Girsanov, Lyapunov, PAC-Bayes) + Benchmarked Rectified Flow / Deep RL Repo |
+| **`PHD-901`** | **10** | Primary Conference Literature & Reproducible Artifact Standards | Admission Comp (`>= 85%`) + 10-Page Proposal + Reproducible Preprint/Artifact + **8-Reviewer Blind Audit (`>= 6/8` Accept)** |
 
 ---
 
