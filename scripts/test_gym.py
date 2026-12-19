@@ -17,6 +17,8 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import gym_fsrs
+import gym_mnemonic
+import gym_watch
 import verify_chain
 
 
@@ -120,6 +122,39 @@ class TestGymSystem(unittest.TestCase):
         card = gym_fsrs.update_dsr(card, rating=1, elapsed_days=20.0)
         self.assertEqual(card["criterion_streak"], 0)
         self.assertFalse(card["mastered"])
+
+    def test_mnemonic_ignores_fenced_code_blocks(self) -> None:
+        sample = """
+Real note:
+<!-- Q: What does SSI detect? -->
+<!-- A: Dangerous rw-antidependency cycles. -->
+
+Example inside code block (MUST be ignored):
+```markdown
+<!-- Q: Example prompt? -->
+<!-- A: Example answer. -->
+```
+"""
+        pairs = gym_mnemonic.extract_qa_pairs(sample)
+        self.assertEqual(len(pairs), 1)
+        self.assertEqual(pairs[0][0], "What does SSI detect?")
+
+    def test_watcher_ignores_ds_store_and_pycache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "lab.rs").write_text("fn main() {}\n", encoding="utf-8")
+            (p / ".DS_Store").write_bytes(b"\x00\x01junk")
+            (p / "__pycache__").mkdir()
+            (p / "__pycache__" / "x.pyc").write_bytes(b"pyc")
+            snap = gym_watch.snapshot_targets([p])
+            self.assertEqual(snap["file_count"], 1)
+
+    def test_docs_html_has_zero_parent_escapes(self) -> None:
+        docs_html = SCRIPTS_DIR.parent / "docs" / "index.html"
+        if docs_html.exists():
+            txt = docs_html.read_text(encoding="utf-8")
+            self.assertNotIn('src="../', txt)
+            self.assertNotIn('href="../', txt)
 
 
 if __name__ == "__main__":

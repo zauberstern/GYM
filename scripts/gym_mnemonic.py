@@ -59,6 +59,15 @@ def fingerprint(course: str, front: str) -> str:
     return hashlib.sha256(f"{course}::{front.strip()}".encode("utf-8")).hexdigest()[:16]
 
 
+FENCE_PATTERN = re.compile(r"```.*?```", re.DOTALL)
+
+
+def extract_qa_pairs(markdown_text: str) -> list[tuple[str, str]]:
+    """Strip fenced code blocks before harvesting so doc examples are never imported."""
+    cleaned = FENCE_PATTERN.sub("", markdown_text)
+    return [(" ".join(q.split()), " ".join(a.split())) for q, a in QA_PATTERN.findall(cleaned)]
+
+
 def sync_mnemonic_medium() -> tuple[int, int]:
     cards = load_cards()
     existing_fps = {
@@ -72,14 +81,12 @@ def sync_mnemonic_medium() -> tuple[int, int]:
         if any(skip in md.parts for skip in (".git", "node_modules", ".venv", ".research")):
             continue
         text = md.read_text(encoding="utf-8", errors="ignore")
-        matches = QA_PATTERN.findall(text)
+        matches = extract_qa_pairs(text)
         if not matches:
             continue
         scanned += 1
         course = infer_course(md)
-        for q_raw, a_raw in matches:
-            q = " ".join(q_raw.split())
-            a = " ".join(a_raw.split())
+        for q, a in matches:
             fp = fingerprint(course, q)
             if fp in existing_fps:
                 continue

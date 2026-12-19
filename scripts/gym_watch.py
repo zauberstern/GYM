@@ -52,19 +52,22 @@ def merkle_root(hashes: list[str]) -> str:
     return layer[0]
 
 
+IGNORED_PARTS = {".git", "__pycache__", ".venv", "node_modules", ".DS_Store"}
+
+
 def snapshot_targets(paths: list[Path]) -> dict:
     total_bytes = 0
     total_lines = 0
     file_hashes = {}
     for p in paths:
-        if p.is_file():
+        if p.is_file() and p.name not in IGNORED_PARTS:
             raw = p.read_bytes()
             total_bytes += len(raw)
             total_lines += raw.count(b"\n") + (1 if raw and not raw.endswith(b"\n") else 0)
             file_hashes[str(p)] = sha256_bytes(raw)
         elif p.is_dir():
             for child in sorted(p.rglob("*")):
-                if child.is_file() and ".git" not in child.parts:
+                if child.is_file() and not (IGNORED_PARTS & set(child.parts)):
                     raw = child.read_bytes()
                     total_bytes += len(raw)
                     total_lines += raw.count(b"\n")

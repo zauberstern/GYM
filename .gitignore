@@ -22,6 +22,7 @@ frankfurt_date_vault.yaml
 *.wav
 *.mov
 !00_ZITP_ADMIN_LATEX/*.pdf
+!docs/monographs/*.pdf
 
 # 4. Python / Node / Build Artifacts
 __pycache__/

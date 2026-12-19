@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -242,12 +243,25 @@ python3 scripts/verify_chain.py
 """
 
 
+def sync_docs_assets() -> None:
+    """Mirror crests and compiled PDFs inside docs/ so GitHub Pages (/docs root) has zero 404s."""
+    sigil_dst = ROOT / "docs" / "sigils"
+    mono_dst = ROOT / "docs" / "monographs"
+    sigil_dst.mkdir(parents=True, exist_ok=True)
+    mono_dst.mkdir(parents=True, exist_ok=True)
+    for img in (ROOT / "assets" / "sigils").glob("*.jpg"):
+        shutil.copy2(img, sigil_dst / img.name)
+    for pdf in (ROOT / "00_ZITP_ADMIN_LATEX").glob("*.pdf"):
+        shutil.copy2(pdf, mono_dst / pdf.name)
+
+
 def render_html(chain: list[dict], stats: dict) -> str:
     sigil_cards = []
     for name, code, svg, gate in COLLEGIA:
+        img_name = Path(svg).name
         sigil_cards.append(f"""
         <div class="sigil-card" title="{html.escape(gate)}">
-          <img src="../{html.escape(svg)}" alt="{html.escape(name)}" />
+          <img src="sigils/{html.escape(img_name)}" alt="{html.escape(name)}" />
           <div class="sigil-name">{html.escape(name)}</div>
           <div class="sigil-code">{html.escape(code)} · LOCKED</div>
           <div class="sigil-gate">{html.escape(gate)}</div>
@@ -259,7 +273,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
         hrs = c["minutes"] / 60.0
         pct = min(100.0, (hrs / target_hrs) * 100.0) if target_hrs > 0 else 0.0
         course_cards.append(f"""
-        <a class="course-card" data-tier="{tier_cls}" href="../{html.escape(link)}">
+        <div class="course-card" data-tier="{tier_cls}">
           <div class="course-top">
             <span class="code">{html.escape(code)}</span>
             <span class="badge {tier_cls}">{html.escape(tier)}</span>
@@ -270,12 +284,13 @@ def render_html(chain: list[dict], stats: dict) -> str:
             <span>{hrs:.1f}h / {target_hrs:.0f}h ({pct:.1f}%)</span>
             <span>{c['keystrokes']:,} keys · {c['xp']:,} XP</span>
           </div>
-        </a>""")
+        </div>""")
 
     vol_cards = []
     for v, title, path in VOLUMES:
+        pdf_name = Path(path).name
         vol_cards.append(f"""
-        <a class="vol-card" href="../{html.escape(path)}" target="_blank">
+        <a class="vol-card" href="monographs/{html.escape(pdf_name)}" target="_blank">
           <span class="vol-tag">{html.escape(v)}</span>
           <span class="vol-title">{html.escape(title)}</span>
           <span class="vol-arrow">PDF ↗</span>
@@ -409,7 +424,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
 <body>
   <div class="wrap">
     <header>
-      <img class="seal" src="../assets/sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" />
+      <img class="seal" src="sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" />
       <div>
       <div class="kicker">THE ATHENAEUM · Schola Polymathica · Repo: GYM (Gymnasion)</div>
       <h1>Cryptographic Mastery &amp; Keystroke Telemetry Console</h1>
@@ -513,6 +528,7 @@ def main() -> None:
         return
 
     DOCS_HTML_PATH.parent.mkdir(parents=True, exist_ok=True)
+    sync_docs_assets()
     README_PATH.write_text(readme_text, encoding="utf-8")
     DOCS_HTML_PATH.write_text(html_text, encoding="utf-8")
     print(f"[GYM DASHBOARD] Generated {README_PATH.name} and docs/index.html ({stats['blocks']} blocks).")

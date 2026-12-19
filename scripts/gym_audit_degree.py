@@ -48,6 +48,7 @@ def main() -> None:
 
     hrs_by_course: dict[str, float] = defaultdict(float)
     merkle_sessions = 0
+    exam_sessions = 0
     flagged_bursts = 0
 
     for b in sessions:
@@ -55,8 +56,12 @@ def main() -> None:
         note = b.get("note", "")
         if "merkle=" in note:
             merkle_sessions += 1
+        if b.get("zone") == "EXAM":
+            exam_sessions += 1
         if "FLAGGED_BURST" in note:
             flagged_bursts += 1
+
+    merkle_pct = round((merkle_sessions / len(sessions)) * 100.0, 1) if sessions else 0.0
 
     fsrs_total = fsrs_mastered = 0
     if FSRS_PATH.exists():
@@ -70,7 +75,7 @@ def main() -> None:
     print("  THE ATHENAEUM (GYM) — OFFICIAL DEGREE & CREDIBILITY AUDIT")
     print("=" * 76)
     print(f"  Chain Status      : {msg}")
-    print(f"  Merkle Traces     : {merkle_sessions} brick-by-brick session(s) | Paste Flags: {flagged_bursts}")
+    print(f"  Merkle Traces     : {merkle_sessions}/{len(sessions)} ({merkle_pct}%) | Exams: {exam_sessions} | Paste Flags: {flagged_bursts}")
     print(f"  FSRS Mastery (3x) : {fsrs_mastered} / {fsrs_total} cards mastered")
     print("-" * 76)
     print(f"  {'COURSE':<9} {'TRACK':<6} {'VERIFIED HRS':<15} {'CREDITS EARNED':<16} {'STANDING'}")

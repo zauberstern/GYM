@@ -150,7 +150,7 @@ def cmd_review(_args: argparse.Namespace) -> None:
 
     print(f"\n[GYM FSRS MORNING QUEUE] {len(due_indices)} card(s) due. Ratings: 1=Again 2=Hard 3=Good 4=Easy (q=quit)\n")
     start_ts = time.time()
-    reviewed = 0
+    reviewed_courses: list[str] = []
 
     for idx in due_indices:
         c = cards[idx]
@@ -170,15 +170,15 @@ def cmd_review(_args: argparse.Namespace) -> None:
             last_dt = datetime.strptime(c["last_review_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
             elapsed = max(0.0, (now_utc() - last_dt).total_seconds() / 86400.0)
         cards[idx] = update_dsr(c, rating, elapsed)
-        reviewed += 1
+        reviewed_courses.append(c["course"])
         print(f"  -> Next due: {cards[idx]['due_utc']} | S={cards[idx]['stability']}d | Mastered={cards[idx]['mastered']}\n")
 
+    reviewed = len(reviewed_courses)
     if reviewed > 0:
         save_cards(cards)
         dur_min = max((time.time() - start_ts) / 60.0, 0.2)
         course_counts: dict[str, int] = {}
-        for idx in due_indices[:reviewed]:
-            c_code = cards[idx]["course"]
+        for c_code in reviewed_courses:
             course_counts[c_code] = course_counts.get(c_code, 0) + 1
         primary_course = max(course_counts, key=course_counts.get)
         breakdown = ", ".join(f"{k}:{v}" for k, v in sorted(course_counts.items()))
