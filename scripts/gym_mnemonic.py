@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ATHENAEUM / GYM — Mnemonic Medium Harvester (`scripts/gym_mnemonic.py`).
+ATHENAEUM / GYM: Mnemonic Medium Harvester (`scripts/gym_mnemonic.py`).
 
 Inspired directly by Andy Matuschak & Michael Nielsen's *Mnemonic Medium* (Orbit / Quantum Country):
 Write inline memory prompts directly inside any Markdown lecture note, reading summary, or TIL:

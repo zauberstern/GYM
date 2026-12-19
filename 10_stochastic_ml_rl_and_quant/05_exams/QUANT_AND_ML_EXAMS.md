@@ -1,4 +1,4 @@
-# Track 10 (`QNT-801`) — Proctored Quantitative & Statistical Learning Exams
+# Track 10 (`QNT-801`): Proctored Quantitative & Statistical Learning Exams
 
 > **Exam Policy:** Closed-book mathematical derivation + timed empirical audit (zero notebook copy-paste).
 

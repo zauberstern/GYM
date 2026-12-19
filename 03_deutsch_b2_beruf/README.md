@@ -1,8 +1,8 @@
 <img src="../assets/sigils/frankfurter_salon.png" align="right" width="92" alt="Der Frankfurter Salon" />
 
-# 🇩🇪 Track 3 (`GER-402` — P0-#3): Full-Spectrum Deutsch Excellence (`A2 → C2 GDS`) & *Der Frankfurter Salon*
+# 🇩🇪 Track 3 (`GER-402`: P0-#3): Full-Spectrum Deutsch Excellence (`A2 → C2 GDS`) & *Der Frankfurter Salon*
 
-> **Mission:** Achieve **educated native-grade German (`A2 → B2 Beruf → C1 → C2 Großes Deutsches Sprachdiplom`)** using the fastest scientifically proven Second Language Acquisition (SLA) architecture — combining narrow input, forced public/executive output, FSRS sentence mining, and prosody shadowing.
+> **Mission:** Achieve **educated native-grade German (`A2 → B2 Beruf → C1 → C2 Großes Deutsches Sprachdiplom`)** using the fastest scientifically proven Second Language Acquisition (SLA) architecture: combining narrow input, forced public/executive output, FSRS sentence mining, and prosody shadowing.
 
 ---
 
@@ -29,7 +29,7 @@
 ---
 
 ## III. Five-Stage Course Architecture
-- **1. Readings:** [`01_readings/digests/00_COMPENDIUM_INDEX.md`](01_readings/digests/00_COMPENDIUM_INDEX.md) (**62/62 — 100%** transformative digests with Problem/Solution/Trade-Off matrices across `A1_A2/`, `B1/`, `B2_C1_beruf/`, `grammar_vocab/`, `audio_courses/`, `literature_history/`)
+- **1. Readings:** [`01_readings/digests/00_COMPENDIUM_INDEX.md`](01_readings/digests/00_COMPENDIUM_INDEX.md) (**62/62: 100%** transformative digests with Problem/Solution/Trade-Off matrices across `A1_A2/`, `B1/`, `B2_C1_beruf/`, `grammar_vocab/`, `audio_courses/`, `literature_history/`)
 - **2. Lectures:** [`02_lectures/FACHDEUTSCH_GRAMMAR_AND_REDEMITTEL.md`](02_lectures/FACHDEUTSCH_GRAMMAR_AND_REDEMITTEL.md) (Grammar precision, Shadowing protocol & Mnemonic Medium FSRS cards)
 - **3. Recitations:** [`03_recitations/REDEMITTEL_AND_GRAMMAR_DRILLS.md`](03_recitations/REDEMITTEL_AND_GRAMMAR_DRILLS.md)
 - **4. Assignments:** [`04_assignments/WORKPLACE_SIMULATIONS.md`](04_assignments/WORKPLACE_SIMULATIONS.md)

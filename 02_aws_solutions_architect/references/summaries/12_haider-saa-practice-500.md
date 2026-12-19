@@ -1,4 +1,4 @@
-# Summary: Rehan Haider — SAA Practice Questions (500+)
+# Summary: Rehan Haider: SAA Practice Questions (500+)
 
 | Field | Value |
 |-------|-------|
@@ -12,7 +12,7 @@
 
 ## 1. Exam relevance
 
-Large Associate question bank marketed for guaranteed pass — treat marketing claims skeptically. Useful only as **extra retrieval reps** on evergreen services after primary SAA-C03 practice.
+Large Associate question bank marketed for guaranteed pass: treat marketing claims skeptically. Useful only as **extra retrieval reps** on evergreen services after primary SAA-C03 practice.
 
 ---
 

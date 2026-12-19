@@ -17,8 +17,8 @@ DBMS_CATALOG: list[dict] = [
             "Using PostgreSQL or RocksDB as a black box leaves engineers unable to write a real storage engine, diagnose write/space amplification, design crash-safe page layouts, or reason rigorously about distributed consensus and anti-entropy.",
         ],
         "solution": [
-            "**Part I — Storage Engine Mechanics:** Master on-disk binary page layouts (slotted pages, overflow pages), B-Tree split/merge + latch crabbing, LSM-Tree MemTables/SSTables/Bloom filters/compaction strategies (Size-Tiered vs. Leveled), and ARIES-style Write-Ahead Logging (WAL).",
-            "**Part II — Distributed Systems Internals:** Master failure detectors (Phi Accrual), leader election (Bully/Raft), atomic commitment (2PC/3PC), consensus (Paxos, Raft, Zab), and anti-entropy (Merkle trees, gossip, hinted handoff).",
+            "**Part I: Storage Engine Mechanics:** Master on-disk binary page layouts (slotted pages, overflow pages), B-Tree split/merge + latch crabbing, LSM-Tree MemTables/SSTables/Bloom filters/compaction strategies (Size-Tiered vs. Leveled), and ARIES-style Write-Ahead Logging (WAL).",
+            "**Part II: Distributed Systems Internals:** Master failure detectors (Phi Accrual), leader election (Bully/Raft), atomic commitment (2PC/3PC), consensus (Paxos, Raft, Zab), and anti-entropy (Merkle trees, gossip, hinted handoff).",
         ],
         "tradeoffs": [
             ("Size-Tiered (STCS) vs. Leveled Compaction (LCS) in LSM-Trees", "STCS maximizes write throughput with lower write amplification; LCS bounds read and space amplification cleanly.", "STCS suffers severe space amplification (up to 50% disk overhead) and slower point reads; LCS incurs higher background compaction I/O.", "Choose LCS for read/space-sensitive OLTP (RocksDB default) and STCS/Time-Window for append-heavy time-series logs."),
@@ -36,7 +36,7 @@ DBMS_CATALOG: list[dict] = [
             ("State the RUM Conjecture in storage-engine design and its implication for B-Trees vs. LSM-Trees.",
              "You can optimize at most two of Read Overhead, Update (Write) Overhead, and Memory/Space Overhead. B-Trees optimize Read + Space at the cost of random Write overhead; LSM-Trees optimize Write + Space (or Read with Leveled compaction) at the cost of Read/Compaction overhead."),
             ("Why does PostgreSQL use Lehman-Yao B-Link Trees instead of textbook B+Tree latch crabbing?",
-             "B-Link trees store a `high-key` and a right-sibling pointer on every page, allowing concurrent readers and writers to release parent latches immediately and 'move right' if a split occurred concurrently—dramatically scaling multi-core concurrency."),
+             "B-Link trees store a `high-key` and a right-sibling pointer on every page, allowing concurrent readers and writers to release parent latches immediately and 'move right' if a split occurred concurrently, dramatically scaling multi-core concurrency."),
         ],
     },
     {
@@ -130,10 +130,10 @@ DBMS_CATALOG: list[dict] = [
 ALG_CATALOG: list[dict] = [
     {
         "match": "competitive programming 4 - book 1",
-        "title": "Competitive Programming 4 — Book 1 (The Lower Bound of Programming Contests)",
+        "title": "Competitive Programming 4: Book 1 (The Lower Bound of Programming Contests)",
         "authors": "Steven Halim, Felix Halim & Suhendry Effendy",
         "course": "ALG-601 / ALG-801",
-        "role": "Systematic IOI/ICPC core repertoire — linear structures, trees, divide & conquer, DP & core graphs",
+        "role": "Systematic IOI/ICPC core repertoire: linear structures, trees, divide & conquer, DP & core graphs",
         "problem": [
             "Random LeetCode grinding produces brittle pattern-matching: candidates recognize memorized prompts but crumble on unseen ICPC/Codeforces/Quant-OA problems requiring exact asymptotic sizing, Fenwick/Segment Trees, or state-compressed DP.",
         ],
@@ -152,15 +152,15 @@ ALG_CATALOG: list[dict] = [
         ],
         "qa": [
             ("When should you choose a Fenwick Tree (Binary Indexed Tree) over a Segment Tree in timed contests?",
-             "Choose a Fenwick Tree when you only need point updates and invertible prefix range queries (like sum/XOR)—it is ~10 lines of code with tiny constant factor. Use a Segment Tree for non-invertible range queries (min/max/GCD) or lazy range updates."),
+             "Choose a Fenwick Tree when you only need point updates and invertible prefix range queries (like sum/XOR), it is ~10 lines of code with tiny constant factor. Use a Segment Tree for non-invertible range queries (min/max/GCD) or lazy range updates."),
         ],
     },
     {
         "match": "competitive programming 4 - book 2",
-        "title": "Competitive Programming 4 — Book 2 (Advanced Topics)",
+        "title": "Competitive Programming 4: Book 2 (Advanced Topics)",
         "authors": "Steven Halim, Felix Halim & Suhendry Effendy",
         "course": "ALG-801",
-        "role": "Grandmaster/ICPC World Finals arsenal — Flows, Number Theory, Stringology, Geometry & NP-Hard",
+        "role": "Grandmaster/ICPC World Finals arsenal: Flows, Number Theory, Stringology, Geometry & NP-Hard",
         "problem": [
             "Reaching Russian/ITMO-caliber algorithmic dominance (Codeforces 2100+ / top quant interviews) requires mastering the 'hard wall' topics that separate standard SWEs from true algorithmic thinkers: Max-Flow/Min-Cut reductions, Suffix Arrays, Computational Geometry, and Game Theory.",
         ],
@@ -193,12 +193,12 @@ SIL_CATALOG: list[dict] = [
         "course": "SIL-701",
         "role": "The modern OS triad (Virtualization, Concurrency, Persistence) paired directly with Tsinghua rCore/xv6",
         "problem": [
-            "Engineers treat processes, virtual memory, threads, and filesystems as magic OS abstractions — leading to catastrophic tail-latency spikes from page-cache thrashing, TLB shootdowns, lock convoys, and un-`fsync`ed crash corruption.",
+            "Engineers treat processes, virtual memory, threads, and filesystems as magic OS abstractions: leading to catastrophic tail-latency spikes from page-cache thrashing, TLB shootdowns, lock convoys, and un-`fsync`ed crash corruption.",
         ],
         "solution": [
-            "**Piece 1 — Virtualization:** CPU scheduling (MLFQ, CFS/Stride), Limited Direct Execution (trap/syscall), address translation, multi-level page tables, TLBs, and page replacement (Clock/LRU).",
-            "**Piece 2 — Concurrency:** Thread scheduling, hardware atomic locks, condition variables (Mesa semantics — always `while`, never `if`), semaphores, and deadlock prevention.",
-            "**Piece 3 — Persistence:** Disk/SSD I/O physics, inode-based filesystems (FFS), crash consistency (`fsck`, Journaling/WAL, Copy-on-Write), and Log-Structured File Systems (LFS).",
+            "**Piece 1: Virtualization:** CPU scheduling (MLFQ, CFS/Stride), Limited Direct Execution (trap/syscall), address translation, multi-level page tables, TLBs, and page replacement (Clock/LRU).",
+            "**Piece 2: Concurrency:** Thread scheduling, hardware atomic locks, condition variables (Mesa semantics: always `while`, never `if`), semaphores, and deadlock prevention.",
+            "**Piece 3: Persistence:** Disk/SSD I/O physics, inode-based filesystems (FFS), crash consistency (`fsck`, Journaling/WAL, Copy-on-Write), and Log-Structured File Systems (LFS).",
         ],
         "tradeoffs": [
             ("Journaling (WAL) vs. Copy-on-Write (CoW) Filesystems", "Journaling (ext4) gives predictable in-place reads and fast crash recovery; CoW (ZFS/Btrfs) enables instant atomic snapshots and end-to-end checksums.", "Data journaling doubles write I/O; CoW suffers write amplification and fragmentation on random small overwrites (like databases).", "Match filesystem to workload and disable double-journaling/CoW where the DBMS already manages WAL."),
@@ -213,7 +213,7 @@ SIL_CATALOG: list[dict] = [
         ],
         "qa": [
             ("Why must a thread waiting on a Condition Variable ALWAYS re-check its predicate inside a `while` loop rather than an `if` statement?",
-             "Under Mesa semantics (POSIX/Rust/C++), another thread can sneak in and invalidate the condition between `signal()` and the woken thread re-acquiring the mutex—plus OS kernels allow spurious wakeups. Always loop with `while (!ready) cond.wait(lock)`."),
+             "Under Mesa semantics (POSIX/Rust/C++), another thread can sneak in and invalidate the condition between `signal()` and the woken thread re-acquiring the mutex, plus OS kernels allow spurious wakeups. Always loop with `while (!ready) cond.wait(lock)`."),
             ("Why does calling `write()` on a file NOT guarantee durability after a power loss?",
              "`write()` only copies bytes into the OS kernel's volatile page cache; durability requires calling `fsync()` on the file descriptor AND `fsync()` on the parent directory if the file was newly created or renamed."),
         ],
@@ -223,7 +223,7 @@ SIL_CATALOG: list[dict] = [
         "title": "Systems Performance: Enterprise and the Cloud (2nd Ed.)",
         "authors": "Brendan Gregg",
         "course": "SIL-701 / SYS-601",
-        "role": "Scientific performance engineering — USE Method, Flame Graphs, eBPF & kernel-to-CPU profiling",
+        "role": "Scientific performance engineering: USE Method, Flame Graphs, eBPF & kernel-to-CPU profiling",
         "problem": [
             "Most engineers debug production latency by guessing ('maybe add a cache?' or 'bump the instance size'), wasting weeks and millions in cloud spend while missing the actual CPU stall, lock contention, or disk queue saturation.",
         ],
@@ -244,7 +244,7 @@ SIL_CATALOG: list[dict] = [
             ("Explain Brendan Gregg's USE Method and what each letter measures.",
              "For every resource (CPU, memory, disk, NIC, locks), inspect **U**tilization (% time busy or capacity used), **S**aturation (extra queued work waiting to be serviced), and **E**rrors (error event count). It systematically uncovers ~80% of server bottlenecks in minutes."),
             ("What does an Off-CPU Flame Graph reveal that a standard On-CPU Flame Graph completely hides?",
-             "On-CPU Flame Graphs only sample threads actively executing instructions; Off-CPU Flame Graphs trace threads blocked waiting on mutexes, disk I/O, or network sockets—exposing lock contention and I/O stalls."),
+             "On-CPU Flame Graphs only sample threads actively executing instructions; Off-CPU Flame Graphs trace threads blocked waiting on mutexes, disk I/O, or network sockets, exposing lock contention and I/O stalls."),
         ],
     },
     {
@@ -260,7 +260,7 @@ SIL_CATALOG: list[dict] = [
             "**C++ Memory Model Mastery:** Master `std::atomic`, memory ordering (`memory_order_relaxed`, `acquire`/`release`, `seq_cst`), RAII locking (`std::scoped_lock` deadlock avoidance), lock-free stacks/queues, hazard pointers / RCU reclamation, and thread-pool work stealing.",
         ],
         "tradeoffs": [
-            ("C++ Lock-Free Queues vs. SPSC Ring Buffers", "General MPMC lock-free queues handle arbitrary producer/consumer topologies.", "Severe ABA hazard, complex safe memory reclamation, and CAS contention overhead.", "In HFT / Quant Dev, architect pipelines around cache-aligned **SPSC (Single-Producer Single-Consumer) Ring Buffers** whenever possible—zero locks, zero CAS, pure Acquire/Release."),
+            ("C++ Lock-Free Queues vs. SPSC Ring Buffers", "General MPMC lock-free queues handle arbitrary producer/consumer topologies.", "Severe ABA hazard, complex safe memory reclamation, and CAS contention overhead.", "In HFT / Quant Dev, architect pipelines around cache-aligned **SPSC (Single-Producer Single-Consumer) Ring Buffers** whenever possible, zero locks, zero CAS, pure Acquire/Release."),
         ],
         "units": [
             "Thread Lifecycle, RAII Guards & Exception-Safe Concurrency",

@@ -1,16 +1,16 @@
 # Transformative Digest: Data Contracts Developing Production-Grade Pipelines at Scale (Chad Sanderson, Mark Freeman, B.E. Schmidt)
 
-- **Canonical Work:** *Data Contracts: Developing Production-Grade Pipelines at Scale* — Chad Sanderson, Mark Freeman & Blythe Morrow
+- **Canonical Work:** *Data Contracts: Developing Production-Grade Pipelines at Scale*: Chad Sanderson, Mark Freeman & Blythe Morrow
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Producer-consumer schema governance & upstream data reliability
 - **Format & Scope:** `PDF` · `349 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. Upstream product engineers rename columns, change enum semantics, or alter nullability in OLTP databases without warning — silently breaking downstream ML features, executive dashboards, and financial reports.
+1. Upstream product engineers rename columns, change enum semantics, or alter nullability in OLTP databases without warning: silently breaking downstream ML features, executive dashboards, and financial reports.
 
 ---
 
@@ -33,11 +33,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** The Upstream/Downstream Chasm & Silent Data Breakage
-- [ ] **Unit 02 —** Anatomy of a Data Contract: Schema, Semantics, SLA & Ownership
-- [ ] **Unit 03 —** Schema Evolution Rules (Backward, Forward, Full Compatibility)
-- [ ] **Unit 04 —** CI/CD Enforcement, Schema Registries & Breaking-Change Alerts
-- [ ] **Unit 05 —** Organizational Adoption Without Bureaucratic Gridlock
+- [ ] **Unit 01 , ** The Upstream/Downstream Chasm & Silent Data Breakage
+- [ ] **Unit 02 , ** Anatomy of a Data Contract: Schema, Semantics, SLA & Ownership
+- [ ] **Unit 03 , ** Schema Evolution Rules (Backward, Forward, Full Compatibility)
+- [ ] **Unit 04 , ** CI/CD Enforcement, Schema Registries & Breaking-Change Alerts
+- [ ] **Unit 05 , ** Organizational Adoption Without Bureaucratic Gridlock
 
 ---
 

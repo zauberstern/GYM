@@ -1,16 +1,16 @@
 # Transformative Digest: Cloud Application Architecture Patterns Designing, Building, and Modernizing for the Cloud (Kyle Brown, Bobby Woolf, Joseph Yoder)
 
-- **Canonical Work:** *Cloud Application Architecture Patterns* — Kyle Brown, Bobby Woolf & Joseph Yoder
+- **Canonical Work:** *Cloud Application Architecture Patterns*: Kyle Brown, Bobby Woolf & Joseph Yoder
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Cloud-native modernization, strangler-fig migration & distributed resilience patterns
 - **Format & Scope:** `PDF` · `650 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. Lift-and-shift migrations move monolithic bottlenecks onto cloud VMs without gaining elasticity, resilience, or cost efficiency — while big-bang rewrites stall for years and fail in cutover.
+1. Lift-and-shift migrations move monolithic bottlenecks onto cloud VMs without gaining elasticity, resilience, or cost efficiency: while big-bang rewrites stall for years and fail in cutover.
 
 ---
 
@@ -34,19 +34,19 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Cloud-Native Foundations & Twelve-Factor Discipline
-- [ ] **Unit 02 —** Legacy Modernization: Strangler Fig & Anti-Corruption Layers
-- [ ] **Unit 03 —** Stateless Compute, Auto-Scaling & Ephemeral Infrastructure
-- [ ] **Unit 04 —** Resilience Patterns: Circuit Breaker, Bulkhead, Retry with Jitter
-- [ ] **Unit 05 —** Distributed State: Transactional Outbox, CQRS & Sagas
-- [ ] **Unit 06 —** Observability: Structured Logs, Distributed Tracing & SLOs
+- [ ] **Unit 01 , ** Cloud-Native Foundations & Twelve-Factor Discipline
+- [ ] **Unit 02 , ** Legacy Modernization: Strangler Fig & Anti-Corruption Layers
+- [ ] **Unit 03 , ** Stateless Compute, Auto-Scaling & Ephemeral Infrastructure
+- [ ] **Unit 04 , ** Resilience Patterns: Circuit Breaker, Bulkhead, Retry with Jitter
+- [ ] **Unit 05 , ** Distributed State: Transactional Outbox, CQRS & Sagas
+- [ ] **Unit 06 , ** Observability: Structured Logs, Distributed Tracing & SLOs
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: What failure mode does the Transactional Outbox pattern solve? -->
-<!-- A: It solves the dual-write problem where a service commits to its local database and then crashes before publishing the corresponding event to Kafka/SQS—by writing both state and outbox event in one local ACID transaction and relaying asynchronously. -->
+<!-- A: It solves the dual-write problem where a service commits to its local database and then crashes before publishing the corresponding event to Kafka/SQS, by writing both state and outbox event in one local ACID transaction and relaying asynchronously. -->
 
 ---
 

@@ -1,4 +1,4 @@
-# ⚡ DBMS Internals — Closed-Book Recitation Drills
+# ⚡ DBMS Internals: Closed-Book Recitation Drills
 
 Answer from a blank page every **Wednesday / Saturday** before coding. Log misses into Anki (`dbms::storage`, `dbms::mvcc`, `dbms::recovery`, `dbms::execution`).
 

@@ -1,10 +1,10 @@
 # Transformative Digest: Duden Allgemeinbildung Deutsche Geschichte (2., aktualisierte Auflage) (Alexander Emmerich, Kay Peter Jankrift etc.)
 
-- **Canonical Work:** *Duden Allgemeinbildung: Deutsche Geschichte* — Alexander Emmerich / Dudenredaktion
+- **Canonical Work:** *Duden Allgemeinbildung: Deutsche Geschichte*: Alexander Emmerich / Dudenredaktion
 - **Track / Course:** `GER-402 (B2–C1 (Structured Cultural Literacy))`
 - **Curricular Role:** Concise chronological reference of German epochs, ideas & turning points
 - **Format & Scope:** `PDF` · `292 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Mittelalter, Hanse & das Heilige Römische Reich
-- [ ] **Unit 02 —** Humanismus, Buchdruck (Gutenberg) & Aufklärung
-- [ ] **Unit 03 —** Weimarer Klassik, Romantik & Idealismus
-- [ ] **Unit 04 —** 19. Jahrhundert: Industrialisierung, Wissenschaft & Verfassung
+- [ ] **Unit 01 , ** Mittelalter, Hanse & das Heilige Römische Reich
+- [ ] **Unit 02 , ** Humanismus, Buchdruck (Gutenberg) & Aufklärung
+- [ ] **Unit 03 , ** Weimarer Klassik, Romantik & Idealismus
+- [ ] **Unit 04 , ** 19. Jahrhundert: Industrialisierung, Wissenschaft & Verfassung
 
 ---
 

@@ -1,10 +1,10 @@
 # Transformative Digest: Grammatik aktiv - Deutsch als Fremdsprache - 2. aktualisierte Ausgabe - A1-B1 (Dr. Friederike Jin)
 
-- **Canonical Work:** *Grammatik aktiv (A1–B1, 2. aktualisierte Ausgabe)* — Friederike Jin & Ute Voß (Cornelsen)
+- **Canonical Work:** *Grammatik aktiv (A1–B1, 2. aktualisierte Ausgabe)*: Friederike Jin & Ute Voß (Cornelsen)
 - **Track / Course:** `GER-402 (A1–B1 (High-ROI Core Grammar Drill Engine))`
 - **Curricular Role:** Cleanest visual-explanation + structured-drill grammar trainer in German DaF
 - **Format & Scope:** `EPUB` · `831 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Kasus-System & Wechselpräpositionen (*Wo?* Dativ vs. *Wohin?* Akkusativ)
-- [ ] **Unit 02 —** Adjektivdeklination (Bestimmt, Unbestimmt, Nullartikel)
-- [ ] **Unit 03 —** Tempora: Perfekt, Präteritum & Plusquamperfekt
-- [ ] **Unit 04 —** Verben mit Präpositionen, Passiv & Konjunktiv II
+- [ ] **Unit 01 , ** Kasus-System & Wechselpräpositionen (*Wo?* Dativ vs. *Wohin?* Akkusativ)
+- [ ] **Unit 02 , ** Adjektivdeklination (Bestimmt, Unbestimmt, Nullartikel)
+- [ ] **Unit 03 , ** Tempora: Perfekt, Präteritum & Plusquamperfekt
+- [ ] **Unit 04 , ** Verben mit Präpositionen, Passiv & Konjunktiv II
 
 ---
 

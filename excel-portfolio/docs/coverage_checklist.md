@@ -1,4 +1,4 @@
-# Coverage checklist — rigor remediation sign-off
+# Coverage checklist: rigor remediation sign-off
 
 Mark each row **Done** or **Deferred** (with Cover/TechIndex/`00-INDEX` label). Zero silent Partial/Missing.
 

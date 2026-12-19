@@ -1,10 +1,10 @@
 # Transformative Digest: Rust Atomics and Locks - Low-Level Concurrency in Practice (Mara Bos)
 
-- **Canonical Work:** *Rust Atomics and Locks: Low-Level Concurrency in Practice* — Mara Bos
+- **Canonical Work:** *Rust Atomics and Locks: Low-Level Concurrency in Practice*: Mara Bos
 - **Track / Course:** `DBS-701 / SIL-701`
 - **Curricular Role:** Hardware memory models, lock-free algorithms & building synchronization primitives from scratch in Rust
 - **Format & Scope:** `PDF` · `252 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,12 +33,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Rust Concurrency Safety: `Send`, `Sync`, Interior Mutability & `UnsafeCell`
-- [ ] **Unit 02 —** Atomics Operations: Load/Store, Fetch-Modify & CAS Loops
-- [ ] **Unit 03 —** Memory Ordering Physics: Relaxed, Release-Acquire & SeqCst Happens-Before
-- [ ] **Unit 04 —** Building a Spinlock, One-Shot Channel & Reference-Counted `Arc`
-- [ ] **Unit 05 —** CPU Hardware Realities: Cache Coherence (MESI), False Sharing & ARM vs. x86
-- [ ] **Unit 06 —** OS Primitives: Linux `futex`, macOS `ulock`, Mutex, Condvar & RwLock
+- [ ] **Unit 01 , ** Rust Concurrency Safety: `Send`, `Sync`, Interior Mutability & `UnsafeCell`
+- [ ] **Unit 02 , ** Atomics Operations: Load/Store, Fetch-Modify & CAS Loops
+- [ ] **Unit 03 , ** Memory Ordering Physics: Relaxed, Release-Acquire & SeqCst Happens-Before
+- [ ] **Unit 04 , ** Building a Spinlock, One-Shot Channel & Reference-Counted `Arc`
+- [ ] **Unit 05 , ** CPU Hardware Realities: Cache Coherence (MESI), False Sharing & ARM vs. x86
+- [ ] **Unit 06 , ** OS Primitives: Linux `futex`, macOS `ulock`, Mutex, Condvar & RwLock
 
 ---
 

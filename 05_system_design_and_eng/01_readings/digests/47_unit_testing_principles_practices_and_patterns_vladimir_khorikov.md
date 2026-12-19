@@ -1,16 +1,16 @@
 # Transformative Digest: Unit Testing Principles, Practices, and Patterns (Vladimir Khorikov)
 
-- **Canonical Work:** *Unit Testing: Principles, Practices, and Patterns* — Vladimir Khorikov
+- **Canonical Work:** *Unit Testing: Principles, Practices, and Patterns*: Vladimir Khorikov
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** The 4 Pillars of a good test, Classical vs. London schools & refactoring resistance
 - **Format & Scope:** `PDF` · `305 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. Many '90% coverage' test suites become a net negative — breaking on every harmless refactor (false positives) while still letting real production regressions slip through.
+1. Many '90% coverage' test suites become a net negative: breaking on every harmless refactor (false positives) while still letting real production regressions slip through.
 
 ---
 
@@ -33,11 +33,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** The Four Pillars of a Valuable Unit Test
-- [ ] **Unit 02 —** Classical vs. London School of Unit Testing
-- [ ] **Unit 03 —** Mocks vs. Stubs & Managed vs. Unmanaged Dependencies
-- [ ] **Unit 04 —** Refactoring Toward the Humble Object / Functional Core Pattern
-- [ ] **Unit 05 —** Integration Testing Databases Without Brittle Mocks
+- [ ] **Unit 01 , ** The Four Pillars of a Valuable Unit Test
+- [ ] **Unit 02 , ** Classical vs. London School of Unit Testing
+- [ ] **Unit 03 , ** Mocks vs. Stubs & Managed vs. Unmanaged Dependencies
+- [ ] **Unit 04 , ** Refactoring Toward the Humble Object / Functional Core Pattern
+- [ ] **Unit 05 , ** Integration Testing Databases Without Brittle Mocks
 
 ---
 

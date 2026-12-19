@@ -1,4 +1,4 @@
-# Prep Materials Index — SAP-C02 Perfect-Score Path
+# Prep Materials Index: SAP-C02 Perfect-Score Path
 
 Use this file to decide **what to open, when, and how many times**. Detailed chapter maps live in [`summaries/`](summaries/).
 
@@ -14,7 +14,7 @@ Use this file to decide **what to open, when, and how many times**. Detailed cha
 | Start | No AWS certs / little hands-on |
 | Cadence | ~18–25 hours/week × 90 days |
 | Target exam | **AWS Certified Solutions Architect – Professional (SAP-C02)** |
-| “Perfect” definition | Near-ceiling mastery gates (≥90% on 2 consecutive quality timed Pro mocks; no domain &lt;85%) — AWS scaled scores are **not** percent-correct |
+| “Perfect” definition | Near-ceiling mastery gates (≥90% on 2 consecutive quality timed Pro mocks; no domain &lt;85%): AWS scaled scores are **not** percent-correct |
 
 ---
 
@@ -29,7 +29,7 @@ Use this file to decide **what to open, when, and how many times**. Detailed cha
 
 ## Priority triage
 
-### P0 — Must use (official + Pro spine)
+### P0: Must use (official + Pro spine)
 
 | File | Role | When |
 |------|------|------|
@@ -39,7 +39,7 @@ Use this file to decide **what to open, when, and how many times**. Detailed cha
 | `Sard, Wadia - AWS CSA Professional Exam Guide (SAP-C02).epub` | **Primary Pro textbook** (Ch 1–20 → C02 domains) | Days 36–70 |
 | `Bonso and Formaran - AWS CSA Professional (Tutorials Dojo).pdf` | Scenarios, cheat sheets, service comparisons | Days 36–85 daily lookup |
 
-### P1 — Core support
+### P1: Core support
 
 | File | Role | When |
 |------|------|------|
@@ -49,13 +49,13 @@ Use this file to decide **what to open, when, and how many times**. Detailed cha
 | `The Wittigs - AWS in Action (Manning).pdf` | Hands-on Free Tier builds | Days 1–70 labs |
 | `System Design on AWS (Kumar, Singh).pdf` | Trade-off thinking (CAP, blast radius, storage/DB) | Days 36–70 selective chapters |
 
-### P2 — Practice volume (Associate)
+### P2: Practice volume (Associate)
 
 | File | Role | When |
 |------|------|------|
 | `AWS CSA Practice Tests Associate Exam (Brett McLaughlin).pdf` | Timed Associate practice | Weeks 2–5 |
 
-### P3 — Caution / limited use
+### P3: Caution / limited use
 
 | File | Caveat | Allowed use |
 |------|--------|-------------|
@@ -90,7 +90,7 @@ Use this file to decide **what to open, when, and how many times**. Detailed cha
 | 3. Continuous Improvement for Existing Solutions | 25% | Ch 11–16 |
 | 4. Accelerate Workload Migration and Modernization | 20% | Ch 17–20 |
 
-Bonso Pro PDF still labels older **5-domain** headings in places — always remap to the **4-domain SAP-C02** model above (see Bonso Pro summary).
+Bonso Pro PDF still labels older **5-domain** headings in places: always remap to the **4-domain SAP-C02** model above (see Bonso Pro summary).
 
 ---
 

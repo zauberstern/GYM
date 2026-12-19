@@ -1,10 +1,10 @@
 # Transformative Digest: Deutsche Grammatik mit Übungen (Heike Pahlow)
 
-- **Canonical Work:** *Deutsche Grammatik mit Übungen / Arbeitsblätter (B1–B2)* — Heike Pahlow / B1–B2 Grammar Practice Series
+- **Canonical Work:** *Deutsche Grammatik mit Übungen / Arbeitsblätter (B1–B2)*: Heike Pahlow / B1–B2 Grammar Practice Series
 - **Track / Course:** `GER-402 (B1–B2 (Structured Rule + Worksheet Practice))`
 - **Curricular Role:** Self-contained German-language grammar explanations with immediate written drills
 - **Format & Scope:** `PDF` · `109 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Kasus, Artikel & Pronomen im Kontext
-- [ ] **Unit 02 —** Verbformen, Modalverben & Passiv-Transformationen
-- [ ] **Unit 03 —** Satzbau, Konnektoren & Fehlerkorrektur
+- [ ] **Unit 01 , ** Kasus, Artikel & Pronomen im Kontext
+- [ ] **Unit 02 , ** Verbformen, Modalverben & Passiv-Transformationen
+- [ ] **Unit 03 , ** Satzbau, Konnektoren & Fehlerkorrektur
 
 ---
 

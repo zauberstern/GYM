@@ -12,7 +12,7 @@
 
 ## 1. Exam relevance
 
-Official sample set — small but **highest authenticity** for wording, distractors, and “most appropriate” logic. Use to calibrate what “AWS style” feels like before third-party banks.
+Official sample set: small but **highest authenticity** for wording, distractors, and “most appropriate” logic. Use to calibrate what “AWS style” feels like before third-party banks.
 
 ---
 
@@ -45,5 +45,5 @@ For **each** question:
 
 ## 5. Caveats
 
-- Too few items for volume practice — pair with McLaughlin / Bonso Qs
+- Too few items for volume practice: pair with McLaughlin / Bonso Qs
 - Not a Pro simulator

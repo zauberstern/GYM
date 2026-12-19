@@ -1,4 +1,4 @@
-# Summary: Kumar & Singh — System Design on AWS (O’Reilly)
+# Summary: Kumar & Singh: System Design on AWS (O’Reilly)
 
 | Field | Value |
 |-------|-------|
@@ -20,7 +20,7 @@ Foreword emphasizes principle→practice durability as AWS features evolve.
 
 ## 2. Content map
 
-### Part I — System design foundations (approx.)
+### Part I: System design foundations (approx.)
 | Ch | Theme |
 |----|-------|
 | 1 | System design trade-offs & guidelines (CAP, consistency, scaling, blast radius) |
@@ -32,10 +32,10 @@ Foreword emphasizes principle→practice durability as AWS features evolve.
 | 7 | Containerization |
 | 8 | Architectural designs / patterns |
 
-### Part II — AWS services in depth
+### Part II: AWS services in depth
 - Maps foundation patterns onto AWS building blocks (compute, storage, DB, networking, etc.)
 
-### Part III — Practical system design use cases
+### Part III: Practical system design use cases
 - End-to-end designs (Day 0 → Day N product thinking)
 
 ---
@@ -64,5 +64,5 @@ Foreword emphasizes principle→practice durability as AWS features evolve.
 
 ## 5. Caveats
 
-- Broader than exam scope — stay task-mapped
+- Broader than exam scope: stay task-mapped
 - Use as reasoning upgrade, not primary fact source (official guide + Sard + Bonso Pro)

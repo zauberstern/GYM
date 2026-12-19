@@ -1,10 +1,10 @@
 # Transformative Digest: 1001 Easy German Phrases (M. Charlotte Wolf)
 
-- **Canonical Work:** *High-Frequency German Vocabulary, Visual Lexicon & Phrasebook* — Dover / Visual & Phrasebook Lexicon Series
+- **Canonical Work:** *High-Frequency German Vocabulary, Visual Lexicon & Phrasebook*: Dover / Visual & Phrasebook Lexicon Series
 - **Track / Course:** `GER-402 (A1–B1 (High-Frequency Lexical Core))`
 - **Curricular Role:** Rapid acquisition of the top 2,000 concrete nouns, visual objects & everyday expressions
 - **Format & Scope:** `EPUB` · `380 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Top-2,000 Hochfrequenz-Wortschatz mit Artikel & Plural
-- [ ] **Unit 02 —** Alltagsgegenstände & Konkrete Bild-Anker (Dual Coding)
-- [ ] **Unit 03 —** Idiomatische Alltags-Redewendungen im Kontext
+- [ ] **Unit 01 , ** Top-2,000 Hochfrequenz-Wortschatz mit Artikel & Plural
+- [ ] **Unit 02 , ** Alltagsgegenstände & Konkrete Bild-Anker (Dual Coding)
+- [ ] **Unit 03 , ** Idiomatische Alltags-Redewendungen im Kontext
 
 ---
 

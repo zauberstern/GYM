@@ -1,10 +1,10 @@
 # Transformative Digest: A Philosophy of Software Design, 2nd Edition (Ousterhout, John)
 
-- **Canonical Work:** *A Philosophy of Software Design (2nd Ed.)* — John Ousterhout
+- **Canonical Work:** *A Philosophy of Software Design (2nd Ed.)*: John Ousterhout
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Core software modularity & complexity-control monograph
 - **Format & Scope:** `PDF` · `191 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -36,12 +36,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Complexity Taxonomy: Change Amplification, Cognitive Load & Unknown Unknowns
-- [ ] **Unit 02 —** Strategic vs. Tactical Programming Economics
-- [ ] **Unit 03 —** Deep Modules, Interface Design & Information Hiding
-- [ ] **Unit 04 —** Pulling Complexity Downward & General-Purpose vs. Special-Purpose Design
-- [ ] **Unit 05 —** Defining Errors Out of Existence & Exception Aggregation
-- [ ] **Unit 06 —** Comments as Design Verification & Naming Precision
+- [ ] **Unit 01 , ** Complexity Taxonomy: Change Amplification, Cognitive Load & Unknown Unknowns
+- [ ] **Unit 02 , ** Strategic vs. Tactical Programming Economics
+- [ ] **Unit 03 , ** Deep Modules, Interface Design & Information Hiding
+- [ ] **Unit 04 , ** Pulling Complexity Downward & General-Purpose vs. Special-Purpose Design
+- [ ] **Unit 05 , ** Defining Errors Out of Existence & Exception Aggregation
+- [ ] **Unit 06 , ** Comments as Design Verification & Naming Precision
 
 ---
 

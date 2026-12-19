@@ -1,10 +1,10 @@
 # Transformative Digest: Perspektive Deutsch Kommunikation am Arbeitsplatz A2-B1 Übungsbuch (Lourdes Ros, Susanne Anane, Roberta Basilico)
 
-- **Canonical Work:** *Perspektive Deutsch: Kommunikation am Arbeitsplatz (A2–B1)* — Lourdes Ros & Susanne Kalender
+- **Canonical Work:** *Perspektive Deutsch: Kommunikation am Arbeitsplatz (A2–B1)*: Lourdes Ros & Susanne Kalender
 - **Track / Course:** `GER-402 (A2–B1 (Workplace Foundation))`
 - **Curricular Role:** Early workplace vocabulary, phone calls, scheduling & office etiquette
 - **Format & Scope:** `PDF` · `138 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,16 +32,16 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Büroalltag, Terminvereinbarung & Höfliche Telefonate
-- [ ] **Unit 02 —** Aufgabenverteilung, Rückfragen & Missverständnisse klären
-- [ ] **Unit 03 —** Kurze Interne E-Mails & Arbeitsabläufe beschreiben
+- [ ] **Unit 01 , ** Büroalltag, Terminvereinbarung & Höfliche Telefonate
+- [ ] **Unit 02 , ** Aufgabenverteilung, Rückfragen & Missverständnisse klären
+- [ ] **Unit 03 , ** Kurze Interne E-Mails & Arbeitsabläufe beschreiben
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: How do you politely ask someone to repeat or slow down on a German work call without sounding flustered? -->
-<!-- A: *Entschuldigung, die Verbindung war kurz gestört — könnten Sie den letzten Punkt bitte noch einmal kurz wiederholen?* -->
+<!-- A: *Entschuldigung, die Verbindung war kurz gestört: könnten Sie den letzten Punkt bitte noch einmal kurz wiederholen?* -->
 
 ---
 

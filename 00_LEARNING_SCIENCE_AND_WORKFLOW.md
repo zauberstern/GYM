@@ -6,7 +6,7 @@ This document defines the **non-negotiable pedagogical engine** and **career-lev
 
 ## 1. The 6 Scientifically Proven Learning Laws
 
-Every study block must obey these six empirically validated principles — passive highlighting and endless video bingeing are banned.
+Every study block must obey these six empirically validated principles: passive highlighting and endless video bingeing are banned.
 
 | Law | Evidence Base | Operational Rule in This Workspace |
 | :--- | :--- | :--- |
@@ -35,9 +35,9 @@ flowchart LR
 ```
 
 1. **Readings (`01_readings/`):** Read with a concrete question in mind (SQ3R). Extract 3–5 falsifiable claims or invariants.
-2. **Lectures (`02_lectures/`):** Produce a 1-page Feynman note with an ASCII/Mermaid diagram and failure-mode table — no copy-pasting.
+2. **Lectures (`02_lectures/`):** Produce a 1-page Feynman note with an ASCII/Mermaid diagram and failure-mode table: no copy-pasting.
 3. **Recitations (`03_recitations/`):** Timed, closed-book drills (HackerRank/ICPC timer, 45-min whiteboard, 30-min German output, BA II Plus blind drills). Every miss enters `ERROR_LOG` → Anki.
-4. **Assignments (`04_assignments/`):** Real-world engineering artifacts — merged open-source PRs, deterministic simulation tests, benchmarked DBMS modules, German client escalations, live Excel models.
+4. **Assignments (`04_assignments/`):** Real-world engineering artifacts: merged open-source PRs, deterministic simulation tests, benchmarked DBMS modules, German client escalations, live Excel models.
 5. **Exams (`05_exams/`):** High-fidelity, timed simulations with strict **Go / No-Go Gates** (Jepsen fault injection, 90-min HackerRank SWE assessments, Staff mock interviews, *telc B2+ Beruf* full mocks).
 
 ---
@@ -61,6 +61,6 @@ In a hyper-competitive SWE / Staff / Quant market, resumes get filtered; **publi
 
 ### GitHub Star-Magnet Quality Bar (Non-Negotiable)
 1. **Zero-Friction Quickstart:** `cargo run` / `docker run` / single binary working in `< 60 seconds`.
-2. **Reproducible Benchmarks:** Never claim "fast" — publish exact hardware specs, methodology, p50/p95/p99 latency, and throughput plots.
+2. **Reproducible Benchmarks:** Never claim "fast": publish exact hardware specs, methodology, p50/p95/p99 latency, and throughput plots.
 3. **Deterministic Simulation / Chaos Proof:** Show a fuzzing/DST seed that survives 100,000 injected crashes/packet-drops with zero corruption.
 4. **Weekly Public Cadence:** Ship 1 visible artifact/PR/devlog every week so your GitHub graph and technical writing compound.

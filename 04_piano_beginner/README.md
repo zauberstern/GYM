@@ -1,4 +1,4 @@
-# 🎹 Track 4: Beginner Piano — Distributed Motor Architecture
+# 🎹 Track 4: Beginner Piano: Distributed Motor Architecture
 
 > **Neuroscience Rule:** Muscle memory wires during **sleep** after short, error-free slow repetitions. Never practice sloppy speed; `15 minutes daily at 60% tempo with zero mistakes` beats `2 hours on Sunday` every single time.
 
@@ -21,7 +21,7 @@
 | Phase | Weeks | Technical Focus | Repertoire / Piece Slot | Target BPM | Status |
 | :--- | :---: | :--- | :--- | :---: | :--- |
 | **Phase 1** | 1–3 | Bench height, curved fingers, treble/bass landmarks (Middle C, Treble G, Bass F), C & G position | Simple 2-hand folk/classical etude (e.g. *Ode to Joy* / Bartók *Mikrokosmos* Vol. 1) | `68 BPM` | `ACTIVE` |
-| **Phase 2** | 4–6 | Thumb-under C Major & A Minor 1-octave scales; I–IV–V–I chord inversions (smooth voice leading!) | *Minuet in G* (Petzold/Bach — Section A) or favorite pop/film chord accompaniment | `76 BPM` | `UPCOMING` |
+| **Phase 2** | 4–6 | Thumb-under C Major & A Minor 1-octave scales; I–IV–V–I chord inversions (smooth voice leading!) | *Minuet in G* (Petzold/Bach: Section A) or favorite pop/film chord accompaniment | `76 BPM` | `UPCOMING` |
 | **Phase 3** | 7–9 | Sustain pedal timing (press *after* chord strike!), eighth-note rhythm subdivision against left-hand quarters | Satie *Gymnopédie No. 1* (opening 16 bars) or Einaudi beginner prelude | `72 BPM` | `UPCOMING` |
 | **Phase 4** | 10–12 | Dynamic shading (`p` vs `mf`, melody voicing louder than left hand) + full piece from start to finish without stops | **Phase 4 Unedited Solo Mini-Recital Recording** | `Performance` | `GOAL` |
 

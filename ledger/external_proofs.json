@@ -1,5 +1,5 @@
 {
-  "protocol": "THE ATHENAEUM — Indifferent External Judge Registry (Zero Self-Grading)",
+  "protocol": "THE ATHENAEUM: Indifferent External Judge Registry (Zero Self-Grading)",
   "rule": "No track reaches GRADUATED status on internal hours alone. Every track requires externally verifiable, non-gameable proof URLs, certificate IDs, merged upstream PRs, rated contest handles, or CI/formal-verification logs.",
   "tracks": {
     "SYS-601": {

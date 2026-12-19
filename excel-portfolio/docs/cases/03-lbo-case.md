@@ -1,4 +1,4 @@
-# Case 03 — LBO Case
+# Case 03: LBO Case
 
 ## Question
 
@@ -7,14 +7,14 @@ For a hypothetical private target with given entry EBITDA and leverage, what **s
 ## Algorithm (breadcrumbed)
 
 1. **Seed operating ratios** from Model 01 / SEC-derived margins where available (`Holden2015_Ch10` bridge; Sources).
-2. **Sources & Uses** — EV = EBITDA × entry multiple; debt = EBITDA × leverage; sponsor equity plugs (`Proctor2010`, `Holden2015_Ch14`).
-3. **Operating forecast** — revenue growth, margin, WC, Capex (`Proctor2010_Ch2-9`).
-4. **Debt schedule** — interest, mandatory amort, excess cash sweep to senior (`Allman2009_Ch5`).
+2. **Sources & Uses**: EV = EBITDA × entry multiple; debt = EBITDA × leverage; sponsor equity plugs (`Proctor2010`, `Holden2015_Ch14`).
+3. **Operating forecast**: revenue growth, margin, WC, Capex (`Proctor2010_Ch2-9`).
+4. **Debt schedule**: interest, mandatory amort, excess cash sweep to senior (`Allman2009_Ch5`).
 5. **Light IS/BS bridge** for exit year clarity (`Proctor2010_Ch8`).
-6. **Exit** — exit EV = exit multiple × Y5 EBITDA; equity = EV − net debt.
-7. **Returns** — MOIC, IRR (`Proctor2010_Ch13`).
-8. **Waterfall** — ownership split mgmt vs sponsor (`Allman2009_Ch4`, `Proctor2010_Ch14`).
-9. **Sensitivity** — filled entry/exit multiple grid of IRR (`Griffiths2024_Ch14`).
+6. **Exit**: exit EV = exit multiple × Y5 EBITDA; equity = EV − net debt.
+7. **Returns**: MOIC, IRR (`Proctor2010_Ch13`).
+8. **Waterfall**: ownership split mgmt vs sponsor (`Allman2009_Ch4`, `Proctor2010_Ch14`).
+9. **Sensitivity**: filled entry/exit multiple grid of IRR (`Griffiths2024_Ch14`).
 
 ## Evidence for design choices
 
@@ -34,7 +34,7 @@ For a hypothetical private target with given entry EBITDA and leverage, what **s
 | Tax, Capex/Rev, ΔNWC/ΔRev | 25% / 4% / 5% | FCF |
 | Hold period | 5 years | IRR compounding |
 
-Not an LBO of MSFT — ratios are educational analogies only.
+Not an LBO of MSFT: ratios are educational analogies only.
 
 ## Replication
 

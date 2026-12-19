@@ -1,6 +1,6 @@
-# Track 8 (`SIL-701`) — Assignments: Rust OS Kernel, 5-Stage Compiler, Kernel Perf & Lock-Free C++20
+# Track 8 (`SIL-701`): Assignments: Rust OS Kernel, 5-Stage Compiler, Kernel Perf & Lock-Free C++20
 
-> **Credibility Rule:** Every assignment below produces a runnable, externally verifiable binary/repo with automated test suites, sanitizer logs (`ASan`/`UBSan`/`TSan`), and `perf`/eBPF flame graphs — zero hand-waving essays.
+> **Credibility Rule:** Every assignment below produces a runnable, externally verifiable binary/repo with automated test suites, sanitizer logs (`ASan`/`UBSan`/`TSan`), and `perf`/eBPF flame graphs: zero hand-waving essays.
 
 ---
 

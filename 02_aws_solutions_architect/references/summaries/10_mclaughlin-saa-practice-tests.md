@@ -1,4 +1,4 @@
-# Summary: Brett McLaughlin — AWS CSA Associate Practice Tests
+# Summary: Brett McLaughlin: AWS CSA Associate Practice Tests
 
 | Field | Value |
 |-------|-------|
@@ -30,7 +30,7 @@ Use pdf bookmarks/TOC in your reader for exact set boundaries.
 
 1. Timed block (e.g. 65Q or timed subset)
 2. Score without peeking mid-set
-3. Review **every** item (including correct — confirm reasoning)
+3. Review **every** item (including correct: confirm reasoning)
 4. Write decision rules for misses
 5. Spaced re-test weak topics 2–4 days later (Cepeda spacing)
 
@@ -48,5 +48,5 @@ Use pdf bookmarks/TOC in your reader for exact set boundaries.
 
 ## 5. Caveats
 
-- Third-party quality varies — if an explanation conflicts with AWS docs, trust docs
+- Third-party quality varies: if an explanation conflicts with AWS docs, trust docs
 - Not for SAP-C02 Gate B/C

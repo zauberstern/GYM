@@ -1,4 +1,4 @@
-# Migration Strategy — 7 Rs Decision Table
+# Migration Strategy: 7 Rs Decision Table
 
 | R | Meaning | Choose when | Typical AWS path |
 |---|---------|-------------|------------------|
@@ -14,7 +14,7 @@
 
 1. Discover & assess dependencies first (ADS / migration evaluator style tools).  
 2. Start with low-risk / low-dependency waves.  
-3. Don’t refactor everything in wave 1 if timeline is hard — **rehost then modernize** is a valid Pro answer when constraints say so.
+3. Don’t refactor everything in wave 1 if timeline is hard: **rehost then modernize** is a valid Pro answer when constraints say so.
 
 ## One-line rules
 

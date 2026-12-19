@@ -1,4 +1,4 @@
-# Track 8 (`SIL-701`) — Proctored Exams & Silicon Foundry Defense
+# Track 8 (`SIL-701`): Proctored Exams & Silicon Foundry Defense
 
 > **Exam Policy:** Closed-book, timed, logged with `scripts/gym_watch.py` (`0` unflagged paste bursts). Every pass requires runnable proof + oral/written defense.
 

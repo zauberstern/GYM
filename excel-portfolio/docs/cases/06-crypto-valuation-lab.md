@@ -1,8 +1,8 @@
-# Case 06 — Crypto Valuation Lab
+# Case 06: Crypto Valuation Lab
 
 ## Question
 
-Given CoinGecko market snapshots (and optional Coin Metrics MVRV paste), what do **fee-stream DCF sketches**, **MVRV**, and **volatility / fat-tail diagnostics** say — without treating them as prophecy, and with **stock-to-flow excluded**?
+Given CoinGecko market snapshots (and optional Coin Metrics MVRV paste), what do **fee-stream DCF sketches**, **MVRV**, and **volatility / fat-tail diagnostics** say: without treating them as prophecy, and with **stock-to-flow excluded**?
 
 ## Algorithm (breadcrumbed)
 

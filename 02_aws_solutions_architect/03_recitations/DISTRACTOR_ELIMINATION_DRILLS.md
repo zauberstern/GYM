@@ -1,8 +1,8 @@
 <img src="../../assets/sigils/accademia_aetheria.png" align="right" width="92" alt="Citadella Nubium" />
 
-# 🎯 AWS Solutions Architect — Distractor Elimination Recitations
+# 🎯 AWS Solutions Architect: Distractor Elimination Recitations
 
-> **Method:** Every AWS exam question gives 4 plausible architectures. Never just pick the right answer — explicitly state **why each of the 3 distractors fails** (Cost, High Availability, Security, Operational Overhead, or Hard Service Limit).
+> **Method:** Every AWS exam question gives 4 plausible architectures. Never just pick the right answer: explicitly state **why each of the 3 distractors fails** (Cost, High Availability, Security, Operational Overhead, or Hard Service Limit).
 
 ## Classic Exam Trade-Off Traps ("Why Distractors Fail")
 

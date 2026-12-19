@@ -1,4 +1,4 @@
-# MASTER CHECKLIST — SAP-C02 Near-Ceiling Path
+# MASTER CHECKLIST: SAP-C02 Near-Ceiling Path
 
 **How to use:** Work **top to bottom**. Check boxes as you finish. Do not jump to Pro content before Gate A.  
 **Companion:** [`90_DAY_MASTERY_PLAN.md`](90_DAY_MASTERY_PLAN.md) · [`GO_NO_GO_GATES.md`](GO_NO_GO_GATES.md) · [`ERROR_LOG_TEMPLATE.md`](ERROR_LOG_TEMPLATE.md) · [`../labs/LAB_CHECKLIST.md`](../labs/LAB_CHECKLIST.md)
@@ -8,7 +8,7 @@
 
 ---
 
-## A. Setup (Day 0 — complete before Day 1 study)
+## A. Setup (Day 0: complete before Day 1 study)
 
 ### Accounts & safety
 - [ ] AWS account created / accessible
@@ -33,17 +33,17 @@
 - [ ] Optional: schedule SAA-C03 exam window near Day 30–35 (Gate A path)
 
 ### Setup sign-off
-- [ ] **SETUP COMPLETE** — date: ___________
+- [ ] **SETUP COMPLETE**: date: ___________
 
 ---
 
-## B. Phase 1 — Days 1–35 (Associate floor)
+## B. Phase 1: Days 1–35 (Associate floor)
 
-### Week 1 — Days 1–7 · Foundations
+### Week 1: Days 1–7 · Foundations
 
 #### Day 1
 - [ ] Skim official SAA exam guide (domains)
-- [ ] Skim official SAP-C02 exam guide (format + 4 domains) — awareness only
+- [ ] Skim official SAP-C02 exam guide (format + 4 domains): awareness only
 - [ ] Bonso SAA: exam overview + AWS foundations sections
 - [ ] Lab **L01** start/complete
 - [ ] 10–15 warm-up questions (official samples or easy Bonso)
@@ -83,7 +83,7 @@
 
 ---
 
-### Week 2 — Days 8–14 · Storage, edge, more compute
+### Week 2: Days 8–14 · Storage, edge, more compute
 
 #### Day 8
 - [ ] Bonso: S3 + storage classes + lifecycle
@@ -93,7 +93,7 @@
 #### Day 9
 - [ ] Bonso: EBS/EFS/FSx comparison reading
 - [ ] Lab **L06**
-- [ ] Decision table [`07_storage_database.md`](../references/decision-tables/07_storage_database.md) storage half — retrieve
+- [ ] Decision table [`07_storage_database.md`](../references/decision-tables/07_storage_database.md) storage half: retrieve
 
 #### Day 10
 - [ ] Bonso: CloudFront / Route 53 intro
@@ -121,15 +121,15 @@
 
 ---
 
-### Week 3 — Days 15–21 · Databases & resilience
+### Week 3: Days 15–21 · Databases & resilience
 
 #### Day 15
 - [ ] Bonso: RDS/Aurora/DynamoDB
-- [ ] Lab **L07** (RDS Multi-AZ) — tear down after
+- [ ] Lab **L07** (RDS Multi-AZ): tear down after
 - [ ] 25 DB Qs
 
 #### Day 16
-- [ ] Decision table DB half — retrieve
+- [ ] Decision table DB half: retrieve
 - [ ] Wilkins Ch 6–7 **if** resilience weak
 - [ ] 20 HA/DR Associate-level Qs
 
@@ -139,7 +139,7 @@
 - [ ] Spaced: VPC + IAM rules
 
 #### Day 18
-- [ ] McLaughlin practice set (untimed learning OK) — ≥40 Qs
+- [ ] McLaughlin practice set (untimed learning OK): ≥40 Qs
 - [ ] Full error log pass for today’s set
 
 #### Day 19
@@ -158,7 +158,7 @@
 
 ---
 
-### Week 4 — Days 22–28 · Security, cost, polish
+### Week 4: Days 22–28 · Security, cost, polish
 
 #### Day 22
 - [ ] Bonso: security best practices / KMS / WAF awareness (Associate depth)
@@ -192,7 +192,7 @@
 
 ---
 
-### Week 5 — Days 29–35 · Gate A
+### Week 5: Days 29–35 · Gate A
 
 #### Day 29
 - [ ] Weak-topic drills 40 Qs
@@ -218,16 +218,16 @@
 - [ ] Gate A package: fill [`GO_NO_GO_GATES.md`](GO_NO_GO_GATES.md) Gate A evidence
 - [ ] Light review only
 
-#### Day 35 — GATE A DECISION
+#### Day 35: GATE A DECISION
 - [ ] Gate A **PASS** (≥85% timed or SAA passed) → proceed Phase 2
 - [ ] Gate A **FAIL** → start 1–7 day extension (do not open Sard Ch 1 yet)
 - [ ] Sign-off date: ___________
 
 ---
 
-## C. Phase 2 — Days 36–70 (SAP-C02 build)
+## C. Phase 2: Days 36–70 (SAP-C02 build)
 
-### Week 6 — Days 36–42 · Domain 1 (26%)
+### Week 6: Days 36–42 · Domain 1 (26%)
 
 #### Day 36
 - [ ] Re-read official Pro Domain 1 task statements (1.1–1.5)
@@ -267,7 +267,7 @@
 
 ---
 
-### Week 7 — Days 43–49 · Domain 2 start (29%)
+### Week 7: Days 43–49 · Domain 2 start (29%)
 
 #### Day 43
 - [ ] Official tasks 2.1–2.3
@@ -304,7 +304,7 @@
 
 ---
 
-### Week 8 — Days 50–56 · Domain 2 finish + Domain 3 start
+### Week 8: Days 50–56 · Domain 2 finish + Domain 3 start
 
 #### Day 50
 - [ ] Remediate Domain 2 &lt;80% themes with Kankaria selective chapters
@@ -337,7 +337,7 @@
 
 ---
 
-### Week 9 — Days 57–63 · Domain 3 finish + Domain 4
+### Week 9: Days 57–63 · Domain 3 finish + Domain 4
 
 #### Day 57
 - [ ] Sard **Ch 16** cost optimization existing
@@ -373,7 +373,7 @@
 
 ---
 
-### Week 10 — Days 64–70 · Gate B
+### Week 10: Days 64–70 · Gate B
 
 #### Day 64
 - [ ] Confirm Sard Ch 1–20 checked complete
@@ -399,7 +399,7 @@
 - [ ] Score: ____%
 - [ ] Average of last 3: ____% (need ≥70%)
 
-#### Day 70 — GATE B DECISION
+#### Day 70: GATE B DECISION
 - [ ] Fill Gate B in [`GO_NO_GO_GATES.md`](GO_NO_GO_GATES.md)
 - [ ] Gate B **PASS** → Phase 3
 - [ ] Gate B **FAIL** → 7-day remediation loop
@@ -407,12 +407,12 @@
 
 ---
 
-## D. Phase 3 — Days 71–85 (Deliberate practice)
+## D. Phase 3: Days 71–85 (Deliberate practice)
 
-### Week 11 — Days 71–77
+### Week 11: Days 71–77
 
 #### Day 71
-- [ ] Full mock #1 — 75Q / 180m / no pause
+- [ ] Full mock #1: 75Q / 180m / no pause
 - [ ] Score: ____% · D1 __ D2 __ D3 __ D4 __
 
 #### Day 72
@@ -424,7 +424,7 @@
 - [ ] Decision tables 01–04 closed-book
 
 #### Day 74
-- [ ] Full mock #2 — 75Q / 180m
+- [ ] Full mock #2: 75Q / 180m
 - [ ] Score: ____%
 
 #### Day 75
@@ -440,17 +440,17 @@
 
 ---
 
-### Week 12 — Days 78–84
+### Week 12: Days 78–84
 
 #### Day 78
-- [ ] Full mock #3 — 75Q / 180m
+- [ ] Full mock #3: 75Q / 180m
 - [ ] Score: ____%
 
 #### Day 79
 - [ ] Mock #3 review deep
 
 #### Day 80
-- [ ] Full mock #4 — 75Q / 180m
+- [ ] Full mock #4: 75Q / 180m
 - [ ] Score: ____%
 - [ ] Check consecutive ≥90% progress
 
@@ -472,7 +472,7 @@
 
 ---
 
-### Day 85 — GATE C DECISION
+### Day 85: GATE C DECISION
 - [ ] Two **consecutive** mocks ≥90%? Y/N
 - [ ] Domain floor ≥85%? Y/N
 - [ ] Recurring themes have rules? Y/N
@@ -483,7 +483,7 @@
 
 ---
 
-## E. Phase 4 — Days 86–90 (Peak / exam)
+## E. Phase 4: Days 86–90 (Peak / exam)
 
 #### Day 86
 - [ ] Light mixed 20–30 Qs only
@@ -502,16 +502,16 @@
 - [ ] Sleep
 
 #### Day 89
-- [ ] Optional 15–20 confidence Qs — stop if anxious spiral
+- [ ] Optional 15–20 confidence Qs: stop if anxious spiral
 - [ ] Early light meal plan; sleep priority
 
-#### Day 90 — EXAM DAY
+#### Day 90: EXAM DAY
 - [ ] Gate C confirmed still valid (if delayed mocks, don’t sit)
 - [ ] ID + confirmation email
 - [ ] Pacing plan: flag & move; ~2.4 min/Q
 - [ ] Multi-response discipline reminder
 - [ ] Sit **SAP-C02**
-- [ ] After: note score; schedule remediation if fail (don’t spiral — use error themes)
+- [ ] After: note score; schedule remediation if fail (don’t spiral: use error themes)
 
 ---
 
@@ -519,7 +519,7 @@
 
 For each task: check when you can **Explain** (teach), **Choose** (pick among options), **Design** (sketch architecture). Gate C expects mostly all three.
 
-### Domain 1 — Organizational complexity (26%)
+### Domain 1: Organizational complexity (26%)
 
 | Task | Explain | Choose | Design |
 |------|---------|--------|--------|
@@ -529,7 +529,7 @@ For each task: check when you can **Explain** (teach), **Choose** (pick among op
 | 1.4 Multi-account environment | [ ] | [ ] | [ ] |
 | 1.5 Cost optimization & visibility | [ ] | [ ] | [ ] |
 
-### Domain 2 — New solutions (29%)
+### Domain 2: New solutions (29%)
 
 | Task | Explain | Choose | Design |
 |------|---------|--------|--------|
@@ -540,7 +540,7 @@ For each task: check when you can **Explain** (teach), **Choose** (pick among op
 | 2.5 Performance objectives | [ ] | [ ] | [ ] |
 | 2.6 Cost optimization strategy | [ ] | [ ] | [ ] |
 
-### Domain 3 — Continuous improvement (25%)
+### Domain 3: Continuous improvement (25%)
 
 | Task | Explain | Choose | Design |
 |------|---------|--------|--------|
@@ -552,7 +552,7 @@ For each task: check when you can **Explain** (teach), **Choose** (pick among op
 
 > Task IDs match the official SAP-C02 exam guide. Deployment/blue-green improvements are assessed under **3.1** (and Domain 2.1 for new solutions).
 
-### Domain 4 — Migration & modernization (20%)
+### Domain 4: Migration & modernization (20%)
 
 | Task | Explain | Choose | Design |
 |------|---------|--------|--------|

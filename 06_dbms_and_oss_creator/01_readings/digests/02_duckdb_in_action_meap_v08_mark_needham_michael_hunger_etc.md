@@ -1,10 +1,10 @@
 # Transformative Digest: DuckDB in Action (MEAP V08) (Mark Needham, Michael Hunger etc.)
 
-- **Canonical Work:** *DuckDB in Action* — Mark Needham, Michael Hunger & Michael Simons
+- **Canonical Work:** *DuckDB in Action*: Mark Needham, Michael Hunger & Michael Simons
 - **Track / Course:** `DBS-701`
 - **Curricular Role:** Modern in-process vectorized columnar OLAP engine architecture & single-node analytical supremacy
 - **Format & Scope:** `PDF` · `398 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,11 +33,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Columnar Storage, Compression & Vectorized Execution Engines
-- [ ] **Unit 02 —** Morsel-Driven Parallelism & Out-of-Core Spill-to-Disk Mechanics
-- [ ] **Unit 03 —** Zero-Copy Interop: Apache Arrow, Parquet Pushdown & Python/Rust Integration
-- [ ] **Unit 04 —** Analytical SQL Mastery: Window Functions, ASOF Joins & Nested Types
-- [ ] **Unit 05 —** Benchmarking OLAP Engines: DuckDB vs. Row-Oriented OLTP Stores
+- [ ] **Unit 01 , ** Columnar Storage, Compression & Vectorized Execution Engines
+- [ ] **Unit 02 , ** Morsel-Driven Parallelism & Out-of-Core Spill-to-Disk Mechanics
+- [ ] **Unit 03 , ** Zero-Copy Interop: Apache Arrow, Parquet Pushdown & Python/Rust Integration
+- [ ] **Unit 04 , ** Analytical SQL Mastery: Window Functions, ASOF Joins & Nested Types
+- [ ] **Unit 05 , ** Benchmarking OLAP Engines: DuckDB vs. Row-Oriented OLTP Stores
 
 ---
 

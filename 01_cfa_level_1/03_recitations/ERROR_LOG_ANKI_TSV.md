@@ -1,4 +1,4 @@
-# 🔁 CFA Level 1 — Missed-Question Error Log (Anki TSV)
+# 🔁 CFA Level 1: Missed-Question Error Log (Anki TSV)
 
 Every missed Q-Bank or mock question gets converted into an atomic rule and exported as `Front\tBack\tTag` for Anki.
 

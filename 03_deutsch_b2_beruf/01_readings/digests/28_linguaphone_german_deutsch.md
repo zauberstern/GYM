@@ -1,10 +1,10 @@
 # Transformative Digest: Linguaphone German Deutsch
 
-- **Canonical Work:** *Linguaphone German Complete Audio & Dialogue Course* — Linguaphone Institute
+- **Canonical Work:** *Linguaphone German Complete Audio & Dialogue Course*: Linguaphone Institute
 - **Track / Course:** `GER-402 (A2–B2 (Dialogue Shadowing & Prosody))`
 - **Curricular Role:** Classic full-sentence situational audio dialogues for intensive shadowing (Arguelles method)
 - **Format & Scope:** `ZIP` · `542 archive media files` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Dimension / Mechanism | Pros (Where It Shines) | Cons & Blind Spots (Where It Fails) | Alternatives / Complements |
 | :--- | :--- | :--- | :--- |
-| **Classic Studio Dialogue Audio** | Crystal-clear articulation and structured narrative progression. | Some mid/late-20th-century everyday scenarios feel slightly dated—though actually fits a classic gentlemanly register. | Pair with contemporary Deutschlandfunk / Frankfurter Allgemeine podcasts for modern idiom. |
+| **Classic Studio Dialogue Audio** | Crystal-clear articulation and structured narrative progression. | Some mid/late-20th-century everyday scenarios feel slightly dated, though actually fits a classic gentlemanly register. | Pair with contemporary Deutschlandfunk / Frankfurter Allgemeine podcasts for modern idiom. |
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Intonation & Satzmelodie Calibration
-- [ ] **Unit 02 —** High-Frequency Everyday & Social Dialogues
-- [ ] **Unit 03 —** Blind Listening → Transcript Verification → Shadowing Loop
+- [ ] **Unit 01 , ** Intonation & Satzmelodie Calibration
+- [ ] **Unit 02 , ** High-Frequency Everyday & Social Dialogues
+- [ ] **Unit 03 , ** Blind Listening → Transcript Verification → Shadowing Loop
 
 ---
 

@@ -61,5 +61,5 @@ Associate fluency frees Pro study time for **enterprise** patterns (Organization
 
 ## 5. Caveats
 
-- Completing this guide alone does **not** equal SAA readiness — pair with Bonso + timed practice + labs
+- Completing this guide alone does **not** equal SAA readiness: pair with Bonso + timed practice + labs
 - Do not skip Associate even if rushing to Pro (profile A risk)

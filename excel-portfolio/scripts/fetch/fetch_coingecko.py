@@ -54,7 +54,7 @@ def main() -> None:
             "coingecko_prices",
             url=URL,
             path=out,
-            license_note="PLACEHOLDER — fetch failed",
+            license_note="PLACEHOLDER: fetch failed",
             extra={"error": str(e)},
         )
 

@@ -1,13 +1,13 @@
 <img src="../../assets/sigils/accademia_aetheria.png" align="right" width="84" alt="Accademia Aetheria" />
 
-# `CLD-502` — High-Yield `SAA-C03` (Day 40) → `SAP-C02` (Day 90) Bridge & Trap Cards
+# `CLD-502`: High-Yield `SAA-C03` (Day 40) → `SAP-C02` (Day 90) Bridge & Trap Cards
 
 > **Execution Strategy:** Do not wait 90 days for your first cloud credential. Clear **Associate (`SAA-C03`, `>= 800/1000`) by Day 40** using `plan/MASTER_CHECKLIST.md` Phases 1–2 + Labs `L01–L10`, then push straight into **Professional (`SAP-C02`, Gate C `>= 90% × 2`) by Day 90**.
 > **Pretest Rule:** Answer the inline prompts below *before* opening `references/decision-tables/`.
 
 ---
 
-## Core Architectural Decision Rules (Mnemonic Medium — Auto-Harvested to FSRS)
+## Core Architectural Decision Rules (Mnemonic Medium: Auto-Harvested to FSRS)
 
 <!-- Q: How do you eliminate NAT Gateway data processing charges for private subnet traffic to S3 and DynamoDB? -->
 <!-- A: Attach free VPC Gateway Endpoints (route-table based) for S3 and DynamoDB instead of paid Interface Endpoints (PrivateLink) or NAT Gateways. -->

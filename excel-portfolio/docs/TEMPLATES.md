@@ -15,10 +15,10 @@ Use these checklists so digests and cases stay at equal rigor.
 ## Case writeup (required H2 sections)
 
 1. Question
-2. Algorithm (breadcrumbed) — ≥5 steps with citation keys
+2. Algorithm (breadcrumbed): ≥5 steps with citation keys
 3. Evidence for design choices (table when quantitative claims appear)
-4. Assumption register — material blue inputs + value sensitivity
-5. Replication — fetch/build commands + expected Audit cells
+4. Assumption register: material blue inputs + value sensitivity
+5. Replication: fetch/build commands + expected Audit cells
 6. Limitations
 7. Workbook path
 

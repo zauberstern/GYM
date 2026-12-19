@@ -1,16 +1,16 @@
 # Transformative Digest: Dependency Injection Principles, Practices, and Patterns (Mark Seemann, Steven van Deursen)
 
-- **Canonical Work:** *Dependency Injection: Principles, Practices, and Patterns* — Mark Seemann & Steven van Deursen
+- **Canonical Work:** *Dependency Injection: Principles, Practices, and Patterns*: Mark Seemann & Steven van Deursen
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Inversion of Control, Composition Root & testable modular architecture
 - **Format & Scope:** `PDF` · `562 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. Hard-coding `new ConcreteDependency()` or global singletons/Service Locators inside business logic tightly couples modules to databases, clocks, and networks — making deterministic unit testing impossible and refactoring perilous.
+1. Hard-coding `new ConcreteDependency()` or global singletons/Service Locators inside business logic tightly couples modules to databases, clocks, and networks: making deterministic unit testing impossible and refactoring perilous.
 
 ---
 
@@ -34,11 +34,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Volatile vs. Stable Dependencies & Loose Coupling
-- [ ] **Unit 02 —** Constructor, Method & Property Injection Patterns
-- [ ] **Unit 03 —** The Composition Root & Object Lifetime Management
-- [ ] **Unit 04 —** DI Anti-Patterns: Service Locator, Control Freak & Captive Dependencies
-- [ ] **Unit 05 —** Interception, Decorators & Cross-Cutting Concerns
+- [ ] **Unit 01 , ** Volatile vs. Stable Dependencies & Loose Coupling
+- [ ] **Unit 02 , ** Constructor, Method & Property Injection Patterns
+- [ ] **Unit 03 , ** The Composition Root & Object Lifetime Management
+- [ ] **Unit 04 , ** DI Anti-Patterns: Service Locator, Control Freak & Captive Dependencies
+- [ ] **Unit 05 , ** Interception, Decorators & Cross-Cutting Concerns
 
 ---
 

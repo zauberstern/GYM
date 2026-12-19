@@ -1,4 +1,4 @@
-# Summary: Bonso & Formaran — AWS CSA Professional (Tutorials Dojo)
+# Summary: Bonso & Formaran: AWS CSA Professional (Tutorials Dojo)
 
 | Field | Value |
 |-------|-------|
@@ -48,7 +48,7 @@ High-yield **scenario patterns**, common exam traps, and **service comparison ta
 - WorkDocs collaboration
 - DDoS resiliency (Shield/WAF/CloudFront patterns)
 - Route 53 DNSSEC
-- OpsWorks stacks (legacy-ish — know existence/limits)
+- OpsWorks stacks (legacy-ish: know existence/limits)
 - SWF + Mechanical Turk catalog patterns (rare but appears in older TD material)
 - Lambda@Edge
 - OpenSearch/ELK style analytics
@@ -111,6 +111,6 @@ High-yield **scenario patterns**, common exam traps, and **service comparison ta
 
 ## 5. Caveats
 
-- Some niche services (OpsWorks, SWF, Mechanical Turk) appear more in study guides than modern production — know **exam decision rules**, don’t over-lab
+- Some niche services (OpsWorks, SWF, Mechanical Turk) appear more in study guides than modern production: know **exam decision rules**, don’t over-lab
 - Prefer **current Tutorials Dojo online SAP-C02** practice exams for Gate C (PDF is study guide, not full mock battery)
 - Always remap legacy 5 domains → C02 4 domains

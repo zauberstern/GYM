@@ -1,6 +1,6 @@
 <img src="../../assets/sigils/accademia_causalis.png" align="right" width="84" alt="Accademia Causalis" />
 
-# `SYS-601` — Staff Architecture RFC Template & Quantitative Systems Cards
+# `SYS-601`: Staff Architecture RFC Template & Quantitative Systems Cards
 
 Every weekly architecture RFC in `SYS-601` MUST contain all 6 mandatory sections below (zero hand-waving):
 1. **3-Minute Pretest (Closed-Book):** Write your initial bottlenecks *before* reading Alex Xu / *DDIA*.
@@ -12,7 +12,7 @@ Every weekly architecture RFC in `SYS-601` MUST contain all 6 mandatory sections
 
 ---
 
-## Core Distributed Systems Invariants (Mnemonic Medium — Auto-Harvested to FSRS)
+## Core Distributed Systems Invariants (Mnemonic Medium: Auto-Harvested to FSRS)
 
 <!-- Q: Why does checking a ZooKeeper/etcd lease inside a leader's own memory fail to prevent split-brain corruption after a GC pause? -->
 <!-- A: A paused leader wakes up believing its lease is still valid and sends a stale write; only a monotonically increasing fencing token verified AT THE STORAGE SERVER prevents corruption. -->

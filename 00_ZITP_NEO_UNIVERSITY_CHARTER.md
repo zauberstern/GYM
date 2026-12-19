@@ -1,8 +1,8 @@
-# 🏛️ THE ATHENAEUM — SCHOLA POLYMATHICA
+# 🏛️ THE ATHENAEUM: SCHOLA POLYMATHICA
 ### *108-Credit Self-Directed Curriculum in Systems, Algorithms, Cloud, Quantitative Finance & German*
 
 > **Motto:** *Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.* ("No words without code; no theory without an invariant.")
-> **Mandate:** Forge **decades-durable, AI-proof, top-0.1% engineering & analytical mastery** that makes you undeniably hireable at the highest technical levels in the world — backed by public, starred, benchmarked, battle-tested proof-of-work.
+> **Mandate:** Forge **decades-durable, AI-proof, top-0.1% engineering & analytical mastery** that makes you undeniably hireable at the highest technical levels in the world: backed by public, starred, benchmarked, battle-tested proof-of-work.
 
 ---
 
@@ -53,16 +53,16 @@ Pulling **100-hour sprint weeks** (`~14.2 hrs/day`) only works if you engineer *
 
 ## 4. Weekly Review & Assessment Cadence
 
-1. **Monday 06:00 — Convocation & Weekly Contract:** Lock your 5 non-negotiable weekly deliverables in [`00_TRANSCRIPT_AND_HONORS_LEDGER.md`](00_TRANSCRIPT_AND_HONORS_LEDGER.md):
+1. **Monday 06:00: Convocation & Weekly Contract:** Lock your 5 non-negotiable weekly deliverables in [`00_TRANSCRIPT_AND_HONORS_LEDGER.md`](00_TRANSCRIPT_AND_HONORS_LEDGER.md):
    - `1` Flagship DBMS milestone commit + benchmark
    - `1` Upstream Tier-1 DB OSS PR (or issue reproducer + fix in review)
    - `1` System Design Architecture RFC + `1` Chaos Lab spike
    - `1` Graded German workplace deliverable (*E-Mail / Pitch / telc mock*)
    - `1` Timed 90-minute HackerRank SWE OA
-2. **Wednesday Evening — Adversarial Seminar & Paper Colloquium:** Jarvis acts as a skeptical CMU/MIT thesis advisor grilling you closed-book on this week's DBMS paper, system trade-offs, and algorithmic invariants.
-3. **Friday Afternoon — The Examination Hall:** Strict exam-clock simulations (90m HackerRank OA + 45m Staff System Design Mock + 30m *telc B2+ Beruf* drill).
-4. **Saturday — Open-Source Foundry & Hackathon (6h):** Uninterrupted shipping on your Flagship DBMS & Tier-1 OSS PRs.
-5. **Sunday Evening — Dean's Review & Public Proof-of-Work Drop:** Update your Transcript, grade the week (`FAIL / PASS / DISTINCTION / SUMMA CUM LAUDE`), and publish 1 public artifact (devlog, benchmark chart, GitHub release, or Twitch VOD).
+2. **Wednesday Evening: Adversarial Seminar & Paper Colloquium:** Jarvis acts as a skeptical CMU/MIT thesis advisor grilling you closed-book on this week's DBMS paper, system trade-offs, and algorithmic invariants.
+3. **Friday Afternoon: The Examination Hall:** Strict exam-clock simulations (90m HackerRank OA + 45m Staff System Design Mock + 30m *telc B2+ Beruf* drill).
+4. **Saturday: Open-Source Foundry & Hackathon (6h):** Uninterrupted shipping on your Flagship DBMS & Tier-1 OSS PRs.
+5. **Sunday Evening: Dean's Review & Public Proof-of-Work Drop:** Update your Transcript, grade the week (`FAIL / PASS / DISTINCTION / SUMMA CUM LAUDE`), and publish 1 public artifact (devlog, benchmark chart, GitHub release, or Twitch VOD).
 
 ---
 

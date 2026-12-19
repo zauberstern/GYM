@@ -6,7 +6,7 @@ from io import BytesIO
 
 from common import PROCESSED, RAW, ensure_dirs, get_bytes, write_provenance
 
-# Fama/French 5 Factors (2x3) — well-known public URL on Ken French Data Library
+# Fama/French 5 Factors (2x3): well-known public URL on Ken French Data Library
 URL = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip"
 
 
@@ -67,7 +67,7 @@ def main() -> None:
             "french_ff5_monthly_tail",
             url=URL,
             path=out,
-            license_note="PLACEHOLDER — live fetch failed; replace by re-running fetch_french.py",
+            license_note="PLACEHOLDER: live fetch failed; replace by re-running fetch_french.py",
             extra={"error": str(e)},
         )
 

@@ -1,4 +1,4 @@
-# Track 9 (`THY-801`) — Assignments: Proof-Based PSETs, Lattice Crypto, Game Theory & Quantum
+# Track 9 (`THY-801`): Assignments: Proof-Based PSETs, Lattice Crypto, Game Theory & Quantum
 
 > **Benchmark:** Tsinghua IIIS Yao Class (`30470134` / `40470024` / `30470154` / `40470284`) & KAIST `CS500`. Every proof must be typeset in clean LaTeX (`0` hand-waved "clearly/obviously" jumps); every crypto/quantum capstone must include runnable verification code.
 

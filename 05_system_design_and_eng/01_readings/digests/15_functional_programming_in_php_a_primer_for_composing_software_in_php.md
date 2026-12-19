@@ -1,10 +1,10 @@
 # Transformative Digest: Functional Programming in PHP A Primer for Composing Software in PHP (Michael Bruno Lochemem)
 
-- **Canonical Work:** *Functional Programming in PHP* — Michael Bruno
+- **Canonical Work:** *Functional Programming in PHP*: Michael Bruno
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Pure functions, immutability & algebraic composition in PHP
 - **Format & Scope:** `PDF` · `169 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Pure Functions, Referential Transparency & Immutability
-- [ ] **Unit 02 —** Higher-Order Functions, Closures & Collection Pipelines
-- [ ] **Unit 03 —** Currying, Partial Application & Function Composition
-- [ ] **Unit 04 —** Safe Error Handling Without Null-Pointer Cascades
-- [ ] **Unit 05 —** Isolating Side Effects at Architectural Boundaries
+- [ ] **Unit 01 , ** Pure Functions, Referential Transparency & Immutability
+- [ ] **Unit 02 , ** Higher-Order Functions, Closures & Collection Pipelines
+- [ ] **Unit 03 , ** Currying, Partial Application & Function Composition
+- [ ] **Unit 04 , ** Safe Error Handling Without Null-Pointer Cascades
+- [ ] **Unit 05 , ** Isolating Side Effects at Architectural Boundaries
 
 ---
 

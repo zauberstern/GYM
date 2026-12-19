@@ -1,10 +1,10 @@
 # Transformative Digest: Franziska Bader - Prüfung Express – Deutsch-Test für Zuwanderer A2, B1_ Deutsch als Zweitsprache _ Übungsbuch mit Audios online-Hueber (2020)
 
-- **Canonical Work:** *Prüfung Express: Deutsch-Test für Zuwanderer (A2–B1)* — Franziska Bader
+- **Canonical Work:** *Prüfung Express: Deutsch-Test für Zuwanderer (A2–B1)*: Franziska Bader
 - **Track / Course:** `GER-402 (A2–B1 (Rapid Diagnostic Exam Benchmark))`
 - **Curricular Role:** Fast-track A2→B1 exam verification for everyday & civic German
 - **Format & Scope:** `PDF` · `85 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Hör- und Leseverstehen im Alltagskontext
-- [ ] **Unit 02 —** Halbformelle Briefe & Alltägliche Mitteilungen
-- [ ] **Unit 03 —** Mündliche Bildbeschreibung & Gemeinsames Planen
+- [ ] **Unit 01 , ** Hör- und Leseverstehen im Alltagskontext
+- [ ] **Unit 02 , ** Halbformelle Briefe & Alltägliche Mitteilungen
+- [ ] **Unit 03 , ** Mündliche Bildbeschreibung & Gemeinsames Planen
 
 ---
 

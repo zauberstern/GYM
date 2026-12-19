@@ -30,7 +30,7 @@
 
 ## One-line rules
 
-1. **SCP cannot grant** — only limits; IAM must still allow.  
+1. **SCP cannot grant**: only limits; IAM must still allow.  
 2. **Boundary** = safe delegation of role creation.  
 3. **Org-wide prohibition** → SCP; **app access** → IAM/resource policy.  
 4. **Humans × many accounts** → Identity Center; **service-to-service** → roles.

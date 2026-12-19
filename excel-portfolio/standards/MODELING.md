@@ -15,12 +15,12 @@ Optional: light-yellow fill (`FFFF99`) on input cells for scanability (Holden Re
 
 ## Sheet layout (every model)
 
-1. **Cover** — purpose, audience, Excel version (Microsoft 365), limitations, not-investment-advice
-2. **Sources** — every material input: Value | Unit | Source | As-of | URL | Method note | CitationKey
-3. **Assumptions** — drivers grouped by commercial area (revenue, costs, capital, financing, valuation)
-4. Calculation sheets — time across columns; one consistent formula per row
-5. **Audit** — balance checks, circular-ref notes, reconciliation of dual methods
-6. **TechIndex** — technique → resource citation map for that workbook
+1. **Cover**: purpose, audience, Excel version (Microsoft 365), limitations, not-investment-advice
+2. **Sources**: every material input: Value | Unit | Source | As-of | URL | Method note | CitationKey
+3. **Assumptions**: drivers grouped by commercial area (revenue, costs, capital, financing, valuation)
+4. Calculation sheets: time across columns; one consistent formula per row
+5. **Audit**: balance checks, circular-ref notes, reconciliation of dual methods
+6. **TechIndex**: technique → resource citation map for that workbook
 
 ## Naming
 
@@ -44,5 +44,5 @@ Classic formulas preferred where LibreOffice headless QA is needed.
 
 ## References
 
-- Wall Street Prep, Financial Modeling Guide — color coding
-- FAST Standard 02c (July 2019) — structure, imports/exports
+- Wall Street Prep, Financial Modeling Guide: color coding
+- FAST Standard 02c (July 2019): structure, imports/exports

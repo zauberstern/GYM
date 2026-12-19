@@ -1,10 +1,10 @@
 # Transformative Digest: Die Germanen Geschichte und Mythos (Norbert F. Pötzl)
 
-- **Canonical Work:** *Die Germanen: Geschichte und Mythos* — Norbert F. Pötzl
+- **Canonical Work:** *Die Germanen: Geschichte und Mythos*: Norbert F. Pötzl
 - **Track / Course:** `GER-402 (B2–C1 (Essayistic Cultural History))`
 - **Curricular Role:** Separating Roman historiography (Tacitus) from 19th-century romantic myth-making
 - **Format & Scope:** `PDF` · `227 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Antike Quellenkritik: Caesar, Tacitus & die *Germania*
-- [ ] **Unit 02 —** Limes, Handel & Kultureller Austausch mit Rom
-- [ ] **Unit 03 —** Mythenbildung im 19. Jahrhundert vs. Archäologische Befunde
-- [ ] **Unit 04 —** Feuilleton-Wortschatz & Elegante Ironie im Deutschen
+- [ ] **Unit 01 , ** Antike Quellenkritik: Caesar, Tacitus & die *Germania*
+- [ ] **Unit 02 , ** Limes, Handel & Kultureller Austausch mit Rom
+- [ ] **Unit 03 , ** Mythenbildung im 19. Jahrhundert vs. Archäologische Befunde
+- [ ] **Unit 04 , ** Feuilleton-Wortschatz & Elegante Ironie im Deutschen
 
 ---
 

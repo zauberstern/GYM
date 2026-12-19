@@ -1,10 +1,10 @@
 # Transformative Digest: System-Design-Alex-Xu-Vol-2
 
-- **Canonical Work:** *System Design Interview — An Insider's Guide (Vol. 2)* — Alex Xu & Sahn Lam
+- **Canonical Work:** *System Design Interview: An Insider's Guide (Vol. 2)*: Alex Xu & Sahn Lam
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Advanced domain-specific architectures: geospatial, fintech, metrics & distributed queues
 - **Format & Scope:** `PDF` · `427 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,12 +33,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Proximity Service, Nearby Friends & Google Maps Architecture
-- [ ] **Unit 02 —** Distributed Message Queue & Metrics Monitoring (TSDB)
-- [ ] **Unit 03 —** Ad Click Event Aggregation & Real-Time Gaming Leaderboard
-- [ ] **Unit 04 —** Hotel Reservation System & Distributed Email Service
-- [ ] **Unit 05 —** S3-Like Object Storage, Payment System & Digital Wallet
-- [ ] **Unit 06 —** Low-Latency Stock Exchange Matching Engine
+- [ ] **Unit 01 , ** Proximity Service, Nearby Friends & Google Maps Architecture
+- [ ] **Unit 02 , ** Distributed Message Queue & Metrics Monitoring (TSDB)
+- [ ] **Unit 03 , ** Ad Click Event Aggregation & Real-Time Gaming Leaderboard
+- [ ] **Unit 04 , ** Hotel Reservation System & Distributed Email Service
+- [ ] **Unit 05 , ** S3-Like Object Storage, Payment System & Digital Wallet
+- [ ] **Unit 06 , ** Low-Latency Stock Exchange Matching Engine
 
 ---
 

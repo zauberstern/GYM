@@ -1,4 +1,4 @@
-# Jackson & Staunton — Advanced Modelling in Finance Using Excel and VBA
+# Jackson & Staunton: Advanced Modelling in Finance Using Excel and VBA
 
 ## Bibliographic header
 
@@ -18,7 +18,7 @@ Primary source for **equities portfolio math**, **binomial option trees**, **Bla
 
 ## Chapter-by-chapter map
 
-### Part One — Advanced Modelling in Excel
+### Part One: Advanced Modelling in Excel
 
 | Ch | Title | Techniques | Portfolio use |
 |---|---|---|---|
@@ -27,16 +27,16 @@ Primary source for **equities portfolio math**, **binomial option trees**, **Bla
 | 3 | Introduction to VBA | Objects, macros, control structures, Solver frontier macro | Optional VBA paste-ins |
 | 4 | VBA user-defined functions | Array UDFs, portfolio variance, binomial tree UDFs | Model 02 / 04 function patterns |
 
-### Part Two — Equities
+### Part Two: Equities
 
 | Ch | Title | Techniques | Portfolio use |
 |---|---|---|---|
-| 5 | Intro to equities | Setup | — |
+| 5 | Intro to equities | Setup | - |
 | 6 | Portfolio optimisation | Mean/variance, Solver efficient points, Huang–Litzenberger frontier, risk-free + risky mix | **Model 04** |
 | 7 | Asset pricing | Single-index model, beta estimation, CAPM, Var-Cov matrices, VaR, horizon wealth, lognormal moments | **Model 01 WACC beta; Model 04 VaR** |
 | 8 | Performance & attribution | Active/passive, style analysis, rolling style, confidence intervals | Model 04 stretch |
 
-### Part Three — Options on Equities
+### Part Three: Options on Equities
 
 | Ch | Title | Techniques | Portfolio use |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Primary source for **equities portfolio math**, **binomial option trees**, **Bla
 | 12 | Other numerical methods | Monte Carlo, antithetic, quasi-random, Greeks in MC, numerical integration | **Model 01 Monte Carlo; Model 02** |
 | 13 | Non-normal & implied vol | Alt distributions, implied vol, skewness/kurtosis, volatility smile | **Model 02 IV / smile** |
 
-### Part Four — Options on Bonds
+### Part Four: Options on Bonds
 
 | Ch | Title | Techniques | Portfolio use |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Primary source for **equities portfolio math**, **binomial option trees**, **Bla
 
 ### Appendix
 
-Forecasting, ARIMA, splines, eigenvalues — supporting numerics.
+Forecasting, ARIMA, splines, eigenvalues: supporting numerics.
 
 ## Technique index
 
@@ -64,12 +64,12 @@ Forecasting, ARIMA, splines, eigenvalues — supporting numerics.
 
 ## Algorithms worth implementing
 
-1. **CRR tree** (Ch.10) — `u = exp(σ√Δt)`, `d = 1/u`, risk-neutral `p*`; American via early-exercise check.
-2. **Leisen–Reimer** (Ch.10) — improved convergence for Europeans.
-3. **BS closed form + Greeks** (Ch.11) — `d1`, `d2`, Δ, Γ, Θ, ν, ρ.
-4. **Implied vol** (Ch.13) — Newton / Goal Seek on BS price.
-5. **MC with antithetics** (Ch.12) — pair `Z` and `−Z` for European payoff mean.
-6. **Efficient frontier via Solver** (Ch.6) — min variance s.t. target return.
+1. **CRR tree** (Ch.10): `u = exp(σ√Δt)`, `d = 1/u`, risk-neutral `p*`; American via early-exercise check.
+2. **Leisen–Reimer** (Ch.10): improved convergence for Europeans.
+3. **BS closed form + Greeks** (Ch.11): `d1`, `d2`, Δ, Γ, Θ, ν, ρ.
+4. **Implied vol** (Ch.13): Newton / Goal Seek on BS price.
+5. **MC with antithetics** (Ch.12): pair `Z` and `−Z` for European payoff mean.
+6. **Efficient frontier via Solver** (Ch.6): min variance s.t. target return.
 
 ## Citation keys
 

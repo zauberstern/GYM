@@ -1,4 +1,4 @@
-# Case 02 — Options & Volatility Lab
+# Case 02: Options & Volatility Lab
 
 ## Question
 
@@ -7,7 +7,7 @@ For a given spot, strike, rate, dividend yield, and volatility, do **Black–Sch
 ## Algorithm (breadcrumbed)
 
 1. **BSM call/put + Greeks** with continuous dividend (`BlackScholes1973`, `Jackson2001_Ch11`, `Rouah2007_Ch7`).
-2. **Finite-difference Greeks** — bump \(S\) and reprice; compare to closed-form Δ (`Rouah2007_Ch7`).
+2. **Finite-difference Greeks**: bump \(S\) and reprice; compare to closed-form Δ (`Rouah2007_Ch7`).
 3. **CRR** \(u=e^{\sigma\sqrt{\Delta t}}\), \(d=1/u\), risk-neutral \(p^*\) with steps from Inputs (`CoxRossRubinstein1979`, `Jackson2001_Ch10`).
 4. **Leisen–Reimer** tree for improved European convergence (`Jackson2001_Ch10`, `Rouah2007_Ch3`).
 5. **American put** early exercise via backward induction (`Jackson2001_Ch10`).

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GYM (ZITP Neo-University) — Cryptographic Proof-of-Work & Keystroke Telemetry Recorder.
+GYM (ZITP Neo-University): Cryptographic Proof-of-Work & Keystroke Telemetry Recorder.
 
 Privacy-First Design:
   - NEVER records raw characters, passwords, or private text.

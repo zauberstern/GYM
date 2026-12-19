@@ -1,10 +1,10 @@
 # Transformative Digest: Andre Klein - Learning German through Storytelling Die Dritte Hand - a detective story for German language learners (includes exercises) for intermediate and advanced
 
-- **Canonical Work:** *Learning German Through Storytelling (Dino lernt Deutsch Detective Series)* — André Klein
+- **Canonical Work:** *Learning German Through Storytelling (Dino lernt Deutsch Detective Series)*: André Klein
 - **Track / Course:** `GER-402 (A2–B1 (Graded Extensive Reading))`
 - **Curricular Role:** Low-friction comprehensible input (i+1) bridging A2 grammar to effortless reading flow
 - **Format & Scope:** `EPUB` · `69 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Extensive Reading Without Dictionary Interruption
-- [ ] **Unit 02 —** Separable Verbs & Conversational Modal Particles (`doch`, `mal`, `halt`, `eben`)
-- [ ] **Unit 03 —** Everyday Urban Idioms & Regional Cultural Cues
-- [ ] **Unit 04 —** Active Output: 2-Minute Spoken Chapter Retelling
+- [ ] **Unit 01 , ** Extensive Reading Without Dictionary Interruption
+- [ ] **Unit 02 , ** Separable Verbs & Conversational Modal Particles (`doch`, `mal`, `halt`, `eben`)
+- [ ] **Unit 03 , ** Everyday Urban Idioms & Regional Cultural Cues
+- [ ] **Unit 04 , ** Active Output: 2-Minute Spoken Chapter Retelling
 
 ---
 

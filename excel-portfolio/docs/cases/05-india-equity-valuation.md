@@ -1,4 +1,4 @@
-# Case 05 — India Equity Valuation
+# Case 05: India Equity Valuation
 
 ## Question
 
@@ -11,7 +11,7 @@ Using the same **multi-year FCFF / WACC / football-field** structure as Model 01
 3. Build WACC with local \(r_d\) and tax (`Holden2015_Ch08`).
 4. Five-year FCFF forecast + Gordon TV (`Holden2015_Ch10`, `Proctor2010_Ch9`).
 5. Parallel simplified methods + comps PE for football field (`LiuNissimThomas2002`).
-6. Sources cite RBI/NSE official paths only — no grey scrapers (`fetch_india_template.py`).
+6. Sources cite RBI/NSE official paths only: no grey scrapers (`fetch_india_template.py`).
 
 ## Evidence for design choices
 

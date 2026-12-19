@@ -1,10 +1,10 @@
 # Transformative Digest: TestDaF-Institut - TestDaF Musterprüfung 4_ Test Deutsch als Fremdsprache-Hueber Verlag (2009)
 
-- **Canonical Work:** *TestDaF Musterprüfung 4 (Academic German Exam Simulation)* — TestDaF-Institut / Hueber Verlag
+- **Canonical Work:** *TestDaF Musterprüfung 4 (Academic German Exam Simulation)*: TestDaF-Institut / Hueber Verlag
 - **Track / Course:** `GER-402 (B2–C1 (TDN 4–5 Academic Exam Benchmarking))`
 - **Curricular Role:** Timed, high-pressure simulation for graph description, academic listening & synthesis
 - **Format & Scope:** `PDF` · `84 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
-1. **Exam-Calibrated Diagnostic Benchmarking:** Practice TestDaF's signature tasks — describing statistical charts (*Grafikbeschreibung*), weighing pros/cons academically, and delivering 2-minute timed oral arguments.
+1. **Exam-Calibrated Diagnostic Benchmarking:** Practice TestDaF's signature tasks: describing statistical charts (*Grafikbeschreibung*), weighing pros/cons academically, and delivering 2-minute timed oral arguments.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Leseverstehen: Wissenschaftliche Kurztexte & Argumentationslogik
-- [ ] **Unit 02 —** Hörverstehen: Hochschul-Dialoge, Interviews & Fachvorträge
-- [ ] **Unit 03 —** Schriftlicher Ausdruck: Grafikbeschreibung & Pro-Contra-Erörterung
-- [ ] **Unit 04 —** Mündlicher Ausdruck: Zeitgesteuerte Stellungnahmen (TDN 4–5)
+- [ ] **Unit 01 , ** Leseverstehen: Wissenschaftliche Kurztexte & Argumentationslogik
+- [ ] **Unit 02 , ** Hörverstehen: Hochschul-Dialoge, Interviews & Fachvorträge
+- [ ] **Unit 03 , ** Schriftlicher Ausdruck: Grafikbeschreibung & Pro-Contra-Erörterung
+- [ ] **Unit 04 , ** Mündlicher Ausdruck: Zeitgesteuerte Stellungnahmen (TDN 4–5)
 
 ---
 

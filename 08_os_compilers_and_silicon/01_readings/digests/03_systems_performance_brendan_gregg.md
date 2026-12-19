@@ -1,10 +1,10 @@
 # Transformative Digest: Systems Performance (Brendan Gregg)
 
-- **Canonical Work:** *Systems Performance: Enterprise and the Cloud (2nd Ed.)* — Brendan Gregg
+- **Canonical Work:** *Systems Performance: Enterprise and the Cloud (2nd Ed.)*: Brendan Gregg
 - **Track / Course:** `SIL-701 / SYS-601`
-- **Curricular Role:** Scientific performance engineering — USE Method, Flame Graphs, eBPF & kernel-to-CPU profiling
+- **Curricular Role:** Scientific performance engineering: USE Method, Flame Graphs, eBPF & kernel-to-CPU profiling
 - **Format & Scope:** `PDF` · `2161 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Performance Methodologies: USE Method, RED Method & Workload Characterization
-- [ ] **Unit 02 —** Observability Tooling: `perf`, Flame Graphs (On-CPU & Off-CPU) & eBPF (`bpftrace`)
-- [ ] **Unit 03 —** CPU Architecture: IPC, Cache Misses, Branch Mispredictions & Scheduler Run-Queue Latency
-- [ ] **Unit 04 —** Memory Subsystem: Page Cache, Swapping, NUMA & Allocator Fragmentation
-- [ ] **Unit 05 —** File Systems, Disk/NVMe Queue Depth & Network Stack (TCP/Socket Buffers)
+- [ ] **Unit 01 , ** Performance Methodologies: USE Method, RED Method & Workload Characterization
+- [ ] **Unit 02 , ** Observability Tooling: `perf`, Flame Graphs (On-CPU & Off-CPU) & eBPF (`bpftrace`)
+- [ ] **Unit 03 , ** CPU Architecture: IPC, Cache Misses, Branch Mispredictions & Scheduler Run-Queue Latency
+- [ ] **Unit 04 , ** Memory Subsystem: Page Cache, Swapping, NUMA & Allocator Fragmentation
+- [ ] **Unit 05 , ** File Systems, Disk/NVMe Queue Depth & Network Stack (TCP/Socket Buffers)
 
 ---
 
@@ -46,7 +46,7 @@
 <!-- A: For every resource (CPU, memory, disk, NIC, locks), inspect **U**tilization (% time busy or capacity used), **S**aturation (extra queued work waiting to be serviced), and **E**rrors (error event count). It systematically uncovers ~80% of server bottlenecks in minutes. -->
 
 <!-- Q: What does an Off-CPU Flame Graph reveal that a standard On-CPU Flame Graph completely hides? -->
-<!-- A: On-CPU Flame Graphs only sample threads actively executing instructions; Off-CPU Flame Graphs trace threads blocked waiting on mutexes, disk I/O, or network sockets—exposing lock contention and I/O stalls. -->
+<!-- A: On-CPU Flame Graphs only sample threads actively executing instructions; Off-CPU Flame Graphs trace threads blocked waiting on mutexes, disk I/O, or network sockets, exposing lock contention and I/O stalls. -->
 
 ---
 

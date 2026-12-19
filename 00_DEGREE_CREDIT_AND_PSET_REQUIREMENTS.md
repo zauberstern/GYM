@@ -1,14 +1,14 @@
-<img src="assets/sigils/athenaeum_grand_seal.png" align="right" width="92" alt="The Athenaeum — Grand Seal" />
+<img src="assets/sigils/athenaeum_grand_seal.png" align="right" width="92" alt="The Athenaeum: Grand Seal" />
 
 # Degree Requirements & Credit Breakdown (108 Credits)
 ### *Benchmarked to Tsinghua (Yao Class / DCST), KAIST (School of Computing) & SNU (CSE)*
 
-> **Why top Chinese & Korean CS programs command global respect:** Not because of lecture slides, but because of **unrelenting, audited volume** — weekly proof-heavy Problem Sets (PSETs), brutal from-scratch systems labs (Tsinghua `rCore`/`minidecaf`, KAIST `CS330 Pintos`, SNU `4190.307/308`), closed-book midterms/finals, and zero hand-waving.
+> **Why top Chinese & Korean CS programs command global respect:** Not because of lecture slides, but because of **unrelenting, audited volume**: weekly proof-heavy Problem Sets (PSETs), brutal from-scratch systems labs (Tsinghua `rCore`/`minidecaf`, KAIST `CS330 Pintos`, SNU `4190.307/308`), closed-book midterms/finals, and zero hand-waving.
 > **The Athenaeum Standard:** Every single credit below requires **cryptographically verified hours, 30-second Merkle brick-by-brick traces (`0` unflagged paste bursts), failing-to-passing test evidence, and closed-book examination gates**.
 
 ---
 
-## I. Core Intensive Degree (`68` Credits — Seasons I & II)
+## I. Core Intensive Degree (`68` Credits: Seasons I & II)
 
 | Code | Priority | Credits | Mandatory Problem Sets, Labs & Repetition Volume | Non-Negotiable Exam / Credibility Gate |
 | :---: | :---: | :-: | :--- | :--- |
@@ -22,7 +22,7 @@
 
 ---
 
-## II. Grand Yao / KAIST / SNU Post-Graduate Frontier (`40` Credits — Season III+)
+## II. Grand Yao / KAIST / SNU Post-Graduate Frontier (`40` Credits: Season III+)
 
 | Code | Credits | Mirror Programs | Mandatory Volume & Hard Graduation Gate |
 | :---: | :-: | :--- | :--- |

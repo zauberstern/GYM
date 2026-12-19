@@ -4,7 +4,7 @@ Do **not** skip gates. They exist to maximize first-attempt probability under sc
 
 ---
 
-## Gate A — Associate floor (deadline: Day 35)
+## Gate A: Associate floor (deadline: Day 35)
 
 ### Pass criteria (either)
 
@@ -30,11 +30,11 @@ Do **not** skip gates. They exist to maximize first-attempt probability under sc
 
 ### Sign-off
 
-- [ ] Gate A PASSED — date: ___________
+- [ ] Gate A PASSED: date: ___________
 
 ---
 
-## Gate B — Pro competence (deadline: Day 70)
+## Gate B: Pro competence (deadline: Day 70)
 
 ### Pass criteria (all)
 
@@ -61,11 +61,11 @@ Do **not** skip gates. They exist to maximize first-attempt probability under sc
 
 ### Sign-off
 
-- [ ] Gate B PASSED — date: ___________
+- [ ] Gate B PASSED: date: ___________
 
 ---
 
-## Gate C — Near-ceiling / exam booking (deadline: Day 85; exam Days 86–90)
+## Gate C: Near-ceiling / exam booking (deadline: Day 85; exam Days 86–90)
 
 ### Pass criteria (all)
 
@@ -95,8 +95,8 @@ Do **not** skip gates. They exist to maximize first-attempt probability under sc
 
 ### Sign-off
 
-- [ ] Gate C PASSED — book/sit SAP-C02 — date: ___________
-- [ ] Extension activated — new target exam date: ___________
+- [ ] Gate C PASSED: book/sit SAP-C02: date: ___________
+- [ ] Extension activated: new target exam date: ___________
 
 ---
 

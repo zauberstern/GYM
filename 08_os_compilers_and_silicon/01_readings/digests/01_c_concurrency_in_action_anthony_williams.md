@@ -1,10 +1,10 @@
 # Transformative Digest: C++ Concurrency in Action (Anthony Williams)
 
-- **Canonical Work:** *C++ Concurrency in Action (2nd Ed.)* — Anthony Williams
+- **Canonical Work:** *C++ Concurrency in Action (2nd Ed.)*: Anthony Williams
 - **Track / Course:** `SIL-701 / ALG-801`
 - **Curricular Role:** Quant-Dev & HFT gold standard for C++17/20 threads, memory model & lock-free data structures
 - **Format & Scope:** `PDF` · `592 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Dimension / Mechanism | Pros (Where It Shines) | Cons & Blind Spots (Where It Fails) | Alternatives / Complements |
 | :--- | :--- | :--- | :--- |
-| **C++ Lock-Free Queues vs. SPSC Ring Buffers** | General MPMC lock-free queues handle arbitrary producer/consumer topologies. | Severe ABA hazard, complex safe memory reclamation, and CAS contention overhead. | In HFT / Quant Dev, architect pipelines around cache-aligned **SPSC (Single-Producer Single-Consumer) Ring Buffers** whenever possible—zero locks, zero CAS, pure Acquire/Release. |
+| **C++ Lock-Free Queues vs. SPSC Ring Buffers** | General MPMC lock-free queues handle arbitrary producer/consumer topologies. | Severe ABA hazard, complex safe memory reclamation, and CAS contention overhead. | In HFT / Quant Dev, architect pipelines around cache-aligned **SPSC (Single-Producer Single-Consumer) Ring Buffers** whenever possible, zero locks, zero CAS, pure Acquire/Release. |
 
 ---
 
@@ -32,12 +32,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Thread Lifecycle, RAII Guards & Exception-Safe Concurrency
-- [ ] **Unit 02 —** Deadlock Avoidance (`std::scoped_lock`), Condition Variables & Futures
-- [ ] **Unit 03 —** The C++ Memory Model, Happens-Before & Atomic Memory Orders
-- [ ] **Unit 04 —** Designing Lock-Based vs. Lock-Free Concurrent Data Structures
-- [ ] **Unit 05 —** Safe Memory Reclamation (Hazard Pointers / Epoch / Split Ref Counts)
-- [ ] **Unit 06 —** Work-Stealing Thread Pools, Parallel Algorithms & Concurrency Testing (TSan)
+- [ ] **Unit 01 , ** Thread Lifecycle, RAII Guards & Exception-Safe Concurrency
+- [ ] **Unit 02 , ** Deadlock Avoidance (`std::scoped_lock`), Condition Variables & Futures
+- [ ] **Unit 03 , ** The C++ Memory Model, Happens-Before & Atomic Memory Orders
+- [ ] **Unit 04 , ** Designing Lock-Based vs. Lock-Free Concurrent Data Structures
+- [ ] **Unit 05 , ** Safe Memory Reclamation (Hazard Pointers / Epoch / Split Ref Counts)
+- [ ] **Unit 06 , ** Work-Stealing Thread Pools, Parallel Algorithms & Concurrency Testing (TSan)
 
 ---
 

@@ -11,7 +11,7 @@ DE_CATALOG: list[dict] = [
     # --- LITERATURE & HISTORY (High-Register Bildungsdeutsch & Pre-20th-Century Roots) ---
     {
         "match": "der lange weg nach westen - deutsche geschichte i",
-        "title": "Der lange Weg nach Westen — Band I: Vom Ende des Alten Reiches bis zum Untergang der Weimarer Republik",
+        "title": "Der lange Weg nach Westen: Band I: Vom Ende des Alten Reiches bis zum Untergang der Weimarer Republik",
         "authors": "Heinrich August Winkler",
         "level": "C1–C2 (Bildungsdeutsch & Historiography)",
         "role": "Monumental synthesis of 19th-century German statecraft, 1848 Paulskirche & constitutional thought",
@@ -19,7 +19,7 @@ DE_CATALOG: list[dict] = [
             "Learners plateauing at B2/C1 business German lack the historical-political vocabulary, nominalized syntax (*Nominalstil*), and cultural depth needed to hold salon-level discourse on German constitutional and intellectual history.",
         ],
         "solution": [
-            "**Primary Historiographical Immersion:** Absorb high-register academic prose (*Bildungssprache*) covering the dissolution of the Holy Roman Empire (1806), the Prussian Reforms (Stein-Hardenberg), the 1848 Frankfurt Paulskirche parliament, and Bismarck's Reichsgründung (1871) — directly feeding *Der Frankfurter Salon* commentary.",
+            "**Primary Historiographical Immersion:** Absorb high-register academic prose (*Bildungssprache*) covering the dissolution of the Holy Roman Empire (1806), the Prussian Reforms (Stein-Hardenberg), the 1848 Frankfurt Paulskirche parliament, and Bismarck's Reichsgründung (1871): directly feeding *Der Frankfurter Salon* commentary.",
         ],
         "tradeoffs": [
             ("Long-Form Academic Historiography (1,200+ pp.)", "Builds effortless C2 reading stamina, nuanced political idiom, and intellectual authority.", "Dense passive/participial clauses overwhelm learners below solid B2+.", "Read selectively by thematic epoch (1806–1871 Golden Age) alongside active shadow-summarizing."),
@@ -33,12 +33,12 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("Why is the 1848 Frankfurt Paulskirche parliament a cornerstone reference for posh historical commentary in Frankfurt?",
-             "It was the first freely elected all-German parliament—drafting the Paulskirchenverfassung with fundamental civil rights—making Frankfurt the historical cradle of German constitutionalism."),
+             "It was the first freely elected all-German parliament, drafting the Paulskirchenverfassung with fundamental civil rights, making Frankfurt the historical cradle of German constitutionalism."),
         ],
     },
     {
         "match": "der lange weg nach westen - deutsche geschichte ii",
-        "title": "Der lange Weg nach Westen — Band II: Vom 'Dritten Reich' bis zur Wiedervereinigung",
+        "title": "Der lange Weg nach Westen: Band II: Vom 'Dritten Reich' bis zur Wiedervereinigung",
         "authors": "Heinrich August Winkler",
         "level": "C1–C2 (Modern Institutional Literacy)",
         "role": "Historical reference for understanding contemporary German civic taboos & institutional memory",
@@ -59,7 +59,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("What distinguishes German *Ordoliberalismus* (Freiburg School) from Anglo-American laissez-faire?",
-             "Ordoliberalism argues that free markets are not self-sustaining—they require a strong, rules-based legal framework (*Ordnungspolitik*) to prevent monopolies and preserve competition."),
+             "Ordoliberalism argues that free markets are not self-sustaining, they require a strong, rules-based legal framework (*Ordnungspolitik*) to prevent monopolies and preserve competition."),
         ],
     },
     {
@@ -69,7 +69,7 @@ DE_CATALOG: list[dict] = [
         "level": "C1–C2 (Socio-Economic History & Industrial Mastery)",
         "role": "Analytical deep dive into Germany's 19th-century scientific, industrial & bureaucratic ascent",
         "problem": [
-            "Superficial cultural stereotypes miss the exact institutional mechanisms — technical universities (*Technische Hochschulen*), precision guilds, railway logistics, and chemical/optical research labs — that forged the German engineering ethos.",
+            "Superficial cultural stereotypes miss the exact institutional mechanisms: technical universities (*Technische Hochschulen*), precision guilds, railway logistics, and chemical/optical research labs: that forged the German engineering ethos.",
         ],
         "solution": [
             "**Institutional & Structural Analysis:** Study Wehler's *Gesellschaftsgeschichte* lexicon (industrialization, *Bildungsbürgertum*, *Beamtentum*, scientific infrastructure) to ground modern engineering and productivity commentary in verifiable 19th-century history.",
@@ -171,7 +171,7 @@ DE_CATALOG: list[dict] = [
         "title": "Spiegel Geschichte: Napoleon und die Deutschen",
         "authors": "Spiegel Verlag",
         "level": "B2–C1 (Magazine Historiography & Feuilleton)",
-        "role": "Crisp essayistic analysis of 1800–1815 — the crucible of modern German law, education & identity",
+        "role": "Crisp essayistic analysis of 1800–1815: the crucible of modern German law, education & identity",
         "problem": [
             "Understanding why Germany developed its unique federal, administrative, and Humboldtian university culture requires grasping the 1806–1815 shock of Napoleonic reform.",
         ],
@@ -189,7 +189,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("How did Napoleon's *Code Civil* leave a lasting institutional mark on western Germany (including the Rhine-Main region)?",
-             "It introduced equality before the law, civil marriage, secular administration, and modern commercial codes—accelerating legal modernization decades before unification."),
+             "It introduced equality before the law, civil marriage, secular administration, and modern commercial codes, accelerating legal modernization decades before unification."),
         ],
     },
     {
@@ -240,7 +240,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("How does German *Komposita* (compound noun) gender always work?",
-             "The grammatical gender and plural form of any German compound noun are *always* determined by its final component (*Grundwort*) — e.g., *die* Zeit + *der* Geist → *der* Zeitgeist."),
+             "The grammatical gender and plural form of any German compound noun are *always* determined by its final component (*Grundwort*): e.g., *die* Zeit + *der* Geist → *der* Zeitgeist."),
         ],
     },
     # --- AUDIO COURSES ---
@@ -267,7 +267,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("What phonological distinction separates the German *Ich-Laut* [ç] from the *Ach-Laut* [x]?",
-             "*Ach-Laut* [x] follows back vowels (`a, o, u, au` — e.g., *Buch, Nacht*), whereas *Ich-Laut* [ç] follows front vowels (`i, e, ä, ö, ü, ei, eu`) or consonants (`l, n, r` — e.g., *ich, recht, durch*)."),
+             "*Ach-Laut* [x] follows back vowels (`a, o, u, au`: e.g., *Buch, Nacht*), whereas *Ich-Laut* [ç] follows front vowels (`i, e, ä, ö, ü, ei, eu`) or consonants (`l, n, r`: e.g., *ich, recht, durch*)."),
         ],
     },
     {
@@ -283,7 +283,7 @@ DE_CATALOG: list[dict] = [
             "**Shadowing & Scriptorium Discipline:** Shadow native studio dialogues aloud while walking to absorb full clause rhythms, polite social formulas, and natural connected speech.",
         ],
         "tradeoffs": [
-            ("Classic Studio Dialogue Audio", "Crystal-clear articulation and structured narrative progression.", "Some mid/late-20th-century everyday scenarios feel slightly dated—though actually fits a classic gentlemanly register.", "Pair with contemporary Deutschlandfunk / Frankfurter Allgemeine podcasts for modern idiom."),
+            ("Classic Studio Dialogue Audio", "Crystal-clear articulation and structured narrative progression.", "Some mid/late-20th-century everyday scenarios feel slightly dated, though actually fits a classic gentlemanly register.", "Pair with contemporary Deutschlandfunk / Frankfurter Allgemeine podcasts for modern idiom."),
         ],
         "units": [
             "Intonation & Satzmelodie Calibration",
@@ -400,7 +400,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("How does German *TeKaMoLo* govern adverbial ordering in the *Mittelfeld*?",
-             "In neutral word order, adverbials follow Temporal (wann?) → Kausal (warum?) → Modal (wie?) → Lokal (wo/wohin?) — deviations are deliberate emphasis (*Fokus*)."),
+             "In neutral word order, adverbials follow Temporal (wann?) → Kausal (warum?) → Modal (wie?) → Lokal (wo/wohin?): deviations are deliberate emphasis (*Fokus*)."),
         ],
     },
     {
@@ -413,7 +413,7 @@ DE_CATALOG: list[dict] = [
             "Direct English-to-German translations in workplace emails sound either bluntly rude or awkwardly robotic, damaging professional credibility in DACH organizations.",
         ],
         "solution": [
-            "**Genre-Specific Redemittel & Register Control:** Master exact German workplace text types — formal inquiries, escalations, diplomatic refusals, meeting minutes (*Protokolle*), and project status briefs — using authentic *Konjunktiv II* politeness and crisp openings/closings.",
+            "**Genre-Specific Redemittel & Register Control:** Master exact German workplace text types: formal inquiries, escalations, diplomatic refusals, meeting minutes (*Protokolle*), and project status briefs: using authentic *Konjunktiv II* politeness and crisp openings/closings.",
         ],
         "tradeoffs": [
             ("Focused Workplace Writing Trainer", "Immediately upgrades real-world Frankfurt job/client emails and telc B2 Beruf exam scores.", "Narrowly scoped to transactional business genres; not for philosophical essays.", "Combine with *Erkundungen C1* for intellectual/editorial writing."),
@@ -439,7 +439,7 @@ DE_CATALOG: list[dict] = [
             "Learners overestimate their real proficiency until tested under strict clock constraints on chart interpretation, academic lectures, and rapid oral synthesis.",
         ],
         "solution": [
-            "**Exam-Calibrated Diagnostic Benchmarking:** Practice TestDaF's signature tasks — describing statistical charts (*Grafikbeschreibung*), weighing pros/cons academically, and delivering 2-minute timed oral arguments.",
+            "**Exam-Calibrated Diagnostic Benchmarking:** Practice TestDaF's signature tasks: describing statistical charts (*Grafikbeschreibung*), weighing pros/cons academically, and delivering 2-minute timed oral arguments.",
         ],
         "tradeoffs": [
             ("Official-Format Mock Exam", "Provides brutally honest objective scoring against CEFR B2–C1 standards.", "Pure testing without prior input causes frustration rather than skill growth.", "Use strictly as timed milestone exams (Days 30, 60, 90) paired with error-log analysis."),
@@ -529,7 +529,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("How do you politely ask someone to repeat or slow down on a German work call without sounding flustered?",
-             "*Entschuldigung, die Verbindung war kurz gestört — könnten Sie den letzten Punkt bitte noch einmal kurz wiederholen?*"),
+             "*Entschuldigung, die Verbindung war kurz gestört: könnten Sie den letzten Punkt bitte noch einmal kurz wiederholen?*"),
         ],
     },
     # --- GRAMMAR & VOCABULARY SPECIALISTS ---
@@ -546,7 +546,7 @@ DE_CATALOG: list[dict] = [
             "**First-Principles Linguistic Precision:** Consult exact grammatical definitions (*Valenz*, *Topologisches Feldermodell*, *Modalpartikeln*, *Kasusrektion*) whenever a subtle C1/C2 construction resists textbook heuristics.",
         ],
         "tradeoffs": [
-            ("Academic Linguistic Lexicon (De Gruyter)", "Unrivaled precision and zero hand-waving; ideal for analytical minds.", "Reference dictionary, NOT a sequential study book—reading cover-to-cover kills fluency.", "Use strictly as an on-demand lookup oracle for deep grammar questions."),
+            ("Academic Linguistic Lexicon (De Gruyter)", "Unrivaled precision and zero hand-waving; ideal for analytical minds.", "Reference dictionary, NOT a sequential study book, reading cover-to-cover kills fluency.", "Use strictly as an on-demand lookup oracle for deep grammar questions."),
         ],
         "units": [
             "Topologisches Feldermodell (Vorfeld, Linke Klammer, Mittelfeld, Rechte Klammer, Nachfeld)",
@@ -556,7 +556,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("What is the German *Satzklammer* (sentence bracket) in the Topological Field Model?",
-             "In a main clause, the conjugated verb sits in the *Linke Satzklammer* (Position 2) while the non-finite verb/prefix sits in the *Rechte Satzklammer* (clause end), enclosing the *Mittelfeld* — e.g., *Ich [habe] gestern in Frankfurt ein Buch [gelesen]*."),
+             "In a main clause, the conjugated verb sits in the *Linke Satzklammer* (Position 2) while the non-finite verb/prefix sits in the *Rechte Satzklammer* (clause end), enclosing the *Mittelfeld*: e.g., *Ich [habe] gestern in Frankfurt ein Buch [gelesen]*."),
         ],
     },
     {
@@ -657,7 +657,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("Why is German comma placement strictly grammatical rather than breath/pause-based like English?",
-             "German commas mark syntactic clause boundaries (separating every *Hauptsatz* from *Nebensatz*, relative clauses, and infinitive clauses with *um/ohne/anstatt zu*)—omitting them is a structural error regardless of vocal pause."),
+             "German commas mark syntactic clause boundaries (separating every *Hauptsatz* from *Nebensatz*, relative clauses, and infinitive clauses with *um/ohne/anstatt zu*), omitting them is a structural error regardless of vocal pause."),
         ],
     },
     {
@@ -781,7 +781,7 @@ DE_CATALOG: list[dict] = [
         ],
         "qa": [
             ("When should a German learner switch from bilingual (DE–EN) to monolingual (DE–DE, e.g., DWDS) lookups?",
-             "At solid B2—monolingual definitions expose exact German collocations, synonyms, and register labels (*gehoben, umgangssprachlich, veraltet*) that English glosses erase."),
+             "At solid B2, monolingual definitions expose exact German collocations, synonyms, and register labels (*gehoben, umgangssprachlich, veraltet*) that English glosses erase."),
         ],
     },
     {
@@ -820,7 +820,7 @@ DE_CATALOG: list[dict] = [
             "Standard A1/A2 textbooks move at a glacial pace designed for casual evening classes, boring analytical adult learners while skipping deep structural clarity.",
         ],
         "solution": [
-            "**Accelerated Adult Foundation:** Compact, grammar-explicit progression built by the *Erkundungen* authors — ideal for rapid A2 diagnostic patching before jumping to B1+/B2.",
+            "**Accelerated Adult Foundation:** Compact, grammar-explicit progression built by the *Erkundungen* authors: ideal for rapid A2 diagnostic patching before jumping to B1+/B2.",
         ],
         "tradeoffs": [
             ("Schubert-Verlag *Begegnungen* Series", "Higher intellectual density and cleaner grammar tables than casual A2 books.", "Denser layout; unnecessary to redo linearly if already at A2+.", "Use purely to patch remaining A2 weak spots (Dativ/Akkusativ, Perfekt, modal verbs) in Week 1."),
@@ -832,7 +832,7 @@ DE_CATALOG: list[dict] = [
             "Diagnose-Check: Nahtloser Übergang zu B1+/B2",
         ],
         "qa": [
-            ("Which verb tense do native German speakers overwhelmingly prefer in *spoken* German for past events—and what are the key exceptions?",
+            ("Which verb tense do native German speakers overwhelmingly prefer in *spoken* German for past events, and what are the key exceptions?",
              "Spoken German overwhelmingly uses *Perfekt* (*Ich habe gearbeitet*), EXCEPT for *sein* (*war*), *haben* (*hatte*), and modal verbs (*konnte, musste, wollte*), which almost always use *Präteritum*."),
         ],
     },
@@ -849,7 +849,7 @@ DE_CATALOG: list[dict] = [
             "**Ruthless Diagnostic Triage (Anti-Redundancy Rule):** Do NOT read multiple A1/A2 series linearly. Pick ONE rapid diagnostic sweep (*DaF kompakt neu A2* or *Netzwerk neu A2 Intensivtrainer*) to verify zero fossilized A2 leaks, then immediately graduate to B1+/B2 (*Kontext* / *Erkundungen*).",
         ],
         "tradeoffs": [
-            ("Multiple Overlapping A1–A2 Coursebooks", "Useful as an auxiliary bank of clean audio dialogues and extra exercises for a specific weak grammar topic.", "Massive diminishing returns if studied sequentially—costs months of opportunity cost.", "Freeze A1–A2 patching after 7–10 days; invest 90% of effort in B2→C2 + high-volume native input/output."),
+            ("Multiple Overlapping A1–A2 Coursebooks", "Useful as an auxiliary bank of clean audio dialogues and extra exercises for a specific weak grammar topic.", "Massive diminishing returns if studied sequentially, costs months of opportunity cost.", "Freeze A1–A2 patching after 7–10 days; invest 90% of effort in B2→C2 + high-volume native input/output."),
         ],
         "units": [
             "Diagnostic Audit: Case System, Word Order & Verb Conjugation",
@@ -867,7 +867,7 @@ DE_CATALOG: list[dict] = [
         "title": "Aphorismen zur Lebensweisheit (Parerga und Paralipomena)",
         "authors": "Arthur Schopenhauer (Frankfurt am Main, 1851)",
         "level": "C2 (Bildungsdeutsch, Classical Philosophy & Der Frankfurter Salon)",
-        "role": "Primary Frankfurt philosophical prose — dry aristocratic irony, aphoristic precision & C2 style model",
+        "role": "Primary Frankfurt philosophical prose: dry aristocratic irony, aphoristic precision & C2 style model",
         "problem": [
             "Modern corporate German and news broadcasts are flat, bureaucratic, and stripped of wit; achieving a truly distinctive, Stephen-Fry-meets-19th-century-Frankfurt voice requires absorbing the finest German philosophical stylist who literally lived and wrote in Frankfurt am Main.",
         ],
@@ -888,7 +888,7 @@ DE_CATALOG: list[dict] = [
             ("What are Schopenhauer's three fundamental categories of human fate in *Aphorismen zur Lebensweisheit*, and which does he rank highest?",
              "(1) *Was einer ist* (personality, intellect, health, character), (2) *Was einer hat* (property/possessions), and (3) *Was einer vorstellt* (reputation, rank, opinion of others). He ranks *Was einer ist* decisively highest because external fortune is fragile and filtered entirely through one's own consciousness."),
             ("Why is Schopenhauer uniquely valuable as a C2 German prose model compared to Hegel?",
-             "Schopenhauer fiercely attacked pompous academic obscurity (*Schwulst*) and wrote in razor-sharp, logical, rhythmically balanced German sentences—making his prose directly transferable to witty, high-status modern rhetoric."),
+             "Schopenhauer fiercely attacked pompous academic obscurity (*Schwulst*) and wrote in razor-sharp, logical, rhythmically balanced German sentences, making his prose directly transferable to witty, high-status modern rhetoric."),
         ],
     },
 ]

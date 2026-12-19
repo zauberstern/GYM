@@ -1,4 +1,4 @@
-# Summary: Kankaria & Vichare — Ultimate AWS SAP-C02 Guide
+# Summary: Kankaria & Vichare: Ultimate AWS SAP-C02 Guide
 
 | Field | Value |
 |-------|-------|
@@ -7,7 +7,7 @@
 | **Pages** | ~988 |
 | **Exam relevance** | SAP-C02 deep reference |
 | **Priority** | **P1** |
-| **Passes** | Selective — do **not** linear-read cover-to-cover in Phase 2 |
+| **Passes** | Selective: do **not** linear-read cover-to-cover in Phase 2 |
 
 ---
 
@@ -15,7 +15,7 @@
 
 Long-form Pro guide aligned to **SAP-C02 four domains**. Best as **second-pass depth** when Sard is thin on a miss theme, or for analytics/serverless/modernization breadth.
 
-Authors claim strong AWS certification backgrounds (including Golden Jacket for one author) — treat content as experienced practitioner notes, still verify against official guide/docs.
+Authors claim strong AWS certification backgrounds (including Golden Jacket for one author): treat content as experienced practitioner notes, still verify against official guide/docs.
 
 ---
 
@@ -73,6 +73,6 @@ Includes practice/answer domain tagging sections (“Answers and Respective Doma
 
 ## 5. Caveats
 
-- 988 pages is a **trap** for profile A in 90 days — selective use only
+- 988 pages is a **trap** for profile A in 90 days: selective use only
 - Emerging tech chapter: awareness-level; don’t chase every new service
 - Prefer official docs when book and console disagree

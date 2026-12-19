@@ -1,6 +1,6 @@
 <img src="../../assets/sigils/accademia_ferri.png" align="right" width="84" alt="Accademia Ferri" />
 
-# `DBS-701` — Flagship DBMS `v0.1` Architecture Spec & DST Trait Blueprint
+# `DBS-701`: Flagship DBMS `v0.1` Architecture Spec & DST Trait Blueprint
 
 > **Anti-Bike-Shedding Rule:** Do not spend 2 weeks debating syntax. Lock these 3 Rust traits on Day 1 so your **v0.1 Embedded Crash-Safe LSM + MVCC/SSI KV Engine** is deterministically testable from commit `#1`.
 
@@ -20,7 +20,7 @@ Every file I/O, clock read, and PRNG call MUST pass through injected traits (zer
 
 ---
 
-## Core DBMS Internals Invariants (Mnemonic Medium — Auto-Harvested to FSRS)
+## Core DBMS Internals Invariants (Mnemonic Medium: Auto-Harvested to FSRS)
 
 <!-- Q: Why is physiological WAL logging alone insufficient to recover from a torn 8KB page write after a power failure? -->
 <!-- A: Physiological log records assume the base page is intact; if only 4KB of an 8KB page hit disk, applying a delta corrupts the page. Fix via Full-Page Writes (PostgreSQL) after checkpoints or a Doublewrite Buffer (InnoDB). -->

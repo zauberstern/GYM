@@ -1,8 +1,8 @@
-# Case 08 — Modern Excel Analytics
+# Case 08: Modern Excel Analytics
 
 ## Question
 
-How do we present a **citation-grade analytics layer** over portfolio CSVs when exceljs **cannot embed** a full Power Query / Power Pivot Data Model binary — and still demonstrate Mount/Griffiths modern Excel practice?
+How do we present a **citation-grade analytics layer** over portfolio CSVs when exceljs **cannot embed** a full Power Query / Power Pivot Data Model binary: and still demonstrate Mount/Griffiths modern Excel practice?
 
 ## Algorithm (breadcrumbed)
 
@@ -17,7 +17,7 @@ How do we present a **citation-grade analytics layer** over portfolio CSVs when 
 | Claim | Evidence |
 |---|---|
 | PQ/PP are modern Excel ETL/model tools | Mount (2024); Griffiths Ch.15–16 |
-| exceljs cannot reliably emit Data Model | Tooling limit — Cover Limitations (plan deviation) |
+| exceljs cannot reliably emit Data Model | Tooling limit: Cover Limitations (plan deviation) |
 
 ## Assumption register
 

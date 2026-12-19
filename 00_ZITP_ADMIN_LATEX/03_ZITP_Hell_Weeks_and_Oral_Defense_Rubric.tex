@@ -48,7 +48,7 @@
 
 During every Hell Week Wednesday Colloquium, Jarvis selects \textbf{4 random questions} (one per P0 track). You have \textbf{10 minutes per question} on a blank whiteboard. Any hand-waving or vague buzzword (``just add Kafka'', ``just shard it'') is an automatic \texttt{FAIL}.
 
-\subsection{\texttt{DBS-701} — Database Internals \& Systems Proofs}
+\subsection{\texttt{DBS-701}: Database Internals \& Systems Proofs}
 \begin{enumerate}
     \item \textbf{ARIES \& Torn Pages:} Your OS crashes mid-write of an 8KB slotted page (only 4KB hits NVMe). Why isn't the WAL alone enough if your WAL uses physiological logging? Explain double-write buffers vs.\ full-page writes after checkpoints.
     \item \textbf{SSI Cycle Detection:} Prove why Snapshot Isolation prevents Lost Updates (P4) on first-committer-wins yet still permits Write Skew (G2-item). Draw the exact \texttt{rw-antidependency} ($T_1 \xrightarrow{rw} T_2 \xrightarrow{rw} T_3$) structure Cahill's SSI tracks, and explain why SSI can produce false-positive aborts.
@@ -56,7 +56,7 @@ During every Hell Week Wednesday Colloquium, Jarvis selects \textbf{4 random que
     \item \textbf{Deterministic Simulation:} Why does a single non-deterministic \texttt{HashMap} iteration order or \texttt{SystemTime::now()} invalidate an entire DST harness? Design a simulated storage trait that injects reordered \texttt{fsync}s and bitflips reproducibly from a 64-bit seed.
 \end{enumerate}
 
-\subsection{\texttt{SYS-601} — Staff Distributed Systems}
+\subsection{\texttt{SYS-601}: Staff Distributed Systems}
 \begin{enumerate}
     \item \textbf{Fencing Tokens:} A GC pause freezes Leader A for 15 seconds; its ZooKeeper/etcd lease expires and Leader B takes over. Leader A wakes up and sends a write to storage. Prove why a monotonic fencing token checked \emph{at the storage server} is mandatory, and why checking the lease in Leader A's memory fails.
     \item \textbf{Tail-Latency Amplification:} A single user request fans out to $k = 50$ leaf shards, each with $p_{99} = 10\text{ms}$ and $p_{50} = 1\text{ms}$. Compute the probability that the root request hits at least one slow shard ($1 - 0.99^{50} \approx 39.5\%$) and design hedged requests with a bounded retry budget to prevent retry storms.
@@ -64,7 +64,7 @@ During every Hell Week Wednesday Colloquium, Jarvis selects \textbf{4 random que
     \item \textbf{Universal Scalability Law:} Given $\alpha = 0.02$ (serialization) and $\beta = 0.001$ (coherency/crosstalk), calculate the exact node count $N^*$ where throughput peaks and begins \emph{retrograding} ($N^* = \sqrt{(1-\alpha)/\beta}$). How do you eliminate $\beta$ architecturally?
 \end{enumerate}
 
-\subsection{\texttt{ALG-601} — First-Principles Algorithmic Reasoning}
+\subsection{\texttt{ALG-601}: First-Principles Algorithmic Reasoning}
 \begin{enumerate}
     \item \textbf{Selinger Join-Order DP:} Prove why enumerating all left-deep join trees over $n$ tables takes $O(n \cdot 2^n)$ while bushy trees require $O(3^n)$ via subset partitioning. When does a greedy heuristic diverge arbitrarily from optimal?
     \item \textbf{Amortized Potential Method:} Prove $O(1)$ amortized cost for dynamic array resizing (doubling on full, halving at $1/4$ capacity) using an explicit potential function $\Phi(D_i)$. Show why halving at $1/2$ capacity breaks amortized $O(1)$ into $\Theta(n)$ thrashing.
@@ -72,7 +72,7 @@ During every Hell Week Wednesday Colloquium, Jarvis selects \textbf{4 random que
     \item \textbf{Probabilistic Cardinality:} Explain how HyperLogLog estimates distinct elements using the harmonic mean of leading-zero runs across $m$ registers, and derive why its standard error scales as $\approx 1.04 / \sqrt{m}$.
 \end{enumerate}
 
-\subsection{\texttt{GER-402} — Executive \textit{Fachdeutsch} Defense}
+\subsection{\texttt{GER-402}: Executive \textit{Fachdeutsch} Defense}
 \begin{enumerate}
     \item \textbf{Architektur-Verteidigung (3 min):} Erkl\"aren Sie einem skeptischen deutschen CTO ohne Anglizismen-Flut, warum Sie f\"ur eine transaktionale Finanzdatenbank \textit{Serializable Snapshot Isolation} gegen\"uber reinem \textit{Read Committed} bevorzugen.
     \item \textbf{Krisenkommunikation:} Ein fehlerhaftes Datenbank-Upgrade hat 18 Minuten Ausfallzeit verursacht. Formulieren Sie m\"undlich eine professionelle Stellungnahme mit Ursache, Sofortma\ss{}nahmen und langfristiger Pr\"avention (\textit{Passiversatzformen} + \textit{Konjunktiv II}).

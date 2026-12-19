@@ -1,10 +1,10 @@
 # Transformative Digest: System Design & Software Architecture Intensive Interview Workbook
 
-- **Canonical Work:** *System Design & Software Architecture Intensive Interview Workbook* — System Design Interview Drill Compendium
+- **Canonical Work:** *System Design & Software Architecture Intensive Interview Workbook*: System Design Interview Drill Compendium
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Timed 45-minute architecture whiteboard structure & capacity-math drills
 - **Format & Scope:** `PDF` · `3 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Requirements Scoping & Hard-Invariant Identification
-- [ ] **Unit 02 —** Back-of-the-Envelope Capacity & Bandwidth Estimation
-- [ ] **Unit 03 —** API Design, Data Modeling & Partitioning Choices
-- [ ] **Unit 04 —** Deep-Dive Failure Modes, Hot-Key Mitigation & Trade-Off Defense
+- [ ] **Unit 01 , ** Requirements Scoping & Hard-Invariant Identification
+- [ ] **Unit 02 , ** Back-of-the-Envelope Capacity & Bandwidth Estimation
+- [ ] **Unit 03 , ** API Design, Data Modeling & Partitioning Choices
+- [ ] **Unit 04 , ** Deep-Dive Failure Modes, Hot-Key Mitigation & Trade-Off Defense
 
 ---
 

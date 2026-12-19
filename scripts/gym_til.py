@@ -29,7 +29,7 @@ def slugify(text: str) -> str:
 def rebuild_til_index() -> None:
     TIL_DIR.mkdir(parents=True, exist_ok=True)
     entries = sorted(p for p in TIL_DIR.rglob("*.md") if p.name != "README.md")
-    lines = ["# 💡 GYM — Today I Learned (TIL) Index\n", f"Total atomic engineering TILs: **{len(entries)}**\n"]
+    lines = ["# 💡 GYM: Today I Learned (TIL) Index\n", f"Total atomic engineering TILs: **{len(entries)}**\n"]
     for p in reversed(entries):
         rel = p.relative_to(TIL_DIR).as_posix()
         first_heading = p.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()

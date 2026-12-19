@@ -23,7 +23,7 @@
 | **Zone B: Execution** | `13:30–18:30` | `5.0h` | **Hands-on building & output** | AWS Console/CDK Labs (`L01–L19`) · `DBS-701` coding/tests · `GER-402` emails/pitches · `40_CAREER_WARROOM` live applications/referrals |
 | **Conservatory** | `18:30–18:45` | `0.25h` | Cerebellar motor reset | `MUS-101` Daily `5-5-5` Piano |
 | **Zone B: Ship & Write** | `19:30–22:00` | `2.5h` | **Consolidation & distribution** | Feynman RFCs, GitHub READMEs/devlogs, benchmark runs, German podcasts, weekend Twitch Excel PBs |
-| **Sleep Lock** | `22:45–06:00` | **`7.25–7.5h`** | **LOCKED** | Zero screens after `22:30` — mandatory synaptic consolidation |
+| **Sleep Lock** | `22:45–06:00` | **`7.25–7.5h`** | **LOCKED** | Zero screens after `22:30`: mandatory synaptic consolidation |
 
 ---
 

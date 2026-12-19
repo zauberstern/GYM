@@ -1,4 +1,4 @@
-# Resource Index — Technique → Book → Portfolio Model
+# Resource Index: Technique → Book → Portfolio Model
 
 Cross-map for building and reviewing portfolio artifacts. Digests live alongside this file.
 
@@ -34,14 +34,14 @@ Cross-map for building and reviewing portfolio artifacts. Digests live alongside
 | CBOE VIX series | CBOE / FRED fallback | **02** | Done (`fetch_vix.py`) |
 | Discrete hedging | Taleb; Boyle–Emanuel; Leland | **02** | Done |
 | Heston CF | Rouah 5 | 02 | **Deferred** (TechIndex) |
-| Live option chains | — | 02 | **Deferred** (honest limit) |
+| Live option chains | - | 02 | **Deferred** (honest limit) |
 | LBO / sources-uses / returns / sensitivity | Proctor; Holden; Allman | **03** | Done (filled grid) |
 | Liability waterfall / CE | Allman 4–6 | **03**, **07** | Done (07 = 12 periods) |
 | Mean-variance frontier / VaR / style / Brinson-Fachler attribution | Jackson 6–8; Bacon 2–5; FF5 | **04** | Done (extend w/ GIPS TWRR + Carino linking) |
 | Country risk premium | Damodaran CRP | **05** | Done (parsed) |
 | Crypto diagnostics (MVRV etc.) | External; not S2F | **06** | Done |
 | Structured reverse engineer | Allman 1–8 | **07** | Done |
-| ProcessedData KPI dashboard | Mount / Griffiths | **08** | Done — **PQ/Data Model = plan deviation** (desktop follow-along only) |
+| ProcessedData KPI dashboard | Mount / Griffiths | **08** | Done: **PQ/Data Model = plan deviation** (desktop follow-along only) |
 | LET / LAMBDA libraries | Griffiths 17 | **01**, **02** | Done (`LambdaLib`) |
 | Named ranges / validation / CF / charts | MODELING.md | 01–08 | Done (charts = embedded PNG) |
 | Solver optimization | Griffiths 14; Jackson 6 | 02, 04 | Documented (desktop Solver) |

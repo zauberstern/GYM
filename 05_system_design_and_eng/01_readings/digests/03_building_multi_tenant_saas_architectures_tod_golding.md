@@ -1,10 +1,10 @@
 # Transformative Digest: Building Multi-Tenant SaaS Architectures (Tod Golding)
 
-- **Canonical Work:** *Building Multi-Tenant SaaS Architectures* — Tod Golding
+- **Canonical Work:** *Building Multi-Tenant SaaS Architectures*: Tod Golding
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Control-plane / application-plane SaaS isolation & noisy-neighbor architecture
 - **Format & Scope:** `PDF` · `486 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -17,7 +17,7 @@
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
 1. **Control Plane vs. Application Plane:** Separate tenant onboarding, identity, billing, metering, and tier management from core business microservices.
-2. **Spectrum of Isolation (Silo / Pool / Bridge):** Match tenant tiers to physical vs. logical isolation — dedicated VPC/DB for enterprise regulated tiers, pooled compute + Row-Level Security / scoped IAM credentials for standard tiers.
+2. **Spectrum of Isolation (Silo / Pool / Bridge):** Match tenant tiers to physical vs. logical isolation: dedicated VPC/DB for enterprise regulated tiers, pooled compute + Row-Level Security / scoped IAM credentials for standard tiers.
 3. **Tenant-Aware Observability & Throttling:** Propagate signed tenant context (`tenant_id`, `tier`) in every JWT/RPC header to drive per-tenant rate limits, cost attribution, and bulkhead isolation.
 
 ---
@@ -35,12 +35,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** SaaS Mental Model: Control Plane vs. Application Plane
-- [ ] **Unit 02 —** Tenant Isolation Models: Silo, Pool & Bridge Trade-Offs
-- [ ] **Unit 03 —** Tenant Onboarding, Identity Federation & Context Propagation
-- [ ] **Unit 04 —** Multi-Tenant Storage Partitioning & Row-Level Security
-- [ ] **Unit 05 —** Noisy-Neighbor Mitigation, Tiered Throttling & Cell Architectures
-- [ ] **Unit 06 —** Tenant-Aware Metering, Cost-Per-Tenant FinOps & Deployment Pipelines
+- [ ] **Unit 01 , ** SaaS Mental Model: Control Plane vs. Application Plane
+- [ ] **Unit 02 , ** Tenant Isolation Models: Silo, Pool & Bridge Trade-Offs
+- [ ] **Unit 03 , ** Tenant Onboarding, Identity Federation & Context Propagation
+- [ ] **Unit 04 , ** Multi-Tenant Storage Partitioning & Row-Level Security
+- [ ] **Unit 05 , ** Noisy-Neighbor Mitigation, Tiered Throttling & Cell Architectures
+- [ ] **Unit 06 , ** Tenant-Aware Metering, Cost-Per-Tenant FinOps & Deployment Pipelines
 
 ---
 

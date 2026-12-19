@@ -1,26 +1,26 @@
 # Transformative Digest: Practical Portfolio Performance Measurement and Attribution (3rd Ed.)
 
-- **Author / Source:** Carl R. Bacon — *Practical Portfolio Performance Measurement and Attribution (3rd Ed., Wiley Finance)*
+- **Author / Source:** Carl R. Bacon: *Practical Portfolio Performance Measurement and Attribution (3rd Ed., Wiley Finance)*
 - **Track / Course:** `FIN-501` (Institutional Financial Modeling) & `FIN-501b` (CFA Level 1 Quantitative/Portfolio Track)
 - **Curricular Role:** Institutional buy-side standard for GIPS-compliant return calculation, risk-adjusted ratios & Brinson-Fachler attribution
 - **Format & Scope:** `PDF` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, formulas copied from tables, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, formulas copied from tables, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
 1. **Amateur Return Calculation Distortions:** Reporting simple holding-period return on a portfolio with mid-period client cash flows mixes *market skill* with *client timing luck*, failing institutional due diligence and GIPS compliance immediately.
-2. **Unexplained Alpha Claims:** Telling an allocator "our fund beat the benchmark by +240 bps" is meaningless without decomposing *where* the excess return came from — sector allocation, security selection, interaction, currency hedging, or hidden leverage/duration bets.
-3. **Single-Period vs. Multi-Period Linking Bugs:** Naively summing monthly Brinson attribution effects does not equal the compounded multi-period active return — leaving an unexplained residual that undermines model credibility in front of serious financial players.
+2. **Unexplained Alpha Claims:** Telling an allocator "our fund beat the benchmark by +240 bps" is meaningless without decomposing *where* the excess return came from: sector allocation, security selection, interaction, currency hedging, or hidden leverage/duration bets.
+3. **Single-Period vs. Multi-Period Linking Bugs:** Naively summing monthly Brinson attribution effects does not equal the compounded multi-period active return: leaving an unexplained residual that undermines model credibility in front of serious financial players.
 
 ---
 
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
 1. **Time-Weighted (TWRR) vs. Money-Weighted (MWRR / IRR) Returns:** Use **TWRR** (geometric linking of sub-period returns at every external cash flow, or Modified Dietz approximation) to evaluate *portfolio manager skill* independent of client deposits/withdrawals; use **MWRR** to evaluate the *investor's dollar experience*.
-2. **Risk-Adjusted Performance Taxonomy:** Move beyond raw Sharpe Ratio — pair **Information Ratio** (active return / tracking error), **Sortino Ratio** (downside deviation only), **Treynor / Jensen's Alpha** (systematic beta-adjusted), **Calmar / Max Drawdown**, and **Capture Ratios** (Upside vs. Downside capture).
-3. **Brinson-Hood-Beebower (BHB) & Brinson-Fachler (BF) Equity Attribution:** Decompose active return into Allocation Effect, Selection Effect, and Interaction Effect — preferring **Brinson-Fachler** so overweighting an outperforming sector is ALWAYS rewarded positively relative to the total benchmark return.
+2. **Risk-Adjusted Performance Taxonomy:** Move beyond raw Sharpe Ratio: pair **Information Ratio** (active return / tracking error), **Sortino Ratio** (downside deviation only), **Treynor / Jensen's Alpha** (systematic beta-adjusted), **Calmar / Max Drawdown**, and **Capture Ratios** (Upside vs. Downside capture).
+3. **Brinson-Hood-Beebower (BHB) & Brinson-Fachler (BF) Equity Attribution:** Decompose active return into Allocation Effect, Selection Effect, and Interaction Effect: preferring **Brinson-Fachler** so overweighting an outperforming sector is ALWAYS rewarded positively relative to the total benchmark return.
 4. **Multi-Period Linking & Multi-Asset Extensions:** Apply **Carino**, **Menchero**, or **Geometric Linking** to reconcile cumulative multi-period attribution with zero residual; extend to **Fixed Income** (duration/yield-curve shift, twist, spread, carry) and **Multi-Currency** (Karnosky-Singer) attribution.
 
 ---
@@ -38,12 +38,12 @@
 
 ## IV. Non-Verbatim Thematic Mastery Map
 
-- [ ] **Unit 01 — Return Measurement Physics:** TWRR, MWRR (IRR), Modified Dietz, Gross vs. Net of Fees, and GIPS Composite Construction.
-- [ ] **Unit 02 — Risk & Risk-Adjusted Metrics:** Tracking Error, Information Ratio, Sharpe, Sortino, Jensen's Alpha, Downside Deviation & Drawdown Analytics.
-- [ ] **Unit 03 — Equity Performance Attribution:** Brinson-Hood-Beebower (BHB) vs. Brinson-Fachler (BF) Allocation, Selection & Interaction.
-- [ ] **Unit 04 — Multi-Period Linking & Currency Attribution:** Carino/Menchero/Geometric Linking and Karnosky-Singer FX Attribution.
-- [ ] **Unit 05 — Fixed-Income Attribution:** Carry, Yield-Curve Shift/Twist/Butterfly, Credit Spread & Duration Effects.
-- [ ] **Unit 06 — Excel / Python Institutional Capstone:** Build a live, GIPS-ready Multi-Period Brinson-Fachler + Fama-French Attribution Engine in `excel-portfolio/`.
+- [ ] **Unit 01: Return Measurement Physics:** TWRR, MWRR (IRR), Modified Dietz, Gross vs. Net of Fees, and GIPS Composite Construction.
+- [ ] **Unit 02: Risk & Risk-Adjusted Metrics:** Tracking Error, Information Ratio, Sharpe, Sortino, Jensen's Alpha, Downside Deviation & Drawdown Analytics.
+- [ ] **Unit 03: Equity Performance Attribution:** Brinson-Hood-Beebower (BHB) vs. Brinson-Fachler (BF) Allocation, Selection & Interaction.
+- [ ] **Unit 04: Multi-Period Linking & Currency Attribution:** Carino/Menchero/Geometric Linking and Karnosky-Singer FX Attribution.
+- [ ] **Unit 05: Fixed-Income Attribution:** Carry, Yield-Curve Shift/Twist/Butterfly, Credit Spread & Duration Effects.
+- [ ] **Unit 06: Excel / Python Institutional Capstone:** Build a live, GIPS-ready Multi-Period Brinson-Fachler + Fama-French Attribution Engine in `excel-portfolio/`.
 
 ---
 

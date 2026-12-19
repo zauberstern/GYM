@@ -1,4 +1,4 @@
-# Summary: Wittig & Wittig — Amazon Web Services in Action (3rd Ed.)
+# Summary: Wittig & Wittig: Amazon Web Services in Action (3rd Ed.)
 
 | Field | Value |
 |-------|-------|
@@ -19,17 +19,17 @@ Builds the **procedural memory** Pro exams assume. Reading alone fails profile A
 
 ## 2. Content map (brief contents)
 
-### Part 1 — Getting started
+### Part 1: Getting started
 1. What is Amazon Web Services?  
 2. WordPress in 15 minutes (quick win)
 
-### Part 2 — Virtual infrastructure (computers & networking)
+### Part 2: Virtual infrastructure (computers & networking)
 3. EC2 virtual machines (incl. EIP, ENI themes)  
 4. Programming infrastructure: CLI, SDKs, CloudFormation  
 5. Securing systems: IAM, security groups, VPC  
 6. Automating ops with Lambda  
 
-### Part 3+ — Storing data & beyond (book continues through)
+### Part 3+: Storing data & beyond (book continues through)
 - Storage and database patterns
 - Architecture automation
 - Deployment (CodeDeploy, Packer, CloudFormation)
@@ -37,7 +37,7 @@ Builds the **procedural memory** Pro exams assume. Reading alone fails profile A
 - Additional operational chapters through later parts (see in-book brief contents / service table)
 
 ### Services table (front of book)
-Maps EC2, Lambda, App Runner, ECS, Fargate, VPC, SG, IAM, CLI/SDK, CloudFormation, CodeDeploy, etc. to sections — use as lab index.
+Maps EC2, Lambda, App Runner, ECS, Fargate, VPC, SG, IAM, CLI/SDK, CloudFormation, CodeDeploy, etc. to sections: use as lab index.
 
 ---
 
@@ -66,5 +66,5 @@ Map each completed build to `labs/LAB_CHECKLIST.md` IDs.
 
 ## 5. Caveats
 
-- Manning 3rd ed. (2023) — APIs/UI drift; adapt to current console
-- Not an exam Q bank — pair with Bonso/Sard retrieval
+- Manning 3rd ed. (2023): APIs/UI drift; adapt to current console
+- Not an exam Q bank: pair with Bonso/Sard retrieval

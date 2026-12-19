@@ -1,10 +1,10 @@
 # Transformative Digest: Effective TypeScript 83 Specific Ways to Improve Your TypeScript, 2nd Edition (Dan Vanderkam)
 
-- **Canonical Work:** *Effective TypeScript: 83 Specific Ways to Improve Your TypeScript (2nd Ed.)* — Dan Vanderkam
+- **Canonical Work:** *Effective TypeScript: 83 Specific Ways to Improve Your TypeScript (2nd Ed.)*: Dan Vanderkam
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Type-level engineering, structural typing & soundness discipline
 - **Format & Scope:** `PDF` · `404 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,11 +33,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** TypeScript's Type System as Sets & Structural Typing
-- [ ] **Unit 02 —** Type Inference, Widening & Narrowing Discipline
-- [ ] **Unit 03 —** Making Invalid States Unrepresentable (Discriminated Unions)
-- [ ] **Unit 04 —** Taming `any` with `unknown`, Type Guards & Boundary Validation
-- [ ] **Unit 05 —** Generics, Mapped Types & Compiler Performance Hygiene
+- [ ] **Unit 01 , ** TypeScript's Type System as Sets & Structural Typing
+- [ ] **Unit 02 , ** Type Inference, Widening & Narrowing Discipline
+- [ ] **Unit 03 , ** Making Invalid States Unrepresentable (Discriminated Unions)
+- [ ] **Unit 04 , ** Taming `any` with `unknown`, Type Guards & Boundary Validation
+- [ ] **Unit 05 , ** Generics, Mapped Types & Compiler Performance Hygiene
 
 ---
 

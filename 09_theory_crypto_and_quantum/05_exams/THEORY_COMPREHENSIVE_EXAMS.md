@@ -1,4 +1,4 @@
-# Track 9 (`THY-801`) — Proctored Theory & Cryptography Examinations
+# Track 9 (`THY-801`): Proctored Theory & Cryptography Examinations
 
 > **Exam Policy:** Strictly closed-book, paper/LaTeX-only derivation, timed and cryptographically logged.
 

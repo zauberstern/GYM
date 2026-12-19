@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-THE ATHENAEUM (GYM) — Transformative Compendium Digest Generator (`scripts/extract_compendium.py`).
+THE ATHENAEUM (GYM): Transformative Compendium Digest Generator (`scripts/extract_compendium.py`).
 
 Generates 100% original, public-distribution-safe transformative study digests for all local
 compendium resources (`.pdf`, `.epub`, `.zip`) without EVER scraping verbatim body prose,
@@ -108,16 +108,16 @@ def render_digest(
         f"| **{dim}** | {pro} | {con} | {alt} |"
         for dim, pro, con, alt in entry["tradeoffs"]
     )
-    unit_lines = "\n".join(f"- [ ] **Unit {i:02d} —** {u}" for i, u in enumerate(entry["units"], 1))
+    unit_lines = "\n".join(f"- [ ] **Unit {i:02d} , ** {u}" for i, u in enumerate(entry["units"], 1))
     qa_blocks = "\n\n".join(f"<!-- Q: {q} -->\n<!-- A: {a} -->" for q, a in entry["qa"])
 
     return f"""# Transformative Digest: {clean_volume_title}
 
-- **Canonical Work:** *{entry["title"]}* — {entry["authors"]}
+- **Canonical Work:** *{entry["title"]}*: {entry["authors"]}
 - **Track / Course:** `{course_tag}`
 - **Curricular Role:** {entry["role"]}
 - **Format & Scope:** `{ext.lstrip('.').upper()}` · `{size_label}` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -203,10 +203,10 @@ def process_compendium(src_dir: Path, out_dir: Path, domain: str, catalog: list[
         f"| `{r['idx']:02d}` | `{r['course']}` | [{r['title']}]({r['slug']}) | `{r['ext']}` | `{r['units']}` | `{r['chapters']}` |"
         for r in records
     )
-    index_md = f"""# 00 — Transformative Compendium Synthesis Index ({domain.upper()})
+    index_md = f"""# 00: Transformative Compendium Synthesis Index ({domain.upper()})
 
 - **Total Local Sources Synthesized:** `{len(records)} / {len(records)} (100.0%)`
-- **Public Distribution Hygiene:** Raw `.pdf`/`.epub`/`.zip` files remain strictly `.gitignore`d. Every digest below is 100% original transformative synthesis (Problem Space, Solution Space, End-to-End Pros/Cons Trade-Offs, Thematic Mastery Map, and FSRS Recall Cards) — zero verbatim excerpts and zero shadow-library tags.
+- **Public Distribution Hygiene:** Raw `.pdf`/`.epub`/`.zip` files remain strictly `.gitignore`d. Every digest below is 100% original transformative synthesis (Problem Space, Solution Space, End-to-End Pros/Cons Trade-Offs, Thematic Mastery Map, and FSRS Recall Cards): zero verbatim excerpts and zero shadow-library tags.
 
 | # | Track / Level | Transformative Digest | Type | Scope | Mastery Units |
 | :-: | :--- | :--- | :---: | :---: | :-: |

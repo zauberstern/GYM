@@ -1,10 +1,10 @@
 # Transformative Digest: Data Mesh Delivering Data-Driven Value at Scale (Zhamak Dehghani)
 
-- **Canonical Work:** *Data Mesh: Delivering Data-Driven Value at Scale* — Zhamak Dehghani
+- **Canonical Work:** *Data Mesh: Delivering Data-Driven Value at Scale*: Zhamak Dehghani
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** Sociotechnical decentralized analytical data architecture
 - **Format & Scope:** `PDF` · `90 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,18 +32,18 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Failure Modes of Monolithic Data Lakes & Warehouses
-- [ ] **Unit 02 —** Domain-Oriented Ownership & Bounded Data Contexts
-- [ ] **Unit 03 —** Data as a Product: SLOs, Lineage & Discoverability
-- [ ] **Unit 04 —** Self-Serve Data Platform Architecture
-- [ ] **Unit 05 —** Federated Computational Governance & Interoperability
+- [ ] **Unit 01 , ** Failure Modes of Monolithic Data Lakes & Warehouses
+- [ ] **Unit 02 , ** Domain-Oriented Ownership & Bounded Data Contexts
+- [ ] **Unit 03 , ** Data as a Product: SLOs, Lineage & Discoverability
+- [ ] **Unit 04 , ** Self-Serve Data Platform Architecture
+- [ ] **Unit 05 , ** Federated Computational Governance & Interoperability
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: When is adopting a full Data Mesh an architectural anti-pattern? -->
-<!-- A: In small-to-medium organizations without dedicated platform engineers or mature domain teams—decentralizing without a self-serve platform and automated governance simply recreates ungoverned data silos. -->
+<!-- A: In small-to-medium organizations without dedicated platform engineers or mature domain teams, decentralizing without a self-serve platform and automated governance simply recreates ungoverned data silos. -->
 
 ---
 

@@ -1,4 +1,4 @@
-# Summary: Neal Davis — AWS CSA Associate Practice Tests 2020
+# Summary: Neal Davis: AWS CSA Associate Practice Tests 2020
 
 | Field | Value |
 |-------|-------|

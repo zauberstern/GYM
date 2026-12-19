@@ -1,6 +1,6 @@
 <img src="../../assets/sigils/accademia_causalis.png" align="right" width="92" alt="Collegium Distributorum" />
 
-# 🛠️ System Design — Production Build Labs
+# 🛠️ System Design: Production Build Labs
 
 Turn book theory (*DDIA*, *Streaming Systems*, *Unit Testing Principles*, *Working Effectively with Legacy Code*) into runnable artifacts:
 

@@ -1,4 +1,4 @@
-# Summary: Abound Academy — SAP-C01 Mock Tests
+# Summary: Abound Academy: SAP-C01 Mock Tests
 
 | Field | Value |
 |-------|-------|
@@ -6,7 +6,7 @@
 | **Exam version** | **SAP-C01** (retired domain model) |
 | **Date** | 2022-05-18 metadata |
 | **Exam relevance** | Outdated Professional mocks |
-| **Priority** | **P3 Caution — do not use for Gate B/C** |
+| **Priority** | **P3 Caution: do not use for Gate B/C** |
 | **Passes** | Optional topic drills only |
 
 ---

@@ -1,4 +1,4 @@
-# 🔁 Algorithmic Recitation — Deliberate Practice & Spaced Re-Solve Log
+# 🔁 Algorithmic Recitation: Deliberate Practice & Spaced Re-Solve Log
 
 > **Desirable Difficulty Rule:** Struggle for **20 minutes** without hints. If stuck, read *only* the high-level invariant hint (never the full code), implement it yourself, and schedule a **blind re-solve** at `Day +1`, `Day +4`, and `Day +14`.
 

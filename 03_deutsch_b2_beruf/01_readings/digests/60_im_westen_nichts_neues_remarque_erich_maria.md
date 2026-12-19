@@ -1,10 +1,10 @@
 # Transformative Digest: Im Westen nichts Neues (Remarque, Erich Maria)
 
-- **Canonical Work:** *Im Westen nichts Neues* — Erich Maria Remarque
+- **Canonical Work:** *Im Westen nichts Neues*: Erich Maria Remarque
 - **Track / Course:** `GER-402 (B2–C1 (Literary Prose & Emotional Register))`
 - **Curricular Role:** Masterclass in spare, unadorned literary German prose and syntactic rhythm
 - **Format & Scope:** `EPUB` · `76 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Erzählperspektive, Präsens-Rhythmus & Sprachliche Sparsamkeit
-- [ ] **Unit 02 —** Sinnliche Verben & Präzise Zustandsbeschreibungen
-- [ ] **Unit 03 —** Registerwechsel: Umgangssprache vs. Reflexive Innenschau
-- [ ] **Unit 04 —** Literarische Stilkritik & Mündliche Zusammenfassung (C1)
+- [ ] **Unit 01 , ** Erzählperspektive, Präsens-Rhythmus & Sprachliche Sparsamkeit
+- [ ] **Unit 02 , ** Sinnliche Verben & Präzise Zustandsbeschreibungen
+- [ ] **Unit 03 , ** Registerwechsel: Umgangssprache vs. Reflexive Innenschau
+- [ ] **Unit 04 , ** Literarische Stilkritik & Mündliche Zusammenfassung (C1)
 
 ---
 

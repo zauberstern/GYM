@@ -2,7 +2,7 @@
 
 > **Dual Objective:**
 > 1. **Institutional Showcase:** Build museum-grade, audit-clean Excel models in [`models/`](models/) with citation trails ([`docs/cases/`](docs/cases/)) that command instant respect from buy-side, IB, and quant finance practitioners.
-> 2. **Live Speedrun Mastery:** Replicate flagship models **from a blank workbook on a Twitch livestream in record time** — zero mouse dependency, zero broken references, clean formatting on the first pass.
+> 2. **Live Speedrun Mastery:** Replicate flagship models **from a blank workbook on a Twitch livestream in record time**: zero mouse dependency, zero broken references, clean formatting on the first pass.
 
 ---
 
@@ -27,7 +27,7 @@ Every model in [`standards/MODELING.md`](standards/MODELING.md) must satisfy:
 ---
 
 ## 3. Pre-Stream & Keyboard-Only Rules
-1. **Unplug / Tape Over the Mouse** during practice runs — 100% keyboard shortcuts (`Ctrl+R`, `Ctrl+D`, `Alt+H+B`, `F5` Go To, `Ctrl+[` trace precedent).
+1. **Unplug / Tape Over the Mouse** during practice runs: 100% keyboard shortcuts (`Ctrl+R`, `Ctrl+D`, `Alt+H+B`, `F5` Go To, `Ctrl+[` trace precedent).
 2. **Narrate While Typing:** Explain *why* each line item links the way it does (e.g., *"Change in NWC is subtracted in CFO because an increase in AR ties up cash"*).
 3. **Run `Audit` Strip Live on Stream:** Finish every speedrun by zooming to the Audit panel showing `ALL CHECKS PASS (0.00)`.
 
@@ -35,4 +35,4 @@ Every model in [`standards/MODELING.md`](standards/MODELING.md) must satisfy:
 
 | Date | Model | Time | Errors / Re-fixes | VOD / Notes |
 | :--- | :--- | :---: | :---: | :--- |
-| `YYYY-MM-DD` | *Tier 1: 3-Statement + DCF* | `—:—` | `0` | *Baseline run* |
+| `YYYY-MM-DD` | *Tier 1: 3-Statement + DCF* | `, :, ` | `0` | *Baseline run* |

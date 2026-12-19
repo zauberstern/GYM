@@ -1,10 +1,10 @@
 # Transformative Digest: Lecture Notes on Collaborative Software Projects Practices, Concepts, and Key Events for Designing, Managing, and Prototyping… (Alejandra J Magana)
 
-- **Canonical Work:** *Lecture Notes on Collaborative Software Projects* — Academic Software Engineering Monograph
+- **Canonical Work:** *Lecture Notes on Collaborative Software Projects*: Academic Software Engineering Monograph
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Team engineering workflows, version-control hygiene & delivery rituals
 - **Format & Scope:** `PDF` · `190 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Requirements Clarification & Scope Decomposition
-- [ ] **Unit 02 —** Branching Strategies, Code Review & Merge Discipline
-- [ ] **Unit 03 —** Issue Tracking, Estimation & Risk Visibility
-- [ ] **Unit 04 —** Continuous Integration, Release Management & Retrospectives
+- [ ] **Unit 01 , ** Requirements Clarification & Scope Decomposition
+- [ ] **Unit 02 , ** Branching Strategies, Code Review & Merge Discipline
+- [ ] **Unit 03 , ** Issue Tracking, Estimation & Risk Visibility
+- [ ] **Unit 04 , ** Continuous Integration, Release Management & Retrospectives
 
 ---
 

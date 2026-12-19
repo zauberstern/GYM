@@ -87,7 +87,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "solution": [
             "**Control Plane vs. Application Plane:** Separate tenant onboarding, identity, billing, metering, and tier management from core business microservices.",
-            "**Spectrum of Isolation (Silo / Pool / Bridge):** Match tenant tiers to physical vs. logical isolation — dedicated VPC/DB for enterprise regulated tiers, pooled compute + Row-Level Security / scoped IAM credentials for standard tiers.",
+            "**Spectrum of Isolation (Silo / Pool / Bridge):** Match tenant tiers to physical vs. logical isolation: dedicated VPC/DB for enterprise regulated tiers, pooled compute + Row-Level Security / scoped IAM credentials for standard tiers.",
             "**Tenant-Aware Observability & Throttling:** Propagate signed tenant context (`tenant_id`, `tier`) in every JWT/RPC header to drive per-tenant rate limits, cost attribution, and bulkhead isolation.",
         ],
         "tradeoffs": [
@@ -114,7 +114,7 @@ SYS_CATALOG: list[dict] = [
         "course": "SYS-601",
         "role": "Google SRE + Security Engineering synthesis for resilient production design",
         "problem": [
-            "Security and reliability are frequently treated as opposing silos — security teams add brittle gates that hurt availability, while reliability teams bypass controls during outages, creating permanent backdoors.",
+            "Security and reliability are frequently treated as opposing silos: security teams add brittle gates that hurt availability, while reliability teams bypass controls during outages, creating permanent backdoors.",
         ],
         "solution": [
             "**Design for Least Privilege & Zero Trust:** Authenticate every workload-to-workload RPC (mTLS/SPIFFE), eliminate ambient network trust, and minimize human access to production data via audited break-glass workflows.",
@@ -135,7 +135,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("Why can an overly complex access-control architecture degrade both security AND reliability simultaneously?",
-             "Opaque rules cause engineers to misconfigure permissions during incidents—either locking out legitimate recovery services (outage) or granting wildcard `*` permissions to unblock work (security breach)."),
+             "Opaque rules cause engineers to misconfigure permissions during incidents, either locking out legitimate recovery services (outage) or granting wildcard `*` permissions to unblock work (security breach)."),
         ],
     },
     {
@@ -145,7 +145,7 @@ SYS_CATALOG: list[dict] = [
         "course": "SYS-601",
         "role": "Cloud-native modernization, strangler-fig migration & distributed resilience patterns",
         "problem": [
-            "Lift-and-shift migrations move monolithic bottlenecks onto cloud VMs without gaining elasticity, resilience, or cost efficiency — while big-bang rewrites stall for years and fail in cutover.",
+            "Lift-and-shift migrations move monolithic bottlenecks onto cloud VMs without gaining elasticity, resilience, or cost efficiency: while big-bang rewrites stall for years and fail in cutover.",
         ],
         "solution": [
             "**Incremental Modernization:** Apply Strangler Fig, Anti-Corruption Layer (ACL), and Branch-by-Abstraction to peel bounded capabilities off legacy monoliths safely.",
@@ -165,7 +165,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("What failure mode does the Transactional Outbox pattern solve?",
-             "It solves the dual-write problem where a service commits to its local database and then crashes before publishing the corresponding event to Kafka/SQS—by writing both state and outbox event in one local ACID transaction and relaying asynchronously."),
+             "It solves the dual-write problem where a service commits to its local database and then crashes before publishing the corresponding event to Kafka/SQS, by writing both state and outbox event in one local ACID transaction and relaying asynchronously."),
         ],
     },
     {
@@ -175,7 +175,7 @@ SYS_CATALOG: list[dict] = [
         "course": "SYS-601",
         "role": "Producer-consumer schema governance & upstream data reliability",
         "problem": [
-            "Upstream product engineers rename columns, change enum semantics, or alter nullability in OLTP databases without warning — silently breaking downstream ML features, executive dashboards, and financial reports.",
+            "Upstream product engineers rename columns, change enum semantics, or alter nullability in OLTP databases without warning: silently breaking downstream ML features, executive dashboards, and financial reports.",
         ],
         "solution": [
             "**Explicit Producer-Consumer Contracts:** Define versioned schemas, semantic guarantees, SLAs (freshness, completeness), and ownership metadata as machine-enforced YAML/Protobuf/Avro artifacts in CI.",
@@ -220,7 +220,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("When is adopting a full Data Mesh an architectural anti-pattern?",
-             "In small-to-medium organizations without dedicated platform engineers or mature domain teams—decentralizing without a self-serve platform and automated governance simply recreates ungoverned data silos."),
+             "In small-to-medium organizations without dedicated platform engineers or mature domain teams, decentralizing without a self-serve platform and automated governance simply recreates ungoverned data silos."),
         ],
     },
     {
@@ -230,7 +230,7 @@ SYS_CATALOG: list[dict] = [
         "course": "SYS-601",
         "role": "Inversion of Control, Composition Root & testable modular architecture",
         "problem": [
-            "Hard-coding `new ConcreteDependency()` or global singletons/Service Locators inside business logic tightly couples modules to databases, clocks, and networks — making deterministic unit testing impossible and refactoring perilous.",
+            "Hard-coding `new ConcreteDependency()` or global singletons/Service Locators inside business logic tightly couples modules to databases, clocks, and networks: making deterministic unit testing impossible and refactoring perilous.",
         ],
         "solution": [
             "**Constructor Injection + Composition Root:** Declare volatile dependencies explicitly in constructors and wire the entire object graph once at the application entry point (Composition Root).",
@@ -285,7 +285,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("Why does Snapshot Isolation (MVCC) still allow Write Skew, and how do you prevent it?",
-             "Under Snapshot Isolation, two concurrent transactions read an overlapping snapshot, check a shared invariant, and update *disjoint* rows—so write-write conflict detection never triggers. Prevent it with Serializable Snapshot Isolation (SSI), explicit row locking (SELECT FOR UPDATE), or materializing conflicts onto a single lock row."),
+             "Under Snapshot Isolation, two concurrent transactions read an overlapping snapshot, check a shared invariant, and update *disjoint* rows, so write-write conflict detection never triggers. Prevent it with Serializable Snapshot Isolation (SSI), explicit row locking (SELECT FOR UPDATE), or materializing conflicts onto a single lock row."),
             ("Why are physical wall-clock timestamps (LWW) dangerous for ordering distributed writes?",
              "NTP clocks drift and jump backward/forward, so a later write on a lagging node can receive a lower timestamp and be silently dropped by Last-Write-Wins. Use logical clocks (Lamport/Vector/HLC) or bounded-uncertainty clocks (TrueTime)."),
         ],
@@ -402,7 +402,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("How does the Dutch National Flag partitioning invariant achieve O(N) time and O(1) extra space?",
-             "It maintains four contiguous regions—less-than, equal-to, unclassified, and greater-than—using three pointers (`smaller`, `equal`, `larger`), shrinking the unclassified region by 1 on every iteration."),
+             "It maintains four contiguous regions, less-than, equal-to, unclassified, and greater-than, using three pointers (`smaller`, `equal`, `larger`), shrinking the unclassified region by 1 on every iteration."),
         ],
     },
     {
@@ -649,7 +649,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("What is the practical difference between a Stub and a Mock in unit testing?",
-             "A Stub supplies canned indirect inputs to the system under test (state verification), whereas a Mock asserts that specific outbound interactions/calls occurred (behavior verification—which can over-couple tests to implementation details)."),
+             "A Stub supplies canned indirect inputs to the system under test (state verification), whereas a Mock asserts that specific outbound interactions/calls occurred (behavior verification, which can over-couple tests to implementation details)."),
         ],
     },
     {
@@ -677,12 +677,12 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("Why does InnoDB use Next-Key Locks (Record + Gap Locks) under REPEATABLE READ?",
-             "To prevent phantom rows—locking both the existing index record and the gap before it so another transaction cannot insert a new row into a scanned range before the first transaction commits."),
+             "To prevent phantom rows, locking both the existing index record and the gap before it so another transaction cannot insert a new row into a scanned range before the first transaction commits."),
         ],
     },
     {
         "match": "php 8 objects, patterns, and practice volume 1",
-        "title": "PHP 8 Objects, Patterns, and Practice — Vol. 1 (OO & Design Patterns)",
+        "title": "PHP 8 Objects, Patterns, and Practice: Vol. 1 (OO & Design Patterns)",
         "authors": "Matt Zandstra",
         "course": "SYS-601",
         "role": "Modern PHP 8 object-oriented architecture & GoF enterprise design patterns",
@@ -709,7 +709,7 @@ SYS_CATALOG: list[dict] = [
     },
     {
         "match": "php 8 objects, patterns, and practice volume 2",
-        "title": "PHP 8 Objects, Patterns, and Practice — Vol. 2 (Tooling, Testing & CI)",
+        "title": "PHP 8 Objects, Patterns, and Practice: Vol. 2 (Tooling, Testing & CI)",
         "authors": "Matt Zandstra",
         "course": "SYS-601",
         "role": "Professional PHP engineering lifecycle: Composer, standards, testing & automation",
@@ -795,7 +795,7 @@ SYS_CATALOG: list[dict] = [
             "Integrating LLMs into web backends introduces non-deterministic latency, prompt-injection attacks, token-budget blowups, and subtle hallucinated code defects when AI output is accepted unverified.",
         ],
         "solution": [
-            "**Structured AI Integration:** Treat LLM calls as untrusted, high-latency external I/O — isolate behind async queues/streaming, enforce strict JSON schema validation, cap token budgets, and verify AI-assisted code with static analysis + automated tests.",
+            "**Structured AI Integration:** Treat LLM calls as untrusted, high-latency external I/O: isolate behind async queues/streaming, enforce strict JSON schema validation, cap token budgets, and verify AI-assisted code with static analysis + automated tests.",
         ],
         "tradeoffs": [
             ("Synchronous LLM Calls in PHP-FPM vs. Async Queue Workers", "Synchronous calls are simple to prototype.", "Tie up PHP-FPM worker pools for 5–30 seconds per request, causing cascading 504 timeouts under modest traffic.", "Offload LLM inference to background workers + SSE/WebSocket streaming."),
@@ -821,7 +821,7 @@ SYS_CATALOG: list[dict] = [
             "Vague prompting produces insecure, outdated framework code that ignores Symfony's dependency injection container, Messenger queues, Voter authorization, and Doctrine performance traps (N+1 queries).",
         ],
         "solution": [
-            "**Spec-Driven Symfony Engineering:** Anchor every feature in explicit Symfony architectural constraints — DI autowiring, Messenger async transports, Security Voters, Doctrine query profiling, and PHPUnit/WebTestCase verification.",
+            "**Spec-Driven Symfony Engineering:** Anchor every feature in explicit Symfony architectural constraints: DI autowiring, Messenger async transports, Security Voters, Doctrine query profiling, and PHPUnit/WebTestCase verification.",
         ],
         "tradeoffs": [
             ("Symfony Full-Stack Components", "Battle-tested DI, Security, Messenger, and HTTP Kernel abstractions.", "Steeper initial configuration curve than micro-frameworks.", "Use Symfony for long-lived, compliance-heavy backends; micro-frameworks for tiny stateless edge functions."),
@@ -870,7 +870,7 @@ SYS_CATALOG: list[dict] = [
         "title": "Solutions Architect's Handbook",
         "authors": "Saurabh Shrivastava & Neelanjali Srivastav",
         "course": "SYS-601",
-        "role": "Enterprise Solutions Architecture blueprint — NFRs, cloud migration & stakeholder trade-offs",
+        "role": "Enterprise Solutions Architecture blueprint: NFRs, cloud migration & stakeholder trade-offs",
         "problem": [
             "Senior engineers transitioning to Solutions Architecture often over-index on code elegance while missing Non-Functional Requirements (NFRs: RTO/RPO, compliance, TCO, migration risk, and executive trade-off communication).",
         ],
@@ -890,7 +890,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("How do RTO (Recovery Time Objective) and RPO (Recovery Point Objective) govern DR architecture cost?",
-             "Lower RPO (near-zero data loss) forces synchronous or continuous replication, while lower RTO (seconds of downtime) requires pre-provisioned warm/active-active compute—driving exponential cost growth compared to Backup-and-Restore."),
+             "Lower RPO (near-zero data loss) forces synchronous or continuous replication, while lower RTO (seconds of downtime) requires pre-provisioned warm/active-active compute, driving exponential cost growth compared to Backup-and-Restore."),
         ],
     },
     {
@@ -903,7 +903,7 @@ SYS_CATALOG: list[dict] = [
             "Engineers optimize blindly along one axis (usually raw speed or clever brevity) without realizing how every design choice trades off CPU time, memory footprint, readability, contract reliability, and concurrency safety.",
         ],
         "solution": [
-            "**Quality-Axis Engineering:** Re-implement the same core abstraction (e.g., a connected-component water container network) across distinct optimization targets — proving concretely how data-structure choices shift O(1)/O(α(N))/O(N) costs and memory bytes per object.",
+            "**Quality-Axis Engineering:** Re-implement the same core abstraction (e.g., a connected-component water container network) across distinct optimization targets: proving concretely how data-structure choices shift O(1)/O(α(N))/O(N) costs and memory bytes per object.",
         ],
         "tradeoffs": [
             ("Time-Optimal vs. Space-Optimal Implementations", "Caching/union-find accelerates queries to near-O(1).", "Adds pointer/object-header memory overhead and invalidation complexity.", "Profile actual bottleneck first; pick the simplest structure that meets p99 + memory budgets."),
@@ -930,10 +930,10 @@ SYS_CATALOG: list[dict] = [
             "Architecture discussions devolve into subjective aesthetic debates ('this feels messy') while structural decay (cyclic dependencies, rising lead time, change-failure rate) goes unmeasured until delivery grinds to a halt.",
         ],
         "solution": [
-            "**Automated Architectural Fitness Functions:** Measure what predicts delivery health — DORA metrics (Deployment Frequency, Lead Time, CFR, MTTR), module coupling/cohesion, cyclic dependency gates, and latency/error-budget SLOs enforced in CI.",
+            "**Automated Architectural Fitness Functions:** Measure what predicts delivery health: DORA metrics (Deployment Frequency, Lead Time, CFR, MTTR), module coupling/cohesion, cyclic dependency gates, and latency/error-budget SLOs enforced in CI.",
         ],
         "tradeoffs": [
-            ("Quantitative Architecture Metrics", "Grounds refactoring investments in objective evidence.", "Subject to Goodhart's Law—if turned into individual KPIs (e.g., lines of code or raw coverage %), engineers game the metric and destroy real quality.", "Use metrics strictly as team-level diagnostic sensors paired with qualitative design reviews."),
+            ("Quantitative Architecture Metrics", "Grounds refactoring investments in objective evidence.", "Subject to Goodhart's Law, if turned into individual KPIs (e.g., lines of code or raw coverage %), engineers game the metric and destroy real quality.", "Use metrics strictly as team-level diagnostic sensors paired with qualitative design reviews."),
         ],
         "units": [
             "Goal-Question-Metric (GQM) & Avoiding Goodhart's Law",
@@ -981,9 +981,9 @@ SYS_CATALOG: list[dict] = [
         "title": "Software Engineering at Google",
         "authors": "Titus Winters, Tom Manshreck & Hyrum Wright",
         "course": "SYS-601",
-        "role": "Programming integrated over time — scaling teams, testing, code review & deprecation",
+        "role": "Programming integrated over time: scaling teams, testing, code review & deprecation",
         "problem": [
-            "Programming is producing code that works today; Software Engineering is keeping code changeable across years, thousands of engineers, and shifting dependencies — where Hyrum's Law turns every observable quirk into an implicit contract.",
+            "Programming is producing code that works today; Software Engineering is keeping code changeable across years, thousands of engineers, and shifting dependencies: where Hyrum's Law turns every observable quirk into an implicit contract.",
         ],
         "solution": [
             "**Time, Scale & Trade-Offs:** Optimize for code readability over writability, enforce fast deterministic testing (Shift Left), standardize style via formatters, automate large-scale refactoring, and manage deprecation explicitly.",
@@ -1000,7 +1000,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("State Hyrum's Law and its implication for API and system design.",
-             "With a sufficient number of users of an API, it does not matter what you promise in the contract: all observable behaviors of your system will be depended on by somebody—making backward-compatible evolution and deprecation discipline mandatory."),
+             "With a sufficient number of users of an API, it does not matter what you promise in the contract: all observable behaviors of your system will be depended on by somebody, making backward-compatible evolution and deprecation discipline mandatory."),
         ],
     },
     {
@@ -1013,7 +1013,7 @@ SYS_CATALOG: list[dict] = [
             "Traditional distributed databases forced a brutal choice: either accept weak eventual consistency across datacenters, or suffer catastrophic latency from a single global transaction coordinator.",
         ],
         "solution": [
-            "**TrueTime + Commit Wait:** Bound physical clock uncertainty `ε` using GPS + atomic clocks (`TT.now() -> [earliest, latest]`), assign Paxos-leader timestamps, and wait out `2ε` before releasing locks/acknowledging commits — achieving **External Consistency (Strict Serializability)** globally.",
+            "**TrueTime + Commit Wait:** Bound physical clock uncertainty `ε` using GPS + atomic clocks (`TT.now() -> [earliest, latest]`), assign Paxos-leader timestamps, and wait out `2ε` before releasing locks/acknowledging commits: achieving **External Consistency (Strict Serializability)** globally.",
             "**Lock-Free Snapshot Reads:** Serve consistent historical reads locally from any sufficiently up-to-date replica without acquiring locks or running 2PC.",
         ],
         "tradeoffs": [
@@ -1036,12 +1036,12 @@ SYS_CATALOG: list[dict] = [
         "title": "Streaming Systems: The What, Where, When, and How of Large-Scale Data Processing",
         "authors": "Tyler Akidau, Slava Chernyak & Reuven Lax",
         "course": "DBS-701 / SYS-601",
-        "role": "Canonical unified batch/stream model — Event Time, Watermarks, Windows & Triggers",
+        "role": "Canonical unified batch/stream model: Event Time, Watermarks, Windows & Triggers",
         "problem": [
             "Real-world event streams arrive out-of-order and late (mobile offline buffering, network retries). Processing solely by ingestion/processing time corrupts aggregations, while Lambda Architectures force teams to maintain two duplicate codebases (batch + speed).",
         ],
         "solution": [
-            "**The Four Questions Model:** Decouple *What* (transformations), *Where* (event-time windows: Fixed, Sliding, Session), *When* (Watermarks + Triggers), and *How* (Accumulating vs. Retracting refinements) — unifying batch as a special case of bounded streaming.",
+            "**The Four Questions Model:** Decouple *What* (transformations), *Where* (event-time windows: Fixed, Sliding, Session), *When* (Watermarks + Triggers), and *How* (Accumulating vs. Retracting refinements): unifying batch as a special case of bounded streaming.",
         ],
         "tradeoffs": [
             ("Event-Time Watermarks + Late-Data Triggers", "Produces correct, deterministic analytics even under out-of-order mobile/IoT streams.", "Heuristic watermarks force an explicit completeness-vs-latency trade-off and require stateful checkpointing (Flink/Beam).", "Simple batch micro-windows when 15–60 minute latency is acceptable and operational simplicity dominates."),
@@ -1112,7 +1112,7 @@ SYS_CATALOG: list[dict] = [
     },
     {
         "match": "alex-xu-vol-1",
-        "title": "System Design Interview — An Insider's Guide (Vol. 1)",
+        "title": "System Design Interview: An Insider's Guide (Vol. 1)",
         "authors": "Alex Xu",
         "course": "SYS-601",
         "role": "Canonical foundational system-design case studies & building-block repertoire",
@@ -1140,7 +1140,7 @@ SYS_CATALOG: list[dict] = [
     },
     {
         "match": "alex-xu-vol-2",
-        "title": "System Design Interview — An Insider's Guide (Vol. 2)",
+        "title": "System Design Interview: An Insider's Guide (Vol. 2)",
         "authors": "Alex Xu & Sahn Lam",
         "course": "SYS-601",
         "role": "Advanced domain-specific architectures: geospatial, fintech, metrics & distributed queues",
@@ -1177,7 +1177,7 @@ SYS_CATALOG: list[dict] = [
             "Software written purely to satisfy a compiler becomes unreadable archaeological rubble within 12 months, destroying team velocity and pride of craft.",
         ],
         "solution": [
-            "**Communicative Clarity:** Treat source code as technical literature read 10× more often than written — favor symmetry, crisp naming, minimal accidental complexity, and expressive domain idioms.",
+            "**Communicative Clarity:** Treat source code as technical literature read 10× more often than written: favor symmetry, crisp naming, minimal accidental complexity, and expressive domain idioms.",
         ],
         "tradeoffs": [
             ("Aesthetic Cleverness vs. Boring Clarity", "Elegant idioms compress noise and reveal intent instantly.", "Over-clever one-liners and esoteric tricks hurt onboarding and debugging at 3 AM.", "Optimize for the 'principle of least astonishment' for a tired on-call engineer."),
@@ -1198,7 +1198,7 @@ SYS_CATALOG: list[dict] = [
         "title": "The Data Warehouse Lifecycle Toolkit (2nd Ed.)",
         "authors": "Ralph Kimball, Margy Ross, Warren Thornthwaite, Joy Mundy & Bob Becker",
         "course": "DBS-701 / SYS-601",
-        "role": "Dimensional modeling — Star Schemas, Fact/Dimension grains & Slowly Changing Dimensions",
+        "role": "Dimensional modeling: Star Schemas, Fact/Dimension grains & Slowly Changing Dimensions",
         "problem": [
             "Running analytical BI queries directly against 3NF OLTP schemas causes brutal multi-way joins, inconsistent business KPI definitions across departments, and lost historical attribute states.",
         ],
@@ -1243,7 +1243,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("Why does a Product-Minded Engineer question the *problem statement* before optimizing the technical solution?",
-             "The highest-leverage engineering optimization is eliminating an unnecessary requirement or simplifying a workflow—saving months of build and maintenance cost that no code optimization could recover."),
+             "The highest-leverage engineering optimization is eliminating an unnecessary requirement or simplifying a workflow, saving months of build and maintenance cost that no code optimization could recover."),
         ],
     },
     {
@@ -1280,7 +1280,7 @@ SYS_CATALOG: list[dict] = [
         "course": "SYS-601",
         "role": "The 4 Pillars of a good test, Classical vs. London schools & refactoring resistance",
         "problem": [
-            "Many '90% coverage' test suites become a net negative — breaking on every harmless refactor (false positives) while still letting real production regressions slip through.",
+            "Many '90% coverage' test suites become a net negative: breaking on every harmless refactor (false positives) while still letting real production regressions slip through.",
         ],
         "solution": [
             "**Four Pillars Framework:** Optimize every test for (1) Protection against regressions, (2) **Resistance to refactoring** (test observable behavior, not internal mocks), (3) Fast feedback, and (4) Maintainability.",
@@ -1308,7 +1308,7 @@ SYS_CATALOG: list[dict] = [
         "course": "DBS-701 / SYS-601",
         "role": "Foundational HTTP request-response lifecycle, relational CRUD & server-side mechanics",
         "problem": [
-            "High-level frameworks hide raw HTTP mechanics, session cookies, and SQL execution — leaving engineers helpless when debugging headers, encodings, or query failures.",
+            "High-level frameworks hide raw HTTP mechanics, session cookies, and SQL execution: leaving engineers helpless when debugging headers, encodings, or query failures.",
         ],
         "solution": [
             "**First-Principles Web Mechanics:** Ground web development in raw HTTP GET/POST semantics, relational SQL queries, parameterized statements, and explicit session/cookie state management.",
@@ -1334,7 +1334,7 @@ SYS_CATALOG: list[dict] = [
         "course": "SYS-601",
         "role": "Characterization tests, seams & safe surgical refactoring of untested production systems",
         "problem": [
-            "Real-world engineers inherit massive revenue-generating codebases with zero tests ('Legacy Code = code without tests'). You need tests to refactor safely, yet you must refactor to get the code under test — the Legacy Code Dilemma.",
+            "Real-world engineers inherit massive revenue-generating codebases with zero tests ('Legacy Code = code without tests'). You need tests to refactor safely, yet you must refactor to get the code under test: the Legacy Code Dilemma.",
         ],
         "solution": [
             "**Seams & Characterization Tests:** Identify Seams (places where behavior can be altered without editing code in place), apply minimal dependency-breaking techniques (Extract Interface, Parameterize Constructor, Sprout Method/Class), lock down current behavior with Characterization Tests, and then refactor safely.",
@@ -1351,7 +1351,7 @@ SYS_CATALOG: list[dict] = [
         ],
         "qa": [
             ("What is a Characterization Test, and how does it differ from a normal unit test?",
-             "A Characterization Test documents and locks down what legacy code *actually does today* (bugs and all) rather than what a spec says it *should* do—creating a safety net against unintended regressions during refactoring."),
+             "A Characterization Test documents and locks down what legacy code *actually does today* (bugs and all) rather than what a spec says it *should* do, creating a safety net against unintended regressions during refactoring."),
         ],
     },
     {
@@ -1361,7 +1361,7 @@ SYS_CATALOG: list[dict] = [
         "course": "SYS-601",
         "role": "Production survivability, cascading-failure anatomy & stability patterns",
         "problem": [
-            "Systems that pass 100% of unit and staging tests still collapse in production when an upstream dependency slows from 20ms to 30s — exhausting thread pools, triggering retry storms, and cascading across every healthy service in the fleet.",
+            "Systems that pass 100% of unit and staging tests still collapse in production when an upstream dependency slows from 20ms to 30s: exhausting thread pools, triggering retry storms, and cascading across every healthy service in the fleet.",
         ],
         "solution": [
             "**Stability Antipattern Forensics:** Recognize Integration Points, Chain Reactions, Cascading Failures, Blocked Threads, Unbounded Result Sets, and SLA Inversion *before* they page you at 3 AM.",

@@ -1,10 +1,10 @@
 # Transformative Digest: Think Distributed Systems (Dominik Tornow)
 
-- **Canonical Work:** *Think Distributed Systems* — Dominik Tornow
+- **Canonical Work:** *Think Distributed Systems*: Dominik Tornow
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Formal mental models of failure, partial execution, durable execution & consensus
 - **Format & Scope:** `PDF` · `194 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Partial Failure, Asynchronous Networks & Indistinguishable Timeouts
-- [ ] **Unit 02 —** Safety vs. Liveness Properties & Formal Invariants
-- [ ] **Unit 03 —** Delivery Semantics: At-Most-Once, At-Least-Once & Effectively-Once
-- [ ] **Unit 04 —** Crash-Recovery, Write-Ahead Logging & Durable Execution
-- [ ] **Unit 05 —** Replication, Consensus & Distributed State Machines
+- [ ] **Unit 01 , ** Partial Failure, Asynchronous Networks & Indistinguishable Timeouts
+- [ ] **Unit 02 , ** Safety vs. Liveness Properties & Formal Invariants
+- [ ] **Unit 03 , ** Delivery Semantics: At-Most-Once, At-Least-Once & Effectively-Once
+- [ ] **Unit 04 , ** Crash-Recovery, Write-Ahead Logging & Durable Execution
+- [ ] **Unit 05 , ** Replication, Consensus & Distributed State Machines
 
 ---
 

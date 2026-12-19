@@ -1,10 +1,10 @@
 # Transformative Digest: PHP Programming in the AI Era (Doug Bierer, Rainier Sarabia)
 
-- **Canonical Work:** *PHP Programming in the AI Era* — Doug Bierer & Rainier Sarabia
+- **Canonical Work:** *PHP Programming in the AI Era*: Doug Bierer & Rainier Sarabia
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** AI-assisted PHP workflows, LLM API integration & verification discipline
 - **Format & Scope:** `EPUB` · `69 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
-1. **Structured AI Integration:** Treat LLM calls as untrusted, high-latency external I/O — isolate behind async queues/streaming, enforce strict JSON schema validation, cap token budgets, and verify AI-assisted code with static analysis + automated tests.
+1. **Structured AI Integration:** Treat LLM calls as untrusted, high-latency external I/O: isolate behind async queues/streaming, enforce strict JSON schema validation, cap token budgets, and verify AI-assisted code with static analysis + automated tests.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** PHP 8 Modern Architecture for AI-Backed Services
-- [ ] **Unit 02 —** LLM API Integration, Structured Outputs & Streaming
-- [ ] **Unit 03 —** Prompt Injection Defense, Rate Limiting & Cost Controls
-- [ ] **Unit 04 —** Verification Discipline: Testing & Auditing AI-Generated Code
+- [ ] **Unit 01 , ** PHP 8 Modern Architecture for AI-Backed Services
+- [ ] **Unit 02 , ** LLM API Integration, Structured Outputs & Streaming
+- [ ] **Unit 03 , ** Prompt Injection Defense, Rate Limiting & Cost Controls
+- [ ] **Unit 04 , ** Verification Discipline: Testing & Auditing AI-Generated Code
 
 ---
 

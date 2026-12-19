@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 GYM End-to-End Cryptographic & Learning-Science Test Suite (`scripts/test_gym.py`).
-Uses isolated temporary directories — NEVER mutates the real `ledger/chain.jsonl`.
+Uses isolated temporary directories: NEVER mutates the real `ledger/chain.jsonl`.
 """
 
 from __future__ import annotations
@@ -246,6 +246,26 @@ Example inside code block (MUST be ignored):
             self.assertIn(spec.get("status"), ("PENDING", "VERIFIED"), f"Invalid status for {code}")
             if spec.get("status") == "VERIFIED":
                 self.assertTrue(spec.get("proof_urls"), f"{code} marked VERIFIED without external proof URLs")
+
+    def test_zero_em_dashes_repo_wide(self) -> None:
+        root = SCRIPTS_DIR.parent
+        tracked = subprocess.check_output(["git", "-C", str(root), "ls-files"], text=True).splitlines()
+        em_dash = "\u2014"
+        html_mdash = "&" + "mdash;"
+        check_exts = (".md", ".tex", ".sty", ".py", ".html", ".svg", ".json", ".yml", ".yaml")
+        for rel in tracked:
+            if not rel.endswith(check_exts):
+                continue
+            p = root / rel
+            if not p.exists():
+                continue
+            body = p.read_text(encoding="utf-8", errors="ignore")
+            self.assertNotIn(em_dash, body, f"Em dash found in {rel}")
+            self.assertNotIn(html_mdash, body.lower(), f"HTML em dash entity found in {rel}")
+            if rel.endswith((".tex", ".sty")):
+                for idx, ln in enumerate(body.splitlines(), 1):
+                    if not ln.lstrip().startswith("%") and "---" in ln:
+                        self.fail(f"LaTeX em dash '---' found in {rel}:{idx}")
 
 
 if __name__ == "__main__":

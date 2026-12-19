@@ -1,10 +1,10 @@
 # Transformative Digest: Websters New World 575+ German Verbs (Websters New World) (Edward Swick)
 
-- **Canonical Work:** *Webster's New World 575+ German Verbs* — Edward Swick
+- **Canonical Work:** *Webster's New World 575+ German Verbs*: Edward Swick
 - **Track / Course:** `GER-402 (A2–C1 (Morphological Verb Reference))`
 - **Curricular Role:** Complete conjugation & stem-change lookup for strong, mixed, separable & reflexive verbs
 - **Format & Scope:** `PDF` · `719 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Ablaut-Familien der Starken Verben
-- [ ] **Unit 02 —** Trennbare vs. Untrennbare Präfixe (`be-, emp-, ent-, er-, ge-, miss-, ver-, zer-`)
-- [ ] **Unit 03 —** Konjunktiv I & II Formen der Hochfrequenz-Verben
+- [ ] **Unit 01 , ** Ablaut-Familien der Starken Verben
+- [ ] **Unit 02 , ** Trennbare vs. Untrennbare Präfixe (`be-, emp-, ent-, er-, ge-, miss-, ver-, zer-`)
+- [ ] **Unit 03 , ** Konjunktiv I & II Formen der Hochfrequenz-Verben
 
 ---
 

@@ -1,10 +1,10 @@
 # Transformative Digest: High Performance Browser Networking What every web developer should know about networking and web performance (Ilya Grigorik)
 
-- **Canonical Work:** *High Performance Browser Networking (HPBN)* — Ilya Grigorik
+- **Canonical Work:** *High Performance Browser Networking (HPBN)*: Ilya Grigorik
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** TCP, TLS, HTTP/2, HTTP/3 (QUIC) & physical-layer latency engineering
 - **Format & Scope:** `PDF` · `401 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,12 +32,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Latency vs. Bandwidth Physics & Speed-of-Light Bounds
-- [ ] **Unit 02 —** TCP Internals: 3-Way Handshake, Slow Start & Congestion Control
-- [ ] **Unit 03 —** TLS 1.3 Handshake, Session Resumption & OCSP Stapling
-- [ ] **Unit 04 —** Wireless & Mobile Radio State Machines
-- [ ] **Unit 05 —** HTTP/1.1 → HTTP/2 → HTTP/3 (QUIC) Evolution
-- [ ] **Unit 06 —** WebSockets, Server-Sent Events (SSE) & WebRTC Trade-Offs
+- [ ] **Unit 01 , ** Latency vs. Bandwidth Physics & Speed-of-Light Bounds
+- [ ] **Unit 02 , ** TCP Internals: 3-Way Handshake, Slow Start & Congestion Control
+- [ ] **Unit 03 , ** TLS 1.3 Handshake, Session Resumption & OCSP Stapling
+- [ ] **Unit 04 , ** Wireless & Mobile Radio State Machines
+- [ ] **Unit 05 , ** HTTP/1.1 → HTTP/2 → HTTP/3 (QUIC) Evolution
+- [ ] **Unit 06 , ** WebSockets, Server-Sent Events (SSE) & WebRTC Trade-Offs
 
 ---
 

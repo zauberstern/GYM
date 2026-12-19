@@ -1,10 +1,10 @@
 # Transformative Digest: PHP 8 Objects, Patterns, and Practice Volume 2 Mastering Essential Development Tools (Matt Zandstra)
 
-- **Canonical Work:** *PHP 8 Objects, Patterns, and Practice — Vol. 2 (Tooling, Testing & CI)* — Matt Zandstra
+- **Canonical Work:** *PHP 8 Objects, Patterns, and Practice: Vol. 2 (Tooling, Testing & CI)*: Matt Zandstra
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Professional PHP engineering lifecycle: Composer, standards, testing & automation
 - **Format & Scope:** `PDF` · `356 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Composer Dependency Resolution & PSR Standards
-- [ ] **Unit 02 —** Automated Testing with PHPUnit & Coverage Discipline
-- [ ] **Unit 03 —** Static Analysis, Coding Standards & Automated Refactoring
-- [ ] **Unit 04 —** Continuous Integration & Zero-Downtime Deployment Pipelines
+- [ ] **Unit 01 , ** Composer Dependency Resolution & PSR Standards
+- [ ] **Unit 02 , ** Automated Testing with PHPUnit & Coverage Discipline
+- [ ] **Unit 03 , ** Static Analysis, Coding Standards & Automated Refactoring
+- [ ] **Unit 04 , ** Continuous Integration & Zero-Downtime Deployment Pipelines
 
 ---
 

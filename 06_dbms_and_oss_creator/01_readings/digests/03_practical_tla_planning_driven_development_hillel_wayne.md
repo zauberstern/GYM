@@ -1,10 +1,10 @@
 # Transformative Digest: Practical TLA+ Planning Driven Development (Hillel Wayne)
 
-- **Canonical Work:** *Practical TLA+: Planning Driven Development* — Hillel Wayne
+- **Canonical Work:** *Practical TLA+: Planning Driven Development*: Hillel Wayne
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** Formal specification & TLC exhaustive model checking for concurrency, Raft & MVCC protocols
 - **Format & Scope:** `PDF` · `234 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** State Machines, Sets, Functions & PlusCal Syntax
-- [ ] **Unit 02 —** Invariants (Safety) vs. Temporal Properties (Liveness & Fairness)
-- [ ] **Unit 03 —** Modeling Concurrency, Message Loss, Duplication & Node Crashes
-- [ ] **Unit 04 —** Taming State-Space Explosion with Symmetry Sets & Abstraction
-- [ ] **Unit 05 —** Capstone Gate: TLA+ Spec for `DBS-701` Raft / MVCC Protocol
+- [ ] **Unit 01 , ** State Machines, Sets, Functions & PlusCal Syntax
+- [ ] **Unit 02 , ** Invariants (Safety) vs. Temporal Properties (Liveness & Fairness)
+- [ ] **Unit 03 , ** Modeling Concurrency, Message Loss, Duplication & Node Crashes
+- [ ] **Unit 04 , ** Taming State-Space Explosion with Symmetry Sets & Abstraction
+- [ ] **Unit 05 , ** Capstone Gate: TLA+ Spec for `DBS-701` Raft / MVCC Protocol
 
 ---
 

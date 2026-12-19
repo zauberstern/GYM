@@ -1,16 +1,16 @@
 # Transformative Digest: Release It - Design and Deploy Production-Ready Software (Michael T. Nygard)
 
-- **Canonical Work:** *Release It!: Design and Deploy Production-Ready Software (2nd Ed.)* — Michael T. Nygard
+- **Canonical Work:** *Release It!: Design and Deploy Production-Ready Software (2nd Ed.)*: Michael T. Nygard
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Production survivability, cascading-failure anatomy & stability patterns
 - **Format & Scope:** `PDF` · `366 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. Systems that pass 100% of unit and staging tests still collapse in production when an upstream dependency slows from 20ms to 30s — exhausting thread pools, triggering retry storms, and cascading across every healthy service in the fleet.
+1. Systems that pass 100% of unit and staging tests still collapse in production when an upstream dependency slows from 20ms to 30s: exhausting thread pools, triggering retry storms, and cascading across every healthy service in the fleet.
 
 ---
 
@@ -34,12 +34,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Anatomy of Production Outages & Stability Antipatterns
-- [ ] **Unit 02 —** Integration Points, Blocked Threads & Cascading Failures
-- [ ] **Unit 03 —** Stability Patterns: Timeouts, Circuit Breakers & Bulkheads
-- [ ] **Unit 04 —** Steady State, Fail Fast, Handshaking & Load Shedding
-- [ ] **Unit 05 —** Capacity Planning, Pool Sizing & Queueing Theory Under Load
-- [ ] **Unit 06 —** Zero-Downtime Releases, Feature Flags & Production Telemetry
+- [ ] **Unit 01 , ** Anatomy of Production Outages & Stability Antipatterns
+- [ ] **Unit 02 , ** Integration Points, Blocked Threads & Cascading Failures
+- [ ] **Unit 03 , ** Stability Patterns: Timeouts, Circuit Breakers & Bulkheads
+- [ ] **Unit 04 , ** Steady State, Fail Fast, Handshaking & Load Shedding
+- [ ] **Unit 05 , ** Capacity Planning, Pool Sizing & Queueing Theory Under Load
+- [ ] **Unit 06 , ** Zero-Downtime Releases, Feature Flags & Production Telemetry
 
 ---
 

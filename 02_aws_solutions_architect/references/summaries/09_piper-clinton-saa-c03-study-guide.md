@@ -1,4 +1,4 @@
-# Summary: Piper & Clinton — AWS CSA Associate Study Guide (SAA-C03)
+# Summary: Piper & Clinton: AWS CSA Associate Study Guide (SAA-C03)
 
 | Field | Value |
 |-------|-------|
@@ -14,13 +14,13 @@
 
 ## 1. Exam relevance
 
-Classic Sybex/Wiley Associate study guide. Solid service coverage and architecture requirement chapters. Functionally overlaps Bonso + Wilkins — **pick one primary narrative textbook strategy** to avoid triple-reading.
+Classic Sybex/Wiley Associate study guide. Solid service coverage and architecture requirement chapters. Functionally overlaps Bonso + Wilkins: **pick one primary narrative textbook strategy** to avoid triple-reading.
 
 ---
 
 ## 2. Content map
 
-### Part I — Core AWS services
+### Part I: Core AWS services
 | Ch | Topic |
 |----|-------|
 | 1 | Introduction to cloud computing and AWS |
@@ -33,7 +33,7 @@ Classic Sybex/Wiley Associate study guide. Solid service coverage and architectu
 | 8 | DNS and network routing |
 | 9 | Data ingestion, transformation, analytics |
 
-### Part II — Architecting for requirements
+### Part II: Architecting for requirements
 | Ch | Topic |
 |----|--------|
 | 10 | Resilient architectures |
@@ -60,5 +60,5 @@ Classic Sybex/Wiley Associate study guide. Solid service coverage and architectu
 
 ## 5. Caveats
 
-- Duplicate file — open only the canonical PDF
+- Duplicate file: open only the canonical PDF
 - End-of-chapter questions useful; still need timed full mocks for Gate A

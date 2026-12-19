@@ -1,10 +1,10 @@
 # Transformative Digest: Software Architecture in Practice (SEI Series in Software Engineering) (Len Bass, Paul Clements, Rick Kazman)
 
-- **Canonical Work:** *Software Architecture in Practice (4th Ed.)* — Len Bass, Paul Clements & Rick Kazman (SEI)
+- **Canonical Work:** *Software Architecture in Practice (4th Ed.)*: Len Bass, Paul Clements & Rick Kazman (SEI)
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** SEI canonical quality-attribute scenarios, architectural tactics & ATAM evaluation
 - **Format & Scope:** `PDF` · `687 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,12 +33,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Quality Attribute Scenarios (6-Part Specification)
-- [ ] **Unit 02 —** Availability & Fault-Tolerance Tactics (Detect, Recover, Prevent)
-- [ ] **Unit 03 —** Performance & Latency Tactics (Resource Demand & Management)
-- [ ] **Unit 04 —** Modifiability, Security, Interoperability & Testability Tactics
-- [ ] **Unit 05 —** Attribute-Driven Design (ADD) & ATAM Trade-Off Analysis
-- [ ] **Unit 06 —** Architecture Documentation, Views & Technical Debt Economics
+- [ ] **Unit 01 , ** Quality Attribute Scenarios (6-Part Specification)
+- [ ] **Unit 02 , ** Availability & Fault-Tolerance Tactics (Detect, Recover, Prevent)
+- [ ] **Unit 03 , ** Performance & Latency Tactics (Resource Demand & Management)
+- [ ] **Unit 04 , ** Modifiability, Security, Interoperability & Testability Tactics
+- [ ] **Unit 05 , ** Attribute-Driven Design (ADD) & ATAM Trade-Off Analysis
+- [ ] **Unit 06 , ** Architecture Documentation, Views & Technical Debt Economics
 
 ---
 

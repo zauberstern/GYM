@@ -1,4 +1,4 @@
-# 📝 *telc Deutsch B2+ Beruf* — Full Exam Simulation Protocol
+# 📝 *telc Deutsch B2+ Beruf*: Full Exam Simulation Protocol
 
 ## Official Exam Structure
 1. **Leseverstehen & Sprachbausteine:** `90 minutes`
@@ -12,5 +12,5 @@
 
 | Mock # | Date | Leseverstehen | Sprachbausteine | Hörverstehen | Schreiben | Sprechen | Total (%) |
 | :-: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `YYYY-MM-DD` | — | — | — | — | — | —% |
-| 2 | `YYYY-MM-DD` | — | — | — | — | — | —% |
+| 1 | `YYYY-MM-DD` | - | - | - | - | - | -% |
+| 2 | `YYYY-MM-DD` | - | - | - | - | - | -% |

@@ -1,4 +1,4 @@
-# 🗣️ Deutsch B2 Beruf — Redemittel & Grammar Recitations
+# 🗣️ Deutsch B2 Beruf: Redemittel & Grammar Recitations
 
 ## High-Scoring B2 Beruf *Redemittel* Vault
 - **Polite Escalation / Delay:** *"Aufgrund unvorhergesehener technischer Abhängigkeiten verzögert sich die Bereitstellung voraussichtlich um zwei Werktage. Wir bitten hierfür um Ihr Verständnis."*

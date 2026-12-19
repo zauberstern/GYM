@@ -1,10 +1,10 @@
 # Transformative Digest: Elements of Programming Interviews in Python
 
-- **Canonical Work:** *Elements of Programming Interviews in Python (EPI)* — Adnan Aziz, Tsung-Hsien Lee & Amit Prakash
+- **Canonical Work:** *Elements of Programming Interviews in Python (EPI)*: Adnan Aziz, Tsung-Hsien Lee & Amit Prakash
 - **Track / Course:** `ALG-601`
 - **Curricular Role:** Interview-calibrated algorithmic rigor, invariants & complexity proof drills
 - **Format & Scope:** `PDF` · `432 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,19 +32,19 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Primitive Types, Bit Manipulation & Array Invariants
-- [ ] **Unit 02 —** Strings, Linked Lists, Stacks & Queues
-- [ ] **Unit 03 —** Binary Trees, Heaps & Binary Search Trees
-- [ ] **Unit 04 —** Searching, Hash Tables & Sorting Trade-Offs
-- [ ] **Unit 05 —** Recursion, Backtracking, Dynamic Programming & Greedy
-- [ ] **Unit 06 —** Graphs, Concurrency & Algorithmic Design Patterns
+- [ ] **Unit 01 , ** Primitive Types, Bit Manipulation & Array Invariants
+- [ ] **Unit 02 , ** Strings, Linked Lists, Stacks & Queues
+- [ ] **Unit 03 , ** Binary Trees, Heaps & Binary Search Trees
+- [ ] **Unit 04 , ** Searching, Hash Tables & Sorting Trade-Offs
+- [ ] **Unit 05 , ** Recursion, Backtracking, Dynamic Programming & Greedy
+- [ ] **Unit 06 , ** Graphs, Concurrency & Algorithmic Design Patterns
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: How does the Dutch National Flag partitioning invariant achieve O(N) time and O(1) extra space? -->
-<!-- A: It maintains four contiguous regions—less-than, equal-to, unclassified, and greater-than—using three pointers (`smaller`, `equal`, `larger`), shrinking the unclassified region by 1 on every iteration. -->
+<!-- A: It maintains four contiguous regions, less-than, equal-to, unclassified, and greater-than, using three pointers (`smaller`, `equal`, `larger`), shrinking the unclassified region by 1 on every iteration. -->
 
 ---
 

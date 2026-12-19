@@ -1,10 +1,10 @@
 # Transformative Digest: Helen Schmitz_ Ute Koithan_ Tanja Mayr-Sieber - Kontext B1+. Übungsbuch mit Audios_ Deutsch als Fremdsprache. Übungsbuch mit Audios-Klett Sprachen _ Klett Sprachen GmbH (2021)
 
-- **Canonical Work:** *Kontext B1+: Kursbuch & Übungsbuch* — Anna Pilaski, Helen Schmitz, Ute Koithan & Tanja Mayr-Sieber (Klett)
+- **Canonical Work:** *Kontext B1+: Kursbuch & Übungsbuch*: Anna Pilaski, Helen Schmitz, Ute Koithan & Tanja Mayr-Sieber (Klett)
 - **Track / Course:** `GER-402 (B1+ (Upper-Intermediate Bridge))`
 - **Curricular Role:** Accelerated B1+ bridge eliminating A2/B1 bottlenecks before B2 Beruf
 - **Format & Scope:** `PDF` · `185 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Nebensätze & Konnektoren (*obwohl, während, damit, um...zu*)
-- [ ] **Unit 02 —** Relativsätze in Nominativ, Akkusativ, Dativ & Genitiv
-- [ ] **Unit 03 —** Präteritum & Plusquamperfekt in Erzählungen und Berichten
-- [ ] **Unit 04 —** Meinungsäußerung, Diskussion & Alltags-Berufs-Übergang
+- [ ] **Unit 01 , ** Nebensätze & Konnektoren (*obwohl, während, damit, um...zu*)
+- [ ] **Unit 02 , ** Relativsätze in Nominativ, Akkusativ, Dativ & Genitiv
+- [ ] **Unit 03 , ** Präteritum & Plusquamperfekt in Erzählungen und Berichten
+- [ ] **Unit 04 , ** Meinungsäußerung, Diskussion & Alltags-Berufs-Übergang
 
 ---
 

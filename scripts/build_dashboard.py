@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-THE ATHENAEUM (GYM) — 100% Observability Telemetry Console & README Builder.
+THE ATHENAEUM (GYM): 100% Observability Telemetry Console & README Builder.
 
 Reads `ledger/chain.jsonl`, `ledger/fsrs_cards.jsonl`, and `til/`, verifies the
 SHA-256 + Merkle breadcrumb chain, mirrors static assets into `docs/` for zero-404
 GitHub Pages hosting, and renders:
-  1. `README.md`       — Minimalist editorial GitHub landing page
-  2. `docs/index.html` — High-density Swiss-Editorial / Observatory Telemetry Console
+  1. `README.md`      : Minimalist editorial GitHub landing page
+  2. `docs/index.html`: High-density Swiss-Editorial / Observatory Telemetry Console
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ def compute_stats(chain: list[dict]) -> dict:
     sessions = [b for b in chain if b.get("course") != "GENESIS"]
     by_course = defaultdict(lambda: {
         "minutes": 0.0, "keystrokes": 0, "xp": 0, "sessions": 0,
-        "merkle": 0, "last_ts": "—", "fsrs_mastered": 0, "fsrs_total": 0,
+        "merkle": 0, "last_ts": "-", "fsrs_mastered": 0, "fsrs_total": 0,
     })
     by_day: dict[str, dict[str, float]] = defaultdict(lambda: {"minutes": 0.0, "keystrokes": 0})
     zone_min = defaultdict(float)
@@ -104,7 +104,7 @@ def compute_stats(chain: list[dict]) -> dict:
         by_course[c]["keystrokes"] += k
         by_course[c]["xp"] += xp
         by_course[c]["sessions"] += 1
-        by_course[c]["last_ts"] = ts[:10] if len(ts) >= 10 else "—"
+        by_course[c]["last_ts"] = ts[:10] if len(ts) >= 10 else "-"
 
         if "merkle=" in note:
             merkle_sessions += 1
@@ -165,7 +165,7 @@ def compute_stats(chain: list[dict]) -> dict:
         "blocks": len(chain),
         "sessions": len(sessions),
         "head_hash": chain[-1]["block_hash"] if chain else "0" * 64,
-        "head_ts": chain[-1]["timestamp_utc"] if chain else "—",
+        "head_ts": chain[-1]["timestamp_utc"] if chain else "-",
         "total_hours": round(total_min / 60.0, 2),
         "zone_a_hours": zone_a_hrs,
         "zone_b_hours": zone_b_hrs,
@@ -379,8 +379,8 @@ def render_readme(chain: list[dict], stats: dict) -> str:
         c = stats["by_course"][code]
         hrs = c["minutes"] / 60.0
         cr_earned = round(max_cr * min(1.0, hrs / target_hrs), 2) if max_cr > 0 else 0.0
-        cr_str = f"`{cr_earned:.1f}/{max_cr}`" if max_cr > 0 else "`—`"
-        ext_status = stats["ext_tracks"].get(code, {}).get("status", "—")
+        cr_str = f"`{cr_earned:.1f}/{max_cr}`" if max_cr > 0 else "`-`"
+        ext_status = stats["ext_tracks"].get(code, {}).get("status", "-")
         rows.append(
             f"| **`{code}`** | `{tier}` | [{title}]({link}) | {cr_str} | `{hrs:.1f}h / {target_hrs:.0f}h` | `{ext_status}` |"
         )
@@ -400,13 +400,13 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
     sigil_cells = " | ".join(f'<img src="{img}" width="108" alt="{name}"/><br/><sub><b>{name}</b><br/><code>{code}</code></sub>' for name, code, img, _ in COLLEGIA)
     sigil_align = " | ".join([":-:"] * len(COLLEGIA))
-    vol_lines = "\n".join(f"- **[{v} — {title}]({path})**" for v, title, path in VOLUMES)
+    vol_lines = "\n".join(f"- **[{v}: {title}]({path})**" for v, title, path in VOLUMES)
 
     return f"""<div align="center">
-  <img src="assets/sigils/athenaeum_grand_seal.png" width="148" alt="The Athenaeum — Grand Seal" />
+  <img src="assets/sigils/athenaeum_grand_seal.png" width="148" alt="The Athenaeum: Grand Seal" />
   <br/><br/>
   <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/masthead.svg" width="100%" alt="The Athenaeum — Academic Progress & Coursework Verification" />
+    <img src="assets/telemetry/masthead.svg" width="100%" alt="The Athenaeum: Academic Progress & Coursework Verification" />
   </a>
   <p>
     <a href="https://zauberstern.github.io/GYM/"><strong>Live Interactive Dashboard</strong></a>
@@ -418,7 +418,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
   </p>
 </div>
 
-> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum engineered to **Tsinghua Yao Class / KAIST / MIT / ITMO** rigor — backed by `146` transformative book digests, `137` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
+> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum engineered to **Tsinghua Yao Class / KAIST / MIT / ITMO** rigor: backed by `146` transformative book digests, `137` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
 
 <br/>
 
@@ -525,7 +525,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
           <td class="mono rubric">{html.escape(code)}</td>
           <td class="mono muted">{html.escape(tier)}</td>
           <td class="serif-cell">{html.escape(title)}</td>
-          <td class="mono">{cr_earned:.1f}/{max_cr if max_cr else '—'}</td>
+          <td class="mono">{cr_earned:.1f}/{max_cr if max_cr else '-'}</td>
           <td class="bar-cell">
             <div class="mini-bar"><div class="mini-fill" style="width:{pct:.1f}%"></div></div>
             <span class="mono muted">{hrs:.1f}h / {target_hrs:.0f}h</span>
@@ -572,10 +572,10 @@ def render_html(chain: list[dict], stats: dict) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE ATHENAEUM — Academic Progress &amp; Coursework Verification</title>
+  <title>THE ATHENAEUM: Academic Progress &amp; Coursework Verification</title>
   <style>
     /* =========================================================================
-       ALDINE PRESS & VERMILION LEDGER — Human Printmaking & Tufte Aesthetic
+       ALDINE PRESS & VERMILION LEDGER: Human Printmaking & Tufte Aesthetic
        Inspired by Aldus Manutius (Venice, 1501), Robert Bringhurst & Ed Tufte.
        ========================================================================= */
     :root {{
@@ -632,7 +632,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
       padding: 2px 8px; font-size: 10.5px; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 6px;
     }}
 
-    /* Ledger Summary Band (No Boxes — Pure Hairline Rules) */
+    /* Ledger Summary Band (No Boxes: Pure Hairline Rules) */
     .ledger-band {{
       display: grid; grid-template-columns: repeat(6, 1fr);
       border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark);
@@ -734,7 +734,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </div>
 
     <header>
-      <div class="seal-frame"><img src="sigils/athenaeum_grand_seal.png" alt="The Athenaeum — Grand Seal" /></div>
+      <div class="seal-frame"><img src="sigils/athenaeum_grand_seal.png" alt="The Athenaeum: Grand Seal" /></div>
       <div>
         <div class="edition mono">The Athenaeum · Schola Polymathica · Gymnasion</div>
         <h1>Academic Progress &amp; Coursework Verification</h1>

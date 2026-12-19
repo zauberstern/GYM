@@ -1,8 +1,8 @@
-# Case 01 — US Large-Cap Integrated Valuation (MSFT)
+# Case 01: US Large-Cap Integrated Valuation (MSFT)
 
 ## Question
 
-Given Microsoft’s latest SEC XBRL fundamentals, Damodaran’s July 2026 implied ERP, and the FRED 10-year Treasury yield, what equity values do **FCFF, FCFE, APV, DDM, and Residual Income** produce under a transparent driver set—and how do they compare to a **forward-PE comps** estimate?
+Given Microsoft’s latest SEC XBRL fundamentals, Damodaran’s July 2026 implied ERP, and the FRED 10-year Treasury yield, what equity values do **FCFF, FCFE, APV, DDM, and Residual Income** produce under a transparent driver set, and how do they compare to a **forward-PE comps** estimate?
 
 ## Algorithm (breadcrumbed)
 
@@ -13,7 +13,7 @@ Given Microsoft’s latest SEC XBRL fundamentals, Damodaran’s July 2026 implie
 5. **Terminal value** Gordon growth on Y5 FCFF; discount at WACC.
 6. **Bridge to equity** EV − net debt (LT debt − cash, simplified).
 7. **Parallel methods**: simplified FCFE, APV tax-shield add-on, Gordon DDM on forward EPS × payout, RI on book equity (`Holden2015_Ch10`).
-8. **Comps**: price = forward PE × forward EPS — method ranked best empirically by Liu, Nissim & Thomas (2002) (`LiuNissimThomas2002`).
+8. **Comps**: price = forward PE × forward EPS: method ranked best empirically by Liu, Nissim & Thomas (2002) (`LiuNissimThomas2002`).
 9. **Scenario / MC sheet**: discrete shocks to growth & margin (`Jackson2001_Ch12`).
 
 ## Evidence for design choices
@@ -40,10 +40,10 @@ node scripts/build/build_model_01.js
 
 ## Limitations
 
-- Methods will **not** perfectly equate under simplified FCFE/APV/RI—Holden equivalence needs fully consistent cash-flow identities; Audit sheet flags spreads.
+- Methods will **not** perfectly equate under simplified FCFE/APV/RI, Holden equivalence needs fully consistent cash-flow identities; Audit sheet flags spreads.
 - β is an input, not a live Fama–MacBeth regression in-sheet.
 - Comps PE is illustrative for technique, not a live peer scrape.
-- Capex intensity elevated (cloud/AI)—sensitive; use MonteCarlo / Data Tables.
+- Capex intensity elevated (cloud/AI), sensitive; use MonteCarlo / Data Tables.
 
 ## Workbook
 

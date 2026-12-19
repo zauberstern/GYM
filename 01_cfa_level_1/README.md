@@ -1,4 +1,4 @@
-# 📈 Track 1: CFA Level 1 — Quantitative & Financial Mastery
+# 📈 Track 1: CFA Level 1: Quantitative & Financial Mastery
 
 - **Target Exam Window:** `REPLACE_EXAM_WINDOW (e.g., May / Aug / Nov 2027)`
 - **Target Mock Score Benchmark:** `>= 72%` across last 4 full timed mocks (`180 Qs / 2 × 135 min`)
@@ -23,13 +23,13 @@
 
 | # | Topic Area | Exam Weight | Status | Q-Bank Accuracy | Priority Notes |
 | :-: | :--- | :---: | :--- | :---: | :--- |
-| 1 | **Ethical & Professional Standards** | 15–20% | `NOT_STARTED` | —% | Highest ROI weight; drill Standards I–VII daily in final 30 days |
-| 2 | **Financial Statement Analysis (FSA)** | 11–14% | `NOT_STARTED` | —% | IFRS vs US GAAP differences; cash-flow & ratio linkages |
-| 3 | **Equity Investments** | 11–14% | `NOT_STARTED` | —% | Market microstructure, valuation multiples, DDM/FCFE |
-| 4 | **Fixed Income** | 11–14% | `NOT_STARTED` | —% | Duration/convexity, yield spreads, securitization |
-| 5 | **Quantitative Methods** | 6–9% | `NOT_STARTED` | —% | TVM, hypothesis testing, linear regression |
-| 6 | **Portfolio Management** | 8–12% | `NOT_STARTED` | —% | CAPM, Sharpe/Treynor/Jensen's Alpha, IPS |
-| 7 | **Economics** | 6–9% | `NOT_STARTED` | —% | FX cross-rates, monetary/fiscal policy, market structures |
-| 8 | **Corporate Issuers** | 6–9% | `NOT_STARTED` | —% | WACC, capital allocation, working capital |
-| 9 | **Alternative Investments** | 7–10% | `NOT_STARTED` | —% | PE/VC fee waterfalls (2/20, hurdles, clawbacks), commodities |
-| 10 | **Derivatives** | 5–8% | `NOT_STARTED` | —% | Put-call parity (`c + PV(X) = p + S`), forwards vs futures |
+| 1 | **Ethical & Professional Standards** | 15–20% | `NOT_STARTED` | -% | Highest ROI weight; drill Standards I–VII daily in final 30 days |
+| 2 | **Financial Statement Analysis (FSA)** | 11–14% | `NOT_STARTED` | -% | IFRS vs US GAAP differences; cash-flow & ratio linkages |
+| 3 | **Equity Investments** | 11–14% | `NOT_STARTED` | -% | Market microstructure, valuation multiples, DDM/FCFE |
+| 4 | **Fixed Income** | 11–14% | `NOT_STARTED` | -% | Duration/convexity, yield spreads, securitization |
+| 5 | **Quantitative Methods** | 6–9% | `NOT_STARTED` | -% | TVM, hypothesis testing, linear regression |
+| 6 | **Portfolio Management** | 8–12% | `NOT_STARTED` | -% | CAPM, Sharpe/Treynor/Jensen's Alpha, IPS |
+| 7 | **Economics** | 6–9% | `NOT_STARTED` | -% | FX cross-rates, monetary/fiscal policy, market structures |
+| 8 | **Corporate Issuers** | 6–9% | `NOT_STARTED` | -% | WACC, capital allocation, working capital |
+| 9 | **Alternative Investments** | 7–10% | `NOT_STARTED` | -% | PE/VC fee waterfalls (2/20, hurdles, clawbacks), commodities |
+| 10 | **Derivatives** | 5–8% | `NOT_STARTED` | -% | Put-call parity (`c + PV(X) = p + S`), forwards vs futures |

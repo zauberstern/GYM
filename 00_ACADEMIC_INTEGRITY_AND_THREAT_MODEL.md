@@ -1,10 +1,10 @@
-<img src="assets/sigils/athenaeum_grand_seal.png" align="right" width="92" alt="The Athenaeum — Grand Seal" />
+<img src="assets/sigils/athenaeum_grand_seal.png" align="right" width="92" alt="The Athenaeum: Grand Seal" />
 
 # Academic Integrity, Threat Model & Independent Verification Protocol
 
 > *"Extraordinary claims of self-directed mastery require extraordinary, falsifiable evidence."*
 
-In an era where anyone can generate polished notes or boilerplate code with an LLM in minutes, **self-reported study hours carry zero credibility**. This document defines the formal **adversarial threat model** of **THE ATHENAEUM (`GYM`)** — explicitly stating what our telemetry proves, what it *cannot* prove alone, and how external, unfakeable witnesses close every gap.
+In an era where anyone can generate polished notes or boilerplate code with an LLM in minutes, **self-reported study hours carry zero credibility**. This document defines the formal **adversarial threat model** of **THE ATHENAEUM (`GYM`)**: explicitly stating what our telemetry proves, what it *cannot* prove alone, and how external, unfakeable witnesses close every gap.
 
 ---
 
@@ -30,10 +30,10 @@ make audit
 ```
 
 `make audit` executes four independent checks:
-1. `python3 scripts/test_gym.py` — Verifies the auditor itself rejects tampered blocks, backdated timestamps, broken Merkle roots, and broken FSRS math (`6/6` tests).
-2. `python3 scripts/verify_chain.py` — Walks every block from Genesis (`0000...0000`) to `HEAD` and verifies every referenced 30-second Merkle trace.
-3. `python3 scripts/gym_audit_degree.py` — Prints exact verified hours, credits (`0.00 / 108.00`), Merkle trace coverage `%`, Exam count, and Paste-Burst flag count.
-4. `python3 scripts/build_dashboard.py --verify` — Proves `README.md` and `docs/index.html` were generated verbatim from `ledger/chain.jsonl` with zero manual inflation.
+1. `python3 scripts/test_gym.py`: Verifies the auditor itself rejects tampered blocks, backdated timestamps, broken Merkle roots, and broken FSRS math (`6/6` tests).
+2. `python3 scripts/verify_chain.py`: Walks every block from Genesis (`0000...0000`) to `HEAD` and verifies every referenced 30-second Merkle trace.
+3. `python3 scripts/gym_audit_degree.py`: Prints exact verified hours, credits (`0.00 / 108.00`), Merkle trace coverage `%`, Exam count, and Paste-Burst flag count.
+4. `python3 scripts/build_dashboard.py --verify`: Proves `README.md` and `docs/index.html` were generated verbatim from `ledger/chain.jsonl` with zero manual inflation.
 
 ---
 

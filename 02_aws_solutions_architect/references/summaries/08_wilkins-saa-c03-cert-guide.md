@@ -1,4 +1,4 @@
-# Summary: Mark Wilkins — SAA-C03 Cert Guide (Pearson)
+# Summary: Mark Wilkins: SAA-C03 Cert Guide (Pearson)
 
 | Field | Value |
 |-------|-------|

@@ -1,4 +1,4 @@
-# 🧮 CFA Level 1 — BA II Plus Speed Drills
+# 🧮 CFA Level 1: BA II Plus Speed Drills
 
 > **Rule:** You should never look down at the keypad for `CLR TVM`, `CLR WORK`, `BGN/END`, `CF`, `NPV`, `IRR`, `ICONV`, or `DATA/STAT`. Target `< 20 seconds` per calculation.
 

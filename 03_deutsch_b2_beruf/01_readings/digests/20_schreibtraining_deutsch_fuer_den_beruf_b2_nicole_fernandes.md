@@ -1,10 +1,10 @@
 # Transformative Digest: Schreibtraining Deutsch für den Beruf B2 (Nicole Fernandes)
 
-- **Canonical Work:** *Schreibtraining Deutsch für den Beruf B2* — Nicole Fernandes
+- **Canonical Work:** *Schreibtraining Deutsch für den Beruf B2*: Nicole Fernandes
 - **Track / Course:** `GER-402 (B2 Beruf (Executive & Workplace Writing))`
 - **Curricular Role:** High-ROI tactical drill book for crisp, polite, idiomatic German business correspondence
 - **Format & Scope:** `PDF` · `124 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
-1. **Genre-Specific Redemittel & Register Control:** Master exact German workplace text types — formal inquiries, escalations, diplomatic refusals, meeting minutes (*Protokolle*), and project status briefs — using authentic *Konjunktiv II* politeness and crisp openings/closings.
+1. **Genre-Specific Redemittel & Register Control:** Master exact German workplace text types: formal inquiries, escalations, diplomatic refusals, meeting minutes (*Protokolle*), and project status briefs: using authentic *Konjunktiv II* politeness and crisp openings/closings.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Register & Höflichkeitsstrategien im Deutschen Geschäftsleben
-- [ ] **Unit 02 —** Anfragen, Angebote, Reklamationen & Diplomatische Absagen
-- [ ] **Unit 03 —** Protokolle, Berichte & Strukturierte Stellungnahmen
-- [ ] **Unit 04 —** Textkohärenz, Konnektoren & Fehlervermeidung unter Zeitdruck
+- [ ] **Unit 01 , ** Register & Höflichkeitsstrategien im Deutschen Geschäftsleben
+- [ ] **Unit 02 , ** Anfragen, Angebote, Reklamationen & Diplomatische Absagen
+- [ ] **Unit 03 , ** Protokolle, Berichte & Strukturierte Stellungnahmen
+- [ ] **Unit 04 , ** Textkohärenz, Konnektoren & Fehlervermeidung unter Zeitdruck
 
 ---
 

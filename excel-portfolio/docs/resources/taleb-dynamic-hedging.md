@@ -1,4 +1,4 @@
-# Taleb — Dynamic Hedging: Managing Vanilla and Exotic Options
+# Taleb: Dynamic Hedging: Managing Vanilla and Exotic Options
 
 ## Bibliographic header
 
@@ -34,8 +34,8 @@ This EPUB’s NCX contains **Introduction + Chapters 1–5** (51 nav points). No
 
 ## Algorithms / demonstrations worth implementing
 
-1. **Discrete delta-hedge simulation** — rehedge every *n* steps; track error vs continuous ideal (`BoyleEmanuel1980`, `Leland1985`).
-2. **Barrier proximity liquidity stress** — qualitative gamma/liquidity note (not a liquidity predictor).
+1. **Discrete delta-hedge simulation**: rehedge every *n* steps; track error vs continuous ideal (`BoyleEmanuel1980`, `Leland1985`).
+2. **Barrier proximity liquidity stress**: qualitative gamma/liquidity note (not a liquidity predictor).
 3. **Put-call / synthetic parity checks** under financing frictions.
 
 ## Citation keys
@@ -44,7 +44,7 @@ This EPUB’s NCX contains **Introduction + Chapters 1–5** (51 nav points). No
 
 ## Gaps / caveats
 
-- Narrative/practitioner book—not a formula cookbook. Extract principles; do not copy long prose.
-- EPUB TOC ends at Ch.5 — digest is complete relative to this package.
+- Narrative/practitioner book, not a formula cookbook. Extract principles; do not copy long prose.
+- EPUB TOC ends at Ch.5: digest is complete relative to this package.
 - Microstructure claims can be era-specific; always pair with measurable hedge-error experiments.
 - Not a crypto or equity DCF source.

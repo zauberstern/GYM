@@ -1,10 +1,10 @@
 # Transformative Digest: Competitive Programming 4 - Book 2 (Steven Halim, Felix Halim, Suhendry Effendy)
 
-- **Canonical Work:** *Competitive Programming 4 — Book 2 (Advanced Topics)* — Steven Halim, Felix Halim & Suhendry Effendy
+- **Canonical Work:** *Competitive Programming 4: Book 2 (Advanced Topics)*: Steven Halim, Felix Halim & Suhendry Effendy
 - **Track / Course:** `ALG-801`
-- **Curricular Role:** Grandmaster/ICPC World Finals arsenal — Flows, Number Theory, Stringology, Geometry & NP-Hard
+- **Curricular Role:** Grandmaster/ICPC World Finals arsenal: Flows, Number Theory, Stringology, Geometry & NP-Hard
 - **Format & Scope:** `PDF` · `352 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,12 +32,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Mathematics: Prime Sieves, Modular Inverse, CRT, Matrix Exponentiation & Combinatorics
-- [ ] **Unit 02 —** String Processing: KMP, Rolling Hash, Suffix Arrays, LCP & Aho-Corasick
-- [ ] **Unit 03 —** Computational Geometry: Cross Products, Convex Hull & Line Sweep
-- [ ] **Unit 04 —** Network Flow: Dinic's Algorithm, Bipartite Matching & Min-Cut Reductions
-- [ ] **Unit 05 —** Advanced Trees & Graphs: LCA, Heavy-Light Decomposition (HLD) & Centroid Decomposition
-- [ ] **Unit 06 —** Combinatorial Game Theory (Sprague-Grundy), Meet-in-the-Middle & NP-Hard Pruning
+- [ ] **Unit 01 , ** Mathematics: Prime Sieves, Modular Inverse, CRT, Matrix Exponentiation & Combinatorics
+- [ ] **Unit 02 , ** String Processing: KMP, Rolling Hash, Suffix Arrays, LCP & Aho-Corasick
+- [ ] **Unit 03 , ** Computational Geometry: Cross Products, Convex Hull & Line Sweep
+- [ ] **Unit 04 , ** Network Flow: Dinic's Algorithm, Bipartite Matching & Min-Cut Reductions
+- [ ] **Unit 05 , ** Advanced Trees & Graphs: LCA, Heavy-Light Decomposition (HLD) & Centroid Decomposition
+- [ ] **Unit 06 , ** Combinatorial Game Theory (Sprague-Grundy), Meet-in-the-Middle & NP-Hard Pruning
 
 ---
 

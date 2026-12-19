@@ -1,10 +1,10 @@
 # Transformative Digest: Pimsleur German I, II, III _ Plus w_ Instant Conversation Ge
 
-- **Canonical Work:** *Pimsleur German Levels I–III + Plus (Audio Spaced-Recall Course)* — Paul Pimsleur / Simon & Schuster Audio
+- **Canonical Work:** *Pimsleur German Levels I–III + Plus (Audio Spaced-Recall Course)*: Paul Pimsleur / Simon & Schuster Audio
 - **Track / Course:** `GER-402 (A1–B1 (Phonological & Prosodic Reflexes))`
 - **Curricular Role:** Graduated-interval spoken recall for automatic pronunciation and syntax reflexes
 - **Format & Scope:** `ZIP` · `138 archive media files` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,17 +32,17 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Phonetic Calibration: Umlauts, Ich/Ach-Laut & Word Stress
-- [ ] **Unit 02 —** Automatic V2 Word Order & Formal *Sie* Register
-- [ ] **Unit 03 —** Core Conversational Survival & Polite Request Patterns
-- [ ] **Unit 04 —** Transition to Shadowing Native Broadcasts (DLF / ARTE)
+- [ ] **Unit 01 , ** Phonetic Calibration: Umlauts, Ich/Ach-Laut & Word Stress
+- [ ] **Unit 02 , ** Automatic V2 Word Order & Formal *Sie* Register
+- [ ] **Unit 03 , ** Core Conversational Survival & Polite Request Patterns
+- [ ] **Unit 04 , ** Transition to Shadowing Native Broadcasts (DLF / ARTE)
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: What phonological distinction separates the German *Ich-Laut* [ç] from the *Ach-Laut* [x]? -->
-<!-- A: *Ach-Laut* [x] follows back vowels (`a, o, u, au` — e.g., *Buch, Nacht*), whereas *Ich-Laut* [ç] follows front vowels (`i, e, ä, ö, ü, ei, eu`) or consonants (`l, n, r` — e.g., *ich, recht, durch*). -->
+<!-- A: *Ach-Laut* [x] follows back vowels (`a, o, u, au`: e.g., *Buch, Nacht*), whereas *Ich-Laut* [ç] follows front vowels (`i, e, ä, ö, ü, ei, eu`) or consonants (`l, n, r`: e.g., *ich, recht, durch*). -->
 
 ---
 

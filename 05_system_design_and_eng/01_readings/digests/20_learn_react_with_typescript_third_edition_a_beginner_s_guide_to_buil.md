@@ -1,10 +1,10 @@
 # Transformative Digest: Learn React with TypeScript, Third Edition A beginner’s guide to building real-world, production-ready web apps with React 19… (Carl Rippon)
 
-- **Canonical Work:** *Learn React with TypeScript (3rd Ed.)* — Carl Rippon
+- **Canonical Work:** *Learn React with TypeScript (3rd Ed.)*: Carl Rippon
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Component architecture, hooks lifecycle, server-state management & typed UI
 - **Format & Scope:** `PDF` · `438 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Typed Components, Props & Generic UI Abstractions
-- [ ] **Unit 02 —** Hooks Discipline, Stale Closures & Rendering Lifecycle
-- [ ] **Unit 03 —** Server-State Caching vs. Client-State Management
-- [ ] **Unit 04 —** Routing, Forms & Accessible Validation Patterns
-- [ ] **Unit 05 —** Behavioral Component Testing & Performance Profiling
+- [ ] **Unit 01 , ** Typed Components, Props & Generic UI Abstractions
+- [ ] **Unit 02 , ** Hooks Discipline, Stale Closures & Rendering Lifecycle
+- [ ] **Unit 03 , ** Server-State Caching vs. Client-State Management
+- [ ] **Unit 04 , ** Routing, Forms & Accessible Validation Patterns
+- [ ] **Unit 05 , ** Behavioral Component Testing & Performance Profiling
 
 ---
 

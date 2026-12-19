@@ -1,10 +1,10 @@
 # Transformative Digest: Fundamentals of Data Engineering (Third Early Release) (Joe Reis Matt Housley)
 
-- **Canonical Work:** *Fundamentals of Data Engineering* — Joe Reis & Matt Housley
+- **Canonical Work:** *Fundamentals of Data Engineering*: Joe Reis & Matt Housley
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** End-to-end data engineering lifecycle & undercurrent architecture
 - **Format & Scope:** `PDF` · `210 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** The Data Engineering Lifecycle & Undercurrents
-- [ ] **Unit 02 —** Source Systems, CDC & Batch vs. Streaming Ingestion
-- [ ] **Unit 03 —** Storage Abstractions: Object Stores, Lakehouses & Table Formats
-- [ ] **Unit 04 —** Transformation Modeling (Kimball, OBT, Data Vault) & Orchestration
-- [ ] **Unit 05 —** Serving Analytics, ML Feature Stores & Reverse ETL
+- [ ] **Unit 01 , ** The Data Engineering Lifecycle & Undercurrents
+- [ ] **Unit 02 , ** Source Systems, CDC & Batch vs. Streaming Ingestion
+- [ ] **Unit 03 , ** Storage Abstractions: Object Stores, Lakehouses & Table Formats
+- [ ] **Unit 04 , ** Transformation Modeling (Kimball, OBT, Data Vault) & Orchestration
+- [ ] **Unit 05 , ** Serving Analytics, ML Feature Stores & Reverse ETL
 
 ---
 

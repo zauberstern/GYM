@@ -25,7 +25,7 @@
 | Metric | Target (16-Week Term) | Current |
 | :--- | :---: | :---: |
 | **AWS Certified Solutions Architect (`SAA-C03` + `SAP-C02`)** | **Day 40 (`SAA`) / Day 90 (`SAP`)** | `0 / 2` |
-| **Live Market Loops (`40_CAREER_WARROOM/` — 5 touches/wk)** | **`60+` Apps/Referrals · `6+` Real Screens** | `0` |
+| **Live Market Loops (`40_CAREER_WARROOM/`: 5 touches/wk)** | **`60+` Apps/Referrals · `6+` Real Screens** | `0` |
 | **Flagship Science-Based DBMS v0.1 Stars** | `1,000+` | `0` |
 | **Merged Tier-1 Database OSS PRs** | `6+` (incl. `1+` Perf/Feature) | `0` |
 | **Public Engineering Devlogs / HN Posts** | `8+` | `0` |
@@ -40,4 +40,4 @@
 
 | Week Of | Hours Logged | Shipped Public Artifact(s) | Hardest Failure / Error Logged | Dean's Grade |
 | :--- | :---: | :--- | :--- | :--- |
-| `2026-12-21` | `0h` | *Kickoff: Name Flagship DBMS, pick Tier-1 OSS repo, run W1 OA & German email* | — | `PENDING` |
+| `2026-12-21` | `0h` | *Kickoff: Name Flagship DBMS, pick Tier-1 OSS repo, run W1 OA & German email* | - | `PENDING` |

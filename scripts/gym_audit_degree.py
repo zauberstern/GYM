@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-THE ATHENAEUM (GYM) — Official 108-Credit Degree, External-Judge & Standing Auditor.
+THE ATHENAEUM (GYM): Official 108-Credit Degree, External-Judge & Standing Auditor.
 
 Reads `ledger/chain.jsonl`, `ledger/fsrs_cards.jsonl`, and `ledger/external_proofs.json`
 to produce a zero-grade-inflation institutional audit:
@@ -113,7 +113,7 @@ def main() -> None:
     standing, standing_reason = compute_standing(sessions, flagged_bursts, fsrs_total, fsrs_overdue)
 
     print("=" * 84)
-    print("  THE ATHENAEUM (GYM) — OFFICIAL DEGREE, EXTERNAL-JUDGE & STANDING AUDIT")
+    print("  THE ATHENAEUM (GYM): OFFICIAL DEGREE, EXTERNAL-JUDGE & STANDING AUDIT")
     print("=" * 84)
     print(f"  Academic Standing : {standing} ({standing_reason})")
     print(f"  Chain Status      : {msg}")

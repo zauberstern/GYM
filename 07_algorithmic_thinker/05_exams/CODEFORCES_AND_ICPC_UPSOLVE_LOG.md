@@ -10,5 +10,5 @@
 
 | # | Date | Platform / Contest | Type | Solved Live | Upsolved (`+2`?) | Rating / Perf | Hardest Missed Invariant |
 | :-: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | `YYYY-MM-DD` | *CF Div. 2 / AtCoder ARC* | `2h` | `—` | `NO` | `—` | — |
-| 2 | `YYYY-MM-DD` | *Virtual ICPC / ASC* | `5h` | `—` | `NO` | `—` | — |
+| 1 | `YYYY-MM-DD` | *CF Div. 2 / AtCoder ARC* | `2h` | `-` | `NO` | `-` | - |
+| 2 | `YYYY-MM-DD` | *Virtual ICPC / ASC* | `5h` | `-` | `NO` | `-` | - |

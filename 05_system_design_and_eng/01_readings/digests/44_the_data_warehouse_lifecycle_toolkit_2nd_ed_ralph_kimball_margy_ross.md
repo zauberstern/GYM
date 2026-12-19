@@ -1,10 +1,10 @@
 # Transformative Digest: The Data Warehouse Lifecycle Toolkit, 2nd Ed (Ralph Kimball, Margy Ross, Warren Thorthwaite etc.)
 
-- **Canonical Work:** *The Data Warehouse Lifecycle Toolkit (2nd Ed.)* — Ralph Kimball, Margy Ross, Warren Thornthwaite, Joy Mundy & Bob Becker
+- **Canonical Work:** *The Data Warehouse Lifecycle Toolkit (2nd Ed.)*: Ralph Kimball, Margy Ross, Warren Thornthwaite, Joy Mundy & Bob Becker
 - **Track / Course:** `DBS-701 / SYS-601`
-- **Curricular Role:** Dimensional modeling — Star Schemas, Fact/Dimension grains & Slowly Changing Dimensions
+- **Curricular Role:** Dimensional modeling: Star Schemas, Fact/Dimension grains & Slowly Changing Dimensions
 - **Format & Scope:** `PDF` · `675 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Business Dimensional Lifecycle & Enterprise Bus Matrix
-- [ ] **Unit 02 —** Fact Table Grains: Transaction, Periodic Snapshot & Accumulating Snapshot
-- [ ] **Unit 03 —** Conformed Dimensions & Slowly Changing Dimensions (SCD Types 1–6)
-- [ ] **Unit 04 —** ETL/ELT Architecture, Surrogate Keys & Late-Arriving Facts
-- [ ] **Unit 05 —** Analytical Serving, Aggregations & BI Governance
+- [ ] **Unit 01 , ** Business Dimensional Lifecycle & Enterprise Bus Matrix
+- [ ] **Unit 02 , ** Fact Table Grains: Transaction, Periodic Snapshot & Accumulating Snapshot
+- [ ] **Unit 03 , ** Conformed Dimensions & Slowly Changing Dimensions (SCD Types 1–6)
+- [ ] **Unit 04 , ** ETL/ELT Architecture, Surrogate Keys & Late-Arriving Facts
+- [ ] **Unit 05 , ** Analytical Serving, Aggregations & BI Governance
 
 ---
 

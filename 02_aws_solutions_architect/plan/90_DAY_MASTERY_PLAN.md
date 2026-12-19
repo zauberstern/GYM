@@ -25,11 +25,11 @@ Official target candidate has **2+ years** AWS design experience. This plan comp
 
 | Method | Evidence | Implementation |
 |--------|----------|----------------|
-| Practice testing | Dunlosky et al. 2013 — **high utility**; Adesope et al. 2017 testing effect ~**g≈0.61**; Rowland 2014 ~**d≈0.50**, larger **with feedback** | Daily timed or semi-timed Qs; review wrong *and* right |
-| Distributed practice | Cepeda et al. 2006 — optimal spacing **increases with retention interval** | 6 days/week; revisit topics on expanding gaps; no single cram week |
+| Practice testing | Dunlosky et al. 2013: **high utility**; Adesope et al. 2017 testing effect ~**g≈0.61**; Rowland 2014 ~**d≈0.50**, larger **with feedback** | Daily timed or semi-timed Qs; review wrong *and* right |
+| Distributed practice | Cepeda et al. 2006: optimal spacing **increases with retention interval** | 6 days/week; revisit topics on expanding gaps; no single cram week |
 | Interleaving | Bjork desirable difficulties; Brunmair & Richter 2019 ~**g≈0.42** | From week 4, mix domains in practice sets |
-| Avoid low-utility | Dunlosky — re-reading/highlighting **low utility** | Summaries = reference; study = retrieve |
-| Effort limits | Ericsson deliberate practice — quality collapses if sessions too long | Prefer **2× 90–120 min** deep blocks over 6h mush |
+| Avoid low-utility | Dunlosky: re-reading/highlighting **low utility** | Summaries = reference; study = retrieve |
+| Effort limits | Ericsson deliberate practice: quality collapses if sessions too long | Prefer **2× 90–120 min** deep blocks over 6h mush |
 | Sleep | Memory consolidation during sleep (incl. Hu et al. 2020 TMR literature on NREM) | Protect **7–9h**; no all-nighters before mocks/exam |
 
 ### Weekly hour template (pick 18, 22, or 25)
@@ -47,7 +47,7 @@ Official target candidate has **2+ years** AWS design experience. This plan comp
 
 ## 3. Phase architecture
 
-### Phase 1 — Days 1–35: Associate + hands-on floor (~80–100h)
+### Phase 1: Days 1–35: Associate + hands-on floor (~80–100h)
 
 **Why:** Pro stems assume SAA fluency. Profile A without this floor wastes Pro practice on vocabulary.
 
@@ -61,7 +61,7 @@ Official target candidate has **2+ years** AWS design experience. This plan comp
 
 **Gate A (by Day 35):** Associate timed mock **≥85%** *or* pass **SAA-C03**. Fail → extend ≤7 days before Pro.
 
-### Phase 2 — Days 36–70: SAP-C02 domain build (~90–110h)
+### Phase 2: Days 36–70: SAP-C02 domain build (~90–110h)
 
 | Days | Sard & Wadia | Domain weight focus | Labs |
 |------|--------------|---------------------|------|
@@ -74,17 +74,17 @@ Daily: Bonso Pro cheat sheets for comparisons. Kankaria only on weak themes. Sys
 
 **Gate B (by Day 70):** Mixed Pro timed sets **≥70%** + labs ≥80% complete.
 
-### Phase 3 — Days 71–85: Deliberate practice (~50–60h)
+### Phase 3: Days 71–85: Deliberate practice (~50–60h)
 
 - Prefer **current SAP-C02** mocks (Tutorials Dojo / Skill Builder official practice)
 - **4–6** full timed 75Q/180m exams
 - Post-mock review = **1.5–2×** exam duration
 - Interleave Domains 1+2 every 48–72h (55% combined weight)
-- Abound SAP-C01 = optional drills only — **never** Gate evidence
+- Abound SAP-C01 = optional drills only: **never** Gate evidence
 
 **Gate C:** ≥90% on **2 consecutive** quality mocks; no domain &lt;85%.
 
-### Phase 4 — Days 86–90: Peak / taper
+### Phase 4: Days 86–90: Peak / taper
 
 - Light mixed retrieval + decision-table closed-book
 - Sleep priority; no new services
@@ -94,11 +94,11 @@ Daily: Bonso Pro cheat sheets for comparisons. Kankaria only on weak themes. Sys
 
 ## 4. Daily session recipe (90–120 min block)
 
-1. **2 min** — yesterday’s decision rules (retrieve)  
-2. **40–50 min** — new content *or* lab  
-3. **30–40 min** — practice questions (mixed when possible)  
-4. **15–20 min** — error log + update Anki/cards  
-5. **Optional 5 min** — map miss → official task ID  
+1. **2 min**: yesterday’s decision rules (retrieve)  
+2. **40–50 min**: new content *or* lab  
+3. **30–40 min**: practice questions (mixed when possible)  
+4. **15–20 min**: error log + update Anki/cards  
+5. **Optional 5 min**: map miss → official task ID  
 
 ---
 
@@ -127,16 +127,16 @@ Daily: Bonso Pro cheat sheets for comparisons. Kankaria only on weak themes. Sys
 
 ## 7. Citations (read / verify)
 
-1. AWS SAP-C02 Exam Guide — https://d1.awsstatic.com/training-and-certification/docs-sa-pro/AWS-Certified-Solutions-Architect-Professional_Exam-Guide.pdf  
-2. AWS — Demystifying exam score — https://aws.amazon.com/blogs/training-and-certification/demystifying-your-aws-certification-exam-score/  
-3. Dunlosky et al. (2013) — Improving Students’ Learning With Effective Learning Techniques — *Psychological Science in the Public Interest*  
-4. Cepeda et al. (2006) — Distributed practice meta-analysis — *Psychological Bulletin*  
-5. Rowland (2014) — Testing effect meta-analysis — *Psychological Bulletin*  
-6. Adesope et al. (2017) — Rethinking the Use of Tests meta-analysis — *Review of Educational Research*  
-7. Bjork & Bjork — Desirable difficulties (FABBS chapter)  
-8. Brunmair & Richter (2019) — Interleaving meta-analysis — *Psychological Bulletin*  
-9. Ericsson et al. (1993) — Deliberate practice — *Psychological Review*  
-10. Hu et al. (2020) — Sleep TMR meta-analysis — *Psychological Bulletin*  
+1. AWS SAP-C02 Exam Guide: https://d1.awsstatic.com/training-and-certification/docs-sa-pro/AWS-Certified-Solutions-Architect-Professional_Exam-Guide.pdf  
+2. AWS: Demystifying exam score: https://aws.amazon.com/blogs/training-and-certification/demystifying-your-aws-certification-exam-score/  
+3. Dunlosky et al. (2013): Improving Students’ Learning With Effective Learning Techniques: *Psychological Science in the Public Interest*  
+4. Cepeda et al. (2006): Distributed practice meta-analysis: *Psychological Bulletin*  
+5. Rowland (2014): Testing effect meta-analysis: *Psychological Bulletin*  
+6. Adesope et al. (2017): Rethinking the Use of Tests meta-analysis: *Review of Educational Research*  
+7. Bjork & Bjork: Desirable difficulties (FABBS chapter)  
+8. Brunmair & Richter (2019): Interleaving meta-analysis: *Psychological Bulletin*  
+9. Ericsson et al. (1993): Deliberate practice: *Psychological Review*  
+10. Hu et al. (2020): Sleep TMR meta-analysis: *Psychological Bulletin*  
 
 ---
 

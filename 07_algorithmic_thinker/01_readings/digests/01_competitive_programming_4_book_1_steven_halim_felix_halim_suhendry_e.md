@@ -1,10 +1,10 @@
 # Transformative Digest: Competitive Programming 4 - Book 1 (Steven Halim, Felix Halim, Suhendry Effendy)
 
-- **Canonical Work:** *Competitive Programming 4 — Book 1 (The Lower Bound of Programming Contests)* — Steven Halim, Felix Halim & Suhendry Effendy
+- **Canonical Work:** *Competitive Programming 4: Book 1 (The Lower Bound of Programming Contests)*: Steven Halim, Felix Halim & Suhendry Effendy
 - **Track / Course:** `ALG-601 / ALG-801`
-- **Curricular Role:** Systematic IOI/ICPC core repertoire — linear structures, trees, divide & conquer, DP & core graphs
+- **Curricular Role:** Systematic IOI/ICPC core repertoire: linear structures, trees, divide & conquer, DP & core graphs
 - **Format & Scope:** `PDF` · `329 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,18 +32,18 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Asymptotic Sizing, I/O Discipline & Ad-Hoc Implementation Rigor
-- [ ] **Unit 02 —** Non-Linear & Custom Structures: UFDS, Fenwick Tree & Segment Tree
-- [ ] **Unit 03 —** Complete Search, Bitmask Pruning, Divide & Conquer & Binary Search on Answer
-- [ ] **Unit 04 —** Dynamic Programming: Knapsack, LIS, Range DP, Bitmask DP & DAG DP
-- [ ] **Unit 05 —** Graph Foundations: Tarjan SCC, Bridges/Articulation Points, MST & Shortest Paths
+- [ ] **Unit 01 , ** Asymptotic Sizing, I/O Discipline & Ad-Hoc Implementation Rigor
+- [ ] **Unit 02 , ** Non-Linear & Custom Structures: UFDS, Fenwick Tree & Segment Tree
+- [ ] **Unit 03 , ** Complete Search, Bitmask Pruning, Divide & Conquer & Binary Search on Answer
+- [ ] **Unit 04 , ** Dynamic Programming: Knapsack, LIS, Range DP, Bitmask DP & DAG DP
+- [ ] **Unit 05 , ** Graph Foundations: Tarjan SCC, Bridges/Articulation Points, MST & Shortest Paths
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: When should you choose a Fenwick Tree (Binary Indexed Tree) over a Segment Tree in timed contests? -->
-<!-- A: Choose a Fenwick Tree when you only need point updates and invertible prefix range queries (like sum/XOR)—it is ~10 lines of code with tiny constant factor. Use a Segment Tree for non-invertible range queries (min/max/GCD) or lazy range updates. -->
+<!-- A: Choose a Fenwick Tree when you only need point updates and invertible prefix range queries (like sum/XOR), it is ~10 lines of code with tiny constant factor. Use a Segment Tree for non-invertible range queries (min/max/GCD) or lazy range updates. -->
 
 ---
 

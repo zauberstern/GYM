@@ -1,16 +1,16 @@
 # Transformative Digest: Working effectively with legacy code (Feathers, Michael C)
 
-- **Canonical Work:** *Working Effectively with Legacy Code* — Michael C. Feathers
+- **Canonical Work:** *Working Effectively with Legacy Code*: Michael C. Feathers
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Characterization tests, seams & safe surgical refactoring of untested production systems
 - **Format & Scope:** `PDF` · `457 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. Real-world engineers inherit massive revenue-generating codebases with zero tests ('Legacy Code = code without tests'). You need tests to refactor safely, yet you must refactor to get the code under test — the Legacy Code Dilemma.
+1. Real-world engineers inherit massive revenue-generating codebases with zero tests ('Legacy Code = code without tests'). You need tests to refactor safely, yet you must refactor to get the code under test: the Legacy Code Dilemma.
 
 ---
 
@@ -32,18 +32,18 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** The Legacy Code Dilemma & Mechanics of Safe Change
-- [ ] **Unit 02 —** Seams: Preprocessing, Link & Object Seams
-- [ ] **Unit 03 —** Characterization Tests (Locking Down Existing Behavior)
-- [ ] **Unit 04 —** Sprout Method, Sprout Class & Wrap Method Techniques
-- [ ] **Unit 05 —** Dependency-Breaking Catalog & Breaking Monster Classes
+- [ ] **Unit 01 , ** The Legacy Code Dilemma & Mechanics of Safe Change
+- [ ] **Unit 02 , ** Seams: Preprocessing, Link & Object Seams
+- [ ] **Unit 03 , ** Characterization Tests (Locking Down Existing Behavior)
+- [ ] **Unit 04 , ** Sprout Method, Sprout Class & Wrap Method Techniques
+- [ ] **Unit 05 , ** Dependency-Breaking Catalog & Breaking Monster Classes
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: What is a Characterization Test, and how does it differ from a normal unit test? -->
-<!-- A: A Characterization Test documents and locks down what legacy code *actually does today* (bugs and all) rather than what a spec says it *should* do—creating a safety net against unintended regressions during refactoring. -->
+<!-- A: A Characterization Test documents and locks down what legacy code *actually does today* (bugs and all) rather than what a spec says it *should* do, creating a safety net against unintended regressions during refactoring. -->
 
 ---
 

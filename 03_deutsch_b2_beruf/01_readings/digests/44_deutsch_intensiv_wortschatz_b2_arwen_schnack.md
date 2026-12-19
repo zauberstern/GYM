@@ -1,10 +1,10 @@
 # Transformative Digest: Deutsch Intensiv - Wortschatz B2 (Arwen Schnack)
 
-- **Canonical Work:** *Deutsch intensiv: Wortschatz (B1 / B2)* — Arwen Schnack (Klett)
+- **Canonical Work:** *Deutsch intensiv: Wortschatz (B1 / B2)*: Arwen Schnack (Klett)
 - **Track / Course:** `GER-402 (B1–B2 (Thematic Lexical Precision))`
 - **Curricular Role:** High-yield thematic vocabulary & collocation builder (verbs + nouns + prepositions)
 - **Format & Scope:** `PDF` · `96 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Nomen-Verb-Verbindungen & Präpositionale Fügungen
-- [ ] **Unit 02 —** Wortschatz für Beruf, Wirtschaft, Wissenschaft & Gesellschaft
-- [ ] **Unit 03 —** Synonyme, Antonyme & Stilistische Register-Upgrades
+- [ ] **Unit 01 , ** Nomen-Verb-Verbindungen & Präpositionale Fügungen
+- [ ] **Unit 02 , ** Wortschatz für Beruf, Wirtschaft, Wissenschaft & Gesellschaft
+- [ ] **Unit 03 , ** Synonyme, Antonyme & Stilistische Register-Upgrades
 
 ---
 

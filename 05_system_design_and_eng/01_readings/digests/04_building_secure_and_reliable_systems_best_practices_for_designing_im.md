@@ -1,16 +1,16 @@
 # Transformative Digest: Building Secure and Reliable Systems Best Practices for Designing, Implementing, and Maintaining Systems (Heather Adkins, Betsy Beyer, Paul Blankinship etc.)
 
-- **Canonical Work:** *Building Secure and Reliable Systems* — Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea & Adam Stubblefield
+- **Canonical Work:** *Building Secure and Reliable Systems*: Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea & Adam Stubblefield
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Google SRE + Security Engineering synthesis for resilient production design
 - **Format & Scope:** `PDF` · `557 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. Security and reliability are frequently treated as opposing silos — security teams add brittle gates that hurt availability, while reliability teams bypass controls during outages, creating permanent backdoors.
+1. Security and reliability are frequently treated as opposing silos: security teams add brittle gates that hurt availability, while reliability teams bypass controls during outages, creating permanent backdoors.
 
 ---
 
@@ -35,19 +35,19 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Intersection of Security & Reliability: CIA Triad vs. Availability
-- [ ] **Unit 02 —** Adversarial Threat Modeling & Attack-Tree Analysis
-- [ ] **Unit 03 —** Design for Least Privilege, Zero Trust & Understandability
-- [ ] **Unit 04 —** Resilient Implementation: Safe Libraries, Fuzzing & Memory Safety
-- [ ] **Unit 05 —** Testing, Continuous Verification & Chaos Security Drills
-- [ ] **Unit 06 —** Incident Response, Crisis Recovery & Blameless Postmortems
+- [ ] **Unit 01 , ** Intersection of Security & Reliability: CIA Triad vs. Availability
+- [ ] **Unit 02 , ** Adversarial Threat Modeling & Attack-Tree Analysis
+- [ ] **Unit 03 , ** Design for Least Privilege, Zero Trust & Understandability
+- [ ] **Unit 04 , ** Resilient Implementation: Safe Libraries, Fuzzing & Memory Safety
+- [ ] **Unit 05 , ** Testing, Continuous Verification & Chaos Security Drills
+- [ ] **Unit 06 , ** Incident Response, Crisis Recovery & Blameless Postmortems
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: Why can an overly complex access-control architecture degrade both security AND reliability simultaneously? -->
-<!-- A: Opaque rules cause engineers to misconfigure permissions during incidents—either locking out legitimate recovery services (outage) or granting wildcard `*` permissions to unblock work (security breach). -->
+<!-- A: Opaque rules cause engineers to misconfigure permissions during incidents, either locking out legitimate recovery services (outage) or granting wildcard `*` permissions to unblock work (security breach). -->
 
 ---
 

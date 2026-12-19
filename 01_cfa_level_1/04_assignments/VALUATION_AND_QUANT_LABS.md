@@ -1,4 +1,4 @@
-# 🏗️ CFA Level 1 — Applied Valuation & Quant Labs
+# 🏗️ CFA Level 1: Applied Valuation & Quant Labs
 
 These assignments bridge CFA theory directly into institutional-grade financial models inside [`excel-portfolio/`](../../excel-portfolio/README.md).
 

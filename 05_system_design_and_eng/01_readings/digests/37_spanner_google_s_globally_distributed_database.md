@@ -1,10 +1,10 @@
 # Transformative Digest: Spanner- Google’s Globally-Distributed Database
 
-- **Canonical Work:** *Spanner: Google's Globally-Distributed Database (OSDI Paper)* — James C. Corbett, Jeffrey Dean, Michael Epstein, Andrew Fikes et al.
+- **Canonical Work:** *Spanner: Google's Globally-Distributed Database (OSDI Paper)*: James C. Corbett, Jeffrey Dean, Michael Epstein, Andrew Fikes et al.
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** Primary seminal paper on External Consistency, TrueTime & globally distributed ACID
 - **Format & Scope:** `PDF` · `14 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
-1. **TrueTime + Commit Wait:** Bound physical clock uncertainty `ε` using GPS + atomic clocks (`TT.now() -> [earliest, latest]`), assign Paxos-leader timestamps, and wait out `2ε` before releasing locks/acknowledging commits — achieving **External Consistency (Strict Serializability)** globally.
+1. **TrueTime + Commit Wait:** Bound physical clock uncertainty `ε` using GPS + atomic clocks (`TT.now() -> [earliest, latest]`), assign Paxos-leader timestamps, and wait out `2ε` before releasing locks/acknowledging commits: achieving **External Consistency (Strict Serializability)** globally.
 2. **Lock-Free Snapshot Reads:** Serve consistent historical reads locally from any sufficiently up-to-date replica without acquiring locks or running 2PC.
 
 ---
@@ -33,11 +33,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Spanner Architecture: Zones, Spanservers, Tablets & Paxos Groups
-- [ ] **Unit 02 —** TrueTime API & Bounded Clock Uncertainty (`ε`)
-- [ ] **Unit 03 —** Concurrency Control: 2PL, 2PC Over Paxos & Commit Wait
-- [ ] **Unit 04 —** External Consistency Proof & Lock-Free Read-Only Transactions
-- [ ] **Unit 05 —** Schema Change Transactions & Global Replication Trade-Offs
+- [ ] **Unit 01 , ** Spanner Architecture: Zones, Spanservers, Tablets & Paxos Groups
+- [ ] **Unit 02 , ** TrueTime API & Bounded Clock Uncertainty (`ε`)
+- [ ] **Unit 03 , ** Concurrency Control: 2PL, 2PC Over Paxos & Commit Wait
+- [ ] **Unit 04 , ** External Consistency Proof & Lock-Free Read-Only Transactions
+- [ ] **Unit 05 , ** Schema Change Transactions & Global Replication Trade-Offs
 
 ---
 

@@ -1,4 +1,4 @@
-# Griffiths — Excel Cookbook
+# Griffiths: Excel Cookbook
 
 ## Bibliographic header
 
@@ -23,7 +23,7 @@ Modern Excel **craft layer**: dynamic arrays, statistical/financial analysis, Pi
 | 1 | Workbooks, worksheets, cells | Themes, styles, custom formats, protection, CF |
 | 2 | References & structured data | Abs/rel refs, names, dynamic named ranges, validation, Tables |
 | 3 | Using formulas | Arrays, spill refs, auditing, circular refs, calc mode |
-| 4 | Math & engineering | Matrices, combinatorics — tree/MC helpers |
+| 4 | Math & engineering | Matrices, combinatorics: tree/MC helpers |
 | 5–6 | Text; Dates/times | Cleaning; yearfrac / business days for deal timing |
 | 7 | Array, logic, lookup | `FILTER`/`SORT`/`UNIQUE`, `XLOOKUP`, `INDEX`/`MATCH` |
 | 8 | Statistical analysis | Frequencies, outliers, distributions, regression |
@@ -43,7 +43,7 @@ Modern Excel **craft layer**: dynamic arrays, statistical/financial analysis, Pi
 
 ## Algorithms / recipes worth implementing
 
-1. **`LAMBDA` library** — `WACC(`, `BlackScholesCall(`, `NormDist(` wrappers (Ch.17).
+1. **`LAMBDA` library**: `WACC(`, `BlackScholesCall(`, `NormDist(` wrappers (Ch.17).
 2. **Solver efficient frontier / calibration** (Ch.14 + Jackson Ch.6).
 3. **Power Query refresh** of `data/processed/*.csv` (Ch.15).
 4. **Beta via regression** (Ch.10 / ToolPak Ch.9).
@@ -55,6 +55,6 @@ Modern Excel **craft layer**: dynamic arrays, statistical/financial analysis, Pi
 
 ## Gaps / caveats
 
-- Recipe book—not finance theory; always cite Holden/Jackson/Rouah/Damodaran for *why*.
-- Stock data types require Microsoft 365 connected experience—document fallback to CSV.
+- Recipe book, not finance theory; always cite Holden/Jackson/Rouah/Damodaran for *why*.
+- Stock data types require Microsoft 365 connected experience, document fallback to CSV.
 - Python-in-Excel is Mount’s territory more than this book’s.

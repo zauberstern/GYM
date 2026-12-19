@@ -1,10 +1,10 @@
 # Transformative Digest: Deutsche Grammatik verstehen und unterrichten (Matthias Granzow-Emden)
 
-- **Canonical Work:** *Deutsche Grammatik verstehen und unterrichten* — Matthias Granzow-Emden
+- **Canonical Work:** *Deutsche Grammatik verstehen und unterrichten*: Matthias Granzow-Emden
 - **Track / Course:** `GER-402 (B2–C2 (Conceptual Grammar Architecture))`
 - **Curricular Role:** System-level explanation of *why* German syntax works as a coherent architecture
 - **Format & Scope:** `PDF` · `334 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Warum Deutsch eine Verb-End-Sprache mit Satzklammer ist
-- [ ] **Unit 02 —** Kasus als Semantische Rollen-Architektur
-- [ ] **Unit 03 —** Wortarten, Phrasenstruktur & Informationsgliederung
+- [ ] **Unit 01 , ** Warum Deutsch eine Verb-End-Sprache mit Satzklammer ist
+- [ ] **Unit 02 , ** Kasus als Semantische Rollen-Architektur
+- [ ] **Unit 03 , ** Wortarten, Phrasenstruktur & Informationsgliederung
 
 ---
 

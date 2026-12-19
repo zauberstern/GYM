@@ -1,10 +1,10 @@
 # Transformative Digest: Designing Data-Intensive Applications The Big Ideas Behind Reliable, Scalable, and Maintainable Systems (Martin Kleppmann, Chris Riccomini)
 
-- **Canonical Work:** *Designing Data-Intensive Applications (DDIA)* — Martin Kleppmann
+- **Canonical Work:** *Designing Data-Intensive Applications (DDIA)*: Martin Kleppmann
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** The canonical bible of storage engines, replication, consensus & stream processing
 - **Format & Scope:** `PDF` · `673 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -37,22 +37,22 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Reliability, Scalability & Maintainability Foundations
-- [ ] **Unit 02 —** Storage Engines: B-Trees, LSM-Trees, SSTables & Columnar Compression
-- [ ] **Unit 03 —** Encoding & Schema Evolution (Protobuf, Avro, Thrift)
-- [ ] **Unit 04 —** Replication: Single-Leader, Multi-Leader & Leaderless Quorums
-- [ ] **Unit 05 —** Partitioning, Secondary Indexes & Request Routing
-- [ ] **Unit 06 —** Transactions & Isolation Levels (MVCC, 2PL, SSI, Write Skew)
-- [ ] **Unit 07 —** Distributed Failure Modes: Unreliable Networks, Clocks & Fencing Tokens
-- [ ] **Unit 08 —** Linearizability, Total Order Broadcast & Consensus (Raft/Paxos)
-- [ ] **Unit 09 —** Batch & Stream Processing, Event Sourcing & Derived Data
+- [ ] **Unit 01 , ** Reliability, Scalability & Maintainability Foundations
+- [ ] **Unit 02 , ** Storage Engines: B-Trees, LSM-Trees, SSTables & Columnar Compression
+- [ ] **Unit 03 , ** Encoding & Schema Evolution (Protobuf, Avro, Thrift)
+- [ ] **Unit 04 , ** Replication: Single-Leader, Multi-Leader & Leaderless Quorums
+- [ ] **Unit 05 , ** Partitioning, Secondary Indexes & Request Routing
+- [ ] **Unit 06 , ** Transactions & Isolation Levels (MVCC, 2PL, SSI, Write Skew)
+- [ ] **Unit 07 , ** Distributed Failure Modes: Unreliable Networks, Clocks & Fencing Tokens
+- [ ] **Unit 08 , ** Linearizability, Total Order Broadcast & Consensus (Raft/Paxos)
+- [ ] **Unit 09 , ** Batch & Stream Processing, Event Sourcing & Derived Data
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: Why does Snapshot Isolation (MVCC) still allow Write Skew, and how do you prevent it? -->
-<!-- A: Under Snapshot Isolation, two concurrent transactions read an overlapping snapshot, check a shared invariant, and update *disjoint* rows—so write-write conflict detection never triggers. Prevent it with Serializable Snapshot Isolation (SSI), explicit row locking (SELECT FOR UPDATE), or materializing conflicts onto a single lock row. -->
+<!-- A: Under Snapshot Isolation, two concurrent transactions read an overlapping snapshot, check a shared invariant, and update *disjoint* rows, so write-write conflict detection never triggers. Prevent it with Serializable Snapshot Isolation (SSI), explicit row locking (SELECT FOR UPDATE), or materializing conflicts onto a single lock row. -->
 
 <!-- Q: Why are physical wall-clock timestamps (LWW) dangerous for ordering distributed writes? -->
 <!-- A: NTP clocks drift and jump backward/forward, so a later write on a lagging node can receive a lower timestamp and be silently dropped by Last-Write-Wins. Use logical clocks (Lamport/Vector/HLC) or bounded-uncertainty clocks (TrueTime). -->

@@ -1,10 +1,10 @@
 # Transformative Digest: High performance MySQL optimization, backups, and replication (Baron Schwartz, Peter Zaitsev, Vadim Tkachenko)
 
-- **Canonical Work:** *High Performance MySQL* — Baron Schwartz, Peter Zaitsev & Vadim Tkachenko (Silvia Botros / Jeremy Tinley)
+- **Canonical Work:** *High Performance MySQL*: Baron Schwartz, Peter Zaitsev & Vadim Tkachenko (Silvia Botros / Jeremy Tinley)
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** InnoDB internals, indexing physics, query execution & replication scaling
 - **Format & Scope:** `PDF` · `826 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,12 +33,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** MySQL Architecture & InnoDB Storage Engine Internals
-- [ ] **Unit 02 —** Schema Design, Data Types & Normalization vs. Denormalization
-- [ ] **Unit 03 —** B+Tree Indexing, Leftmost Prefix & Covering Indexes
-- [ ] **Unit 04 —** Query Optimizer Diagnostics (`EXPLAIN`) & Slow-Query Triage
-- [ ] **Unit 05 —** Replication Topologies, Failover & High Availability
-- [ ] **Unit 06 —** Backup, Point-in-Time Recovery & Zero-Downtime Migrations
+- [ ] **Unit 01 , ** MySQL Architecture & InnoDB Storage Engine Internals
+- [ ] **Unit 02 , ** Schema Design, Data Types & Normalization vs. Denormalization
+- [ ] **Unit 03 , ** B+Tree Indexing, Leftmost Prefix & Covering Indexes
+- [ ] **Unit 04 , ** Query Optimizer Diagnostics (`EXPLAIN`) & Slow-Query Triage
+- [ ] **Unit 05 , ** Replication Topologies, Failover & High Availability
+- [ ] **Unit 06 , ** Backup, Point-in-Time Recovery & Zero-Downtime Migrations
 
 ---
 

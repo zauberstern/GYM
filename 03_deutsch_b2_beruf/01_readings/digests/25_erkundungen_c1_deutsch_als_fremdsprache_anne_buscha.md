@@ -1,10 +1,10 @@
 # Transformative Digest: Erkundungen C1 Deutsch als Fremdsprache (Anne Buscha)
 
-- **Canonical Work:** *Erkundungen C1: Deutsch als Fremdsprache* — Anne Buscha, Susanne Raven & Gisela Linthout (Schubert-Verlag)
+- **Canonical Work:** *Erkundungen C1: Deutsch als Fremdsprache*: Anne Buscha, Susanne Raven & Gisela Linthout (Schubert-Verlag)
 - **Track / Course:** `GER-402 (C1 (Academic, Professional & Intellectual Mastery))`
 - **Curricular Role:** The gold-standard rigorous C1 coursebook for dense syntax, nominalization & precision
 - **Format & Scope:** `PDF` · `126 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,12 +32,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Komplexe Satzverbindungen & Kausale/Konzessive Nuancen
-- [ ] **Unit 02 —** Nominalstil vs. Verbalstil (Präzise Transformationen)
-- [ ] **Unit 03 —** Funktionsverbgefüge (*in Betracht ziehen*, *zur Verfügung stellen*)
-- [ ] **Unit 04 —** Konjunktiv I (Indirekte Rede) & Epistemische Modalverben
-- [ ] **Unit 05 —** Partizipialattribute & Akademische Textproduktion
-- [ ] **Unit 06 —** Erörterung, Kritik & Nuancierte Mündliche Stellungnahme
+- [ ] **Unit 01 , ** Komplexe Satzverbindungen & Kausale/Konzessive Nuancen
+- [ ] **Unit 02 , ** Nominalstil vs. Verbalstil (Präzise Transformationen)
+- [ ] **Unit 03 , ** Funktionsverbgefüge (*in Betracht ziehen*, *zur Verfügung stellen*)
+- [ ] **Unit 04 , ** Konjunktiv I (Indirekte Rede) & Epistemische Modalverben
+- [ ] **Unit 05 , ** Partizipialattribute & Akademische Textproduktion
+- [ ] **Unit 06 , ** Erörterung, Kritik & Nuancierte Mündliche Stellungnahme
 
 ---
 

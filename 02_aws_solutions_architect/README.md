@@ -22,9 +22,9 @@
 ---
 
 ## Start Here (90-Day Execution Spine)
-1. **[`plan/MASTER_CHECKLIST.md`](plan/MASTER_CHECKLIST.md)** — primary day-by-day tracker (work top → bottom)
-2. **[`plan/90_DAY_MASTERY_PLAN.md`](plan/90_DAY_MASTERY_PLAN.md)** — method, phases, citations
-3. **[`references/00_MATERIALS_INDEX.md`](references/00_MATERIALS_INDEX.md)** — what to read from `prep material/`
+1. **[`plan/MASTER_CHECKLIST.md`](plan/MASTER_CHECKLIST.md)**: primary day-by-day tracker (work top → bottom)
+2. **[`plan/90_DAY_MASTERY_PLAN.md`](plan/90_DAY_MASTERY_PLAN.md)**: method, phases, citations
+3. **[`references/00_MATERIALS_INDEX.md`](references/00_MATERIALS_INDEX.md)**: what to read from `prep material/`
 
 ---
 
@@ -32,10 +32,10 @@
 
 | Domain | Weight | Status | Practice Accuracy | Key Architecture Focus |
 | :--- | :---: | :--- | :---: | :--- |
-| **1. Design Secure Architectures** | 30% | `IN_PROGRESS` | —% | IAM Roles/Policies, SCPs, KMS envelope encryption, VPC Endpoints/PrivateLink, WAF/Shield |
-| **2. Design Resilient Architectures** | 26% | `NOT_STARTED` | —% | Multi-AZ vs Multi-Region, SQS/SNS/EventBridge decoupling, Aurora Global, Route 53 routing policies |
-| **3. Design High-Performing Architectures** | 24% | `NOT_STARTED` | —% | CloudFront/Global Accelerator, ElastiCache, EBS gp3/io2 vs EFS vs FSx, Kinesis vs Data Firehose |
-| **4. Design Cost-Optimized Architectures** | 20% | `NOT_STARTED` | —% | S3 Intelligent-Tiering/Glacier, Spot vs Savings Plans, NAT Gateway cost traps (→ Gateway Endpoints!) |
+| **1. Design Secure Architectures** | 30% | `IN_PROGRESS` | -% | IAM Roles/Policies, SCPs, KMS envelope encryption, VPC Endpoints/PrivateLink, WAF/Shield |
+| **2. Design Resilient Architectures** | 26% | `NOT_STARTED` | -% | Multi-AZ vs Multi-Region, SQS/SNS/EventBridge decoupling, Aurora Global, Route 53 routing policies |
+| **3. Design High-Performing Architectures** | 24% | `NOT_STARTED` | -% | CloudFront/Global Accelerator, ElastiCache, EBS gp3/io2 vs EFS vs FSx, Kinesis vs Data Firehose |
+| **4. Design Cost-Optimized Architectures** | 20% | `NOT_STARTED` | -% | S3 Intelligent-Tiering/Glacier, Spot vs Savings Plans, NAT Gateway cost traps (→ Gateway Endpoints!) |
 
 ## Hard Rule
 Sit the real **SAP-C02** exam only after **Gate C** (two consecutive quality timed mocks `>= 90%`, domains balanced).

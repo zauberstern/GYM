@@ -1,6 +1,6 @@
 <img src="../../assets/sigils/accademia_euclidea.png" align="right" width="84" alt="Accademia Euclidea" />
 
-# `ALG-601` — Day-1 Placement Diagnostic & Proof-Before-Code Invariant Template
+# `ALG-601`: Day-1 Placement Diagnostic & Proof-Before-Code Invariant Template
 
 ## Day-1 Rating Calibration (Establish Your True `+200` Baseline)
 Before starting Week 1 drills, sit a **90-minute closed-book placement diagnostic** on Codeforces (`1` × `1400`, `1` × `1700`, `1` × `2000`):
@@ -17,7 +17,7 @@ Before starting Week 1 drills, sit a **90-minute closed-book placement diagnosti
 
 ---
 
-## Core Algorithmic Invariants (Mnemonic Medium — Auto-Harvested to FSRS)
+## Core Algorithmic Invariants (Mnemonic Medium: Auto-Harvested to FSRS)
 
 <!-- Q: Why does dynamic array resizing achieve O(1) amortized cost when halving at 1/4 capacity, but degrades to Theta(N) thrashing when halving at 1/2 capacity? -->
 <!-- A: At 1/2 capacity, alternating push/pop at the boundary triggers O(N) reallocation every step; halving at 1/4 ensures at least N/4 operations occur between any two resizes, paying for the copy via potential Phi = |2*size - cap|. -->

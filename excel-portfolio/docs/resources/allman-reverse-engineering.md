@@ -1,4 +1,4 @@
-# Allman — Reverse Engineering Deals on Wall Street with Microsoft Excel
+# Allman: Reverse Engineering Deals on Wall Street with Microsoft Excel
 
 ## Bibliographic header
 
@@ -29,7 +29,7 @@ Gold standard for **prospectus → dynamic model**: dates/timing, collateral cas
 | 7 | Auditing the model | Tie-outs, validation | **Audit sheet pattern** |
 | 8 | Conclusion | MI, servicer advances; post-crisis motivation | Limitations |
 
-Appendix: automatic range naming. CD: exercises + final model (copyrighted—rebuild).
+Appendix: automatic range naming. CD: exercises + final model (copyrighted, rebuild).
 
 ## Technique index
 
@@ -38,10 +38,10 @@ Appendix: automatic range naming. CD: exercises + final model (copyrighted—reb
 ## Algorithms worth implementing
 
 1. **Timing sheet** from prospectus dates (Ch.2).
-2. **Asset CF engine** — beginning bal → interest → sched principal → prepay → default → recovery → ending bal (Ch.3).
-3. **Waterfall** — ordered applications with residual tracking (Ch.4–5).
+2. **Asset CF engine**: beginning bal → interest → sched principal → prepay → default → recovery → ending bal (Ch.3).
+3. **Waterfall**: ordered applications with residual tracking (Ch.4–5).
 4. **CE / OC tests** that redirect cash when triggers breach (Ch.6).
-5. **Audit** — identity checks (sources = uses of cash each period) (Ch.7).
+5. **Audit**: identity checks (sources = uses of cash each period) (Ch.7).
 
 ## Citation keys
 
@@ -50,6 +50,6 @@ Appendix: automatic range naming. CD: exercises + final model (copyrighted—reb
 ## Gaps / caveats
 
 - Example is mortgage/structured; adapt carefully for corporate LBO prefs (different legal docs).
-- Crisis-era motivation remains valid: **do not rely on ratings alone**—model cash.
+- Crisis-era motivation remains valid: **do not rely on ratings alone**, model cash.
 - VBA loan loops are powerful but prefer transparent sheet formulas for portfolio auditability where scale allows; use VBA/Python for loan-level bulk.
 - Do not redistribute CD binaries.

@@ -1,7 +1,7 @@
-# 00 — Transformative Compendium Synthesis Index (ALGORITHMS_ICPC)
+# 00: Transformative Compendium Synthesis Index (ALGORITHMS_ICPC)
 
 - **Total Local Sources Synthesized:** `2 / 2 (100.0%)`
-- **Public Distribution Hygiene:** Raw `.pdf`/`.epub`/`.zip` files remain strictly `.gitignore`d. Every digest below is 100% original transformative synthesis (Problem Space, Solution Space, End-to-End Pros/Cons Trade-Offs, Thematic Mastery Map, and FSRS Recall Cards) — zero verbatim excerpts and zero shadow-library tags.
+- **Public Distribution Hygiene:** Raw `.pdf`/`.epub`/`.zip` files remain strictly `.gitignore`d. Every digest below is 100% original transformative synthesis (Problem Space, Solution Space, End-to-End Pros/Cons Trade-Offs, Thematic Mastery Map, and FSRS Recall Cards): zero verbatim excerpts and zero shadow-library tags.
 
 | # | Track / Level | Transformative Digest | Type | Scope | Mastery Units |
 | :-: | :--- | :--- | :---: | :---: | :-: |

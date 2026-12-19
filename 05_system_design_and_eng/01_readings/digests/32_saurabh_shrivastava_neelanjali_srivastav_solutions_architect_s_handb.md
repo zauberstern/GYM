@@ -1,10 +1,10 @@
 # Transformative Digest: Saurabh Shrivastava, Neelanjali Srivastav - Solutions Architect's Handbook_ Kick-start your career with architecture design principles, strategies, 3rd Edition-Packt (2024)
 
-- **Canonical Work:** *Solutions Architect's Handbook* — Saurabh Shrivastava & Neelanjali Srivastav
+- **Canonical Work:** *Solutions Architect's Handbook*: Saurabh Shrivastava & Neelanjali Srivastav
 - **Track / Course:** `SYS-601`
-- **Curricular Role:** Enterprise Solutions Architecture blueprint — NFRs, cloud migration & stakeholder trade-offs
+- **Curricular Role:** Enterprise Solutions Architecture blueprint: NFRs, cloud migration & stakeholder trade-offs
 - **Format & Scope:** `EPUB` · `218 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,19 +32,19 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Solutions Architecture Role, Stakeholder Alignment & ADRs
-- [ ] **Unit 02 —** Non-Functional Requirements: Scalability, HA, DR & FinOps
-- [ ] **Unit 03 —** Cloud Migration Strategies (Rehost, Replatform, Refactor)
-- [ ] **Unit 04 —** Security, Compliance & Identity Architecture
-- [ ] **Unit 05 —** Data Engineering, Event-Driven & Modern Cloud Patterns
-- [ ] **Unit 06 —** DevOps, Observability & Legacy Modernization
+- [ ] **Unit 01 , ** Solutions Architecture Role, Stakeholder Alignment & ADRs
+- [ ] **Unit 02 , ** Non-Functional Requirements: Scalability, HA, DR & FinOps
+- [ ] **Unit 03 , ** Cloud Migration Strategies (Rehost, Replatform, Refactor)
+- [ ] **Unit 04 , ** Security, Compliance & Identity Architecture
+- [ ] **Unit 05 , ** Data Engineering, Event-Driven & Modern Cloud Patterns
+- [ ] **Unit 06 , ** DevOps, Observability & Legacy Modernization
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: How do RTO (Recovery Time Objective) and RPO (Recovery Point Objective) govern DR architecture cost? -->
-<!-- A: Lower RPO (near-zero data loss) forces synchronous or continuous replication, while lower RTO (seconds of downtime) requires pre-provisioned warm/active-active compute—driving exponential cost growth compared to Backup-and-Restore. -->
+<!-- A: Lower RPO (near-zero data loss) forces synchronous or continuous replication, while lower RTO (seconds of downtime) requires pre-provisioned warm/active-active compute, driving exponential cost growth compared to Backup-and-Restore. -->
 
 ---
 

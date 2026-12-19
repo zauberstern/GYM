@@ -1,4 +1,4 @@
-# Rouah & Vainberg — Option Pricing Models and Volatility Using Excel-VBA
+# Rouah & Vainberg: Option Pricing Models and Volatility Using Excel-VBA
 
 ## Bibliographic header
 
@@ -54,12 +54,12 @@ Appendices: VBA primer; CD with IBM/Intel option data (historical sample; do not
 
 ## Algorithms worth implementing
 
-1. **Implied vol** (Ch.10) — Brent/Newton on BS price residual.
-2. **Model-free IV** (Ch.11) — integral of OTM option prices over strikes; bias controls.
-3. **VIX-style estimator** (Ch.11) — discrete MFIV on listed strikes.
+1. **Implied vol** (Ch.10): Brent/Newton on BS price residual.
+2. **Model-free IV** (Ch.11): integral of OTM option prices over strikes; bias controls.
+3. **VIX-style estimator** (Ch.11): discrete MFIV on listed strikes.
 4. **CRR / LR / barrier trees** (Ch.3, 8).
-5. **Heston call** (Ch.5) — characteristic function + numerical integration (optional stretch).
-6. **Finite-difference Greeks** (Ch.7) — bump-and-reprice vs closed form.
+5. **Heston call** (Ch.5): characteristic function + numerical integration (optional stretch).
+6. **Finite-difference Greeks** (Ch.7): bump-and-reprice vs closed form.
 
 ## Citation keys
 
@@ -69,5 +69,5 @@ Appendices: VBA primer; CD with IBM/Intel option data (historical sample; do not
 
 - Equity options focus; intentionally excludes interest-rate options.
 - 2007 code/Excel UI; rebuild with modern Excel + optional VBA paste-ins.
-- Live vol surfaces need commercial chains—portfolio uses synthetic + documented free snapshots.
+- Live vol surfaces need commercial chains, portfolio uses synthetic + documented free snapshots.
 - CD option dumps are stale; treat as method demos only.

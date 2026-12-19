@@ -1,4 +1,4 @@
-# Decision Tables — Index
+# Decision Tables: Index
 
 High-yield discriminators for SAP-C02. Learn via **retrieval**: cover the “Choose when” column and recite.
 

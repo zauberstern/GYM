@@ -1,10 +1,10 @@
 # Transformative Digest: MySQL Concurrency Locking and Transactions for MySQL Developers and DBAs (Jesper Wisborg Krogh)
 
-- **Canonical Work:** *MySQL Concurrency: Locking and Transactions* — Jesper Wisborg Krogh
+- **Canonical Work:** *MySQL Concurrency: Locking and Transactions*: Jesper Wisborg Krogh
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** Deep InnoDB locking, gap locks, next-key locks, MVCC & deadlock forensics
 - **Format & Scope:** `EPUB` · `79 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,18 +33,18 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** ACID Transactions, Undo Logs & MVCC Read Views
-- [ ] **Unit 02 —** InnoDB Lock Taxonomy: Record, Gap, Next-Key & Intention Locks
-- [ ] **Unit 03 —** Isolation Levels & Locking Behavior Comparison
-- [ ] **Unit 04 —** Deadlock Detection, Wait-For Graphs & Forensics
-- [ ] **Unit 05 —** High-Concurrency Queue & Counter Anti-Patterns
+- [ ] **Unit 01 , ** ACID Transactions, Undo Logs & MVCC Read Views
+- [ ] **Unit 02 , ** InnoDB Lock Taxonomy: Record, Gap, Next-Key & Intention Locks
+- [ ] **Unit 03 , ** Isolation Levels & Locking Behavior Comparison
+- [ ] **Unit 04 , ** Deadlock Detection, Wait-For Graphs & Forensics
+- [ ] **Unit 05 , ** High-Concurrency Queue & Counter Anti-Patterns
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: Why does InnoDB use Next-Key Locks (Record + Gap Locks) under REPEATABLE READ? -->
-<!-- A: To prevent phantom rows—locking both the existing index record and the gap before it so another transaction cannot insert a new row into a scanned range before the first transaction commits. -->
+<!-- A: To prevent phantom rows, locking both the existing index record and the gap before it so another transaction cannot insert a new row into a scanned range before the first transaction commits. -->
 
 ---
 

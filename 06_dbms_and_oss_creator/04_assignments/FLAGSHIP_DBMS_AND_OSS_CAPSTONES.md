@@ -3,13 +3,13 @@
 # 🚀 Flagship DBMS Capstones, Tier-1 OSS Ladder & GitHub Star Playbook
 
 ## Part A: Your Flagship Science-Based DBMS (The Star Project)
-Build in **Rust** or **C++20** (recommended: **Rust** — massive GitHub star velocity, fearless concurrency, zero UB in fuzzing, aligns with Apache DataFusion / Turso-Limbo / TiKV / RisingWave).
+Build in **Rust** or **C++20** (recommended: **Rust**: massive GitHub star velocity, fearless concurrency, zero UB in fuzzing, aligns with Apache DataFusion / Turso-Limbo / TiKV / RisingWave).
 
 ### Differentiator ("Why Engineers Will Star It")
 Don't build a toy KV store. Build a **Research-Backed Embedded/Distributed HTAP Engine** with **3 undeniable hooks**:
-1. **Deterministic Simulation Testing (DST) from Day 1** — Every PR runs 10,000 simulated crash/power-loss/packet-drop seeds in CI.
-2. **Hybrid Storage + Vectorized SQL** — Fast LSM/B+Tree transactional writes (MVCC + SSI) paired with columnar vectorized scans.
-3. **Live Interactive Visual Inspector / Benchmark Harness** — A terminal/web visualizer showing live LSM compaction, MVCC version chains, and p99 latency vs SQLite/RocksDB.
+1. **Deterministic Simulation Testing (DST) from Day 1**: Every PR runs 10,000 simulated crash/power-loss/packet-drop seeds in CI.
+2. **Hybrid Storage + Vectorized SQL**: Fast LSM/B+Tree transactional writes (MVCC + SSI) paired with columnar vectorized scans.
+3. **Live Interactive Visual Inspector / Benchmark Harness**: A terminal/web visualizer showing live LSM compaction, MVCC version chains, and p99 latency vs SQLite/RocksDB.
 
 ### 6 Build Milestones
 - **M1:** Append-only WAL + CRC32C checksums + Crash-safe MemTable & SSTable flush + Bloom filters.
@@ -36,9 +36,9 @@ Pick **1 primary upstream repo** and **1 secondary repo** (register in `20_VENTU
 
 | # | Upstream Repo | Issue / PR URL | Category | Impact Summary | Status |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | `TBD` | — | `Fuzz / Test` | — | `PLANNED` |
-| 2 | `TBD` | — | `Bug Fix` | — | `PLANNED` |
-| 3 | `TBD` | — | `Perf / Feature` | — | `PLANNED` |
+| 1 | `TBD` | - | `Fuzz / Test` | - | `PLANNED` |
+| 2 | `TBD` | - | `Bug Fix` | - | `PLANNED` |
+| 3 | `TBD` | - | `Perf / Feature` | - | `PLANNED` |
 
 ---
 

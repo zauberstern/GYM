@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GYM FSRS (Free Spaced Repetition Scheduler — DSR Memory Model, Ye et al., KDD 2022)
+GYM FSRS (Free Spaced Repetition Scheduler: DSR Memory Model, Ye et al., KDD 2022)
 + Successive Relearning to Criterion (Rawson & Dunlosky, 2013/2018).
 
 Zero-dependency Python implementation of the core DSR (Difficulty, Stability, Retrievability)

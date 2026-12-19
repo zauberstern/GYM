@@ -1,4 +1,4 @@
-# Summary: Sard & Wadia — AWS CSA Professional Exam Guide (SAP-C02)
+# Summary: Sard & Wadia: AWS CSA Professional Exam Guide (SAP-C02)
 
 | Field | Value |
 |-------|-------|
@@ -14,7 +14,7 @@
 
 Best structural match in your library to **SAP-C02’s four domains**. Chapters align cleanly with official task themes (auth, networking, multi-account, cost, then new-solution design, continuous improvement, migration).
 
-Includes online practice resources (Chapter 21) — use if your purchase entitlements allow.
+Includes online practice resources (Chapter 21): use if your purchase entitlements allow.
 
 ---
 
@@ -23,7 +23,7 @@ Includes online practice resources (Chapter 21) — use if your purchase entitle
 ### Front matter
 - Preface, who it’s for, how to use, SAP Pro Nov 2022 release notes, online practice, conventions
 
-### Domain 1 — Organizational complexity (~Ch 1–4)
+### Domain 1: Organizational complexity (~Ch 1–4)
 
 | Ch | Title | Topics |
 |----|-------|--------|
@@ -32,7 +32,7 @@ Includes online practice resources (Chapter 21) — use if your purchase entitle
 | 3 | Multi-account AWS environment | Isolation & billing; Organizations/OU patterns; Control Tower themes; shared services |
 | 4 | Cost optimization (org visibility) | Cost tools, purchasing strategy at org scale, tagging/chargeback themes |
 
-### Domain 2 — New solutions (~Ch 5–10)
+### Domain 2: New solutions (~Ch 5–10)
 
 | Ch | Title | Topics |
 |----|-------|--------|
@@ -43,7 +43,7 @@ Includes online practice resources (Chapter 21) — use if your purchase entitle
 | 9 | Deployment strategy | IaC, CI/CD, rollback, managed services adoption |
 | 10 | Cost efficiency for new solutions | Pricing models, data transfer, rightsizing |
 
-### Domain 3 — Continuous improvement (~Ch 11–16)
+### Domain 3: Continuous improvement (~Ch 11–16)
 
 | Ch | Title | Topics |
 |----|-------|--------|
@@ -54,7 +54,7 @@ Includes online practice resources (Chapter 21) — use if your purchase entitle
 | 15 | Improving deployment | Blue/green, canary, pipeline maturity |
 | 16 | Cost optimization opportunities | Existing workload waste elimination |
 
-### Domain 4 — Migration & modernization (~Ch 17–20)
+### Domain 4: Migration & modernization (~Ch 17–20)
 
 | Ch | Title | Topics |
 |----|-------|--------|
@@ -89,7 +89,7 @@ Includes online practice resources (Chapter 21) — use if your purchase entitle
 | 63–70 | Ch 17–20 + migration worksheet |
 | After each chapter | 15–25 interleaved practice Qs + decision rules |
 
-**Do not** binge-read all 20 chapters without retrieval — testing effect evidence favors chapter → test → next.
+**Do not** binge-read all 20 chapters without retrieval: testing effect evidence favors chapter → test → next.
 
 ---
 

@@ -1,10 +1,10 @@
 # Transformative Digest: Prompting PHP and Symfony for Web Development Build Production-Ready Symfony 8 Applications, REST APIs, Doctrine ORM,… (Alexander Yarovoy)
 
-- **Canonical Work:** *Prompting PHP and Symfony for Web Development* — Symfony & AI-Assisted Engineering Guide
+- **Canonical Work:** *Prompting PHP and Symfony for Web Development*: Symfony & AI-Assisted Engineering Guide
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Production Symfony 8 architecture, Messenger async flows & spec-driven generation
 - **Format & Scope:** `PDF` · `308 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
-1. **Spec-Driven Symfony Engineering:** Anchor every feature in explicit Symfony architectural constraints — DI autowiring, Messenger async transports, Security Voters, Doctrine query profiling, and PHPUnit/WebTestCase verification.
+1. **Spec-Driven Symfony Engineering:** Anchor every feature in explicit Symfony architectural constraints: DI autowiring, Messenger async transports, Security Voters, Doctrine query profiling, and PHPUnit/WebTestCase verification.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Symfony HTTP Kernel, Routing & Service Container
-- [ ] **Unit 02 —** Doctrine ORM Hygiene & N+1 Query Elimination
-- [ ] **Unit 03 —** Authentication, Firewalls & Fine-Grained Security Voters
-- [ ] **Unit 04 —** Async Processing with Symfony Messenger & Retry/Failure Transports
-- [ ] **Unit 05 —** Automated Functional Testing & Production Hardening
+- [ ] **Unit 01 , ** Symfony HTTP Kernel, Routing & Service Container
+- [ ] **Unit 02 , ** Doctrine ORM Hygiene & N+1 Query Elimination
+- [ ] **Unit 03 , ** Authentication, Firewalls & Fine-Grained Security Voters
+- [ ] **Unit 04 , ** Async Processing with Symfony Messenger & Retry/Failure Transports
+- [ ] **Unit 05 , ** Automated Functional Testing & Production Hardening
 
 ---
 

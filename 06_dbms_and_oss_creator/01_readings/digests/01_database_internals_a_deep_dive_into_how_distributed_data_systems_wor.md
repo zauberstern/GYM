@@ -1,10 +1,10 @@
 # Transformative Digest: Database Internals A Deep-Dive into How Distributed Data Systems Work (Alex Petrov)
 
-- **Canonical Work:** *Database Internals: A Deep-Dive into How Distributed Data Systems Work* — Alex Petrov
+- **Canonical Work:** *Database Internals: A Deep-Dive into How Distributed Data Systems Work*: Alex Petrov
 - **Track / Course:** `DBS-701`
 - **Curricular Role:** Primary engineering blueprint for storage engines (B+Trees, LSM-Trees, Slotted Pages, WAL) & distributed consensus
 - **Format & Scope:** `PDF` · `371 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -16,8 +16,8 @@
 
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
-1. **Part I — Storage Engine Mechanics:** Master on-disk binary page layouts (slotted pages, overflow pages), B-Tree split/merge + latch crabbing, LSM-Tree MemTables/SSTables/Bloom filters/compaction strategies (Size-Tiered vs. Leveled), and ARIES-style Write-Ahead Logging (WAL).
-2. **Part II — Distributed Systems Internals:** Master failure detectors (Phi Accrual), leader election (Bully/Raft), atomic commitment (2PC/3PC), consensus (Paxos, Raft, Zab), and anti-entropy (Merkle trees, gossip, hinted handoff).
+1. **Part I: Storage Engine Mechanics:** Master on-disk binary page layouts (slotted pages, overflow pages), B-Tree split/merge + latch crabbing, LSM-Tree MemTables/SSTables/Bloom filters/compaction strategies (Size-Tiered vs. Leveled), and ARIES-style Write-Ahead Logging (WAL).
+2. **Part II: Distributed Systems Internals:** Master failure detectors (Phi Accrual), leader election (Bully/Raft), atomic commitment (2PC/3PC), consensus (Paxos, Raft, Zab), and anti-entropy (Merkle trees, gossip, hinted handoff).
 
 ---
 
@@ -34,12 +34,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** On-Disk Binary Formats, Slotted Pages & Buffer Pool Management
-- [ ] **Unit 02 —** B-Trees & B+Trees: Splits, Merges, Latch Crabbing & B-Link Optimization
-- [ ] **Unit 03 —** LSM-Trees: MemTables, SSTables, Compaction & RUM Conjecture Trade-Offs
-- [ ] **Unit 04 —** Write-Ahead Logging (WAL), Steal/Force Policies & ARIES Crash Recovery
-- [ ] **Unit 05 —** Distributed Failure Detection, Gossip & Anti-Entropy (Merkle Trees)
-- [ ] **Unit 06 —** Atomic Broadcast, Paxos, Raft & Distributed Transactions (2PC/Percolator)
+- [ ] **Unit 01 , ** On-Disk Binary Formats, Slotted Pages & Buffer Pool Management
+- [ ] **Unit 02 , ** B-Trees & B+Trees: Splits, Merges, Latch Crabbing & B-Link Optimization
+- [ ] **Unit 03 , ** LSM-Trees: MemTables, SSTables, Compaction & RUM Conjecture Trade-Offs
+- [ ] **Unit 04 , ** Write-Ahead Logging (WAL), Steal/Force Policies & ARIES Crash Recovery
+- [ ] **Unit 05 , ** Distributed Failure Detection, Gossip & Anti-Entropy (Merkle Trees)
+- [ ] **Unit 06 , ** Atomic Broadcast, Paxos, Raft & Distributed Transactions (2PC/Percolator)
 
 ---
 
@@ -49,7 +49,7 @@
 <!-- A: You can optimize at most two of Read Overhead, Update (Write) Overhead, and Memory/Space Overhead. B-Trees optimize Read + Space at the cost of random Write overhead; LSM-Trees optimize Write + Space (or Read with Leveled compaction) at the cost of Read/Compaction overhead. -->
 
 <!-- Q: Why does PostgreSQL use Lehman-Yao B-Link Trees instead of textbook B+Tree latch crabbing? -->
-<!-- A: B-Link trees store a `high-key` and a right-sibling pointer on every page, allowing concurrent readers and writers to release parent latches immediately and 'move right' if a split occurred concurrently—dramatically scaling multi-core concurrency. -->
+<!-- A: B-Link trees store a `high-key` and a right-sibling pointer on every page, allowing concurrent readers and writers to release parent latches immediately and 'move right' if a split occurred concurrently, dramatically scaling multi-core concurrency. -->
 
 ---
 

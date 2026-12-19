@@ -29,4 +29,4 @@
 
 1. **HTTP features / path routing → ALB**; **performance/static IP/non-HTTP → NLB**; **inline appliances → GWLB**.  
 2. **Cache & edge HTTP → CloudFront**; **global anycast / mixed protocols → Global Accelerator**.  
-3. Don’t put CloudFront where the bottleneck is origin compute with uncacheable personalized everything — unless using dynamic acceleration patterns intentionally.
+3. Don’t put CloudFront where the bottleneck is origin compute with uncacheable personalized everything: unless using dynamic acceleration patterns intentionally.

@@ -1,10 +1,10 @@
 # Transformative Digest: System-Design-Alex-Xu-Vol-1
 
-- **Canonical Work:** *System Design Interview — An Insider's Guide (Vol. 1)* — Alex Xu
+- **Canonical Work:** *System Design Interview: An Insider's Guide (Vol. 1)*: Alex Xu
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Canonical foundational system-design case studies & building-block repertoire
 - **Format & Scope:** `PDF` · `269 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,11 +33,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Scaling Zero to Millions & Back-of-the-Envelope Estimation
-- [ ] **Unit 02 —** Rate Limiter, Consistent Hashing & Key-Value Store
-- [ ] **Unit 03 —** Unique ID Generator (Snowflake) & URL Shortener
-- [ ] **Unit 04 —** Web Crawler, Notification System & News Feed
-- [ ] **Unit 05 —** Chat System, Search Autocomplete & Video/Cloud Storage
+- [ ] **Unit 01 , ** Scaling Zero to Millions & Back-of-the-Envelope Estimation
+- [ ] **Unit 02 , ** Rate Limiter, Consistent Hashing & Key-Value Store
+- [ ] **Unit 03 , ** Unique ID Generator (Snowflake) & URL Shortener
+- [ ] **Unit 04 , ** Web Crawler, Notification System & News Feed
+- [ ] **Unit 05 , ** Chat System, Search Autocomplete & Video/Cloud Storage
 
 ---
 

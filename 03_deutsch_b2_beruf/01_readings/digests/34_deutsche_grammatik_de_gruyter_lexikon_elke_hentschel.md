@@ -1,10 +1,10 @@
 # Transformative Digest: Deutsche Grammatik (de Gruyter Lexikon) (Elke Hentschel)
 
-- **Canonical Work:** *Deutsche Grammatik (De Gruyter Lexikon)* — Elke Hentschel
+- **Canonical Work:** *Deutsche Grammatik (De Gruyter Lexikon)*: Elke Hentschel
 - **Track / Course:** `GER-402 (C1–C2 (Linguistic Reference Lexicon))`
 - **Curricular Role:** Authoritative academic linguistic reference for subtle syntactic & morphological edge cases
 - **Format & Scope:** `PDF` · `413 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Dimension / Mechanism | Pros (Where It Shines) | Cons & Blind Spots (Where It Fails) | Alternatives / Complements |
 | :--- | :--- | :--- | :--- |
-| **Academic Linguistic Lexicon (De Gruyter)** | Unrivaled precision and zero hand-waving; ideal for analytical minds. | Reference dictionary, NOT a sequential study book—reading cover-to-cover kills fluency. | Use strictly as an on-demand lookup oracle for deep grammar questions. |
+| **Academic Linguistic Lexicon (De Gruyter)** | Unrivaled precision and zero hand-waving; ideal for analytical minds. | Reference dictionary, NOT a sequential study book, reading cover-to-cover kills fluency. | Use strictly as an on-demand lookup oracle for deep grammar questions. |
 
 ---
 
@@ -32,17 +32,17 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Topologisches Feldermodell (Vorfeld, Linke Klammer, Mittelfeld, Rechte Klammer, Nachfeld)
-- [ ] **Unit 02 —** Verbvalenz, Kasusrektion & Tiefenstruktur
-- [ ] **Unit 03 —** Modalpartikeln & Pragmatische Abtönung
-- [ ] **Unit 04 —** Wortbildung, Komposition & Derivation
+- [ ] **Unit 01 , ** Topologisches Feldermodell (Vorfeld, Linke Klammer, Mittelfeld, Rechte Klammer, Nachfeld)
+- [ ] **Unit 02 , ** Verbvalenz, Kasusrektion & Tiefenstruktur
+- [ ] **Unit 03 , ** Modalpartikeln & Pragmatische Abtönung
+- [ ] **Unit 04 , ** Wortbildung, Komposition & Derivation
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: What is the German *Satzklammer* (sentence bracket) in the Topological Field Model? -->
-<!-- A: In a main clause, the conjugated verb sits in the *Linke Satzklammer* (Position 2) while the non-finite verb/prefix sits in the *Rechte Satzklammer* (clause end), enclosing the *Mittelfeld* — e.g., *Ich [habe] gestern in Frankfurt ein Buch [gelesen]*. -->
+<!-- A: In a main clause, the conjugated verb sits in the *Linke Satzklammer* (Position 2) while the non-finite verb/prefix sits in the *Rechte Satzklammer* (clause end), enclosing the *Mittelfeld*: e.g., *Ich [habe] gestern in Frankfurt ein Buch [gelesen]*. -->
 
 ---
 

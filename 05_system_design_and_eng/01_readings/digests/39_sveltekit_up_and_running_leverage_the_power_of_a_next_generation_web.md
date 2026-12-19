@@ -1,10 +1,10 @@
 # Transformative Digest: SvelteKit Up and Running Leverage the Power of a Next-generation Web Framework to Build High-performance Web Apps with Ease (Dylan Hildenbrand)
 
-- **Canonical Work:** *SvelteKit Up and Running* — Dylan Hildenbrand
+- **Canonical Work:** *SvelteKit Up and Running*: Dylan Hildenbrand
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Full-stack SSR/edge routing, progressive enhancement & adapter deployment
 - **Format & Scope:** `PDF` · `166 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** File-Based Routing, Layouts & Server Load Functions
-- [ ] **Unit 02 —** Form Actions, Progressive Enhancement & CSRF Protection
-- [ ] **Unit 03 —** Hooks, Middleware & Session Authentication
-- [ ] **Unit 04 —** SSR, Prerendering & Deployment Adapters
+- [ ] **Unit 01 , ** File-Based Routing, Layouts & Server Load Functions
+- [ ] **Unit 02 , ** Form Actions, Progressive Enhancement & CSRF Protection
+- [ ] **Unit 03 , ** Hooks, Middleware & Session Authentication
+- [ ] **Unit 04 , ** SSR, Prerendering & Deployment Adapters
 
 ---
 

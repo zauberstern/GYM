@@ -14,7 +14,7 @@
 | Requirement | Prefer |
 |-------------|--------|
 | DB failover within Region | RDS/Aurora **Multi-AZ** |
-| Read scaling / regional read locality | Read replicas (async — RPO ≠ 0) |
+| Read scaling / regional read locality | Read replicas (async: RPO ≠ 0) |
 | Cross-Region DB DR | Cross-Region replica / Aurora Global features as applicable |
 | Block/file backup automation | AWS Backup / DLM snapshots |
 | Server replication DR | Elastic Disaster Recovery (exam awareness) |
@@ -22,7 +22,7 @@
 
 ## One-line rules
 
-1. Read **RTO/RPO numbers first**, then pick strategy — not the reverse.  
+1. Read **RTO/RPO numbers first**, then pick strategy: not the reverse.  
 2. **Multi-AZ ≠ Multi-Region**; Multi-AZ handles AZ failure, not Region failure.  
 3. Active/active only when business pays for complexity + near-zero downtime.  
 4. Always look for **tested** recovery (exam loves “test DR / game day”).

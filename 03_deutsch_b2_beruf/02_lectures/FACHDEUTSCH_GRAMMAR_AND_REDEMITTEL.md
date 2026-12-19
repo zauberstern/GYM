@@ -1,6 +1,6 @@
 <img src="../../assets/sigils/frankfurter_salon.png" align="right" width="84" alt="Der Frankfurter Salon" />
 
-# `GER-402` — Executive *Fachdeutsch*, *Nominalstil* & Daily Shadowing Protocol
+# `GER-402`: Executive *Fachdeutsch*, *Nominalstil* & Daily Shadowing Protocol
 
 ## Daily 10-Minute Speaking / Shadowing Protocol (Fixes the B2 Speaking Bottleneck)
 Reading and writing alone never unlock fluent German stakeholder calls. Every weekday during Zone B:
@@ -10,7 +10,7 @@ Reading and writing alone never unlock fluent German stakeholder calls. Every we
 
 ---
 
-## High-ROI *Fachdeutsch* & *Redemittel* (Mnemonic Medium — Auto-Harvested to FSRS)
+## High-ROI *Fachdeutsch* & *Redemittel* (Mnemonic Medium: Auto-Harvested to FSRS)
 
 <!-- Q: [DE B2 Beruf] How do you diplomatically explain a 2-day technical release delay in formal Sie-register? -->
 <!-- A: Aufgrund unvorhergesehener technischer Abhängigkeiten verzögert sich die Bereitstellung voraussichtlich um zwei Werktage. Wir bitten hierfür um Ihr Verständnis. -->

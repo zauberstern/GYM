@@ -1,10 +1,10 @@
 # Transformative Digest: Large Scale Apps with Svelte and TypeScript (Damiano Fusco)
 
-- **Canonical Work:** *Large Scale Apps with Svelte and TypeScript* — Damiano Fusco
+- **Canonical Work:** *Large Scale Apps with Svelte and TypeScript*: Damiano Fusco
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Compiled reactive frontend architecture, state boundaries & modular scaling
 - **Format & Scope:** `PDF` · `272 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Feature-Sliced Project Architecture & TypeScript Discipline
-- [ ] **Unit 02 —** Reactive Store Design & State Boundary Isolation
-- [ ] **Unit 03 —** Typed API Clients, Mocking & Error-State Modeling
-- [ ] **Unit 04 —** Reusable Component Systems, Accessibility & Internationalization
-- [ ] **Unit 05 —** Automated Testing & Production Bundle Optimization
+- [ ] **Unit 01 , ** Feature-Sliced Project Architecture & TypeScript Discipline
+- [ ] **Unit 02 , ** Reactive Store Design & State Boundary Isolation
+- [ ] **Unit 03 , ** Typed API Clients, Mocking & Error-State Modeling
+- [ ] **Unit 04 , ** Reusable Component Systems, Accessibility & Internationalization
+- [ ] **Unit 05 , ** Automated Testing & Production Bundle Optimization
 
 ---
 

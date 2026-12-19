@@ -1,10 +1,10 @@
 # Transformative Digest: Streaming Systems
 
-- **Canonical Work:** *Streaming Systems: The What, Where, When, and How of Large-Scale Data Processing* — Tyler Akidau, Slava Chernyak & Reuven Lax
+- **Canonical Work:** *Streaming Systems: The What, Where, When, and How of Large-Scale Data Processing*: Tyler Akidau, Slava Chernyak & Reuven Lax
 - **Track / Course:** `DBS-701 / SYS-601`
-- **Curricular Role:** Canonical unified batch/stream model — Event Time, Watermarks, Windows & Triggers
+- **Curricular Role:** Canonical unified batch/stream model: Event Time, Watermarks, Windows & Triggers
 - **Format & Scope:** `PDF` · `351 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
 
-1. **The Four Questions Model:** Decouple *What* (transformations), *Where* (event-time windows: Fixed, Sliding, Session), *When* (Watermarks + Triggers), and *How* (Accumulating vs. Retracting refinements) — unifying batch as a special case of bounded streaming.
+1. **The Four Questions Model:** Decouple *What* (transformations), *Where* (event-time windows: Fixed, Sliding, Session), *When* (Watermarks + Triggers), and *How* (Accumulating vs. Retracting refinements): unifying batch as a special case of bounded streaming.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Event Time vs. Processing Time Skew
-- [ ] **Unit 02 —** Windowing Models: Fixed, Sliding & Dynamic Session Windows
-- [ ] **Unit 03 —** Watermarks: Heuristic vs. Perfect Completeness Bounds
-- [ ] **Unit 04 —** Triggers, Accumulation Modes & Late-Data Retractions
-- [ ] **Unit 05 —** Exactly-Once State, Streams-and-Tables Duality & Persistent Joins
+- [ ] **Unit 01 , ** Event Time vs. Processing Time Skew
+- [ ] **Unit 02 , ** Windowing Models: Fixed, Sliding & Dynamic Session Windows
+- [ ] **Unit 03 , ** Watermarks: Heuristic vs. Perfect Completeness Bounds
+- [ ] **Unit 04 , ** Triggers, Accumulation Modes & Late-Data Retractions
+- [ ] **Unit 05 , ** Exactly-Once State, Streams-and-Tables Duality & Persistent Joins
 
 ---
 

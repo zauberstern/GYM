@@ -1,10 +1,10 @@
 # Transformative Digest: PHP 8 Objects, Patterns, and Practice Mastering OO Enhancements, Design Patterns, and Essential Development Tools (Matt Zandstra)
 
-- **Canonical Work:** *PHP 8 Objects, Patterns, and Practice (Complete Edition)* — Matt Zandstra
+- **Canonical Work:** *PHP 8 Objects, Patterns, and Practice (Complete Edition)*: Matt Zandstra
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Comprehensive PHP 8 OO architecture, patterns & engineering tooling reference
 - **Format & Scope:** `PDF` · `842 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Modern PHP 8 Object Model & Strict Typing
-- [ ] **Unit 02 —** OO Design Principles & Pattern Selection
-- [ ] **Unit 03 —** Enterprise Architecture & Persistence Patterns
-- [ ] **Unit 04 —** Composer, Static Analysis, PHPUnit & CI Automation
+- [ ] **Unit 01 , ** Modern PHP 8 Object Model & Strict Typing
+- [ ] **Unit 02 , ** OO Design Principles & Pattern Selection
+- [ ] **Unit 03 , ** Enterprise Architecture & Persistence Patterns
+- [ ] **Unit 04 , ** Composer, Static Analysis, PHPUnit & CI Automation
 
 ---
 

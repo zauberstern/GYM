@@ -1,10 +1,10 @@
 # Transformative Digest: Designing Distributed Systems, 2nd Edition Patterns and Paradigms for Scalable, Reliable Systems Using Kubernetes (Brendan Burns)
 
-- **Canonical Work:** *Designing Distributed Systems (2nd Ed.)* — Brendan Burns
+- **Canonical Work:** *Designing Distributed Systems (2nd Ed.)*: Brendan Burns
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Container-native distributed system patterns (Single-Node, Serving & Batch)
 - **Format & Scope:** `EPUB` · `79 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -35,12 +35,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Single-Node Patterns: Sidecar, Ambassador & Adapter
-- [ ] **Unit 02 —** Replicated Stateless Serving & Readiness/Liveness Probes
-- [ ] **Unit 03 —** Sharded Services & Consistent Hashing / Ambassador Routing
-- [ ] **Unit 04 —** Scatter-Gather & Tail-Latency Mitigation
-- [ ] **Unit 05 —** Leader Election, Leases & Distributed Locks
-- [ ] **Unit 06 —** Work Queues, Event-Driven Workflows & Coordinated Batch
+- [ ] **Unit 01 , ** Single-Node Patterns: Sidecar, Ambassador & Adapter
+- [ ] **Unit 02 , ** Replicated Stateless Serving & Readiness/Liveness Probes
+- [ ] **Unit 03 , ** Sharded Services & Consistent Hashing / Ambassador Routing
+- [ ] **Unit 04 , ** Scatter-Gather & Tail-Latency Mitigation
+- [ ] **Unit 05 , ** Leader Election, Leases & Distributed Locks
+- [ ] **Unit 06 , ** Work Queues, Event-Driven Workflows & Coordinated Batch
 
 ---
 

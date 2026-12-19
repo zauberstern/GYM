@@ -1,10 +1,10 @@
 # Transformative Digest: PHP Notes For Professionals (PHP Notes For Professionals)
 
-- **Canonical Work:** *PHP Notes for Professionals* — Community Technical Compendium
+- **Canonical Work:** *PHP Notes for Professionals*: Community Technical Compendium
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Rapid syntax, standard-library & runtime edge-case desk reference
 - **Format & Scope:** `PDF` · `481 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Strict Types, Type Juggling Traps & Error Handling
-- [ ] **Unit 02 —** Arrays, Iterators, Generators & SPL Data Structures
-- [ ] **Unit 03 —** PDO Prepared Statements, Streams & HTTP/cURL
-- [ ] **Unit 04 —** Security Hygiene: Password Hashing, CSRF, XSS & Serialization Safety
+- [ ] **Unit 01 , ** Strict Types, Type Juggling Traps & Error Handling
+- [ ] **Unit 02 , ** Arrays, Iterators, Generators & SPL Data Structures
+- [ ] **Unit 03 , ** PDO Prepared Statements, Streams & HTTP/cURL
+- [ ] **Unit 04 , ** Security Hygiene: Password Hashing, CSRF, XSS & Serialization Safety
 
 ---
 

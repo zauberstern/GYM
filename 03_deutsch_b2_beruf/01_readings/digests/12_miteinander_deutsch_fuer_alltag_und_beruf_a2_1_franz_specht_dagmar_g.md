@@ -1,10 +1,10 @@
 # Transformative Digest: Miteinander Deutsch für Alltag und Beruf A2.1 (Franz Specht, Dagmar Giersberg, Dörte Weers etc.)
 
-- **Canonical Work:** *Foundational DaF Coursebook Series (A1–A2 Consolidation)* — Hueber / Klett DaF Editorial Teams
+- **Canonical Work:** *Foundational DaF Coursebook Series (A1–A2 Consolidation)*: Hueber / Klett DaF Editorial Teams
 - **Track / Course:** `GER-402 (A1–A2 (Foundational Consolidation & Diagnostic Patching))`
 - **Curricular Role:** Structured A1–A2 baseline for core everyday/workplace scenarios and audio-scripted dialogs
 - **Format & Scope:** `PDF` · `235 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -24,7 +24,7 @@
 
 | Dimension / Mechanism | Pros (Where It Shines) | Cons & Blind Spots (Where It Fails) | Alternatives / Complements |
 | :--- | :--- | :--- | :--- |
-| **Multiple Overlapping A1–A2 Coursebooks** | Useful as an auxiliary bank of clean audio dialogues and extra exercises for a specific weak grammar topic. | Massive diminishing returns if studied sequentially—costs months of opportunity cost. | Freeze A1–A2 patching after 7–10 days; invest 90% of effort in B2→C2 + high-volume native input/output. |
+| **Multiple Overlapping A1–A2 Coursebooks** | Useful as an auxiliary bank of clean audio dialogues and extra exercises for a specific weak grammar topic. | Massive diminishing returns if studied sequentially, costs months of opportunity cost. | Freeze A1–A2 patching after 7–10 days; invest 90% of effort in B2→C2 + high-volume native input/output. |
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Diagnostic Audit: Case System, Word Order & Verb Conjugation
-- [ ] **Unit 02 —** Core Everyday & Early-Workplace Survival Scenarios
-- [ ] **Unit 03 —** Targeted Patching of Any Remaining A2 Fossilized Errors
-- [ ] **Unit 04 —** Graduation Gate → Immediate Transition to B1+/B2
+- [ ] **Unit 01 , ** Diagnostic Audit: Case System, Word Order & Verb Conjugation
+- [ ] **Unit 02 , ** Core Everyday & Early-Workplace Survival Scenarios
+- [ ] **Unit 03 , ** Targeted Patching of Any Remaining A2 Fossilized Errors
+- [ ] **Unit 04 , ** Graduation Gate → Immediate Transition to B1+/B2
 
 ---
 

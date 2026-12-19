@@ -1,10 +1,10 @@
 # Transformative Digest: Erkundungen Deutsch als Fremdsprache B2 (Anne Buscha Susanne Raven Szilvia Szita)
 
-- **Canonical Work:** *Erkundungen B2: Deutsch als Fremdsprache (Kompakt / Integriert)* — Anne Buscha, Susanne Raven & Szilvia Szita (Schubert-Verlag)
+- **Canonical Work:** *Erkundungen B2: Deutsch als Fremdsprache (Kompakt / Integriert)*: Anne Buscha, Susanne Raven & Szilvia Szita (Schubert-Verlag)
 - **Track / Course:** `GER-402 (B2 (Upper-Intermediate Precision & Beruf))`
 - **Curricular Role:** Rigorous B2 bridge from everyday German to professional & intellectual fluency
 - **Format & Scope:** `PDF` · `265 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,11 +32,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Zweiteilige Konnektoren & Präzise Textkohärenz
-- [ ] **Unit 02 —** Passiv & Passiversatzformen in Fach- und Geschäftstexten
-- [ ] **Unit 03 —** Verben mit Präpositionalergänzungen & Feste Wendungen
-- [ ] **Unit 04 —** Konjunktiv II (Höflichkeit, Hypothese & Irrealis)
-- [ ] **Unit 05 —** Berufliche Kommunikation, Beschwerden & Strukturierte Vorträge
+- [ ] **Unit 01 , ** Zweiteilige Konnektoren & Präzise Textkohärenz
+- [ ] **Unit 02 , ** Passiv & Passiversatzformen in Fach- und Geschäftstexten
+- [ ] **Unit 03 , ** Verben mit Präpositionalergänzungen & Feste Wendungen
+- [ ] **Unit 04 , ** Konjunktiv II (Höflichkeit, Hypothese & Irrealis)
+- [ ] **Unit 05 , ** Berufliche Kommunikation, Beschwerden & Strukturierte Vorträge
 
 ---
 

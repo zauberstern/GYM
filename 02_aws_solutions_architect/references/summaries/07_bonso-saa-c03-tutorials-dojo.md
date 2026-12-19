@@ -1,4 +1,4 @@
-# Summary: Bonso — AWS CSA Associate SAA-C03 (Tutorials Dojo)
+# Summary: Bonso: AWS CSA Associate SAA-C03 (Tutorials Dojo)
 
 | Field | Value |
 |-------|-------|
@@ -62,5 +62,5 @@ Pair every major section with McLaughlin or official sample questions.
 ## 5. Caveats
 
 - Use **only one** of the two identical PDF filenames
-- Cheat sheets help retrieval — still do timed questions
+- Cheat sheets help retrieval: still do timed questions
 - Not a substitute for hands-on labs

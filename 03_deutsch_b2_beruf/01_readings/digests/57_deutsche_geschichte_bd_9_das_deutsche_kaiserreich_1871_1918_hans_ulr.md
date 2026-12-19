@@ -1,16 +1,16 @@
 # Transformative Digest: Deutsche Geschichte, Bd.9 - Das Deutsche Kaiserreich 1871-1918 (Hans-Ulrich Wehler)
 
-- **Canonical Work:** *Das Deutsche Kaiserreich 1871–1918* — Hans-Ulrich Wehler
+- **Canonical Work:** *Das Deutsche Kaiserreich 1871–1918*: Hans-Ulrich Wehler
 - **Track / Course:** `GER-402 (C1–C2 (Socio-Economic History & Industrial Mastery))`
 - **Curricular Role:** Analytical deep dive into Germany's 19th-century scientific, industrial & bureaucratic ascent
 - **Format & Scope:** `PDF` · `256 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. Superficial cultural stereotypes miss the exact institutional mechanisms — technical universities (*Technische Hochschulen*), precision guilds, railway logistics, and chemical/optical research labs — that forged the German engineering ethos.
+1. Superficial cultural stereotypes miss the exact institutional mechanisms: technical universities (*Technische Hochschulen*), precision guilds, railway logistics, and chemical/optical research labs: that forged the German engineering ethos.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Gründerzeit, Industrialisierung & Technischer Aufstieg
-- [ ] **Unit 02 —** Bildungsbürgertum, Universitäten & Wissenschaftsethos
-- [ ] **Unit 03 —** Verwaltung, Logistik & Rechtsstaatliche Organisation
-- [ ] **Unit 04 —** Kulturelle Spannungen der Jahrhundertwende & Essay-Synthese
+- [ ] **Unit 01 , ** Gründerzeit, Industrialisierung & Technischer Aufstieg
+- [ ] **Unit 02 , ** Bildungsbürgertum, Universitäten & Wissenschaftsethos
+- [ ] **Unit 03 , ** Verwaltung, Logistik & Rechtsstaatliche Organisation
+- [ ] **Unit 04 , ** Kulturelle Spannungen der Jahrhundertwende & Essay-Synthese
 
 ---
 

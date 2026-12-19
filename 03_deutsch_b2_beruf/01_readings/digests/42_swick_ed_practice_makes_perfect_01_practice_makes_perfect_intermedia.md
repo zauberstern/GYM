@@ -1,10 +1,10 @@
 # Transformative Digest: Swick, Ed - [Practice Makes Perfect 01] • Practice Makes Perfect Intermediate German Grammar
 
-- **Canonical Work:** *Practice Makes Perfect: German Grammar, Verbs, Sentence Building & Conversation* — Ed Swick / Astrid Henschel (McGraw-Hill)
+- **Canonical Work:** *Practice Makes Perfect: German Grammar, Verbs, Sentence Building & Conversation*: Ed Swick / Astrid Henschel (McGraw-Hill)
 - **Track / Course:** `GER-402 (A2–B2 (Anglophone Contrastive Drills))`
 - **Curricular Role:** English-to-German contrastive drills eliminating L1 interference patterns
 - **Format & Scope:** `EPUB` · `210 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Verb Tenses, Strong/Weak Patterns & `haben` vs. `sein` Auxiliaries
-- [ ] **Unit 02 —** Clause Architecture & Word-Order Transformations
-- [ ] **Unit 03 —** High-Frequency Conversational Idioms Without Anglophone Calques
+- [ ] **Unit 01 , ** Verb Tenses, Strong/Weak Patterns & `haben` vs. `sein` Auxiliaries
+- [ ] **Unit 02 , ** Clause Architecture & Word-Order Transformations
+- [ ] **Unit 03 , ** High-Frequency Conversational Idioms Without Anglophone Calques
 
 ---
 

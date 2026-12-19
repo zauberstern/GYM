@@ -1,10 +1,10 @@
 # Transformative Digest: Deutsch aber HALLO. Grammatikübungen B1 (Witzlinger Hanz.)
 
-- **Canonical Work:** *Deutsch aber HALLO! Grammatikübungen (B1 / B2)* — Hans Witzlinger
+- **Canonical Work:** *Deutsch aber HALLO! Grammatikübungen (B1 / B2)*: Hans Witzlinger
 - **Track / Course:** `GER-402 (B1–B2 (Focused Grammar Consolidation))`
 - **Curricular Role:** Compact, no-nonsense exercise sheets targeting high-frequency B1–B2 error traps
 - **Format & Scope:** `PDF` · `31 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,9 +32,9 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Satzverbindungen, Konnektoren & Nebensatz-Transformationen
-- [ ] **Unit 02 —** Passiv, Modalverben & Subjektive Bedeutung
-- [ ] **Unit 03 —** Partizipialkonstruktionen & Nominalisierung (B2)
+- [ ] **Unit 01 , ** Satzverbindungen, Konnektoren & Nebensatz-Transformationen
+- [ ] **Unit 02 , ** Passiv, Modalverben & Subjektive Bedeutung
+- [ ] **Unit 03 , ** Partizipialkonstruktionen & Nominalisierung (B2)
 
 ---
 

@@ -1,10 +1,10 @@
 # Transformative Digest: German-English dictionary 1 (A-L)(81274 entries)
 
-- **Canonical Work:** *German-English Comprehensive Bilingual Lexicon (81,000+ Entries)* — Comprehensive Lexicographic Reference
+- **Canonical Work:** *German-English Comprehensive Bilingual Lexicon (81,000+ Entries)*: Comprehensive Lexicographic Reference
 - **Track / Course:** `GER-402 (A2–C2 (Lexical Lookup Tool))`
 - **Curricular Role:** Offline deep-vocabulary lookup for rare literary, historical & technical terms
 - **Format & Scope:** `PDF` · `1933 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,15 +32,15 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Lexikalische Mehrdeutigkeit & Register-Prüfung
-- [ ] **Unit 02 —** Übergang zu Einsprachigen Wörterbüchern (DWDS / Duden)
+- [ ] **Unit 01 , ** Lexikalische Mehrdeutigkeit & Register-Prüfung
+- [ ] **Unit 02 , ** Übergang zu Einsprachigen Wörterbüchern (DWDS / Duden)
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: When should a German learner switch from bilingual (DE–EN) to monolingual (DE–DE, e.g., DWDS) lookups? -->
-<!-- A: At solid B2—monolingual definitions expose exact German collocations, synonyms, and register labels (*gehoben, umgangssprachlich, veraltet*) that English glosses erase. -->
+<!-- A: At solid B2, monolingual definitions expose exact German collocations, synonyms, and register labels (*gehoben, umgangssprachlich, veraltet*) that English glosses erase. -->
 
 ---
 

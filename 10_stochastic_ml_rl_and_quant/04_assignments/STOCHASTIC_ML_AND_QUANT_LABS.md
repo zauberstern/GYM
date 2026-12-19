@@ -1,4 +1,4 @@
-# Track 10 (`QNT-801`) — Assignments: Stochastic Calculus, Online Learning, Diffusion & Deep RL
+# Track 10 (`QNT-801`): Assignments: Stochastic Calculus, Online Learning, Diffusion & Deep RL
 
 > **Benchmark:** Tsinghua IIIS ATCS (Prof. Jian Li), Stochastic Network Optimization (Prof. Longbo Huang), and Embodied AI / Deep RL (Prof. Huazhe Xu / UC Berkeley CS285).
 

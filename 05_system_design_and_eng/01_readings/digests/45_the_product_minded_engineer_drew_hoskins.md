@@ -1,10 +1,10 @@
 # Transformative Digest: The Product-Minded Engineer (Drew Hoskins)
 
-- **Canonical Work:** *The Product-Minded Engineer* — Drew Hoskins
+- **Canonical Work:** *The Product-Minded Engineer*: Drew Hoskins
 - **Track / Course:** `SYS-601`
 - **Curricular Role:** Staff-level product intuition, ROI prioritization & user-impact engineering
 - **Format & Scope:** `EPUB` · `67 EPUB spine items` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -32,17 +32,17 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Understanding Business Models, Unit Economics & User Empathy
-- [ ] **Unit 02 —** Translating Ambiguous Product Goals into Crisp Technical Specs
-- [ ] **Unit 03 —** Instrumentation, Experimentation & Data-Informed Iteration
-- [ ] **Unit 04 —** Influencing Roadmaps & Communicating Trade-Offs to Non-Technical Leaders
+- [ ] **Unit 01 , ** Understanding Business Models, Unit Economics & User Empathy
+- [ ] **Unit 02 , ** Translating Ambiguous Product Goals into Crisp Technical Specs
+- [ ] **Unit 03 , ** Instrumentation, Experimentation & Data-Informed Iteration
+- [ ] **Unit 04 , ** Influencing Roadmaps & Communicating Trade-Offs to Non-Technical Leaders
 
 ---
 
 ## V. Adversarial Oral Defense & FSRS Active-Recall Cards
 
 <!-- Q: Why does a Product-Minded Engineer question the *problem statement* before optimizing the technical solution? -->
-<!-- A: The highest-leverage engineering optimization is eliminating an unnecessary requirement or simplifying a workflow—saving months of build and maintenance cost that no code optimization could recover. -->
+<!-- A: The highest-leverage engineering optimization is eliminating an unnecessary requirement or simplifying a workflow, saving months of build and maintenance cost that no code optimization could recover. -->
 
 ---
 

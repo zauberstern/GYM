@@ -1,4 +1,4 @@
-# Track 11 (`PHD-901`) — Assignments: Original Research Proposal, Preprint & Artifact Evaluation
+# Track 11 (`PHD-901`): Assignments: Original Research Proposal, Preprint & Artifact Evaluation
 
 > **Benchmark:** Tsinghua IIIS/DCST Direct-PhD & Top CCF-A / OSDI / SOSP / VLDB / SIGMOD / STOC / NeurIPS Artifact Evaluation standards.
 

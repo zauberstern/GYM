@@ -1,4 +1,4 @@
-# 🧱 System Design — 45-Minute Whiteboard Recitation Drills
+# 🧱 System Design: 45-Minute Whiteboard Recitation Drills
 
 > **Method:** Every prompt must follow the **4-Step Staff Loop**:
 > `1. Clarify & Back-of-the-Envelope (5m)` → `2. High-Level API & Data Model (10m)` → `3. Deep-Dive Bottlenecks & Failure Modes (20m)` → `4. Trade-offs & Observability (10m)`.

@@ -1,6 +1,6 @@
-# Track 11 (`PHD-901`) — The 4 Tsinghua Direct-PhD Non-Coursework Gates
+# Track 11 (`PHD-901`): The 4 Tsinghua Direct-PhD Non-Coursework Gates
 
-> **Credibility Standard:** Modeled directly on Tsinghua IIIS/DCST's 4 non-coursework graduation gates — the single highest bar in graduate CS.
+> **Credibility Standard:** Modeled directly on Tsinghua IIIS/DCST's 4 non-coursework graduation gates: the single highest bar in graduate CS.
 
 ---
 

@@ -1,16 +1,16 @@
 # Transformative Digest: Web Programming with PHP and MySQL A Practical Guide (Max Bramer)
 
-- **Canonical Work:** *Web Programming with PHP and MySQL: A Practical Guide* — Max Bramer
+- **Canonical Work:** *Web Programming with PHP and MySQL: A Practical Guide*: Max Bramer
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** Foundational HTTP request-response lifecycle, relational CRUD & server-side mechanics
 - **Format & Scope:** `PDF` · `435 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
 ## I. Problem Space (What Breaks Without This)
 
-1. High-level frameworks hide raw HTTP mechanics, session cookies, and SQL execution — leaving engineers helpless when debugging headers, encodings, or query failures.
+1. High-level frameworks hide raw HTTP mechanics, session cookies, and SQL execution: leaving engineers helpless when debugging headers, encodings, or query failures.
 
 ---
 
@@ -32,10 +32,10 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** HTTP Request/Response Lifecycle, Forms & Headers
-- [ ] **Unit 02 —** Relational Schema Basics & Parameterized SQL Queries
-- [ ] **Unit 03 —** Sessions, Cookies & State Across Stateless HTTP
-- [ ] **Unit 04 —** Input Validation & Web Security Fundamentals
+- [ ] **Unit 01 , ** HTTP Request/Response Lifecycle, Forms & Headers
+- [ ] **Unit 02 , ** Relational Schema Basics & Parameterized SQL Queries
+- [ ] **Unit 03 , ** Sessions, Cookies & State Across Stateless HTTP
+- [ ] **Unit 04 , ** Input Validation & Web Security Fundamentals
 
 ---
 

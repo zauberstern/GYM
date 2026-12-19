@@ -1,4 +1,4 @@
-# Mount — Modern Data Analytics in Excel
+# Mount: Modern Data Analytics in Excel
 
 ## Bibliographic header
 
@@ -44,8 +44,8 @@
 
 1. **PQ: Folder of CSVs → typed tables** from `data/processed` (`Mount2024_Ch2`-`Ch5`).
 2. **Data Model** relationships for Model 08 desktop follow-along (`Mount2024_Ch6`-`Ch10`).
-3. **DAX measures** — YoY growth, latest ERP, latest DGS10 (`Mount2024_Ch9`).
-4. **Python assist** — keep network in `scripts/fetch/`; Excel Python is sandboxed (`Mount2024_Ch12`).
+3. **DAX measures**: YoY growth, latest ERP, latest DGS10 (`Mount2024_Ch9`).
+4. **Python assist**: keep network in `scripts/fetch/`; Excel Python is sandboxed (`Mount2024_Ch12`).
 
 ## Citation keys
 
@@ -54,5 +54,5 @@
 ## Gaps / caveats
 
 - Assumes Windows Microsoft 365 for full PQ/PP parity; Mac varies.
-- exceljs cannot embed Data Model — Model 08 ships ProcessedData + playbook (**plan deviation**).
+- exceljs cannot embed Data Model: Model 08 ships ProcessedData + playbook (**plan deviation**).
 - Not a valuation theory source.

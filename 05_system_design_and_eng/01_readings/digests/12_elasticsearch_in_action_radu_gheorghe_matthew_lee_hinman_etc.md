@@ -1,10 +1,10 @@
 # Transformative Digest: Elasticsearch in Action (Radu Gheorghe, Matthew Lee Hinman etc.)
 
-- **Canonical Work:** *Elasticsearch in Action* — Radu Gheorghe, Matthew Lee Hinman & Roy Russo
+- **Canonical Work:** *Elasticsearch in Action*: Radu Gheorghe, Matthew Lee Hinman & Roy Russo
 - **Track / Course:** `DBS-701 / SYS-601`
 - **Curricular Role:** Inverted-index search engine internals, Lucene segments & relevance tuning
 - **Format & Scope:** `PDF` · `498 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -33,11 +33,11 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Inverted Indexes, Analysis Pipelines & Tokenization
-- [ ] **Unit 02 —** Lucene Segments, Refresh Intervals & Translog Durability
-- [ ] **Unit 03 —** Query DSL: Scoring (BM25) vs. Cached Filter Context
-- [ ] **Unit 04 —** Aggregations, Faceting & Nested/Parent-Child Relations
-- [ ] **Unit 05 —** Cluster Sizing, Shard Strategy & Hot-Warm-Cold Tiers
+- [ ] **Unit 01 , ** Inverted Indexes, Analysis Pipelines & Tokenization
+- [ ] **Unit 02 , ** Lucene Segments, Refresh Intervals & Translog Durability
+- [ ] **Unit 03 , ** Query DSL: Scoring (BM25) vs. Cached Filter Context
+- [ ] **Unit 04 , ** Aggregations, Faceting & Nested/Parent-Child Relations
+- [ ] **Unit 05 , ** Cluster Sizing, Shard Strategy & Hot-Warm-Cold Tiers
 
 ---
 

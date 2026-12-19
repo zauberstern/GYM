@@ -1,10 +1,10 @@
 # Transformative Digest: Advanced Algorithms and Data Structures (Marcello La Rocca)
 
-- **Canonical Work:** *Advanced Algorithms and Data Structures* — Marcello La Rocca
+- **Canonical Work:** *Advanced Algorithms and Data Structures*: Marcello La Rocca
 - **Track / Course:** `ALG-601`
 - **Curricular Role:** Applied post-CLRS data structures for spatial, probabilistic & optimization workloads
 - **Format & Scope:** `PDF` · `769 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis — zero verbatim excerpts, exercises, or publisher copy.
+- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
@@ -37,12 +37,12 @@
 
 *(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
 
-- [ ] **Unit 01 —** Cache-Friendly Priority Queues (D-Way Heaps) & Treaps
-- [ ] **Unit 02 —** Probabilistic Membership: Bloom Filters & False-Positive Sizing
-- [ ] **Unit 03 —** Prefix & String Indexing: Tries, Radix Trees & Disjoint Sets
-- [ ] **Unit 04 —** Spatial Partitioning: k-d Trees, SS-Trees & Nearest-Neighbor Search
-- [ ] **Unit 05 —** Graph Search, Shortest Paths & Planar Embedding
-- [ ] **Unit 06 —** Metaheuristics: Gradient Descent, Simulated Annealing & Genetic Algorithms
+- [ ] **Unit 01 , ** Cache-Friendly Priority Queues (D-Way Heaps) & Treaps
+- [ ] **Unit 02 , ** Probabilistic Membership: Bloom Filters & False-Positive Sizing
+- [ ] **Unit 03 , ** Prefix & String Indexing: Tries, Radix Trees & Disjoint Sets
+- [ ] **Unit 04 , ** Spatial Partitioning: k-d Trees, SS-Trees & Nearest-Neighbor Search
+- [ ] **Unit 05 , ** Graph Search, Shortest Paths & Planar Embedding
+- [ ] **Unit 06 , ** Metaheuristics: Gradient Descent, Simulated Annealing & Genetic Algorithms
 
 ---
 

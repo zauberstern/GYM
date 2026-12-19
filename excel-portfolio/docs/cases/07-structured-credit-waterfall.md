@@ -1,8 +1,8 @@
-# Case 07 — Structured Credit Waterfall
+# Case 07: Structured Credit Waterfall
 
 ## Question
 
-For a stylized loan pool with CPR/CDR/severity assumptions, do **12-period collateral cash flows** feed a full **fees → interest → principal waterfall**, do **OC/CE tests** behave, and do **Audit identities** hold — in the Allman reverse-engineering discipline?
+For a stylized loan pool with CPR/CDR/severity assumptions, do **12-period collateral cash flows** feed a full **fees → interest → principal waterfall**, do **OC/CE tests** behave, and do **Audit identities** hold: in the Allman reverse-engineering discipline?
 
 ## Algorithm (breadcrumbed)
 
@@ -38,7 +38,7 @@ node scripts/build/build_model_07.js
 
 ## Limitations
 
-- Stylized pool — not a live prospectus extract until user adds deal PDF terms.
+- Stylized pool: not a live prospectus extract until user adds deal PDF terms.
 - SEC ABS-EE asset-level optional future enhancement.
 
 ## Workbook
