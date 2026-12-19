@@ -7,6 +7,7 @@ Your personal **Neo-University & GitHub Creator HQ** — engineered for decades-
 
 ## Neo-University Governance
 - **LaTeX 5-Volume Suite (PDFs + Source):** [`00_ZITP_ADMIN_LATEX/`](00_ZITP_ADMIN_LATEX/) ([Vol I: Charter & Catalog](00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf) · [Vol II: Transcript](00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf) · [Vol III: Hell Weeks](00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf) · [Vol IV: Codex Philosophia](00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf) · [Vol V: Grand Yao Curriculum](00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf))
+- **108-Credit Degree & Tsinghua/KAIST/SNU PSET Standard:** [`00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md`](00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md)
 - **Charter & 100-Hr Sprint Protocol:** [`00_ZITP_NEO_UNIVERSITY_CHARTER.md`](00_ZITP_NEO_UNIVERSITY_CHARTER.md)
 - **Official Transcript & Proof-of-Work Ledger:** [`00_TRANSCRIPT_AND_HONORS_LEDGER.md`](00_TRANSCRIPT_AND_HONORS_LEDGER.md)
 - **Learning Science & GitHub Creator Flywheel:** [`00_LEARNING_SCIENCE_AND_WORKFLOW.md`](00_LEARNING_SCIENCE_AND_WORKFLOW.md)
