@@ -40,12 +40,12 @@ COURSES = [
 ]
 
 COLLEGIA = [
-    ("Guild of the Iron Log", "DBS-701", "assets/sigils/collegium_iron_log.svg", "100k DST seeds + 3 Tier-1 DB OSS PRs"),
-    ("Order of the Invariant", "ALG-601", "assets/sigils/collegium_invariant.svg", "4x 90m HackerRank OAs + Sketch/SkipList"),
-    ("Relativistic Systems", "SYS-601", "assets/sigils/collegium_relativity.svg", "6x Staff Strong Hire + Fencing Chaos Lab"),
-    ("The Cloud Citadel", "CLD-502", "assets/sigils/collegium_cloud_citadel.svg", "SAA-C03 (Day 40) + SAP-C02 Gate C >=90%"),
-    ("Der Frankfurter Kreis", "GER-402", "assets/sigils/collegium_frankfurter_kreis.svg", "2x telc B2+ Beruf >=75% + German CTO Pitch"),
-    ("Grand Yao Fellowship", "PHD-901", "assets/sigils/collegium_yao_foundry.svg", "rCore/minidecaf + 8-Reviewer Blind Audit"),
+    ("Accademia Ferri", "DBS-701", "assets/sigils/collegium_iron_log.svg", "100k DST seeds + 3 Tier-1 DB OSS PRs"),
+    ("Accademia Euclidea", "ALG-601", "assets/sigils/collegium_invariant.svg", "4x 90m HackerRank OAs + Sketch/SkipList"),
+    ("Accademia Causalis", "SYS-601", "assets/sigils/collegium_relativity.svg", "6x Staff Strong Hire + Fencing Chaos Lab"),
+    ("Accademia Aetheria", "CLD-502", "assets/sigils/collegium_cloud_citadel.svg", "SAA-C03 (Day 40) + SAP-C02 Gate C >=90%"),
+    ("Der Frankfurter Salon", "GER-402", "assets/sigils/collegium_frankfurter_kreis.svg", "2x telc B2+ Beruf >=75% + German CTO Pitch"),
+    ("Accademia Linceorum", "PHD-901", "assets/sigils/collegium_yao_foundry.svg", "rCore/minidecaf + 8-Reviewer Blind Audit"),
 ]
 
 VOLUMES = [
@@ -150,10 +150,10 @@ def render_readme(chain: list[dict], stats: dict) -> str:
     vol_lines = "\n".join(f"- **[{v} — {title}]({path})**" for v, title, path in VOLUMES)
 
     return f"""<div align="center">
-  <img src="assets/sigils/zitp_grand_seal.svg" width="165" alt="ZITP Grand Institutional Seal" />
-  <h1>GYM — Zauberstern Institute of Technology &amp; Polymathematics (ZITP)</h1>
+  <img src="assets/sigils/zitp_grand_seal.svg" width="175" alt="The Athenaeum — Grand Seal" />
+  <h1>GYM — THE ATHENAEUM <sub>(Schola Polymathica)</sub></h1>
   <p><em>Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</em></p>
-  <p><strong>A cryptographically verifiable, brick-by-brick Neo-University proving first-principles engineering mastery in public.</strong></p>
+  <p><strong>The Gymnasium of the Athenaeum — a Renaissance-rooted, cryptographically verifiable Neo-University proving first-principles engineering mastery in public.</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/SHA--256_CHAIN-VERIFIED-16a34a?style=for-the-badge" alt="Chain Verified" />
@@ -168,7 +168,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## ⚜️ The Six Collegia & Secret Societies
+## ⚜️ The Six Renaissance Academies (*Accademie*)
 
 | {sigil_cells} |
 | {sigil_align} |
@@ -221,6 +221,9 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 ```bash
 # Watch homework/code brick-by-brick (30s Merkle snapshots + paste-burst detector)
 python3 scripts/gym_watch.py --course CLD-502 --zone A --artifact "AWS Lab L01" --watch 02_aws_solutions_architect/labs/ --xp 150
+
+# Harvest inline Mnemonic Medium (Orbit-style) Q/A cards from Markdown notes into FSRS
+python3 scripts/gym_mnemonic.py sync
 
 # Review FSRS DSR spaced-repetition queue (90% retention + 3x Successive Relearning)
 python3 scripts/gym_fsrs.py review
@@ -402,8 +405,8 @@ def render_html(chain: list[dict], stats: dict) -> str:
     <header>
       <img class="seal" src="../assets/sigils/zitp_grand_seal.svg" alt="ZITP Grand Institutional Seal" />
       <div>
-        <div class="kicker">Zauberstern Institute of Technology &amp; Polymathematics (ZITP) · Repo: GYM</div>
-        <h1>Cryptographic Mastery &amp; Keystroke Telemetry Console</h1>
+      <div class="kicker">THE ATHENAEUM · Schola Polymathica · Repo: GYM (Gymnasion)</div>
+      <h1>Cryptographic Mastery &amp; Keystroke Telemetry Console</h1>
         <div class="motto">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</div>
         <div class="chain-pill">● SHA-256 CHAIN VERIFIED · {stats['blocks']} BLOCK(S) · HEAD {html.escape(stats['head_hash'][:20])}…</div>
       </div>
@@ -424,7 +427,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
       <div class="season"><div class="season-tag">Season III · Days 91+</div><div class="season-title">Sovereign Creator &amp; Grand Yao</div><div class="season-desc">1,000★ Flagship DBMS v0.2 · Tier-1 OSS Perf PR · Top-0.1% Offers · Unlock Tsinghua Yao Frontier.</div></div>
     </section>
 
-    <h2>The Six Secret Collegia &amp; Initiation Sigils</h2>
+    <h2>The Six Renaissance Academies (Accademie)</h2>
     <section class="sigils">{''.join(sigil_cards)}</section>
 
     <h2>Granular 12-Course Mastery Progression</h2>

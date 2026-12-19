@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="assets/sigils/zitp_grand_seal.svg" width="165" alt="ZITP Grand Institutional Seal" />
-  <h1>GYM — Zauberstern Institute of Technology &amp; Polymathematics (ZITP)</h1>
+  <img src="assets/sigils/zitp_grand_seal.svg" width="175" alt="The Athenaeum — Grand Seal" />
+  <h1>GYM — THE ATHENAEUM <sub>(Schola Polymathica)</sub></h1>
   <p><em>Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</em></p>
-  <p><strong>A cryptographically verifiable, brick-by-brick Neo-University proving first-principles engineering mastery in public.</strong></p>
+  <p><strong>The Gymnasium of the Athenaeum — a Renaissance-rooted, cryptographically verifiable Neo-University proving first-principles engineering mastery in public.</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/SHA--256_CHAIN-VERIFIED-16a34a?style=for-the-badge" alt="Chain Verified" />
@@ -17,9 +17,9 @@
 
 ---
 
-## ⚜️ The Six Collegia & Secret Societies
+## ⚜️ The Six Renaissance Academies (*Accademie*)
 
-| <img src="assets/sigils/collegium_iron_log.svg" width="78" alt="Guild of the Iron Log"/><br/><sub><b>Guild of the Iron Log</b><br/>`DBS-701`</sub> | <img src="assets/sigils/collegium_invariant.svg" width="78" alt="Order of the Invariant"/><br/><sub><b>Order of the Invariant</b><br/>`ALG-601`</sub> | <img src="assets/sigils/collegium_relativity.svg" width="78" alt="Relativistic Systems"/><br/><sub><b>Relativistic Systems</b><br/>`SYS-601`</sub> | <img src="assets/sigils/collegium_cloud_citadel.svg" width="78" alt="The Cloud Citadel"/><br/><sub><b>The Cloud Citadel</b><br/>`CLD-502`</sub> | <img src="assets/sigils/collegium_frankfurter_kreis.svg" width="78" alt="Der Frankfurter Kreis"/><br/><sub><b>Der Frankfurter Kreis</b><br/>`GER-402`</sub> | <img src="assets/sigils/collegium_yao_foundry.svg" width="78" alt="Grand Yao Fellowship"/><br/><sub><b>Grand Yao Fellowship</b><br/>`PHD-901`</sub> |
+| <img src="assets/sigils/collegium_iron_log.svg" width="78" alt="Accademia Ferri"/><br/><sub><b>Accademia Ferri</b><br/>`DBS-701`</sub> | <img src="assets/sigils/collegium_invariant.svg" width="78" alt="Accademia Euclidea"/><br/><sub><b>Accademia Euclidea</b><br/>`ALG-601`</sub> | <img src="assets/sigils/collegium_relativity.svg" width="78" alt="Accademia Causalis"/><br/><sub><b>Accademia Causalis</b><br/>`SYS-601`</sub> | <img src="assets/sigils/collegium_cloud_citadel.svg" width="78" alt="Accademia Aetheria"/><br/><sub><b>Accademia Aetheria</b><br/>`CLD-502`</sub> | <img src="assets/sigils/collegium_frankfurter_kreis.svg" width="78" alt="Der Frankfurter Salon"/><br/><sub><b>Der Frankfurter Salon</b><br/>`GER-402`</sub> | <img src="assets/sigils/collegium_yao_foundry.svg" width="78" alt="Accademia Linceorum"/><br/><sub><b>Accademia Linceorum</b><br/>`PHD-901`</sub> |
 | :-: | :-: | :-: | :-: | :-: | :-: |
 
 ---
@@ -85,6 +85,9 @@
 ```bash
 # Watch homework/code brick-by-brick (30s Merkle snapshots + paste-burst detector)
 python3 scripts/gym_watch.py --course CLD-502 --zone A --artifact "AWS Lab L01" --watch 02_aws_solutions_architect/labs/ --xp 150
+
+# Harvest inline Mnemonic Medium (Orbit-style) Q/A cards from Markdown notes into FSRS
+python3 scripts/gym_mnemonic.py sync
 
 # Review FSRS DSR spaced-repetition queue (90% retention + 3x Successive Relearning)
 python3 scripts/gym_fsrs.py review

@@ -1,19 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" width="140" height="160" role="img" aria-label="Citadella Nubium — AWS Cloud Citadel">
-  <defs>
-    <linearGradient id="ag4" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f6dfa4"/><stop offset="100%" stop-color="#8c6223"/>
-    </linearGradient>
-  </defs>
-  <path d="M40 22 Q70 6 100 22" fill="none" stroke="url(#ag4)" stroke-width="2.2"/>
-  <text x="70" y="18" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, serif" font-size="11" font-weight="700">IV</text>
-  <path d="M22 28 L118 28 L118 84 C118 118 94 138 70 148 C46 138 22 118 22 84 Z"
-        fill="#0f172a" stroke="url(#ag4)" stroke-width="3"/>
-  <!-- Medieval Crenellated Battlement Tower & 3-Arch Roman Aqueduct (Multi-AZ!) -->
-  <path d="M48 44 L56 44 L56 50 L64 50 L64 44 L76 44 L76 50 L84 50 L84 44 L92 44 L92 66 L48 66 Z"
-        fill="url(#ag4)"/>
-  <rect x="34" y="70" width="72" height="32" fill="#1e293b" stroke="url(#ag4)" stroke-width="1.6"/>
-  <path d="M42 102 L42 86 A7 7 0 0 1 56 86 L56 102" fill="#0f172a" stroke="#f6dfa4" stroke-width="1.3"/>
-  <path d="M63 102 L63 86 A7 7 0 0 1 77 86 L77 102" fill="#0f172a" stroke="#f6dfa4" stroke-width="1.3"/>
-  <path d="M84 102 L84 86 A7 7 0 0 1 98 86 L98 102" fill="#0f172a" stroke="#f6dfa4" stroke-width="1.3"/>
-  <text x="70" y="124" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="1.2">CITADELLA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" width="140" height="160" role="img" aria-label="Accademia Aetheria — Cloud Architecture">
+  <defs><linearGradient id="f4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7e3b0"/><stop offset="100%" stop-color="#8c6629"/></linearGradient></defs>
+  <path d="M24 22 L116 22 L116 82 C116 116 93 136 70 146 C47 136 24 116 24 82 Z" fill="#0b101d" stroke="url(#f4)" stroke-width="1.8"/>
+  <path d="M30 28 L110 28 L110 81 C110 111 90 129 70 138 C50 129 30 111 30 81 Z" fill="none" stroke="url(#f4)" stroke-width="0.6" opacity="0.65"/>
+  <!-- Fine-line 3-Arch Roman Aqueduct (Multi-AZ) -->
+  <line x1="40" y1="64" x2="100" y2="64" stroke="#f7e3b0" stroke-width="1.4"/>
+  <path d="M44 96 L44 78 A6 6 0 0 1 56 78 L56 96 M64 96 L64 78 A6 6 0 0 1 76 78 L76 96 M84 96 L84 78 A6 6 0 0 1 96 78 L96 96" fill="none" stroke="#f7e3b0" stroke-width="1.2"/>
+  <line x1="38" y1="96" x2="102" y2="96" stroke="#cda359" stroke-width="1"/>
+  <text x="70" y="42" text-anchor="middle" fill="#cda359" font-family="Georgia, serif" font-size="8" letter-spacing="2">IV</text>
+  <text x="70" y="122" text-anchor="middle" fill="#f7e3b0" font-family="Didot, Georgia, serif" font-size="7.5" letter-spacing="1.6">AETHERIA</text>
 </svg>

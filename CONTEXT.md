@@ -1,4 +1,4 @@
-# 50_MASTERY_AND_LIFESTYLE — Zauberstern Institute of Technology & Polymathematics (ZITP)
+# 50_MASTERY_AND_LIFESTYLE — The Athenaeum (Schola Polymathica)
 
 Your personal **Neo-University & GitHub Creator HQ** — engineered for decades-durable, undeniable top-0.1% hireability and cryptographically verifiable proof-of-work.
 

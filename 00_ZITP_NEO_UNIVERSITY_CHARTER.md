@@ -1,4 +1,4 @@
-# 🏛️ ZAUBERSTERN INSTITUTE OF TECHNOLOGY & POLYMATHEMATICS (ZITP)
+# 🏛️ THE ATHENAEUM — SCHOLA POLYMATHICA
 ### *The Neo-University of First-Principles Systems, Quantitative Craft & Undeniable Proof-of-Work*
 
 > **Motto:** *Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.* ("No words without code; no theory without an invariant.")

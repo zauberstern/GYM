@@ -1,7 +1,7 @@
-# 📜 ZITP Official Academic Transcript & Proof-of-Work Ledger
+# 📜 ATHENAEUM Official Academic Transcript & Proof-of-Work Ledger
 
 **Scholar:** Kartik
-**Institution:** Zauberstern Institute of Technology & Polymathematics (ZITP)
+**Institution:** The Athenaeum (Schola Polymathica)
 **Active Term:** Winter/Spring Intensive (`100-Hr Sprint Protocol`)
 
 ---

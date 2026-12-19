@@ -1,24 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" width="140" height="160" role="img" aria-label="Collegium Databasorum — Guild of the Iron Log">
-  <defs>
-    <linearGradient id="ag1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f6dfa4"/><stop offset="100%" stop-color="#8c6223"/>
-    </linearGradient>
-  </defs>
-  <!-- Laurel Crown -->
-  <path d="M40 22 Q70 6 100 22" fill="none" stroke="url(#ag1)" stroke-width="2.2"/>
-  <text x="70" y="18" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, serif" font-size="11" font-weight="700">I</text>
-  <!-- Gothic Heater Shield -->
-  <path d="M22 28 L118 28 L118 84 C118 118 94 138 70 148 C46 138 22 118 22 84 Z"
-        fill="#111827" stroke="url(#ag1)" stroke-width="3"/>
-  <!-- Heraldic Crimson Fess Band -->
-  <rect x="24" y="64" width="92" height="24" fill="#7f1d1d" stroke="url(#ag1)" stroke-width="1.2"/>
-  <!-- Roman Iron Ledger / LSM Tablets -->
-  <rect x="46" y="38" width="48" height="16" rx="2" fill="none" stroke="#f6dfa4" stroke-width="1.8"/>
-  <line x1="54" y1="44" x2="86" y2="44" stroke="#f6dfa4" stroke-width="1.2"/>
-  <line x1="54" y1="49" x2="80" y2="49" stroke="#f6dfa4" stroke-width="1.2"/>
-  <text x="70" y="80" text-anchor="middle" fill="#f6dfa4" font-family="Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="1.3">IRON LOG</text>
-  <!-- Chained Seal Key below -->
-  <circle cx="70" cy="108" r="9" fill="none" stroke="#f6dfa4" stroke-width="2"/>
-  <line x1="70" y1="117" x2="70" y2="132" stroke="#f6dfa4" stroke-width="2"/>
-  <line x1="70" y1="126" x2="77" y2="126" stroke="#f6dfa4" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" width="140" height="160" role="img" aria-label="Accademia Ferri — The Iron Ledger">
+  <defs><linearGradient id="f1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7e3b0"/><stop offset="100%" stop-color="#8c6629"/></linearGradient></defs>
+  <path d="M24 22 L116 22 L116 82 C116 116 93 136 70 146 C47 136 24 116 24 82 Z" fill="#0b101d" stroke="url(#f1)" stroke-width="1.8"/>
+  <path d="M30 28 L110 28 L110 81 C110 111 90 129 70 138 C50 129 30 111 30 81 Z" fill="none" stroke="url(#f1)" stroke-width="0.6" opacity="0.65"/>
+  <!-- Fine-line Renaissance Codex & Chained Seal -->
+  <path d="M48 52 Q59 46 70 53 Q81 46 92 52 L92 84 Q81 78 70 85 Q59 78 48 84 Z" fill="none" stroke="#f7e3b0" stroke-width="1.3"/>
+  <line x1="70" y1="53" x2="70" y2="85" stroke="#cda359" stroke-width="1"/>
+  <circle cx="70" cy="102" r="6" fill="none" stroke="#cda359" stroke-width="1.2"/>
+  <text x="70" y="42" text-anchor="middle" fill="#cda359" font-family="Georgia, serif" font-size="8" letter-spacing="2">I</text>
+  <text x="70" y="122" text-anchor="middle" fill="#f7e3b0" font-family="Didot, Georgia, serif" font-size="7.8" letter-spacing="1.8">FERRI</text>
 </svg>
