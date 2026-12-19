@@ -504,23 +504,24 @@ make audit   # Runs all 11 CI invariants: SHA-256 chain, Merkle traces, link int
 
 def render_html(chain: list[dict], stats: dict, telemetry: dict) -> str:
     heatmap_svg = build_heatmap_svg(stats["by_day"], stats["head_ts"])
-    forgetting_svg = render_forgetting_curve_svg(telemetry)
     flag_color = "#2D5A4C" if stats["paste_flags"] == 0 else "#9E2A2B"
     flag_label = "0 ANOMALIES · ORGANIC" if stats["paste_flags"] == 0 else f"{stats['paste_flags']} FLAGGED BURST(S)"
+    telemetry_json = json.dumps(telemetry, separators=(",", ":")).replace("</", "<\\/")
 
+    track_pills = ['<button class="pill active" data-t="ALL" onclick="selectRetentionTrack(\'ALL\', this)">All Tracks</button>']
     telemetry_rows = []
     for t in telemetry["tracks"]:
+        code = html.escape(t["course"])
+        track_pills.append(f'<button class="pill" data-t="{code}" onclick="selectRetentionTrack(\'{code}\', this)">{code}</button>')
         risk_cls = "tag-flag" if t["at_risk"] > 0 else "tag-ok"
         telemetry_rows.append(
-            f'<tr>'
-            f'<td class="mono"><strong>{html.escape(t["course"])}</strong></td>'
+            f'<tr class="ret-row" data-t="{code}" onclick="selectRetentionTrack(\'{code}\')" style="cursor:pointer">'
+            f'<td class="mono"><strong>{code}</strong></td>'
             f'<td class="mono">{t["total"]}</td>'
-            f'<td class="mono">{t["reviewed"]}</td>'
-            f'<td class="mono">{t["mastered"]}</td>'
-            f'<td class="mono">{t["mean_r_pct"]:.1f}%</td>'
+            f'<td class="mono">{t["reviewed"]}/{t["mastered"]}</td>'
+            f'<td class="mono">{t["mean_r_pct"]:.0f}%</td>'
             f'<td class="mono">{t["median_s_days"]:.1f}d</td>'
-            f'<td class="mono">{t["mean_difficulty"]:.2f} / 10</td>'
-            f'<td><span class="{risk_cls}">{t["at_risk"]} at-risk</span></td>'
+            f'<td><span class="{risk_cls}">{t["at_risk"]}</span></td>'
             f'</tr>'
         )
 
@@ -803,31 +804,66 @@ def render_html(chain: list[dict], stats: dict, telemetry: dict) -> str:
           <div class="kv"><span class="muted">Active Macro-Season</span><span class="rubric">SEASON I (Days 1–45)</span></div>
           <div class="kv"><span class="muted">Priority Stack</span><span>#1 SYS/ALG · #2 AWS · #3 GER · #4 DBMS</span></div>
           <div class="kv"><span class="muted">Paste-Burst Threshold</span><span>&gt; 2,500 B / 30s tick</span></div>
-          <div class="kv"><span class="muted">Independent Audit</span><span class="verdigris">make audit (11/11 CI)</span></div>
+          <div class="kv"><span class="muted">Independent Audit</span><span class="verdigris">make audit (13/13 CI)</span></div>
         </div>
       </div>
     </section>
 
     <div class="chapter">
-      <h2><span class="num">II.</span> Cognitive Telemetry &amp; Memory Decay Analytics</h2>
-      <span class="sub mono">Ebbinghaus vs. FSRS Power-Law · Per-Track Retrievability &amp; Forecast</span>
+      <h2><span class="num">II.</span> Memory Retention &amp; Review Planner</h2>
+      <span class="sub mono">Interactive FSRS Power-Law Simulator · Click Any Track to Inspect Decay</span>
     </div>
-    <div style="margin-bottom:1.25rem">{forgetting_svg}</div>
-    <div class="table-wrap" style="margin-bottom:1.5rem">
-      <table>
-        <thead>
-          <tr><th>Track</th><th>Concepts</th><th>Reviewed</th><th>Mastered (3x)</th><th>Mean R(t)</th><th>Median Stability (S50)</th><th>Mean Difficulty</th><th>Decay Status</th></tr>
-        </thead>
-        <tbody>{''.join(telemetry_rows)}</tbody>
-      </table>
-    </div>
+    <section class="spread">
+      <div class="vellum-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div class="kicker-sm mono" style="margin:0">Retention Forecast: <span id="ret-track-lbl" style="color:var(--ink)">ALL TRACKS</span></div>
+          <div class="pills mono" id="rep-sim-pills">
+            <button class="pill active" onclick="setSimRep(0, this)">Live Deck</button>
+            <button class="pill" onclick="setSimRep(1, this)">+1 Rep</button>
+            <button class="pill" onclick="setSimRep(2, this)">+2 Reps</button>
+            <button class="pill" onclick="setSimRep(3, this)">Mastered (3x)</button>
+          </div>
+        </div>
+        <div class="pills mono" id="ret-track-pills" style="margin-bottom:10px">{''.join(track_pills)}</div>
+        <svg id="ret-svg" viewBox="0 0 560 205" width="100%" style="display:block;background:var(--paper);border:1px solid var(--rule)"></svg>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+          <span class="mono muted" style="white-space:nowrap">INSPECT DAY:</span>
+          <input id="day-scrubber" type="range" min="0" max="30" value="3" style="flex:1;accent-color:var(--rubric);cursor:pointer" oninput="renderRetentionChart()" />
+          <span id="day-val" class="mono" style="font-weight:700;min-width:44px">D+3</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)" class="mono">
+          <div><div class="muted" style="font-size:10px">UNREVIEWED (S=0.8d)</div><div id="read-ebb" style="font-size:15px;font-weight:700">-</div></div>
+          <div><div class="muted" style="font-size:10px">ACTIVE FSRS CURVE</div><div id="read-fsrs" style="font-size:15px;font-weight:700;color:var(--rubric)">-</div></div>
+          <div><div class="muted" style="font-size:10px">90% REVIEW DEADLINE</div><div id="read-due" style="font-size:15px;font-weight:700;color:var(--verdigris)">-</div></div>
+        </div>
+      </div>
+
+      <div class="vellum-box">
+        <div class="kicker-sm mono">Per-Track Memory Health &amp; Next Due Concepts</div>
+        <div class="table-wrap" style="margin-bottom:10px">
+          <table>
+            <thead>
+              <tr><th>Track</th><th>Cards</th><th>Rev/3x</th><th>R(t)</th><th>S50</th><th>Risk</th></tr>
+            </thead>
+            <tbody id="ret-rows">{''.join(telemetry_rows)}</tbody>
+          </table>
+        </div>
+        <div class="mono" style="margin-bottom:8px">
+          <div class="kv"><span class="muted">Interleaving Entropy (H)</span><span>{telemetry['interleaving_entropy']:.2f} / 1.00</span></div>
+          <div class="kv"><span class="muted">Zone-A Synthesis Avg</span><span>{telemetry['avg_zone_a_hrs']}h / 5.5h cap</span></div>
+          <div class="kv"><span class="muted">Live Due Queue</span><span id="live-due-count" class="rubric">{telemetry['forecast_30d'][0]} due now</span></div>
+        </div>
+        <div class="kicker-sm mono" style="margin-top:10px;margin-bottom:4px">Priority Concepts to Review (<code style="font-size:10px">make review</code>)</div>
+        <ul id="due-preview-list" style="list-style:none;font-size:12px;color:var(--ink-soft);line-height:1.45"></ul>
+      </div>
+    </section>
 
     <div class="chapter">
       <h2><span class="num">III.</span> Coursework &amp; Credit Progress (12 Tracks)</h2>
       <span class="sub mono">68 Core Credits · 40 Post-Graduate Credits</span>
     </div>
     <div class="controls">
-      <div class="pills mono">
+      <div class="pills mono" id="course-pills">
         <button class="pill active" onclick="filterTier('all', this)">All (12)</button>
         <button class="pill" onclick="filterTier('p0', this)">P0 Active (5)</button>
         <button class="pill" onclick="filterTier('p1', this)">P1 Showcase (2)</button>
@@ -878,8 +914,101 @@ def render_html(chain: list[dict], stats: dict, telemetry: dict) -> str:
     </footer>
   </div>
   <script>
+    const GYM_TELEMETRY = {telemetry_json};
+    let activeRetTrack = 'ALL';
+    let activeSimRep = 0;
+
+    function fsrsR(t, s) {{ return s <= 0 ? 0 : Math.pow(1 + t / (9 * s), -1); }}
+
+    function selectRetentionTrack(code, btn) {{
+      activeRetTrack = code;
+      document.querySelectorAll('#ret-track-pills .pill').forEach(p => {{
+        p.classList.toggle('active', p.dataset.t === code);
+      }});
+      document.querySelectorAll('#ret-rows tr').forEach(tr => {{
+        tr.style.background = (tr.dataset.t === code) ? 'var(--paper-3)' : '';
+      }});
+      renderRetentionChart();
+    }}
+
+    function setSimRep(rep, btn) {{
+      activeSimRep = rep;
+      document.querySelectorAll('#rep-sim-pills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderRetentionChart();
+    }}
+
+    function renderRetentionChart() {{
+      const svg = document.getElementById('ret-svg');
+      const day = Number(document.getElementById('day-scrubber').value || 0);
+      document.getElementById('day-val').textContent = 'D+' + day;
+
+      const trackObj = activeRetTrack === 'ALL'
+        ? null
+        : GYM_TELEMETRY.tracks.find(t => t.course === activeRetTrack);
+      document.getElementById('ret-track-lbl').textContent = trackObj
+        ? (trackObj.course + ' (' + trackObj.total + ' concepts)')
+        : ('ALL TRACKS (' + GYM_TELEMETRY.total_cards + ' concepts)');
+
+      const baseS = trackObj ? trackObj.median_s_days : GYM_TELEMETRY.median_s_days;
+      const simMap = [baseS > 0 ? baseS : 3.0, 3.0, 9.5, 21.0];
+      const activeS = activeSimRep === 0 ? simMap[0] : Math.max(simMap[activeSimRep], baseS);
+
+      const x0 = 42, y0 = 16, cw = 496, ch = 152, dMax = 30;
+      const px = d => (x0 + (d / dMax) * cw).toFixed(1);
+      const py = r => (y0 + (1 - Math.max(0, Math.min(1, r))) * ch).toFixed(1);
+      const mkPath = s => {{
+        const pts = [];
+        for (let i = 0; i <= 60; i++) {{
+          const t = (i / 60) * dMax;
+          pts.push((i === 0 ? 'M' : 'L') + px(t) + ',' + py(fsrsR(t, s)));
+        }}
+        return pts.join(' ');
+      }};
+
+      const rEbb = fsrsR(day, 0.8);
+      const rAct = fsrsR(day, activeS);
+      const rMas = fsrsR(day, 21.0);
+      const cx = px(day);
+
+      let grid = '';
+      [100, 90, 75, 50, 25, 0].forEach(p => {{
+        const y = py(p / 100);
+        const is90 = p === 90;
+        grid += `<line x1="${{x0}}" y1="${{y}}" x2="${{x0 + cw}}" y2="${{y}}" stroke="${{is90 ? '#1F5C4A' : '#E9E7E1'}}" stroke-width="${{is90 ? 1.1 : 0.8}}" ${{is90 ? 'stroke-dasharray="4,3"' : ''}}/>`;
+        grid += `<text x="${{x0 - 6}}" y="${{Number(y) + 3}}" text-anchor="end" fill="${{is90 ? '#1F5C4A' : '#6E6E6A'}}" font-family="SFMono-Regular,Menlo,monospace" font-size="9">${{p}}%</text>`;
+      }});
+      [0, 5, 10, 15, 20, 25, 30].forEach(d => {{
+        grid += `<text x="${{px(d)}}" y="${{y0 + ch + 14}}" text-anchor="middle" fill="#6E6E6A" font-family="SFMono-Regular,Menlo,monospace" font-size="9">D+${{d}}</text>`;
+      }});
+
+      svg.innerHTML = `
+        ${{grid}}
+        <line x1="${{x0}}" y1="${{y0}}" x2="${{x0}}" y2="${{y0 + ch}}" stroke="#2C2C2A" stroke-width="1"/>
+        <line x1="${{x0}}" y1="${{y0 + ch}}" x2="${{x0 + cw}}" y2="${{y0 + ch}}" stroke="#2C2C2A" stroke-width="1"/>
+        <path d="${{mkPath(0.8)}}" fill="none" stroke="#9A9890" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <path d="${{mkPath(21.0)}}" fill="none" stroke="#1F5C4A" stroke-width="1.8" opacity="0.75"/>
+        <path d="${{mkPath(activeS)}}" fill="none" stroke="#1B365D" stroke-width="2.4"/>
+        <line x1="${{cx}}" y1="${{y0}}" x2="${{cx}}" y2="${{y0 + ch}}" stroke="#1B365D" stroke-width="1" stroke-dasharray="2,2" opacity="0.6"/>
+        <circle cx="${{cx}}" cy="${{py(rEbb)}}" r="3.5" fill="#9A9890"/>
+        <circle cx="${{cx}}" cy="${{py(rMas)}}" r="3.5" fill="#1F5C4A"/>
+        <circle cx="${{cx}}" cy="${{py(rAct)}}" r="4.5" fill="#1B365D"/>
+        <text x="${{x0 + cw - 4}}" y="${{Number(py(0.90)) - 4}}" text-anchor="end" fill="#1F5C4A" font-family="SFMono-Regular,Menlo,monospace" font-size="8.5">90% RETENTION TARGET</text>
+      `;
+
+      document.getElementById('read-ebb').textContent = (rEbb * 100).toFixed(1) + '%';
+      document.getElementById('read-fsrs').textContent = (rAct * 100).toFixed(1) + '% (S=' + activeS.toFixed(1) + 'd)';
+      document.getElementById('read-due').textContent = 'Day +' + Math.max(1, Math.round(activeS));
+
+      const ul = document.getElementById('due-preview-list');
+      const items = (GYM_TELEMETRY.due_preview || []).filter(c => activeRetTrack === 'ALL' || c.course === activeRetTrack).slice(0, 4);
+      ul.innerHTML = items.length
+        ? items.map(c => `<li style="padding:3px 0;border-bottom:1px dotted var(--rule)"><code style="color:var(--rubric);font-weight:700">${{c.course}}</code> ${{c.front.replace(/</g,'&lt;')}}</li>`).join('')
+        : '<li class="muted">No unmastered concepts queued in this track.</li>';
+    }}
+
     function filterTier(tier, btn) {{
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#course-pills .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('#course-rows tr').forEach(tr => {{
         tr.style.display = (tier === 'all' || tr.dataset.tier === tier) ? '' : 'none';
@@ -897,6 +1026,7 @@ def render_html(chain: list[dict], stats: dict, telemetry: dict) -> str:
         tr.style.display = (!q || tr.dataset.course.includes(q)) ? '' : 'none';
       }});
     }});
+    renderRetentionChart();
   </script>
 </body>
 </html>

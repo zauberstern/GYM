@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="100%" role="img" aria-label="Ebbinghaus Forgetting Curve and FSRS Retention Analytics">
   <rect width="960" height="270" rx="3" fill="#FAF9F6" stroke="#DCDAD3" stroke-width="1"/>
-  <text x="30" y="28" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">III. EBBINGHAUS VS. FSRS POWER-LAW RETENTION CURVE</text>
+  <text x="30" y="28" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">MEMORY RETENTION MODEL (EBBINGHAUS VS. FSRS)</text>
   <text x="534" y="28" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">COGNITIVE TELEMETRY &amp; 30-DAY REVIEW FORECAST</text>
   <line x1="508" y1="20" x2="508" y2="252" stroke="#DCDAD3" stroke-width="1"/>
 

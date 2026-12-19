@@ -169,6 +169,17 @@ def compute_telemetry(ref_dt: datetime | None = None) -> dict:
         "mastered_cards": sum(1 for c in cards if c.get("mastered")),
         "at_risk_count": len(at_risk_cards),
         "at_risk_top": sorted(at_risk_cards, key=lambda x: x["retrievability"])[:5],
+        "due_preview": [
+            {
+                "course": c.get("course", "GENERAL"),
+                "front": str(c.get("front", ""))[:96],
+                "reps": int(c.get("reps", 0)),
+                "stability": float(c.get("stability", 0.0)),
+                "last_review_utc": c.get("last_review_utc") or c.get("created_utc") or "",
+            }
+            for c in cards
+            if not c.get("mastered")
+        ][:12],
         "mean_r_pct": mean_r_global,
         "median_s_days": median_s_global,
         "p75_s_days": p75_s_global,
@@ -249,7 +260,7 @@ def render_forgetting_curve_svg(metrics: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="100%" role="img" aria-label="Ebbinghaus Forgetting Curve and FSRS Retention Analytics">
   <rect width="960" height="270" rx="3" fill="#FAF9F6" stroke="#DCDAD3" stroke-width="1"/>
-  <text x="30" y="28" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">III. EBBINGHAUS VS. FSRS POWER-LAW RETENTION CURVE</text>
+  <text x="30" y="28" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">MEMORY RETENTION MODEL (EBBINGHAUS VS. FSRS)</text>
   <text x="{rx0}" y="28" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">COGNITIVE TELEMETRY &amp; 30-DAY REVIEW FORECAST</text>
   <line x1="508" y1="20" x2="508" y2="252" stroke="#DCDAD3" stroke-width="1"/>
 
