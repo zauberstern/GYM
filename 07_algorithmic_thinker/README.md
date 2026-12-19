@@ -11,10 +11,10 @@
 | Stage | Folder | Purpose |
 | :--- | :--- | :--- |
 | **1. Readings** | [`01_readings/ALGO_CANON_AND_PROOFS.md`](01_readings/ALGO_CANON_AND_PROOFS.md) | MIT 6.006/6.046, Kleinberg-Tardos, La Rocca *Advanced Algorithms*, *EPI in Python* |
-| **2. Lectures** | [`02_lectures/`](02_lectures/) | 1-page invariant derivation templates (Loop Invariants, Exchange Arguments, DP DAGs) |
+| **2. Lectures** | [`02_lectures/`](02_lectures/) | Invariant derivation templates + **Phase II Russian ICPC Gauntlet** ([ALG_801_ITMO_OLYMPIAD_GAUNTLET.md](02_lectures/ALG_801_ITMO_OLYMPIAD_GAUNTLET.md)) |
 | **3. Recitations** | [`03_recitations/INVARIANT_AND_ERROR_LOG.md`](03_recitations/INVARIANT_AND_ERROR_LOG.md) | 20-min struggle-first timed drills + Spaced Re-Solve Log (`1d → 4d → 14d`) |
-| **4. Assignments** | [`04_assignments/ALGO_CAPSTONES_AND_DECORE_REPO.md`](04_assignments/ALGO_CAPSTONES_AND_DECORE_REPO.md) | Systems-grade data structure builds + public GitHub "Algorithmic Proofs" repo |
-| **5. Exams** | [`05_exams/TIMED_HACKERRANK_AND_OA_SIMULATOR.md`](05_exams/TIMED_HACKERRANK_AND_OA_SIMULATOR.md) | Proctored 90-min HackerRank SWE OAs + 45-min Staff live coding mocks |
+| **4. Assignments** | [`04_assignments/ALGO_CAPSTONES_AND_DECORE_REPO.md`](04_assignments/ALGO_CAPSTONES_AND_DECORE_REPO.md) | Systems-grade DS builds + **C++20 Russian Stress-Test Kit** ([stress_kit/stress.sh](04_assignments/stress_kit/stress.sh)) |
+| **5. Exams** | [`05_exams/TIMED_HACKERRANK_AND_OA_SIMULATOR.md`](05_exams/TIMED_HACKERRANK_AND_OA_SIMULATOR.md) | Proctored 90m HackerRank OAs + **Codeforces/AtCoder/ICPC `+2` Upsolve Log** ([CODEFORCES_AND_ICPC_UPSOLVE_LOG.md](05_exams/CODEFORCES_AND_ICPC_UPSOLVE_LOG.md)) |
 
 ---
 
