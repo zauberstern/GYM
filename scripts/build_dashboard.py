@@ -32,7 +32,7 @@ COURSES = [
     ("SYS-601", "P0-#1", "p0", "System Design & HackerRank SWE", "05_system_design_and_eng/README.md", 120.0, 12),
     ("ALG-601", "P0-#1", "p0", "Algorithmic Thinker & ITMO Gauntlet", "07_algorithmic_thinker/README.md", 100.0, 12),
     ("CLD-502", "P0-#2", "p0", "AWS Solutions Architect (SAA -> SAP)", "02_aws_solutions_architect/README.md", 180.0, 10),
-    ("GER-402", "P0-#3", "p0", "Deutsch B2 Beruf -> C1 Fluency", "03_deutsch_b2_beruf/README.md", 120.0, 8),
+    ("GER-402", "P0-#3", "p0", "Deutsch A2 -> C2 Mastery & Viral Salon", "03_deutsch_b2_beruf/README.md", 120.0, 8),
     ("DBS-701", "P0-#4", "p0", "Flagship DBMS v0.1, DST & Tier-1 OSS", "06_dbms_and_oss_creator/README.md", 200.0, 16),
     ("MUS-101", "P1", "p1", "Beginner Piano (Daily 5-5-5 Motor)", "04_piano_beginner/README.md", 40.0, 4),
     ("FIN-501", "P1", "p1", "Institutional Excel & Twitch Speedruns", "excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md", 60.0, 6),

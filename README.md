@@ -28,7 +28,7 @@
 | **Paste-Burst Anomaly Detector** | `0 (CLEAN)` | Permanently flags any single 30s burst `> 2,500 B` ([Threat Model](00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md)) |
 | **Verified Deep-Work Output** | `0.0 hrs` (`Zone A: 0.0h` · `Zone B: 0.0h`) | Ericsson 5.5h/day novel-synthesis cap + monotonic UTC timestamps |
 | **Verified Keystrokes & Diffs** | `0 keys` (`+0 / -0 LOC`) | Privacy-safe cadence counter (**zero plaintext stored**) |
-| **FSRS Memory Cards (90% Target)** | `0 mastered / 25 total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
+| **FSRS Memory Cards (90% Target)** | `0 mastered / 30 total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
 | **Atomic Public TILs & Exams** | `0 TIL(s)` · `0 Exam(s)` | Indexed in [`til/README.md`](til/README.md) & CI verified |
 
 ---
@@ -40,7 +40,7 @@
 | **`SYS-601`** | P0-#1 | [System Design & HackerRank SWE](05_system_design_and_eng/README.md) | `0.0/12` | `░░░░░░░░░░░░` `  0.0%` | `0.0h / 120h` | `0` | `0` |
 | **`ALG-601`** | P0-#1 | [Algorithmic Thinker & ITMO Gauntlet](07_algorithmic_thinker/README.md) | `0.0/12` | `░░░░░░░░░░░░` `  0.0%` | `0.0h / 100h` | `0` | `0` |
 | **`CLD-502`** | P0-#2 | [AWS Solutions Architect (SAA -> SAP)](02_aws_solutions_architect/README.md) | `0.0/10` | `░░░░░░░░░░░░` `  0.0%` | `0.0h / 180h` | `0` | `0` |
-| **`GER-402`** | P0-#3 | [Deutsch B2 Beruf -> C1 Fluency](03_deutsch_b2_beruf/README.md) | `0.0/8` | `░░░░░░░░░░░░` `  0.0%` | `0.0h / 120h` | `0` | `0` |
+| **`GER-402`** | P0-#3 | [Deutsch A2 -> C2 Mastery & Viral Salon](03_deutsch_b2_beruf/README.md) | `0.0/8` | `░░░░░░░░░░░░` `  0.0%` | `0.0h / 120h` | `0` | `0` |
 | **`DBS-701`** | P0-#4 | [Flagship DBMS v0.1, DST & Tier-1 OSS](06_dbms_and_oss_creator/README.md) | `0.0/16` | `░░░░░░░░░░░░` `  0.0%` | `0.0h / 200h` | `0` | `0` |
 | **`MUS-101`** | P1 | [Beginner Piano (Daily 5-5-5 Motor)](04_piano_beginner/README.md) | `0.0/4` | `░░░░░░░░░░░░` `  0.0%` | `0.0h / 40h` | `0` | `0` |
 | **`FIN-501`** | P1 | [Institutional Excel & Twitch Speedruns](excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md) | `0.0/6` | `░░░░░░░░░░░░` `  0.0%` | `0.0h / 60h` | `0` | `0` |
