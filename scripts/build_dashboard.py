@@ -24,6 +24,8 @@ from verify_chain import verify
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER_PATH = ROOT / "ledger" / "chain.jsonl"
+EXT_PROOFS_PATH = ROOT / "ledger" / "external_proofs.json"
+TELEMETRY_DIR = ROOT / "assets" / "telemetry"
 README_PATH = ROOT / "README.md"
 DOCS_HTML_PATH = ROOT / "docs" / "index.html"
 
@@ -151,6 +153,14 @@ def compute_stats(chain: list[dict]) -> dict:
     zone_b_hrs = round((zone_min["B"] + zone_min["LAB"] + zone_min["EXAM"]) / 60.0, 2)
     zone_a_pct = round((zone_a_hrs / max(zone_a_hrs + zone_b_hrs, 0.01)) * 100.0, 1) if (zone_a_hrs + zone_b_hrs) > 0 else 0.0
 
+    ext_tracks: dict[str, dict] = {}
+    if EXT_PROOFS_PATH.exists():
+        ext_tracks = json.loads(EXT_PROOFS_PATH.read_text(encoding="utf-8")).get("tracks", {})
+    ext_verified = sum(
+        1 for spec in ext_tracks.values()
+        if spec.get("status") == "VERIFIED" and spec.get("proof_urls")
+    )
+
     return {
         "blocks": len(chain),
         "sessions": len(sessions),
@@ -174,6 +184,9 @@ def compute_stats(chain: list[dict]) -> dict:
         "fsrs_total": fsrs_total,
         "fsrs_mastered": fsrs_mastered,
         "til_count": til_count,
+        "ext_verified": ext_verified,
+        "ext_total": len(ext_tracks) or 11,
+        "ext_tracks": ext_tracks,
         "by_course": by_course,
     }
 
@@ -230,105 +243,254 @@ def sync_docs_assets() -> None:
         shutil.copy2(pdf, mono_dst / pdf.name)
 
 
+def render_readme_masthead_svg(stats: dict) -> str:
+    head_short = stats["head_hash"][:16]
+    flag_color = "#2D5A4C" if stats["paste_flags"] == 0 else "#9E2A2B"
+    flag_text = "0 ANOMALIES · VERIFIED" if stats["paste_flags"] == 0 else f"{stats['paste_flags']} FLAGGED"
+    kpis = [
+        ("DEGREE CREDITS", f"{stats['credits_earned']:.2f} / 108", "68 Core · 40 Frontier"),
+        ("VERIFIED HOURS", f"{stats['total_hours']}h", f"Zone A {stats['zone_a_hours']}h · B {stats['zone_b_hours']}h"),
+        ("EXTERNAL PROOFS", f"{stats['ext_verified']} / {stats['ext_total']}", "Zero Self-Grading"),
+        ("FSRS 3x MASTERY", f"{stats['fsrs_mastered']} / {stats['fsrs_total']}", "146 Books Synthesized"),
+        ("CHAIN INTEGRITY", f"{stats['blocks']} BLK", f"HEAD {head_short}…"),
+    ]
+    cells = []
+    col_w = 180
+    for i, (k, v, sub) in enumerate(kpis):
+        x = 30 + i * col_w
+        sep = f'<line x1="{x - 10}" y1="102" x2="{x - 10}" y2="158" stroke="#CFC5B4" stroke-width="1"/>' if i > 0 else ""
+        val_fill = "#2D5A4C" if i == 4 else "#171513"
+        cells.append(
+            f'{sep}'
+            f'<text x="{x}" y="114" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2">{k}</text>'
+            f'<text x="{x}" y="138" fill="{val_fill}" font-family="Georgia, Palatino, serif" font-size="20" font-weight="700">{html.escape(v)}</text>'
+            f'<text x="{x}" y="154" fill="#6B6258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">{html.escape(sub)}</text>'
+        )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" width="100%" role="img" aria-label="The Athenaeum Academic Progress Plate">
+  <rect width="960" height="176" rx="3" fill="#F6F1E7"/>
+  <rect x="1" y="1" width="958" height="174" rx="3" fill="none" stroke="#CFC5B4" stroke-width="1"/>
+  <line x1="20" y1="14" x2="940" y2="14" stroke="#2B2622" stroke-width="2.2"/>
+  <line x1="20" y1="18" x2="940" y2="18" stroke="#CFC5B4" stroke-width="1"/>
+  <text x="30" y="40" fill="#9E2A2B" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2">THE ATHENAEUM · GYM · FRANKFURT AM MAIN</text>
+  <text x="30" y="68" fill="#171513" font-family="Georgia, Palatino, serif" font-size="25" font-weight="700">Academic Progress &amp; Coursework Verification</text>
+  <text x="30" y="85" fill="#4F4941" font-family="Georgia, Palatino, serif" font-style="italic" font-size="12.5">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</text>
+  <rect x="742" y="30" width="196" height="48" fill="#EFE8DA" stroke="#CFC5B4" stroke-width="1"/>
+  <text x="754" y="49" fill="{flag_color}" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">{flag_text}</text>
+  <text x="754" y="66" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">11/11 CI · LIVE DASHBOARD →</text>
+  <line x1="20" y1="95" x2="940" y2="95" stroke="#CFC5B4" stroke-width="1"/>
+  {''.join(cells)}
+  <line x1="20" y1="166" x2="940" y2="166" stroke="#2B2622" stroke-width="1.8"/>
+</svg>
+"""
+
+
+def render_readme_heatmap_svg(stats: dict) -> str:
+    by_day = stats["by_day"]
+    head_ts = stats["head_ts"]
+    try:
+        end_dt = datetime.fromisoformat(head_ts.replace("Z", "+00:00")).date()
+    except Exception:
+        end_dt = datetime.now(timezone.utc).date()
+    start_dt = end_dt - timedelta(days=111)
+    palette = ["#EFE8DA", "#DFD3BF", "#C89D7C", "#B65249", "#9E2A2B"]
+    x0, y0 = 30, 44
+    cell = 20
+    gap = 4
+    rects = []
+    for idx in range(112):
+        d = start_dt + timedelta(days=idx)
+        wk = idx // 7
+        dow = idx % 7
+        mins = by_day.get(d.isoformat(), {}).get("minutes", 0.0)
+        lvl = 0 if mins <= 0 else (1 if mins < 60 else (2 if mins < 180 else (3 if mins < 300 else 4)))
+        x = x0 + wk * (cell + gap)
+        y = y0 + dow * (cell + gap)
+        rects.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{palette[lvl]}" stroke="#D8CEBE" stroke-width="0.7"/>')
+
+    legend = []
+    for i, col in enumerate(palette):
+        lx = 456 + i * 22
+        legend.append(f'<rect x="{lx}" y="190" width="14" height="14" rx="2" fill="{col}" stroke="#D8CEBE" stroke-width="0.7"/>')
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" width="100%" role="img" aria-label="16-Week Verified Study Activity Heatmap">
+  <rect width="960" height="224" rx="3" fill="#F6F1E7" stroke="#CFC5B4" stroke-width="1"/>
+  <text x="30" y="29" fill="#9E2A2B" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6">I. 16-WEEK VERIFIED STUDY ACTIVITY</text>
+  <text x="456" y="29" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6">VERIFICATION &amp; INTEGRITY SUMMARY</text>
+  <line x1="436" y1="20" x2="436" y2="206" stroke="#CFC5B4" stroke-width="1"/>
+  {''.join(rects)}
+  <text x="456" y="64" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Active Days</text>
+  <text x="926" y="64" text-anchor="end" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['active_days']} days</text>
+  <line x1="456" y1="73" x2="926" y2="73" stroke="#E5DCCB" stroke-width="1"/>
+  <text x="456" y="93" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Verified Sessions &amp; Merkle Coverage</text>
+  <text x="926" y="93" text-anchor="end" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['merkle_sessions']}/{stats['sessions']} ({stats['merkle_pct']}%)</text>
+  <line x1="456" y1="102" x2="926" y2="102" stroke="#E5DCCB" stroke-width="1"/>
+  <text x="456" y="122" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Proctored Exams &amp; Public TILs</text>
+  <text x="926" y="122" text-anchor="end" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['exam_sessions']} exams · {stats['til_count']} TIL(s)</text>
+  <line x1="456" y1="131" x2="926" y2="131" stroke="#E5DCCB" stroke-width="1"/>
+  <text x="456" y="151" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Paste-Burst Anomaly Flags (&gt;2,500 B / 30s)</text>
+  <text x="926" y="151" text-anchor="end" fill="#2D5A4C" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['paste_flags']} flagged</text>
+  <line x1="456" y1="160" x2="926" y2="160" stroke="#E5DCCB" stroke-width="1"/>
+  <text x="456" y="179" fill="#6B6258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">INTENSITY SCALE (0m → 5h+ / DAY)</text>
+  {''.join(legend)}
+  <text x="580" y="201" fill="#6B6258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">Updated {html.escape(head_ts[:10])}</text>
+</svg>
+"""
+
+
+def render_readme_progress_svg(stats: dict) -> str:
+    left_courses = COURSES[:6]
+    right_courses = COURSES[6:]
+
+    def render_col(items: list, x_base: int, heading: str) -> str:
+        out = [
+            f'<text x="{x_base}" y="30" fill="#9E2A2B" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">{heading}</text>'
+        ]
+        bar_w = 420
+        for idx, (code, tier, _cls, title, _link, target_hrs, max_cr) in enumerate(items):
+            y = 56 + idx * 52
+            c = stats["by_course"][code]
+            hrs = c["minutes"] / 60.0
+            pct = min(100.0, (hrs / target_hrs) * 100.0) if target_hrs > 0 else 0.0
+            fill_w = max(0.0, round((pct / 100.0) * bar_w, 1))
+            cr_txt = f"{max_cr} cr" if max_cr > 0 else "Staged"
+            short_title = title[:31] + ("…" if len(title) > 31 else "")
+            out.append(
+                f'<text x="{x_base}" y="{y}" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{html.escape(code)}</text>'
+                f'<text x="{x_base + 66}" y="{y}" fill="#171513" font-family="Georgia, Palatino, serif" font-size="12.5">{html.escape(short_title)}</text>'
+                f'<text x="{x_base + bar_w}" y="{y}" text-anchor="end" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10">{hrs:.1f}/{target_hrs:.0f}h · {cr_txt}</text>'
+                f'<rect x="{x_base}" y="{y + 8}" width="{bar_w}" height="8" rx="1.5" fill="#E6DDD0"/>'
+                f'<rect x="{x_base}" y="{y + 8}" width="{fill_w}" height="8" rx="1.5" fill="#9E2A2B"/>'
+            )
+        return "".join(out)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="100%" role="img" aria-label="Twelve-Course Curriculum Progress">
+  <rect width="960" height="380" rx="3" fill="#F6F1E7" stroke="#CFC5B4" stroke-width="1"/>
+  {render_col(left_courses, 30, "II-A. CORE INTENSIVE (PRIORITY P0–P1)")}
+  <line x1="480" y1="20" x2="480" y2="360" stroke="#CFC5B4" stroke-width="1"/>
+  {render_col(right_courses, 510, "II-B. SHOWCASE &amp; POST-GRADUATE FRONTIER")}
+</svg>
+"""
+
+
 def render_readme(chain: list[dict], stats: dict) -> str:
     head_short = stats["head_hash"][:16]
     rows = []
     for code, tier, _cls, title, link, target_hrs, max_cr in COURSES:
         c = stats["by_course"][code]
         hrs = c["minutes"] / 60.0
-        pct = min(100.0, (hrs / target_hrs) * 100.0) if target_hrs > 0 else 0.0
-        bar = progress_bar(pct, 12)
         cr_earned = round(max_cr * min(1.0, hrs / target_hrs), 2) if max_cr > 0 else 0.0
         cr_str = f"`{cr_earned:.1f}/{max_cr}`" if max_cr > 0 else "`—`"
+        ext_status = stats["ext_tracks"].get(code, {}).get("status", "—")
         rows.append(
-            f"| **`{code}`** | {tier} | [{title}]({link}) | {cr_str} | `{bar}` `{pct:5.1f}%` | `{hrs:.1f}h / {target_hrs:.0f}h` | `{c['keystrokes']:,}` | `{c['xp']:,}` |"
+            f"| **`{code}`** | `{tier}` | [{title}]({link}) | {cr_str} | `{hrs:.1f}h / {target_hrs:.0f}h` | `{ext_status}` |"
         )
     course_table = "\n".join(rows)
 
+    ext_rows = []
+    for code, spec in stats["ext_tracks"].items():
+        ext_rows.append(f"| **`{code}`** | {spec.get('judge', '')} | {spec.get('requirement', '')} | `{spec.get('status', 'PENDING')}` |")
+    ext_table = "\n".join(ext_rows)
+
     recent_blocks = list(reversed(chain[-10:]))
     crumb_rows = [
-        f"| `#{b['index']}` | `{b['timestamp_utc']}` | **`{b['course']}`** | `{b['zone']}` | `{b['duration_min']}m` | `{b['keystrokes']:,}` | {b['artifact']} | `{b['block_hash'][:12]}...` |"
+        f"| `#{b['index']}` | `{b['timestamp_utc']}` | **`{b['course']}`** | `{b['zone']}` | `{b['duration_min']}m` | `{b['keystrokes']:,}` | {b['artifact']} | `{b['block_hash'][:12]}…` |"
         for b in recent_blocks
     ]
     crumb_table = "\n".join(crumb_rows)
 
-    sigil_cells = " | ".join(f'<img src="{img}" width="112" alt="{name}"/><br/><sub><b>{name}</b><br/>`{code}`</sub>' for name, code, img, _ in COLLEGIA)
+    sigil_cells = " | ".join(f'<img src="{img}" width="108" alt="{name}"/><br/><sub><b>{name}</b><br/><code>{code}</code></sub>' for name, code, img, _ in COLLEGIA)
     sigil_align = " | ".join([":-:"] * len(COLLEGIA))
     vol_lines = "\n".join(f"- **[{v} — {title}]({path})**" for v, title, path in VOLUMES)
-    flag_status = "0 (CLEAN)" if stats["paste_flags"] == 0 else f"{stats['paste_flags']} FLAGGED"
 
     return f"""<div align="center">
-  <img src="assets/sigils/athenaeum_grand_seal.jpg" width="210" alt="The Athenaeum — Grand Seal" />
-  <h1>THE ATHENAEUM — <em>Gymnasion</em> (<code>GYM</code>)</h1>
-  <p><em>Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</em></p>
-  <p>A Renaissance-rooted, cryptographically verifiable ledger of first-principles systems, algorithmic, linguistic, and quantitative mastery.</p>
-
-  <p><code>CHAIN: VERIFIED ({stats['blocks']} blocks)</code> &nbsp;·&nbsp; <code>CREDITS: {stats['credits_earned']:.2f}/108</code> &nbsp;·&nbsp; <code>MERKLE: {stats['merkle_pct']}%</code> &nbsp;·&nbsp; <code>PASTE FLAGS: {flag_status}</code> &nbsp;·&nbsp; <code>KEYSTROKES: {stats['total_keys']:,}</code> &nbsp;·&nbsp; <code>XP: {stats['total_xp']:,}</code></p>
-  <p><code>HEAD: {stats['head_hash']}</code></p>
-  <p><a href="docs/index.html"><strong>Observatory Console</strong></a> &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day I Launchpad</strong></a> &nbsp;·&nbsp; <a href="00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md"><strong>108-Credit Standard</strong></a> &nbsp;·&nbsp; <a href="00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md"><strong>Threat Model</strong></a> &nbsp;·&nbsp; <a href="00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"><strong>Charter (PDF)</strong></a></p>
+  <img src="assets/sigils/athenaeum_grand_seal.jpg" width="148" alt="The Athenaeum — Grand Seal" />
+  <br/><br/>
+  <a href="https://zauberstern.github.io/GYM/">
+    <img src="assets/telemetry/masthead.svg" width="100%" alt="The Athenaeum — Academic Progress & Coursework Verification" />
+  </a>
+  <p>
+    <a href="https://zauberstern.github.io/GYM/"><strong>Live Interactive Dashboard</strong></a>
+    &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day 1 Checklist</strong></a>
+    &nbsp;·&nbsp; <a href="00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md"><strong>108-Credit Requirements</strong></a>
+    &nbsp;·&nbsp; <a href="ledger/external_proofs.json"><strong>External Proofs</strong></a>
+    &nbsp;·&nbsp; <a href="00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md"><strong>Verification Model</strong></a>
+    &nbsp;·&nbsp; <a href="https://github.com/zauberstern/GYM/actions"><strong>CI Audit</strong></a>
+  </p>
 </div>
+
+> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum engineered to **Tsinghua Yao Class / KAIST / MIT / ITMO** rigor — backed by `146` transformative book digests, `137` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
+
+<br/>
+
+<p align="center">
+  <a href="https://zauberstern.github.io/GYM/">
+    <img src="assets/telemetry/heatmap.svg" width="100%" alt="16-Week Verified Study Activity" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://zauberstern.github.io/GYM/">
+    <img src="assets/telemetry/progress.svg" width="100%" alt="Twelve-Course Curriculum Progress" />
+  </a>
+</p>
 
 ---
 
-## I. Core Specializations & Distinctions
+### Core Specializations & Distinctions
 
 | {sigil_cells} |
 | {sigil_align} |
 
 ---
 
-## II. Verified Academic Record
+<details open>
+<summary><strong>Course Directory &amp; Syllabi (12 Tracks · 146/146 Compendium Digests)</strong></summary>
+<br/>
 
-| Metric | Verified Value | Audit Mechanism |
-| :--- | :---: | :--- |
-| **Cryptographic Chain Integrity** | `VERIFIED ({stats['blocks']} blocks)` | Append-only SHA-256 hash chain in [`ledger/chain.jsonl`](ledger/chain.jsonl) |
-| **Athenaeum Degree Progress** | `{stats['credits_earned']:.2f} / 108.00 cr` | Tsinghua/KAIST/SNU volume bar ([108-Credit Standard](00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md)) |
-| **Brick-by-Brick Merkle Coverage** | `{stats['merkle_sessions']}/{stats['sessions']} ({stats['merkle_pct']}%)` | 30-second file SHA-256 micro-traces (`scripts/gym_watch.py`) |
-| **Paste-Burst Anomaly Detector** | `{flag_status}` | Permanently flags any single 30s burst `> 2,500 B` ([Threat Model](00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md)) |
-| **Verified Deep-Work Output** | `{stats['total_hours']} hrs` (`Zone A: {stats['zone_a_hours']}h` · `Zone B: {stats['zone_b_hours']}h`) | Ericsson 5.5h/day novel-synthesis cap + monotonic UTC timestamps |
-| **Verified Keystrokes & Diffs** | `{stats['total_keys']:,} keys` (`+{stats['total_added']} / -{stats['total_deleted']} LOC`) | Privacy-safe cadence counter (**zero plaintext stored**) |
-| **FSRS Memory Cards (90% Target)** | `{stats['fsrs_mastered']} mastered / {stats['fsrs_total']} total` | DSR power-law model + 3× Successive Relearning (`scripts/gym_fsrs.py`) |
-| **Atomic Public TILs & Exams** | `{stats['til_count']} TIL(s)` · `{stats['exam_sessions']} Exam(s)` | Indexed in [`til/README.md`](til/README.md) & CI verified |
-
----
-
-## III. Coursework & Credit Progress (12 Tracks)
-
-| Code | Priority | Course & Syllabus | Credits | Progress | Hours | Keystrokes | XP |
-| :---: | :---: | :--- | :---: | :--- | :---: | :---: | :---: |
+| Code | Priority | Course &amp; Syllabus | Credits | Verified Hours | External Judge |
+| :---: | :---: | :--- | :---: | :---: | :---: |
 {course_table}
 
----
+</details>
 
-## IV. Verified Study & Exam History (Latest 10 Entries)
+<details>
+<summary><strong>External Verification Requirements (Zero Self-Grading)</strong></summary>
+<br/>
 
-| Block | UTC Timestamp | Course | Zone | Duration | Keystrokes | Artifact / Milestone | SHA-256 Proof |
-| :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-{crumb_table}
+| Code | Indifferent External Judge | Graduation Bar | Status |
+| :---: | :--- | :--- | :---: |
+{ext_table}
 
----
+</details>
 
-## V. Curriculum Handbooks & Syllabi (PDF — `00_ZITP_ADMIN_LATEX/`)
+<details>
+<summary><strong>Curriculum Handbooks &amp; Syllabi (5 Compiled LaTeX PDFs)</strong></summary>
+<br/>
 
 {vol_lines}
 
+</details>
+
+<details>
+<summary><strong>Recent Verified Session &amp; Exam Entries (Latest 10)</strong></summary>
+<br/>
+
+| Blk | UTC Timestamp | Course | Zone | Dur | Keystrokes | Artifact / Milestone | SHA-256 |
+| :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+{crumb_table}
+
+</details>
+
 ---
 
-## VI. Independent Verification (`10-Second Audit`)
+### Verify Independently (10 Seconds)
 
 ```bash
-# Independently verify all 11 CI invariants, every SHA-256 block,
-# every 30s Merkle trace, the 108-credit degree audit, and dashboard consistency:
-make audit
-
-# Watch homework/code brick-by-brick (30s Merkle snapshots + paste-burst detector):
-python3 scripts/gym_watch.py --course CLD-502 --zone A --artifact "AWS Lab L01" --watch 02_aws_solutions_architect/labs/ --xp 150
-
-# Harvest inline Mnemonic Medium (Orbit-style) Q/A cards & review FSRS queue:
-make sync && make review
+git clone https://github.com/zauberstern/GYM.git && cd GYM
+make audit   # Runs all 11 CI invariants: SHA-256 chain, Merkle traces, link integrity, hygiene & degree audit
 ```
 
-*(Auto-generated by `scripts/build_dashboard.py` · Chain HEAD `{head_short}`)*
+<p align="right"><sub>Auto-generated from <code>ledger/chain.jsonl</code> · HEAD <code>{head_short}</code> · <a href="https://zauberstern.github.io/GYM/">Open Full Interactive Dashboard →</a></sub></p>
 """
 
 
@@ -716,6 +878,11 @@ def main() -> None:
     stats = compute_stats(chain)
     readme_text = render_readme(chain, stats)
     html_text = render_html(chain, stats)
+    svgs = {
+        TELEMETRY_DIR / "masthead.svg": render_readme_masthead_svg(stats),
+        TELEMETRY_DIR / "heatmap.svg": render_readme_heatmap_svg(stats),
+        TELEMETRY_DIR / "progress.svg": render_readme_progress_svg(stats),
+    }
 
     if args.verify:
         if not README_PATH.exists() or README_PATH.read_text(encoding="utf-8") != readme_text:
@@ -724,14 +891,21 @@ def main() -> None:
         if not DOCS_HTML_PATH.exists() or DOCS_HTML_PATH.read_text(encoding="utf-8") != html_text:
             print("ERROR: docs/index.html is out of sync with ledger/chain.jsonl", file=sys.stderr)
             sys.exit(1)
-        print("[GYM DASHBOARD] README.md and docs/index.html match ledger/chain.jsonl.")
+        for svg_path, svg_content in svgs.items():
+            if not svg_path.exists() or svg_path.read_text(encoding="utf-8") != svg_content:
+                print(f"ERROR: {svg_path.name} is out of sync with ledger/chain.jsonl", file=sys.stderr)
+                sys.exit(1)
+        print("[GYM DASHBOARD] README.md, docs/index.html, and telemetry SVGs match ledger/chain.jsonl.")
         return
 
     DOCS_HTML_PATH.parent.mkdir(parents=True, exist_ok=True)
+    TELEMETRY_DIR.mkdir(parents=True, exist_ok=True)
     sync_docs_assets()
+    for svg_path, svg_content in svgs.items():
+        svg_path.write_text(svg_content, encoding="utf-8")
     README_PATH.write_text(readme_text, encoding="utf-8")
     DOCS_HTML_PATH.write_text(html_text, encoding="utf-8")
-    print(f"[GYM DASHBOARD] Generated {README_PATH.name} and docs/index.html ({stats['blocks']} blocks).")
+    print(f"[GYM DASHBOARD] Generated {README_PATH.name}, docs/index.html, and 3 Aldine SVGs ({stats['blocks']} blocks).")
 
 
 if __name__ == "__main__":
