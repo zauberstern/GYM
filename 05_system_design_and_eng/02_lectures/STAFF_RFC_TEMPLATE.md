@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/accademia_causalis.jpg" align="right" width="84" alt="Accademia Causalis" />
+<img src="../../assets/sigils/accademia_causalis.png" align="right" width="84" alt="Accademia Causalis" />
 
 # `SYS-601` — Staff Architecture RFC Template & Quantitative Systems Cards
 

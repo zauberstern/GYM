@@ -1,4 +1,4 @@
-<img src="assets/sigils/athenaeum_grand_seal.jpg" align="right" width="92" alt="ATHENAEUM Grand Seal" />
+<img src="assets/sigils/athenaeum_grand_seal.png" align="right" width="92" alt="ATHENAEUM Grand Seal" />
 
 # Day 1 Quickstart Checklist
 

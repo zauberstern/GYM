@@ -1,4 +1,4 @@
-<img src="../assets/sigils/accademia_linceorum.jpg" align="right" width="92" alt="Collegium Yao" />
+<img src="../assets/sigils/accademia_linceorum.png" align="right" width="92" alt="Collegium Yao" />
 
 # 🌊 Track 10 (`QNT-801` — P3 Yao Class Frontier): Stochastic Calculus, Diffusion, ML Theory, Deep RL & Quant
 

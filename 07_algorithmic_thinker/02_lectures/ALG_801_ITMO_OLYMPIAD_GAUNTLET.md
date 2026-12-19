@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/accademia_euclidea.jpg" align="right" width="92" alt="Accademia Euclidea" />
+<img src="../../assets/sigils/accademia_euclidea.png" align="right" width="92" alt="Accademia Euclidea" />
 
 # ⚔️ `ALG-801`: The ITMO / St. Petersburg Olympiad Gauntlet
 ### *Hardcore Russian ICPC & Codeforces Grandmaster (`2400+`) Training Architecture*

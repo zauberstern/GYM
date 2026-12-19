@@ -1,4 +1,4 @@
-<img src="../assets/sigils/accademia_euclidea.jpg" align="right" width="92" alt="Collegium Algorithmae" />
+<img src="../assets/sigils/accademia_euclidea.png" align="right" width="92" alt="Collegium Algorithmae" />
 
 # 🧩 Track 7 (P0-d): First-Principles Algorithmic Thinker
 

@@ -1,4 +1,4 @@
-<img src="../assets/sigils/frankfurter_salon.jpg" align="right" width="92" alt="Der Frankfurter Salon" />
+<img src="../assets/sigils/frankfurter_salon.png" align="right" width="92" alt="Der Frankfurter Salon" />
 
 # 🇩🇪 Track 3 (`GER-402` — P0-#3): Full-Spectrum Deutsch Excellence (`A2 → C2 GDS`) & *Der Frankfurter Salon*
 

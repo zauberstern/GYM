@@ -1,4 +1,4 @@
-<img src="../assets/sigils/accademia_causalis.jpg" align="right" width="92" alt="Collegium Distributorum" />
+<img src="../assets/sigils/accademia_causalis.png" align="right" width="92" alt="Collegium Distributorum" />
 
 # ⚙️ Track 5 (P0-a): System Design & HackerRank SWE Challenges
 

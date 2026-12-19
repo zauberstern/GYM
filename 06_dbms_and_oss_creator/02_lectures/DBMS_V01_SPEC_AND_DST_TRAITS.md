@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/accademia_ferri.jpg" align="right" width="84" alt="Accademia Ferri" />
+<img src="../../assets/sigils/accademia_ferri.png" align="right" width="84" alt="Accademia Ferri" />
 
 # `DBS-701` — Flagship DBMS `v0.1` Architecture Spec & DST Trait Blueprint
 

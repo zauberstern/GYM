@@ -1,4 +1,4 @@
-<img src="assets/sigils/athenaeum_grand_seal.jpg" align="right" width="92" alt="The Athenaeum — Grand Seal" />
+<img src="assets/sigils/athenaeum_grand_seal.png" align="right" width="92" alt="The Athenaeum — Grand Seal" />
 
 # Academic Integrity, Threat Model & Independent Verification Protocol
 

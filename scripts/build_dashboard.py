@@ -46,12 +46,12 @@ COURSES = [
 ]
 
 COLLEGIA = [
-    ("Accademia Ferri", "DBS-701", "assets/sigils/accademia_ferri.jpg", "100k DST seeds + 3 Tier-1 DB OSS PRs"),
-    ("Accademia Euclidea", "ALG-601", "assets/sigils/accademia_euclidea.jpg", "4x 90m HackerRank OAs + ITMO Stress Kit"),
-    ("Accademia Causalis", "SYS-601", "assets/sigils/accademia_causalis.jpg", "6x Staff Strong Hire + Fencing Chaos Lab"),
-    ("Accademia Aetheria", "CLD-502", "assets/sigils/accademia_aetheria.jpg", "SAA-C03 (Day 40) + SAP-C02 Gate C >=90%"),
-    ("Der Frankfurter Salon", "GER-402", "assets/sigils/frankfurter_salon.jpg", "2x telc B2+ Beruf >=75% + German CTO Pitch"),
-    ("Accademia Linceorum", "PHD-901", "assets/sigils/accademia_linceorum.jpg", "rCore/minidecaf + 8-Reviewer Blind Audit"),
+    ("Accademia Ferri", "DBS-701", "assets/sigils/accademia_ferri.png", "100k DST seeds + 3 Tier-1 DB OSS PRs"),
+    ("Accademia Euclidea", "ALG-601", "assets/sigils/accademia_euclidea.png", "4x 90m HackerRank OAs + ITMO Stress Kit"),
+    ("Accademia Causalis", "SYS-601", "assets/sigils/accademia_causalis.png", "6x Staff Strong Hire + Fencing Chaos Lab"),
+    ("Accademia Aetheria", "CLD-502", "assets/sigils/accademia_aetheria.png", "SAA-C03 (Day 40) + SAP-C02 Gate C >=90%"),
+    ("Der Frankfurter Salon", "GER-402", "assets/sigils/frankfurter_salon.png", "2x telc B2+ Beruf >=75% + German CTO Pitch"),
+    ("Accademia Linceorum", "PHD-901", "assets/sigils/accademia_linceorum.png", "rCore/minidecaf + 8-Reviewer Blind Audit"),
 ]
 
 VOLUMES = [
@@ -237,7 +237,7 @@ def sync_docs_assets() -> None:
     mono_dst = ROOT / "docs" / "monographs"
     sigil_dst.mkdir(parents=True, exist_ok=True)
     mono_dst.mkdir(parents=True, exist_ok=True)
-    for img in (ROOT / "assets" / "sigils").glob("*.jpg"):
+    for img in (ROOT / "assets" / "sigils").glob("*.png"):
         shutil.copy2(img, sigil_dst / img.name)
     for pdf in (ROOT / "00_ZITP_ADMIN_LATEX").glob("*.pdf"):
         shutil.copy2(pdf, mono_dst / pdf.name)
@@ -403,7 +403,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
     vol_lines = "\n".join(f"- **[{v} — {title}]({path})**" for v, title, path in VOLUMES)
 
     return f"""<div align="center">
-  <img src="assets/sigils/athenaeum_grand_seal.jpg" width="148" alt="The Athenaeum — Grand Seal" />
+  <img src="assets/sigils/athenaeum_grand_seal.png" width="148" alt="The Athenaeum — Grand Seal" />
   <br/><br/>
   <a href="https://zauberstern.github.io/GYM/">
     <img src="assets/telemetry/masthead.svg" width="100%" alt="The Athenaeum — Academic Progress & Coursework Verification" />
@@ -579,17 +579,16 @@ def render_html(chain: list[dict], stats: dict) -> str:
        Inspired by Aldus Manutius (Venice, 1501), Robert Bringhurst & Ed Tufte.
        ========================================================================= */
     :root {{
-      --paper: #F6F1E7; --paper-2: #EFE8DA; --paper-3: #E6DDD0;
-      --ink: #171513; --ink-soft: #4F4941; --rule: #CFC5B4; --rule-dark: #2B2622;
-      --rubric: #9E2A2B; --verdigris: #2D5A4C; --brass: #8C6A2B;
+      --paper: #FAF9F6; --paper-2: #F3F2EE; --paper-3: #E9E7E1;
+      --ink: #1E1E1E; --ink-soft: #545450; --rule: #DCDAD3; --rule-dark: #2C2C2A;
+      --rubric: #1B365D; --verdigris: #1F5C4A; --brass: #7A5C28;
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
       background: var(--paper); color: var(--ink);
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
-      font-size: 15px; line-height: 1.6; padding: 2.5rem 1.75rem 5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+      font-size: 15.5px; line-height: 1.65; padding: 2.5rem 2rem 5rem;
       -webkit-font-smoothing: antialiased;
-      transition: background 0.2s ease, color 0.2s ease;
     }}
     .folio {{ max-width: 1220px; margin: 0 auto; }}
     .mono {{ font-family: "SF Mono", Menlo, Consolas, ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 11.5px; }}
@@ -618,12 +617,12 @@ def render_html(chain: list[dict], stats: dict) -> str:
     header::after {{ bottom: 4px; }}
     @media (max-width: 880px) {{ header {{ grid-template-columns: 1fr; gap: 1.25rem; }} }}
     .seal-frame {{
-      width: 140px; height: 140px; padding: 5px; border: 1px solid var(--rule-dark);
-      background: #0B0E14; border-radius: 50%;
+      width: 132px; height: 132px; padding: 0; border: none;
+      background: transparent; display: flex; align-items: center; justify-content: center;
     }}
-    .seal-frame img {{ width: 100%; height: 100%; border-radius: 50%; display: block; }}
-    .edition {{ font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rubric); font-weight: 600; }}
-    h1 {{ font-size: 34px; font-weight: 400; letter-spacing: 0.04em; line-height: 1.15; margin: 0.25rem 0 0.4rem; }}
+    .seal-frame img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
+    .edition {{ font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rubric); font-weight: 600; }}
+    h1 {{ font-family: "Palatino Linotype", Palatino, Georgia, serif; font-size: 32px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.2; margin: 0.25rem 0 0.45rem; }}
     .motto {{ font-style: italic; color: var(--ink-soft); font-size: 15.5px; }}
     .marginalia-box {{
       border-left: 2px solid var(--rubric); padding-left: 1rem; font-size: 12px;
@@ -652,7 +651,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
       display: flex; justify-content: space-between; align-items: baseline;
       border-bottom: 1px solid var(--rule-dark); padding-bottom: 0.35rem; margin: 2.4rem 0 1rem;
     }}
-    .chapter h2 {{ font-size: 18px; font-weight: 400; letter-spacing: 0.06em; font-variant: small-caps; }}
+    .chapter h2 {{ font-family: "Palatino Linotype", Palatino, Georgia, serif; font-size: 20px; font-weight: 600; letter-spacing: 0.01em; }}
     .chapter h2 .num {{ color: var(--rubric); margin-right: 0.5rem; font-style: italic; }}
     .chapter .sub {{ font-size: 10.5px; letter-spacing: 0.1em; color: var(--ink-soft); text-transform: uppercase; }}
 
@@ -673,9 +672,10 @@ def render_html(chain: list[dict], stats: dict) -> str:
     @media (max-width: 560px) {{ .plates {{ grid-template-columns: repeat(2, 1fr); }} }}
     .plate {{ text-align: center; }}
     .plate-frame {{
-      padding: 6px; border: 1px solid var(--rule-dark); background: #0B0E14; margin-bottom: 0.55rem;
+      padding: 6px; border: none; background: transparent; margin-bottom: 0.5rem;
+      display: flex; align-items: center; justify-content: center;
     }}
-    .plate-frame img {{ width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }}
+    .plate-frame img {{ width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; }}
     .plate-name {{ font-size: 13.5px; font-weight: 600; color: var(--ink); }}
     .plate-code {{ font-size: 9.5px; color: var(--rubric); margin: 2px 0 3px; }}
     .plate-gate {{ font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; font-style: italic; }}
@@ -734,7 +734,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </div>
 
     <header>
-      <div class="seal-frame"><img src="sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" /></div>
+      <div class="seal-frame"><img src="sigils/athenaeum_grand_seal.png" alt="The Athenaeum — Grand Seal" /></div>
       <div>
         <div class="edition mono">The Athenaeum · Schola Polymathica · Gymnasion</div>
         <h1>Academic Progress &amp; Coursework Verification</h1>

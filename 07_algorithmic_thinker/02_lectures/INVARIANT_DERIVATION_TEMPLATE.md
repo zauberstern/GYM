@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/accademia_euclidea.jpg" align="right" width="84" alt="Accademia Euclidea" />
+<img src="../../assets/sigils/accademia_euclidea.png" align="right" width="84" alt="Accademia Euclidea" />
 
 # `ALG-601` — Day-1 Placement Diagnostic & Proof-Before-Code Invariant Template
 

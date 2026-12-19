@@ -21,13 +21,14 @@
 \RequirePackage{multicol}
 \RequirePackage{amssymb}
 
-% --- Editorial Spacing & Overfull-Box Prevention ---
+% --- Editorial Spacing & Reading-Friendly Leading ---
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{6pt}
+\linespread{1.15}
 \emergencystretch=3em
 
 % --- Restrained Swiss / Academic Palette (White Paper, Charcoal Ink, Single Navy Accent) ---
-\definecolor{zitpObsidian}{HTML}{141414}      % Primary Charcoal Ink
+\definecolor{zitpObsidian}{HTML}{1E1E1E}      % Reading-Friendly Charcoal Ink
 \definecolor{zitpNavy}{HTML}{1B365D}          % Academic Navy Accent
 \definecolor{zitpGold}{HTML}{1B365D}          % Mapped to Academic Navy for restraint
 \definecolor{zitpGoldLight}{HTML}{F7F7F5}     % Subtle Neutral Paper Wash
@@ -91,7 +92,7 @@
         {\rmfamily\itshape\color{zitpSlate}\normalsize #3}\\[4pt]
         {\sffamily\footnotesize\color{zitpMuted} #4}
         &
-        \vspace{-0.2cm}\includegraphics[width=2.3cm]{../assets/sigils/athenaeum_grand_seal.jpg}
+        \vspace{-0.2cm}\includegraphics[width=2.3cm]{../assets/sigils/athenaeum_grand_seal.png}
     \end{tabularx}
     \vspace{8pt}
     {\color{zitpRule}\hrule height 0.6pt}
@@ -162,6 +163,6 @@
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\renewcommand{\arraystretch}{1.28}
-\setlist[itemize]{leftmargin=1.4em, itemsep=2.5pt, topsep=3pt}
-\setlist[enumerate]{leftmargin=1.6em, itemsep=2.5pt, topsep=3pt}
+\renewcommand{\arraystretch}{1.36}
+\setlist[itemize]{leftmargin=1.5em, itemsep=3.5pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=3.5pt, topsep=4pt}

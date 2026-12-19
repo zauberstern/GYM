@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/frankfurter_salon.jpg" align="right" width="84" alt="Der Frankfurter Salon" />
+<img src="../../assets/sigils/frankfurter_salon.png" align="right" width="84" alt="Der Frankfurter Salon" />
 
 # 🏛️ `GER-402` — Complete `A2 → C2 (GDS)` Certification & Exam Gate Ladder
 

@@ -1,4 +1,4 @@
-<img src="../assets/sigils/accademia_linceorum.jpg" align="right" width="92" alt="Collegium Yao" />
+<img src="../assets/sigils/accademia_linceorum.png" align="right" width="92" alt="Collegium Yao" />
 
 # 🔐 Track 9 (`THY-801` — P3 Yao Class Frontier): Complexity, Lattice Cryptography, Game Theory & Quantum CS
 

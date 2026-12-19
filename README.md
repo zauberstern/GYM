@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/sigils/athenaeum_grand_seal.jpg" width="148" alt="The Athenaeum — Grand Seal" />
+  <img src="assets/sigils/athenaeum_grand_seal.png" width="148" alt="The Athenaeum — Grand Seal" />
   <br/><br/>
   <a href="https://zauberstern.github.io/GYM/">
     <img src="assets/telemetry/masthead.svg" width="100%" alt="The Athenaeum — Academic Progress & Coursework Verification" />
@@ -34,7 +34,7 @@
 
 ### Core Specializations & Distinctions
 
-| <img src="assets/sigils/accademia_ferri.jpg" width="108" alt="Accademia Ferri"/><br/><sub><b>Accademia Ferri</b><br/><code>DBS-701</code></sub> | <img src="assets/sigils/accademia_euclidea.jpg" width="108" alt="Accademia Euclidea"/><br/><sub><b>Accademia Euclidea</b><br/><code>ALG-601</code></sub> | <img src="assets/sigils/accademia_causalis.jpg" width="108" alt="Accademia Causalis"/><br/><sub><b>Accademia Causalis</b><br/><code>SYS-601</code></sub> | <img src="assets/sigils/accademia_aetheria.jpg" width="108" alt="Accademia Aetheria"/><br/><sub><b>Accademia Aetheria</b><br/><code>CLD-502</code></sub> | <img src="assets/sigils/frankfurter_salon.jpg" width="108" alt="Der Frankfurter Salon"/><br/><sub><b>Der Frankfurter Salon</b><br/><code>GER-402</code></sub> | <img src="assets/sigils/accademia_linceorum.jpg" width="108" alt="Accademia Linceorum"/><br/><sub><b>Accademia Linceorum</b><br/><code>PHD-901</code></sub> |
+| <img src="assets/sigils/accademia_ferri.png" width="108" alt="Accademia Ferri"/><br/><sub><b>Accademia Ferri</b><br/><code>DBS-701</code></sub> | <img src="assets/sigils/accademia_euclidea.png" width="108" alt="Accademia Euclidea"/><br/><sub><b>Accademia Euclidea</b><br/><code>ALG-601</code></sub> | <img src="assets/sigils/accademia_causalis.png" width="108" alt="Accademia Causalis"/><br/><sub><b>Accademia Causalis</b><br/><code>SYS-601</code></sub> | <img src="assets/sigils/accademia_aetheria.png" width="108" alt="Accademia Aetheria"/><br/><sub><b>Accademia Aetheria</b><br/><code>CLD-502</code></sub> | <img src="assets/sigils/frankfurter_salon.png" width="108" alt="Der Frankfurter Salon"/><br/><sub><b>Der Frankfurter Salon</b><br/><code>GER-402</code></sub> | <img src="assets/sigils/accademia_linceorum.png" width="108" alt="Accademia Linceorum"/><br/><sub><b>Accademia Linceorum</b><br/><code>PHD-901</code></sub> |
 | :-: | :-: | :-: | :-: | :-: | :-: |
 
 ---

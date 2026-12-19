@@ -1,4 +1,4 @@
-<img src="../../assets/sigils/accademia_aetheria.jpg" align="right" width="84" alt="Accademia Aetheria" />
+<img src="../../assets/sigils/accademia_aetheria.png" align="right" width="84" alt="Accademia Aetheria" />
 
 # `CLD-502` — High-Yield `SAA-C03` (Day 40) → `SAP-C02` (Day 90) Bridge & Trap Cards
 
