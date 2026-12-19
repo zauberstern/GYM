@@ -277,7 +277,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## II. Verified Observability Ledger
+## II. Verified Academic Record
 
 | Metric | Verified Value | Audit Mechanism |
 | :--- | :---: | :--- |
@@ -300,7 +300,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 
 ---
 
-## IV. Cryptographic Breadcrumb Trail (Latest 10 Verified Blocks)
+## IV. Verified Session & Examination Log (Latest 10 Entries)
 
 | Block | UTC Timestamp | Course | Zone | Duration | Keystrokes | Artifact / Milestone | SHA-256 Proof |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -317,7 +317,7 @@ def render_readme(chain: list[dict], stats: dict) -> str:
 ## VI. Independent Verification (`10-Second Audit`)
 
 ```bash
-# Independently verify all 6 cryptographic/FSRS tests, every SHA-256 block,
+# Independently verify all 11 CI invariants, every SHA-256 block,
 # every 30s Merkle trace, the 108-credit degree audit, and dashboard consistency:
 make audit
 
@@ -410,7 +410,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE ATHENAEUM (GYM) — Aldine Cryptographic Ledger</title>
+  <title>THE ATHENAEUM — Official Academic Record &amp; Verification Register</title>
   <style>
     /* =========================================================================
        ALDINE PRESS & VERMILION LEDGER — Human Printmaking & Tufte Aesthetic
@@ -579,14 +579,14 @@ def render_html(chain: list[dict], stats: dict) -> str:
   <div class="folio">
     <div class="running-bar mono">
       <span>FOLIO I · MMXXVI · FRANKFURT AM MAIN · REPO: GYM</span>
-      <button class="mode-btn" onclick="toggleNocturne()" id="themeBtn">NOCTURNE MODE</button>
+      <button class="mode-btn" onclick="toggleNocturne()" id="themeBtn">DARK MODE</button>
     </div>
 
     <header>
       <div class="seal-frame"><img src="sigils/athenaeum_grand_seal.jpg" alt="The Athenaeum — Grand Seal" /></div>
       <div>
         <div class="edition mono">The Athenaeum · Schola Polymathica · Gymnasion</div>
-        <h1>Cryptographic Mastery &amp; Observability Ledger</h1>
+        <h1>Official Academic Record &amp; Verification Register</h1>
         <div class="motto">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</div>
       </div>
       <div class="marginalia-box mono">
@@ -607,7 +607,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     </section>
 
     <div class="chapter">
-      <h2><span class="num">I.</span> Deep-Work Cadence &amp; Integrity Observability</h2>
+      <h2><span class="num">I.</span> Study Cadence &amp; Integrity Verification</h2>
       <span class="sub mono">112-Day Letterpress Heatmap · Ericsson 5.5h Zone-A Cap</span>
     </div>
     <section class="spread">
@@ -617,7 +617,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
         <div class="mono muted" style="margin-top:8px">Active Days: {stats['active_days']} · Sealed Sessions: {stats['sessions']} · Proctored Exams: {stats['exam_sessions']}</div>
       </div>
       <div class="vellum-box">
-        <div class="kicker-sm mono">Cognitive Partition &amp; Anti-Slop Marginalia</div>
+        <div class="kicker-sm mono">Cognitive Allocation &amp; Audit Parameters</div>
         <div class="mono muted">Zone A Novel Synthesis ({stats['zone_a_pct']}%) vs. Zone B Execution</div>
         <div class="zone-bar">
           <div class="zone-a" style="width:{stats['zone_a_pct']}%"></div>
@@ -627,13 +627,13 @@ def render_html(chain: list[dict], stats: dict) -> str:
           <div class="kv"><span class="muted">Active Macro-Season</span><span class="rubric">SEASON I (Days 1–45)</span></div>
           <div class="kv"><span class="muted">Priority Stack</span><span>#1 SYS/ALG · #2 AWS · #3 GER · #4 DBMS</span></div>
           <div class="kv"><span class="muted">Paste-Burst Threshold</span><span>&gt; 2,500 B / 30s tick</span></div>
-          <div class="kv"><span class="muted">Independent Audit</span><span class="verdigris">make audit (6/6 CI)</span></div>
+          <div class="kv"><span class="muted">Independent Audit</span><span class="verdigris">make audit (11/11 CI)</span></div>
         </div>
       </div>
     </section>
 
     <div class="chapter">
-      <h2><span class="num">II.</span> Twelve-Course Mastery Ledger</h2>
+      <h2><span class="num">II.</span> Twelve-Course Curriculum &amp; Credit Transcript</h2>
       <span class="sub mono">Tsinghua Yao Class · KAIST · SNU · ITMO Standard</span>
     </div>
     <div class="controls">
@@ -667,7 +667,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     <section class="vols">{''.join(vol_links)}</section>
 
     <div class="chapter">
-      <h2><span class="num">V.</span> Append-Only Cryptographic Breadcrumb Trail</h2>
+      <h2><span class="num">V.</span> Verified Session &amp; Examination Log</h2>
       <span class="sub mono">Click Any Digest to Copy Full 64-Hex SHA-256</span>
     </div>
     <div class="controls">
@@ -691,7 +691,7 @@ def render_html(chain: list[dict], stats: dict) -> str:
     function toggleNocturne() {{
       document.body.classList.toggle('nocturne');
       document.getElementById('themeBtn').textContent =
-        document.body.classList.contains('nocturne') ? 'VELLUM MODE' : 'NOCTURNE MODE';
+        document.body.classList.contains('nocturne') ? 'LIGHT MODE' : 'DARK MODE';
     }}
     function filterTier(tier, btn) {{
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));

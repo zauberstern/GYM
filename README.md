@@ -18,7 +18,7 @@
 
 ---
 
-## II. Verified Observability Ledger
+## II. Verified Academic Record
 
 | Metric | Verified Value | Audit Mechanism |
 | :--- | :---: | :--- |
@@ -52,7 +52,7 @@
 
 ---
 
-## IV. Cryptographic Breadcrumb Trail (Latest 10 Verified Blocks)
+## IV. Verified Session & Examination Log (Latest 10 Entries)
 
 | Block | UTC Timestamp | Course | Zone | Duration | Keystrokes | Artifact / Milestone | SHA-256 Proof |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -73,7 +73,7 @@
 ## VI. Independent Verification (`10-Second Audit`)
 
 ```bash
-# Independently verify all 6 cryptographic/FSRS tests, every SHA-256 block,
+# Independently verify all 11 CI invariants, every SHA-256 block,
 # every 30s Merkle trace, the 108-credit degree audit, and dashboard consistency:
 make audit
 
