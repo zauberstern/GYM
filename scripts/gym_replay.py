@@ -14,8 +14,11 @@ What makes it hard to forge after the fact:
     session log line, which two timestamp authorities sign;
   * the first event contains a public random value that did not exist before the session;
   * every ten minutes a checkpoint has the running hash signed by a timestamp authority
-    and stores a fresh random value. Each stretch of the history is therefore pinned
-    between two outside clocks, so the edits happened at the pace the file says.
+    and stores a fresh random value. When every checkpoint is signed and none is late,
+    each stretch of the history is pinned between two outside clocks, and the audit calls
+    the replay "pinned": the edits happened at the pace the file says. A replay recorded
+    offline, or with a missed checkpoint, is kept and labelled "not pinned"; it shows the
+    order of the edits and says nothing reliable about their pace.
 
 What it does not show: who typed, or where the text came from. Someone can retype text
 from another screen, and a script can type a prepared file at human speed. A replay costs
@@ -62,10 +65,12 @@ CLOCK_SLACK = timedelta(seconds=120)        # allowed disagreement between this 
 
 IGNORED_PARTS = {".git", "__pycache__", ".venv", "node_modules", ".DS_Store", "target", ".idea", ".vscode"}
 SECRET_PATTERNS = (
-    ".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "*.kdbx", "*.keystore", "*.jks",
-    "id_rsa*", "id_dsa*", "id_ecdsa*", "id_ed25519*", ".netrc", ".npmrc", ".pypirc",
-    "credentials", "credentials.json", "secrets.json", "secrets.yml", "secrets.yaml", "*.tfvars", "*.tfstate",
+    ".env", ".env.*", "*.env", ".envrc", "*.pem", "*.key", "*.p12", "*.pfx", "*.kdbx", "*.keystore", "*.jks",
+    "id_rsa*", "id_dsa*", "id_ecdsa*", "id_ed25519*", ".netrc", ".npmrc", ".pypirc", ".git-credentials", ".htpasswd",
+    "credentials", "credentials.*", "secrets.*", "token.txt", "kubeconfig", "service-account*.json",
+    "*.tfvars", "*.tfstate", "*.tfstate.backup",
 )
+PIN_SLACK = timedelta(minutes=2)   # how late a checkpoint may be before the stretch it closes counts as unpinned
 SUMMARY_KEYS = ("head", "events", "edits", "chars_in", "chars_out", "largest_insert", "large_inserts", "checkpoints", "duration_ms")
 # Checkpoints rotate through the authorities so no single one carries the history.
 CHECKPOINT_ROTATION = (("sigstore", "freetsa", "digicert"), ("freetsa", "digicert", "sigstore"), ("digicert", "sigstore", "freetsa"))
@@ -165,12 +170,18 @@ def looks_secret(name: str) -> bool:
 
 
 def git_ignored(path: Path) -> bool:
-    """True when the file sits in a git work tree that ignores it. Such files are never stored."""
+    """True when the file sits in a git work tree that ignores it. Such files are never stored.
+
+    Exit code 1 means "not ignored" and 128 means "not in a git work tree". Anything else, including a
+    timeout, is treated as ignored: when in doubt the file is left out.
+    """
     try:
         r = subprocess.run(["git", "-C", str(path.parent), "check-ignore", "-q", str(path)], capture_output=True, timeout=5)
+    except FileNotFoundError:
+        return False   # git is not installed, so nothing is a work tree
     except Exception:
-        return False
-    return r.returncode == 0
+        return True
+    return r.returncode not in (1, 128)
 
 
 def replay_path(session: str) -> Path:
@@ -187,7 +198,7 @@ class Recorder:
     """Writes one replay file. Call `poll()` every couple of seconds, `checkpoint()` now and then, `close()` once."""
 
     def __init__(self, out: Path, watch: list[Path], session: str, course: str, beacon: dict | None,
-                 interval_ms: int = 2000, now=time.time, quiet: bool = False) -> None:
+                 interval_ms: int = 2000, now=time.time, quiet: bool = False, checkpoint_ms: int = 600000) -> None:
         self.out = out
         self.watch = [Path(w).resolve() for w in watch]
         self.session = session
@@ -207,17 +218,22 @@ class Recorder:
         self.refused: dict[Path, str] = {}    # path -> reason it is never stored
         self.checkpoints = 0
         self.closed = False
+        self.initial: set[str] = set()
+        self.over_limit = False
         out.parent.mkdir(parents=True, exist_ok=True)
         if out.exists():
             raise FileExistsError(f"{out} already exists; a replay is never appended to or overwritten")
         self._emit(op="open", v=VERSION, session=session, course=course, started_utc=utc_iso(self.start),
-                   beacon=beacon, interval_ms=int(interval_ms))
+                   beacon=beacon, interval_ms=int(interval_ms), checkpoint_ms=int(checkpoint_ms))
+        self.initial = set(self._files(strict=True))
         self.poll(base=True)
 
     # -- low level
 
     def _emit(self, **fields) -> dict:
         t = max(self.last_t, int((self.now() - self.start) * 1000))
+        if "utc" in fields:
+            fields["utc"] = utc_iso(self.start + t / 1000)   # always agrees with `t`, even if the clock was adjusted
         ev = {"seq": self.seq, "t": t, "prev": self.head, **fields}
         ev["hash"] = event_hash(ev)
         # The line is written before any in-memory state changes, so the file is never behind the recorder.
@@ -248,22 +264,30 @@ class Recorder:
     def _label(self, p: Path) -> str:
         return p.relative_to(self.base).as_posix()
 
-    def _files(self) -> dict[str, Path]:
+    def _files(self, strict: bool = False) -> dict[str, Path]:
         found: dict[str, Path] = {}
         for w in self.watch:
             if w.is_file():
                 candidates = [w]
             elif w.is_dir():
-                candidates = [c for c in sorted(w.rglob("*")) if c.is_file() and not (IGNORED_PARTS & set(c.relative_to(w).parts))]
+                # A link could point anywhere on the disk, so links are never followed or read.
+                candidates = [c for c in sorted(w.rglob("*")) if not c.is_symlink() and c.is_file()
+                              and not (IGNORED_PARTS & set(c.relative_to(w).parts)) and w in c.resolve().parents]
             else:
                 candidates = []
             for c in candidates:
                 label = self._label(c)
-                if label not in self.text and label not in self.opaque and not self._allowed(c):
+                known = label in self.text or label in self.opaque
+                if not known and not self._allowed(c):
+                    continue
+                if not known and len(found) >= MAX_FILES:
+                    if strict:
+                        raise SystemExit(f"--watch covers more than {MAX_FILES} files. Name the files or a narrower folder.")
+                    if not self.over_limit:
+                        self.over_limit = True
+                        self._say(f"  more than {MAX_FILES} files under --watch; the extra ones are not recorded")
                     continue
                 found[label] = c
-        if len(found) > MAX_FILES:
-            raise SystemExit(f"--watch covers {len(found)} files; a replay records at most {MAX_FILES}. Name the files or a narrower folder.")
         return found
 
     @staticmethod
@@ -312,7 +336,8 @@ class Recorder:
                 self.text.pop(label, None)
                 self.opaque[label] = value
             elif label not in self.text:
-                self._emit(op="file", path=label, text=value, sha=text_sha(value), base=bool(base))
+                # Text that was already there (seen at the start, or known by hash) is not counted as written.
+                self._emit(op="file", path=label, text=value, sha=text_sha(value), base=bool(base or label in self.initial or label in self.opaque))
                 written += 1
                 self.opaque.pop(label, None)
                 self.text[label] = value
@@ -447,7 +472,7 @@ def _verify_events(events: list[dict], finished: bool) -> tuple[bool, str, dict 
         if ev.get("hash") != event_hash(ev):
             return False, f"event {i}: contents do not match its hash", None
         t = ev.get("t")
-        if not isinstance(t, int) or t < last_t:
+        if type(t) is not int or t < last_t:
             return False, f"event {i}: time runs backwards", None
         prev, last_t = ev["hash"], t
     first = events[0]
@@ -467,8 +492,14 @@ def _verify_events(events: list[dict], finished: bool) -> tuple[bool, str, dict 
     for e in events:
         if e["op"] in ("mark", "close") and abs(parse_utc(e["utc"]) - started - timedelta(milliseconds=e["t"])) > CLOCK_SLACK:
             return False, f"event {e['seq']}: its clock time and its position in the session disagree", None
-        if e["op"] == "mark" and not (isinstance(e.get("stamped"), int) and 0 <= e["stamped"] < e["seq"]):
-            return False, f"event {e['seq']}: checkpoint signs an event that is not before it", None
+        b = e.get("beacon") if e["op"] in ("open", "mark") else None
+        if b is not None and not (isinstance(b, dict) and type(b.get("round")) is int and isinstance(b.get("randomness"), str)):
+            return False, f"event {e['seq']}: malformed random value", None
+        if e["op"] == "mark":
+            if e.get("stamped") != e["seq"] - 1:
+                return False, f"event {e['seq']}: a checkpoint must sign the event directly before it", None
+            if not (isinstance(e.get("tokens"), list) and all(isinstance(n, str) and n.isalnum() for n in e["tokens"])):
+                return False, f"event {e['seq']}: malformed token list", None
     s = summarise(events)
     return True, f"{s['events']} events, {s['edits']} edits, {s['checkpoints']} checkpoint(s)", s
 
@@ -512,16 +543,27 @@ def verify_against_line(line: dict, root: Path = ROOT) -> tuple[bool, str]:
 
 
 def check_checkpoints(path: Path, online: bool = False) -> tuple[list[str], dict]:
-    """Check each checkpoint's token and random value against the times the replay claims."""
+    """Check each checkpoint against the outside clocks, and decide whether the replay is pinned.
+
+    Problems (the audit fails): a named token is missing or does not verify for the event it signs, or the
+    replay contains a random value that was published after the time the replay claims for it.
+
+    Pinned (reported, never a failure): the opening event and every checkpoint carry a fresh random value,
+    every checkpoint carries a verified token dated when the replay says the checkpoint happened, and no
+    stretch between the start, the checkpoints and the end is longer than the checkpoint interval. A replay
+    recorded offline or on a bad connection is honest and not pinned; one built after the fact cannot be pinned.
+    """
     import gym_anchor
     import shutil
     events = load(path)
     name = path.name
     problems: list[str] = []
+    gaps: list[str] = []          # reasons the replay is not pinned
     have_openssl = shutil.which("openssl") is not None
-    counts = {"checkpoints": 0, "stamped": 0, "tokens_ok": 0, "beacons": 0, "openssl": have_openssl}
+    counts = {"checkpoints": 0, "stamped": 0, "tokens_ok": 0, "beacons": 0, "openssl": have_openssl, "pinned": False, "why_not": ""}
     first = events[0]
     started = parse_utc(first["started_utc"])
+    interval = timedelta(milliseconds=first.get("checkpoint_ms") or 0)
 
     def claimed(ev: dict) -> datetime:
         return started + timedelta(milliseconds=ev["t"])
@@ -529,28 +571,39 @@ def check_checkpoints(path: Path, online: bool = False) -> tuple[list[str], dict
     def check_beacon(ev: dict, at: datetime, what: str) -> None:
         b = ev.get("beacon")
         if not b:
+            gaps.append(f"{what} has no random value")
             return
         counts["beacons"] += 1
         born = gym_anchor.round_time(b["round"])
         if born > at + CLOCK_SLACK:
             problems.append(f"{name} {what}: contains a random value first published at {born:%Y-%m-%dT%H:%M:%SZ}, after its claimed time")
         elif born < at - CHECKPOINT_FRESH:
-            problems.append(f"{name} {what}: its random value is {(at - born).total_seconds():.0f} s older than its claimed time")
+            gaps.append(f"{what} has a random value {(at - born).total_seconds():.0f} s older than its claimed time")
         if online:
             seen = [s for s in (gym_anchor.fetch_round(b["round"], relay) for relay in gym_anchor.DRAND_RELAYS) if s]
             if any(s["randomness"] != b["randomness"] for s in seen):
                 problems.append(f"{name} {what}: random value does not match the public one for round {b['round']}")
+            elif not seen:
+                gaps.append(f"{what}: the public relays could not be reached to confirm its random value")
 
-    check_beacon(first, started, "opening event")
-    last_token: datetime | None = None
+    check_beacon(first, started, "the opening event")
+    if not interval:
+        gaps.append("it does not state a checkpoint interval")
+    last_at, last_token = started, None
     for ev in events:
+        if ev["op"] == "close" and interval and claimed(ev) - last_at > interval + PIN_SLACK:
+            gaps.append(f"the last {(claimed(ev) - last_at).total_seconds() / 60:.0f} minutes have no checkpoint")
         if ev["op"] != "mark":
             continue
         counts["checkpoints"] += 1
         what = f"checkpoint at event {ev['seq']}"
         at = claimed(ev)
-        check_beacon(ev, at, what)
-        if not ev.get("tokens"):
+        if interval and at - last_at > interval + PIN_SLACK:
+            gaps.append(f"{(at - last_at).total_seconds() / 60:.0f} minutes pass before the {what}")
+        last_at = at
+        check_beacon(ev, at, f"the {what}")
+        if not ev["tokens"]:
+            gaps.append(f"the {what} has no outside timestamp")
             continue
         counts["stamped"] += 1
         signed = events[ev["stamped"]]
@@ -568,13 +621,15 @@ def check_checkpoints(path: Path, online: bool = False) -> tuple[list[str], dict
             continue
         counts["tokens_ok"] += 1
         got = min(times)
-        if got < claimed(signed) - CLOCK_SLACK:
-            problems.append(f"{name} {what}: token is dated {got:%Y-%m-%dT%H:%M:%SZ}, before the event it signs")
-        if got > at + CLOCK_SLACK:
-            problems.append(f"{name} {what}: claims {at:%Y-%m-%dT%H:%M:%SZ} but its token is dated {got:%Y-%m-%dT%H:%M:%SZ}")
-        if last_token and got < last_token - CLOCK_SLACK:
-            problems.append(f"{name} {what}: token time runs backwards")
+        # A token cannot be wrong about when it was made, so a disagreement means this machine's clock was off
+        # or the times in the replay were invented. Either way the stretch is not pinned.
+        if abs(got - at) > PIN_SLACK or (last_token and got < last_token):
+            gaps.append(f"the {what} claims {at:%H:%M:%SZ} but its token is dated {got:%Y-%m-%dT%H:%M:%SZ}")
         last_token = got
+    if not have_openssl and counts["stamped"]:
+        gaps.append("openssl is not installed, so the tokens were not checked")
+    counts["pinned"] = not gaps and not problems
+    counts["why_not"] = gaps[0] if gaps else ""
     return problems, counts
 
 
@@ -594,7 +649,7 @@ def referenced(chain_path: Path | None = None) -> dict[str, dict]:
 def check_all(online: bool = False) -> tuple[list[str], dict]:
     """Every replay named in the session log: file intact (checked by verify_chain) and checkpoints honest."""
     problems: list[str] = []
-    total = {"replays": 0, "checkpoints": 0, "stamped": 0, "tokens_ok": 0, "beacons": 0, "openssl": True, "unreferenced": 0}
+    total = {"replays": 0, "pinned": 0, "checkpoints": 0, "stamped": 0, "tokens_ok": 0, "beacons": 0, "openssl": True, "unreferenced": 0, "not_pinned": []}
     named = referenced()
     for fname in sorted(named):
         path = SESSIONS_DIR / fname
@@ -605,6 +660,12 @@ def check_all(online: bool = False) -> tuple[list[str], dict]:
         p, c = check_checkpoints(path, online)
         problems += p
         total["replays"] += 1
+        import gym_anchor
+        if c["pinned"] and not gym_anchor.is_anchored("chain", named[fname]):
+            c["pinned"], c["why_not"] = False, "its session log line has no outside timestamp, so its end is not pinned"
+        total["pinned"] += 1 if c["pinned"] else 0
+        if not c["pinned"]:
+            total["not_pinned"].append(f"{fname}: {c['why_not']}")
         for k in ("checkpoints", "stamped", "tokens_ok", "beacons"):
             total[k] += c[k]
         total["openssl"] = total["openssl"] and c["openssl"]
@@ -618,8 +679,8 @@ def describe(total: dict) -> str:
         return "none recorded yet"
     note = "" if total["openssl"] else " (openssl not found, tokens not checked)"
     extra = f"; {total['unreferenced']} file(s) not named by the session log are ignored" if total["unreferenced"] else ""
-    return (f"{total['replays']} replay(s) rebuild to their recorded states; {total['tokens_ok']} of {total['checkpoints']} "
-            f"checkpoint(s) carry a verified outside timestamp{note}{extra}")
+    return (f"{total['replays']} replay(s) rebuild to their recorded states; {total['pinned']} pinned to outside clocks from start to end; "
+            f"{total['tokens_ok']} of {total['checkpoints']} checkpoint(s) carry a verified outside timestamp{note}{extra}")
 
 
 # ----------------------------------------------------------------------------- command line
@@ -640,14 +701,17 @@ def cmd_verify(args: argparse.Namespace) -> None:
         for s in args.session:
             path = replay_path(s)
             ok, msg, _ = verify_file(path)
-            problems = [] if not ok else check_checkpoints(path, args.online)[0]
-            print(f"[replay] {path.name}: {msg if ok else 'FAILED: ' + msg}")
+            problems, c = ([], None) if not ok else check_checkpoints(path, args.online)
+            pin = "" if not c else ", pinned to outside clocks" if c["pinned"] else f", NOT pinned ({c['why_not']})"
+            print(f"[replay] {path.name}: {msg + pin if ok else 'FAILED: ' + msg}")
             for p in problems:
                 print(f"  - {p}", file=sys.stderr)
             bad = bad or not ok or bool(problems)
         sys.exit(1 if bad else 0)
     problems, total = check_all(args.online)
     print(f"[replays] {describe(total)}")
+    for line in total["not_pinned"]:
+        print(f"  not pinned: {line}")
     for p in problems:
         print(f"  - {p}", file=sys.stderr)
     sys.exit(1 if problems else 0)

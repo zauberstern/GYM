@@ -193,11 +193,12 @@ async function verifyReplay(events) {
       if (ev.seq !== i) return { ok: false, problem: "event " + i + ": numbered " + ev.seq };
       if (ev.prev !== prev) return { ok: false, problem: "event " + i + ": does not continue from the event before it" };
       if (ev.hash !== await eventHash(ev)) return { ok: false, problem: "event " + i + ": contents do not match its hash" };
-      if (!Number.isInteger(ev.t) || ev.t < lastT) return { ok: false, problem: "event " + i + ": time runs backwards" };
+      if (typeof ev.t !== "number" || !Number.isInteger(ev.t) || ev.t < lastT) return { ok: false, problem: "event " + i + ": time runs backwards" };
       prev = ev.hash; lastT = ev.t;
     }
     if (events[0].op !== "open" || events[0].v !== 1) return { ok: false, problem: "the first event is not an opening event of a known version" };
     if (events.slice(1).some(e => e.op === "open")) return { ok: false, problem: "more than one opening event" };
+    for (const e of events) if (e.op === "mark" && (e.stamped !== e.seq - 1 || !Array.isArray(e.tokens))) return { ok: false, problem: "event " + e.seq + ": malformed checkpoint" };
     const closes = events.filter(e => e.op === "close");
     if (closes.length !== 1 || closes[0].seq !== events.length - 1) return { ok: false, problem: "the replay was not closed, or continues after its closing event" };
     const files = new Map();
@@ -208,13 +209,24 @@ async function verifyReplay(events) {
     return { ok: true, problem: "", summary: summarise(events) };
   } catch (ex) { return { ok: false, problem: String(ex.message || ex) }; }
 }
+function coverage(events) {
+  /* by the replay's own times only: is every stretch closed by a checkpoint that names a token? */
+  const step = events[0].checkpoint_ms;
+  if (!step || !events[0].beacon) return false;
+  let last = 0;
+  for (const e of events) {
+    if (e.op === "mark") { if (!e.tokens.length || !e.beacon || e.t - last > step + 120000) return false; last = e.t; }
+    if (e.op === "close" && e.t - last > step + 120000) return false;
+  }
+  return true;
+}
 function clockText(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 3600) + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
 
 /* ---- page ---- */
 if (typeof document !== "undefined") (function () {
   const $ = id => document.getElementById(id);
   const KEY = 200;
-  let events = [], idx = 0, files = new Map(), last = null, keys = [], tab = null, clock = 0, playing = false, lastFrame = 0, dirty = true, buckets = null;
+  let shown = "", events = [], idx = 0, files = new Map(), last = null, keys = [], tab = null, clock = 0, playing = false, lastFrame = 0, dirty = true, buckets = null;
 
   function say(msg, bad) { $("status").textContent = msg; $("status").className = bad ? "bad" : ""; }
   function check(cls, text, code) {
@@ -244,13 +256,14 @@ if (typeof document !== "undefined") (function () {
     dirty = false;
     $("seek").value = idx;
     $("clock").textContent = clockText(clock) + " / " + clockText(events[events.length - 1].t);
-    const tabs = $("tabs"); tabs.textContent = "";
-    for (const p of Array.from(files.keys()).sort()) {
+    const tabs = $("tabs"), names = Array.from(files.keys()).sort(), sig = names.join("\n") + "\n\n" + tab;
+    if (sig !== shown) { shown = sig; tabs.textContent = "";
+    for (const p of names) {
       const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = p;
       b.setAttribute("aria-selected", p === tab ? "true" : "false");
       b.addEventListener("click", () => { tab = p; $("follow").checked = false; dirty = true; });
       tabs.append(b);
-    }
+    } }
     const code = $("code"); code.textContent = "";
     const text = tab === null ? "" : files.get(tab);
     let mark = null;
@@ -296,8 +309,8 @@ if (typeof document !== "undefined") (function () {
       if ($("skip").checked && idx < events.length && events[idx].t - clock > 3000) clock = events[idx].t - 3000;
       let n = idx; while (n < events.length && events[n].t <= clock) n++;
       if (n !== idx) seek(n);
-      if (idx >= events.length) { playing = false; clock = events[events.length - 1].t; $("play").textContent = "Replay"; }
-      dirty = true;
+      if (idx >= events.length) { playing = false; clock = events[events.length - 1].t; $("play").textContent = "Replay"; dirty = true; }
+      if (!dirty && events.length) { $("clock").textContent = clockText(clock) + " / " + clockText(events[events.length - 1].t); drawTimeline(); }
     }
     if (dirty && events.length) render();
     requestAnimationFrame(frame);
@@ -305,27 +318,30 @@ if (typeof document !== "undefined") (function () {
   function jump(n) { playing = false; $("play").textContent = "Play"; seek(n); clock = idx ? events[idx - 1].t : 0; }
 
   async function show(text, origin, sessionId) {
-    $("viewer").hidden = true; $("checks").textContent = ""; $("facts").textContent = ""; playing = false;
+    $("viewer").hidden = true; $("checks").textContent = ""; $("facts").textContent = ""; playing = false; events = [];
+    $("tabs").textContent = ""; $("code").textContent = ""; $("gutter").textContent = ""; $("what").textContent = ""; shown = "";
     if (!crypto.subtle) { say("This browser will not hash here. Open the page over https or from localhost.", true); return; }
     let parsed;
     try { parsed = parseReplay(text); } catch (ex) { say("That file is not a replay: " + ex.message, true); return; }
     say("Checking " + parsed.length + " events ...");
     const res = await verifyReplay(parsed);
     $("viewer").hidden = false;
-    if (!res.ok) { check("no", "The recording does not verify: " + res.problem + ". Nothing in it should be trusted."); say("Loaded from " + origin + ". Verification failed.", true); events = []; return; }
+    if (!res.ok) { check("no", "The recording does not verify: " + res.problem + ". Nothing in it should be trusted."); say("Loaded from " + origin + ". Verification failed.", true); return; }
     const s = res.summary, first = parsed[0];
     check("ok", "Every one of the " + s.events + " events continues from the one before it, and the edits rebuild every recorded state of every file.");
     check("ok", "Last hash:", s.head);
     check(first.beacon ? "ok" : "na", first.beacon ? "Opens with public random value round " + first.beacon.round + " (drand quicknet), so it cannot have been started before that round was published." : "Opens without a public random value (recorded offline), so nothing here bounds when it started.");
     const signed = parsed.filter(e => e.op === "mark" && e.tokens.length).length;
-    check(signed ? "ok" : "na", signed + " of " + s.checkpoints + " checkpoint(s) name a timestamp token. The tokens are checked by make audit, not by this page.");
+    check(coverage(parsed) ? "ok" : "na", coverage(parsed)
+      ? signed + " of " + s.checkpoints + " checkpoint(s) name a timestamp token and no stretch is left open, so the pace of the edits can be pinned to outside clocks. The tokens themselves are checked by make audit, not by this page."
+      : signed + " of " + s.checkpoints + " checkpoint(s) name a timestamp token and at least one stretch has none. This replay shows the order of the edits; nothing outside the student's machine confirms their pace.");
     if (sessionId) {
       try {
         const chain = (await (await fetch(RAW + "ledger/chain.jsonl", { cache: "no-store" })).text()).split("\n").filter(l => l.trim()).map(l => JSON.parse(l));
         const line = chain.find(l => l.replay && typeof l.replay.file === "string" && l.replay.file.endsWith("/" + sessionId + ".replay.jsonl"));
         if (!line) check("no", "No line of the session log names this recording.");
         else if (line.replay.head !== s.head) check("no", "Line " + line.index + " of the session log names this recording with a different last hash. One of the two was changed.");
-        else check("ok", "The last hash is the one stored in line " + line.index + " of the session log (" + line.course + ", " + line.timestamp_utc + "), which outside timestamp authorities signed.");
+        else check("ok", "The last hash is the one stored in line " + line.index + " of the session log (" + line.course + ", " + line.timestamp_utc + "). make audit checks that line's outside timestamps.");
       } catch (ex) { check("na", "Could not read the session log to compare the last hash."); }
     } else check("na", "Opened from a file. Compare the last hash with the replay.head field of the session's line in ledger/chain.jsonl.");
     fact("Length", clockText(s.duration_ms)); fact("Edits", s.edits.toLocaleString("en")); fact("Written", s.chars_in.toLocaleString("en")); fact("Removed", s.chars_out.toLocaleString("en"));

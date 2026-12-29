@@ -101,6 +101,8 @@ def main() -> None:
     print(f"Outside clocks: {gym_anchor.describe(anchor_summary)}")
     replay_problems, replay_summary = gym_replay.check_all()
     print(f"Edit replays: {gym_replay.describe(replay_summary)}")
+    for line in replay_summary["not_pinned"]:
+        print(f"  not pinned: {line}")
 
     program = json.loads((ROOT / "program.json").read_text(encoding="utf-8"))
     problems = check_results(program, load_results()) + check_requirements_doc(program) + check_workload(program)

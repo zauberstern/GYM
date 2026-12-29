@@ -605,13 +605,29 @@ Example inside code block (MUST be ignored):
         beacon = {"net": "quicknet", "round": rnd, "randomness": "00"}
         with tempfile.TemporaryDirectory() as tmp:
             out, _, _ = self._record_replay(Path(tmp), beacon, start=born + 5)
-            self.assertEqual(gym_replay.check_checkpoints(out)[0], [], "a session opened seconds after its random value is honest")
+            problems, counts = gym_replay.check_checkpoints(out)
+            self.assertEqual(problems, [], "a session opened seconds after its random value is honest")
+            self.assertFalse(counts["pinned"], "a replay whose checkpoint has no outside timestamp is honest but not pinned")
+            self.assertTrue(counts["why_not"], "the reason a replay is not pinned is stated")
+            (Path(tmp) / "work" / "secret-link").symlink_to(Path(tmp) / "work" / ".env")
+            rec = gym_replay.Recorder(Path(tmp) / "second.replay.jsonl", [Path(tmp) / "work"], "20270115T090000Z_DBS-701", "DBS-701", None, quiet=True)
+            self.assertNotIn("work/secret-link", rec.text, "a link inside a watched folder is never followed")
+            forged = gym_replay.load(out)
+            mark = next(e for e in forged if e["op"] == "mark")
+            mark["stamped"] = 0
+            prev = gym_replay.ZERO
+            for e in forged:
+                e["prev"] = prev
+                e["hash"] = prev = gym_replay.event_hash(e)
+            self.assertFalse(gym_replay.verify_events(forged)[0], "a checkpoint may only sign the event directly before it")
         with tempfile.TemporaryDirectory() as tmp:
             out, _, _ = self._record_replay(Path(tmp), beacon, start=born - 86400)
             self.assertTrue(any("after its claimed time" in p for p in gym_replay.check_checkpoints(out)[0]), "a replay cannot predate its random value")
         with tempfile.TemporaryDirectory() as tmp:
             out, _, _ = self._record_replay(Path(tmp), beacon, start=born + 86400)
-            self.assertTrue(any("older than its claimed time" in p for p in gym_replay.check_checkpoints(out)[0]), "a stale random value bounds nothing")
+            problems, counts = gym_replay.check_checkpoints(out)
+            self.assertEqual(problems, [])
+            self.assertIn("older than its claimed time", counts["why_not"], "a stale random value bounds nothing, so the replay is not pinned")
 
     def test_replay_page_agrees_with_the_python_verifier(self) -> None:
         import shutil

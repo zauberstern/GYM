@@ -90,8 +90,24 @@ def append(kind: str, **fields) -> dict:
     with REGISTER_PATH.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n")
     if REGISTER_PATH == ROOT / "ledger" / "commitments.jsonl":
-        gym_anchor.stamp(entry["block_hash"], f"commit_{entry['index']:06d}")
+        stamped = gym_anchor.stamp(entry["block_hash"], f"commit_{entry['index']:06d}")
+        if stamped:
+            print(f"Outside timestamp: {', '.join(stamped)}.")
+        elif gym_anchor.enabled():
+            print("WARNING: no timestamp authority answered. Run `make anchor` within ten minutes. Without an outside "
+                  "timestamp this line does not count as registered in advance; if that passes, register it again.", file=sys.stderr)
     return entry
+
+
+def fresh_beacon() -> dict:
+    """The newest beacon value, refused if it is not new: an old round is public and its pick could be chosen."""
+    beacon = gym_anchor.beacon()
+    if not beacon:
+        raise SystemExit("A defence needs the public beacon. Connect to the network and try again.")
+    age = datetime.now(timezone.utc) - gym_anchor.round_time(beacon["round"])
+    if abs(age) > OPEN_FRESH - timedelta(seconds=60):
+        raise SystemExit(f"The beacon value received is {age.total_seconds():.0f} s away from this machine's clock. Check the clock and try again.")
+    return beacon
 
 
 def verify_register() -> tuple[bool, str]:
@@ -436,9 +452,7 @@ def main() -> None:
             raise SystemExit(f"{args.course} has nothing to defend yet. Register a deliverable first.")
         if any(d["result"] == "open" for d in defences(lines)):
             raise SystemExit("Another defence is still open. Close or abandon it first.")
-        beacon = gym_anchor.beacon()
-        if not beacon:
-            raise SystemExit("A defence needs the public beacon. Connect to the network and try again.")
+        beacon = fresh_beacon()
         picks = defence_picks(beacon["randomness"], args.course, pool)
         e = append("defence_open", beacon=beacon, course=args.course, part=args.part, picks=picks, bank_sha256=keep_bank_version())
         print(f"Defence #{e['index']} for {args.course}, beacon round {beacon['round']}. Start recording now and read this out:")
@@ -455,9 +469,7 @@ def main() -> None:
             raise SystemExit(f"The comprehensive defence needs {rule.get('courses', 3)} passed courses; the record has {len(passed)}.")
         if any(d["result"] == "open" for d in defences(lines)):
             raise SystemExit("Another defence is still open. Close or abandon it first.")
-        beacon = gym_anchor.beacon()
-        if not beacon:
-            raise SystemExit("A defence needs the public beacon. Connect to the network and try again.")
+        beacon = fresh_beacon()
         picks = comprehensive_picks(beacon["randomness"], passed, lines, rule.get("courses", 3))
         e = append("defence_open", beacon=beacon, course=ALL, part="comprehensive", passed=passed, picks=picks, bank_sha256=keep_bank_version())
         print(f"Comprehensive defence #{e['index']}, beacon round {beacon['round']}. Start recording now and read this out:")

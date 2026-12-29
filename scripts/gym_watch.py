@@ -118,7 +118,7 @@ def main() -> None:
         import gym_replay
         recorder = gym_replay.Recorder(
             SESSIONS_DIR / f"{session_id}{gym_replay.SUFFIX}", watch_paths, session_id, args.course, start_beacon,
-            interval_ms=int(args.replay_interval * 1000),
+            interval_ms=int(args.replay_interval * 1000), checkpoint_ms=int(args.checkpoint_every * 60000),
         )
         print(f"Recording an edit replay of {len(recorder.text)} text file(s). Turn on autosave in your editor so the replay is fine-grained.\n")
     prev = snapshot_targets(watch_paths)
@@ -149,7 +149,8 @@ def main() -> None:
 
     record_tick(prev, 0, 0)
 
-    # Ctrl+C sets a flag, so a stop never lands in the middle of writing an event. A second Ctrl+C quits at once.
+    # Ctrl+C sets a flag, so a stop never lands in the middle of writing an event. A second Ctrl+C breaks out
+    # of whatever is running (a slow checkpoint, say); the session is still closed and logged below.
     stopping = False
 
     def on_interrupt(_signum, _frame) -> None:
@@ -159,25 +160,32 @@ def main() -> None:
         stopping = True
 
     previous_handler = signal.signal(signal.SIGINT, on_interrupt)
-    next_tick = start_ts + args.interval
-    next_checkpoint = start_ts + args.checkpoint_every * 60.0
+    # Waiting uses the monotonic clock, so an adjusted system clock cannot stall the loop.
+    mono = time.monotonic
+    next_tick = mono() + args.interval
+    next_checkpoint = mono() + args.checkpoint_every * 60.0
     step = args.replay_interval if recorder else args.interval
+    replay_error = ""
     try:
         while not stopping:
-            wake = time.time() + step
-            while not stopping and time.time() < wake:
-                time.sleep(min(0.25, max(wake - time.time(), 0.01)))
+            wake = mono() + step
+            while not stopping and mono() < wake:
+                time.sleep(min(0.25, max(wake - mono(), 0.01)))
             if stopping:
                 break
-            if recorder:
-                recorder.poll()
-                if time.time() >= next_checkpoint:
-                    mark = recorder.checkpoint()
-                    print(f"  checkpoint | outside timestamp: {', '.join(mark['tokens']) or 'none (offline)'}")
-                    next_checkpoint = time.time() + args.checkpoint_every * 60.0
-            if time.time() < next_tick:
+            if recorder and not replay_error:
+                try:
+                    recorder.poll()
+                    if mono() >= next_checkpoint:
+                        mark = recorder.checkpoint()
+                        print(f"  checkpoint | outside timestamp: {', '.join(mark['tokens']) or 'none (offline)'}")
+                        next_checkpoint = mono() + args.checkpoint_every * 60.0
+                except Exception as ex:   # the replay is extra; a fault in it must not cost the session
+                    replay_error = f"{type(ex).__name__}: {ex}"
+                    print(f"  edit replay stopped: {replay_error}")
+            if mono() < next_tick:
                 continue
-            next_tick += args.interval
+            next_tick = max(next_tick + args.interval, mono())   # after a suspend, one tick, not a burst of them
             curr = snapshot_targets(watch_paths)
             delta_b = curr["total_bytes"] - prev["total_bytes"]
             delta_l = curr["total_lines"] - prev["total_lines"]
@@ -195,6 +203,8 @@ def main() -> None:
                 f"| lines={curr['total_lines']:4d} ({delta_l:+4d}) | flags={paste_flags}"
             )
             prev = curr
+    except KeyboardInterrupt:
+        pass
     finally:
         signal.signal(signal.SIGINT, previous_handler)
     print("\nStopping and logging the session.")
@@ -203,8 +213,15 @@ def main() -> None:
     m_root = merkle_root(tick_hashes)
     revision_ratio = round(neg_bytes / max(pos_bytes, 1), 3)
     replay_ref = None
-    if recorder:
-        replay_ref = {"file": f"ledger/sessions/{session_id}{gym_replay.SUFFIX}", **recorder.close()}
+    if recorder and not replay_error:
+        try:
+            replay_ref = {"file": f"ledger/sessions/{session_id}{gym_replay.SUFFIX}", **recorder.close()}
+        except Exception as ex:
+            replay_error = f"{type(ex).__name__}: {ex}"
+    if replay_error:
+        # The file stays on disk for inspection but the session log does not name it, so it proves nothing.
+        print(f"The edit replay could not be completed ({replay_error}). The session is logged without it.")
+        args.note = (args.note + " " if args.note else "") + "edit replay incomplete"
 
     blk = append_block(
         course=args.course,
