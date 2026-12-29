@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-GYM Brick-by-Brick Proof-of-Human-Work Watcher (`scripts/gym_watch.py`).
+Work-session tracer (`scripts/gym_watch.py`).
 
-Defeats the "AI Slop / Bulk Copy-Paste" skepticism by recording a tamper-evident
-30-second micro-progression trace of your actual homework/code files while you work:
-  - Captures file SHA-256, line count, byte delta, and deletions (human revision entropy)
-  - Flags abnormal single-tick paste bursts (> 2,500 bytes in one 30s window)
-  - Computes a SHA-256 Merkle Root over all 30s micro-snapshots
-  - Seals the Merkle Root + artifact SHA-256 into `ledger/chain.jsonl`
-  - Auto-verifies the entire chain and rebuilds `README.md` + `docs/index.html`
+While you work, this samples the watched files every 30 seconds and records their total
+size, line count and a SHA-256 of their state into `ledger/sessions/<id>.jsonl`. When you
+stop it, the hash of the whole trace (a Merkle root) goes into the session log, so the
+trace cannot be swapped afterwards.
+
+What a trace shows: the files grew gradually over the stated time.
+What it does not show: who typed, or where the text came from. A single 30-second jump
+of more than 2,500 bytes is counted as a flag for review; it is not proof of anything.
 
 Usage:
-  python3 scripts/gym_watch.py --course DBS-701 --zone A --artifact "WAL CRC32C" \\
-      --watch path/to/file.rs --interval 30 --xp 150
+  python3 scripts/gym_watch.py --course DBS-701 --artifact "WAL CRC32C" --watch path/to/file.rs
 """
 
 from __future__ import annotations
@@ -20,13 +20,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import subprocess
-import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gym_tracker import append_block, utc_now_iso
+from gym_tracker import BLOCKS, append_block, rebuild_outputs, utc_now_iso
 
 ROOT = Path(__file__).resolve().parent.parent
 SESSIONS_DIR = ROOT / "ledger" / "sessions"
@@ -82,14 +80,13 @@ def snapshot_targets(paths: list[Path]) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="GYM Brick-by-Brick Cryptographic Session Watcher")
+    parser = argparse.ArgumentParser(description="Trace a work session by sampling file growth")
     parser.add_argument("--course", required=True, help="Course code (e.g., CLD-502, DBS-701, SYS-601)")
-    parser.add_argument("--zone", default="A", choices=["A", "B", "EXAM", "LAB"])
+    parser.add_argument("--block", default="practice", choices=BLOCKS, help="deep = demanding new material")
     parser.add_argument("--artifact", required=True, help="Assignment / homework / lab title")
     parser.add_argument("--watch", nargs="+", required=True, help="File(s) or directory to watch")
     parser.add_argument("--interval", type=int, default=30, help="Snapshot interval in seconds (default: 30)")
-    parser.add_argument("--xp", type=int, default=150)
-    parser.add_argument("--note", default="Brick-by-brick watched session")
+    parser.add_argument("--note", default="")
     args = parser.parse_args()
 
     watch_paths = [Path(w).resolve() for w in args.watch]
@@ -97,10 +94,12 @@ def main() -> None:
     session_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + f"_{args.course}"
     trace_path = SESSIONS_DIR / f"{session_id}.jsonl"
 
-    print(f"\n[GYM BRICK-BY-BRICK WATCHER] Session: {session_id}")
+    print(f"\nTracing session {session_id}")
     print(f"Watching: {', '.join(str(p) for p in watch_paths)} (every {args.interval}s)")
-    print("Work normally in your editor. Press Ctrl+C when finished to seal Merkle Proof.\n")
+    print("Work normally in your editor. Press Ctrl+C when finished.\n")
 
+    import gym_anchor
+    start_beacon = gym_anchor.beacon()
     start_ts = time.time()
     prev = snapshot_targets(watch_paths)
     tick = 0
@@ -147,40 +146,38 @@ def main() -> None:
             elapsed_m = (time.time() - start_ts) / 60.0
             print(
                 f"  tick={tick-1:03d} | {elapsed_m:5.1f}m | bytes={curr['total_bytes']:6d} ({delta_b:+5d}) "
-                f"| lines={curr['total_lines']:4d} ({delta_l:+4d}) | paste_flags={paste_flags}"
+                f"| lines={curr['total_lines']:4d} ({delta_l:+4d}) | flags={paste_flags}"
             )
             prev = curr
     except KeyboardInterrupt:
-        print("\nSealing Brick-by-Brick Merkle Proof...")
+        print("\nStopping and logging the session.")
 
     duration_min = max((time.time() - start_ts) / 60.0, 0.1)
     m_root = merkle_root(tick_hashes)
-    est_keystrokes = pos_bytes + neg_bytes
     revision_ratio = round(neg_bytes / max(pos_bytes, 1), 3)
-    verdict = "CLEAN_ORGANIC" if paste_flags == 0 else f"FLAGGED_BURST({paste_flags})"
-
-    proof_note = (
-        f"{args.note} | merkle={m_root[:16]} | ticks={len(tick_hashes)} "
-        f"| rev_ratio={revision_ratio} | max_burst={max_burst}B | audit={verdict} "
-        f"| trace=ledger/sessions/{session_id}.jsonl"
-    )
 
     blk = append_block(
         course=args.course,
-        zone=args.zone,
+        kind="study",
+        evidence="traced", beacon=start_beacon,
         duration_min=duration_min,
-        keystrokes=est_keystrokes,
         artifact=args.artifact,
-        xp=args.xp,
-        note=proof_note,
-        mode="brick_watch",
+        block=args.block,
+        note=args.note,
+        extra={
+            "trace": f"ledger/sessions/{session_id}.jsonl",
+            "merkle": m_root,
+            "ticks": len(tick_hashes),
+            "bytes_added": pos_bytes,
+            "bytes_removed": neg_bytes,
+            "revision_ratio": revision_ratio,
+            "max_jump_bytes": max_burst,
+            "review_flags": paste_flags,
+        },
     )
-    print(f"Sealed Block #{blk['index']} -> {blk['block_hash']}")
-    print(f"Merkle Root ({len(tick_hashes)} ticks): {m_root}")
-    print(f"Human Edit Entropy: +{pos_bytes}B / -{neg_bytes}B (rev_ratio={revision_ratio}, audit={verdict})")
-
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_chain.py")], check=True)
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_dashboard.py")], check=True)
+    print(f"Logged #{blk['index']} {blk['course']} {blk['duration_min']} min (traced, {len(tick_hashes)} samples).")
+    print(f"Added {pos_bytes} B, removed {neg_bytes} B, largest single jump {max_burst} B, flags for review: {paste_flags}")
+    rebuild_outputs()
 
 
 if __name__ == "__main__":

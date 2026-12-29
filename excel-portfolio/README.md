@@ -4,6 +4,8 @@ Evidence-driven Excel and quantitative finance portfolio: live `.xlsx` models, c
 
 **Not investment advice.** Models are educational demonstrations of technique and evidence trails.
 
+**Course:** this folder is `FIN-501` Financial Modeling in Excel. The workbooks in `models/` are built by scripts and serve as reference solutions. The course result is four unedited recordings of timed builds from a blank sheet; see [`TIMED_BUILD_PLAYBOOK.md`](TIMED_BUILD_PLAYBOOK.md).
+
 ## Quick start
 
 ```bash
@@ -15,7 +17,7 @@ npm install
 # Fetch evidence spine (optional FRED_API_KEY for FRED)
 python scripts/fetch/fetch_all.py
 
-# Build flagship workbooks
+# Build main workbooks
 node scripts/build/build_all.js
 ```
 

@@ -1,0 +1,118 @@
+\documentclass[10.5pt, a4paper]{article}
+\usepackage{handbook}
+\input{courses.tex}
+
+\begin{document}
+
+\doctitle{Handbook 3 of 5}{Assessment Guide}{How assessment weeks run, the conditions for mock exams, the oral exam question bank and how answers are scored.}
+
+\begin{notebox}{What these assessments are}
+Everything in this guide is internal practice. Mock exams and oral exams are run by the student, often with an AI model asking the questions. Scores are logged as tier C. They decide one thing only: whether to book the outside assessment.
+\end{notebox}
+
+\section{Assessment week}
+
+Week \QuarterWeeks{} of each quarter. The week exists to find out, under exam conditions, what has been retained and what has not.
+
+\begin{enumerate}
+\item \textbf{No new material.} The week is timed mocks, re-testing of error-log items and the quarter review.
+\item \textbf{The limits still hold.} At most \WeeklyCap{} hours in the week and \SleepMin{} hours of sleep or more. A tired mock measures tiredness.
+\item \textbf{Closed book.} No notes, no search and no AI help during any timed paper. Anything else is recorded as an open-book session and does not count as a readiness score.
+\item \textbf{A miss becomes work.} Every wrong answer goes into the course error log with its cause, and becomes a review card.
+\end{enumerate}
+
+\subsection{Week plan}
+
+\begin{tabularx}{\textwidth}{@{} L{2.2cm} L{1.4cm} Y @{}}
+\toprule
+\hd{Day} & \hd{Hours} & \hd{What happens} \\
+\midrule
+Monday & 7.5 & Full timed mock for the first active course. Mark it the same day. \\
+Tuesday & 7.5 & Full timed mock for the second active course. Re-test Monday's misses. \\
+Wednesday & 7.5 & Oral exam: four questions from the bank below, ten minutes each. Timed algorithms set. \\
+Thursday & 7.5 & German level check (all written parts, then the oral part recorded). \\
+Friday & 7.5 & Second mock for any course below its readiness score. System design drill. \\
+Saturday & 7.5 & Re-test every open error-log item. Write the quarter review. Set next quarter's hours. \\
+Sunday & 0 & Rest. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Conditions for a mock that counts}
+
+\begin{itemize}
+\item A paper not seen before, from a named source (official sample paper, published question bank, past contest).
+\item The real time limit, one sitting, timer visible.
+\item Marked against the published key or rubric. Where the marking is by judgment (writing, speaking, design), the rubric in section 3 is used and the mark is labelled self-marked.
+\item Logged with \texttt{make score}, with the source in the note.
+\end{itemize}
+
+\subsection{After a score below the readiness bar}
+
+Do not book the outside assessment. Sort the misses by cause (did not know, knew but slow, misread, careless), spend the next seven days on the largest cause only, then sit a different paper. Two results below the bar in a row trigger a line in the weekly review: either more hours move to the course or the date moves.
+
+\section{Oral exam question bank}
+
+Four questions are drawn at random, one per course. Ten minutes each at a whiteboard or on paper, closed book, spoken aloud and recorded. An answer that names a tool without explaining the mechanism (``add a queue'', ``shard it'') scores zero on correctness.
+
+\subsection{\code{DBS-701} Database Systems}
+\begin{enumerate}
+    \item \textbf{ARIES \& Torn Pages:} Your OS crashes mid-write of an 8KB slotted page (only 4KB hits NVMe). Why isn't the WAL alone enough if your WAL uses physiological logging? Explain double-write buffers vs.\ full-page writes after checkpoints.
+    \item \textbf{SSI Cycle Detection:} Prove why Snapshot Isolation prevents Lost Updates (P4) on first-committer-wins yet still permits Write Skew (G2-item). Draw the exact \texttt{rw-antidependency} ($T_1 \xrightarrow{rw} T_2 \xrightarrow{rw} T_3$) structure Cahill's SSI tracks, and explain why SSI can produce false-positive aborts.
+    \item \textbf{LSM RUM Trade-offs:} Derive the worst-case Write Amplification of Leveled Compaction with size ratio $T = 10$ and $L = 4$ levels. Why does WiscKey's key-value separation slash write amplification for 1KB values, and what does it break for range scans?
+    \item \textbf{Deterministic Simulation:} Why does a single non-deterministic \texttt{HashMap} iteration order or \texttt{SystemTime::now()} invalidate an entire DST harness? Design a simulated storage trait that injects reordered \texttt{fsync}s and bitflips reproducibly from a 64-bit seed.
+\end{enumerate}
+
+\subsection{\code{SYS-601} Distributed Systems \& System Design}
+\begin{enumerate}
+    \item \textbf{Fencing Tokens:} A GC pause freezes Leader A for 15 seconds; its ZooKeeper/etcd lease expires and Leader B takes over. Leader A wakes up and sends a write to storage. Prove why a monotonic fencing token checked \emph{at the storage server} is mandatory, and why checking the lease in Leader A's memory fails.
+    \item \textbf{Tail-Latency Amplification:} A single user request fans out to $k = 50$ leaf shards, each with $p_{99} = 10\text{ms}$ and $p_{50} = 1\text{ms}$. Compute the probability that the root request hits at least one slow shard ($1 - 0.99^{50} \approx 39.5\%$) and design hedged requests with a bounded retry budget to prevent retry storms.
+    \item \textbf{Double-Entry Payment Ledger:} Design an idempotent global ledger handling 50k TPS. How do you prevent double-spends across retries, reconcile partial PSP failures, and avoid hot-account row lock contention on a merchant settlement account?
+    \item \textbf{Universal Scalability Law:} Given $\alpha = 0.02$ (serialization) and $\beta = 0.001$ (coherency/crosstalk), calculate the exact node count $N^*$ where throughput peaks and begins \emph{retrograding} ($N^* = \sqrt{(1-\alpha)/\beta}$). How do you eliminate $\beta$ architecturally?
+\end{enumerate}
+
+\subsection{\code{ALG-601} Algorithms \& Problem Solving}
+\begin{enumerate}
+    \item \textbf{Selinger Join-Order DP:} Prove why enumerating all left-deep join trees over $n$ tables takes $O(n \cdot 2^n)$ while bushy trees require $O(3^n)$ via subset partitioning. When does a greedy heuristic diverge arbitrarily from optimal?
+    \item \textbf{Amortized Potential Method:} Prove $O(1)$ amortized cost for dynamic array resizing (doubling on full, halving at $1/4$ capacity) using an explicit potential function $\Phi(D_i)$. Show why halving at $1/2$ capacity breaks amortized $O(1)$ into $\Theta(n)$ thrashing.
+    \item \textbf{External-Memory Lower Bound:} Derive the I/O complexity $\Theta\left(\frac{N}{B} \log_{M/B} \frac{N}{B}\right)$ of external merge sort for dataset size $N$, RAM $M$, and disk block size $B$.
+    \item \textbf{Probabilistic Cardinality:} Explain how HyperLogLog estimates distinct elements using the harmonic mean of leading-zero runs across $m$ registers, and derive why its standard error scales as $\approx 1.04 / \sqrt{m}$.
+\end{enumerate}
+
+\subsection{\code{GER-402} German}
+\begin{enumerate}
+    \item \textbf{Architekturentscheidung (3 min):} Erkl\"aren Sie einem skeptischen deutschen CTO ohne Anglizismen-Flut, warum Sie f\"ur eine transaktionale Finanzdatenbank \textit{Serializable Snapshot Isolation} gegen\"uber reinem \textit{Read Committed} bevorzugen.
+    \item \textbf{Krisenkommunikation:} Ein fehlerhaftes Datenbank-Upgrade hat 18 Minuten Ausfallzeit verursacht. Formulieren Sie m\"undlich eine professionelle Stellungnahme mit Ursache, Sofortma\ss{}nahmen und langfristiger Pr\"avention (\textit{Passiversatzformen} + \textit{Konjunktiv II}).
+    \item \textbf{Verhandlung \& Kompromiss:} Der Produktleiter fordert ein riskantes Feature bis Freitag ohne Lasttests. Lehnen Sie diplomatisch ab und schlagen Sie einen begrenzten Pilotbetrieb vor.
+    \item \textbf{Umformung:} Wandeln Sie 5 komplexe Verbal-S\"atze sofort in gehobenen \textit{Nominalstil} mit \textit{Partizipialattributen} und \textit{Nomen-Verb-Verbindungen} um.
+\end{enumerate}
+
+\section{Scoring}
+
+Each answer is scored on four criteria from 0 to 3. A question is passed at 9 of 12 with no criterion at zero.
+
+\begin{tabularx}{\textwidth}{@{} L{2.6cm} Y Y @{}}
+\toprule
+\hd{Criterion} & \hd{0} & \hd{3} \\
+\midrule
+Correctness & A wrong claim that the answer depends on & Every claim is right, including the numbers \\
+Mechanism & Names components without saying how they work & Explains the mechanism step by step, including what happens on failure \\
+Limits & No mention of when the approach breaks & States the conditions under which it fails and what it costs \\
+Clarity & Listener could not reproduce the argument & Listener could reproduce it from the recording alone \\
+\bottomrule
+\end{tabularx}
+
+When an AI model asks the questions, it scores first and the student re-scores from the recording the next day. Both scores are logged. A gap of more than two points on any question is itself an error-log entry.
+
+\section{Record}
+
+\begin{tabularx}{\textwidth}{@{} L{1.9cm} L{2.3cm} L{2.6cm} L{2.3cm} Y @{}}
+\toprule
+\hd{Quarter} & \hd{Date} & \hd{Oral exam (of 48)} & \hd{Mocks at bar} & \hd{Largest cause of misses, and the fix} \\
+\midrule
+1 & & & & \\[16pt]
+2 & & & & \\[16pt]
+3 & & & & \\[16pt]
+\bottomrule
+\end{tabularx}
+
+\end{document}

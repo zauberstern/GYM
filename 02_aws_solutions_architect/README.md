@@ -1,10 +1,8 @@
-<img src="../assets/sigils/accademia_aetheria.png" align="right" width="84" alt="Accademia Aetheria" />
+# CLD-502: AWS Solutions Architecture
 
-# CLD-502: AWS Solutions Architecture (`SAA-C03` to `SAP-C02`)
-
-| Priority | Credits | Target Hours | External Judge |
-| :--- | :---: | :---: | :--- |
-| `P0-#2` (Active ASAP) | `10` | `180h` | Proctored AWS `SAA-C03` (Day 40) & `SAP-C02` (Day 90) Credly URLs + Terraform CI |
+| Group | Units | Planned hours | Result decided by | Evidence tier |
+| :--- | :---: | :---: | :--- | :--- |
+| Core | `6` | `180h` | AWS Certification (Pearson VUE test centre) | A1 (proctored in person) |
 
 ---
 
@@ -16,11 +14,11 @@
 
 ---
 
-## II. Five-Stage Curriculum Map
+## II. Course materials
 
 | Stage | Directory / Artifact | Purpose |
 | :--- | :--- | :--- |
-| **1. Readings** | [`references/00_MATERIALS_INDEX.md`](references/00_MATERIALS_INDEX.md) · [`references/summaries/`](references/summaries/) | **17/17 (100%)** transformative book summaries (Tutorials Dojo, Piper/Clinton, *AWS in Action*, *System Design on AWS*) |
+| **1. Readings** | [`references/00_MATERIALS_INDEX.md`](references/00_MATERIALS_INDEX.md) · [`references/summaries/`](references/summaries/) | 17 reading guides (Tutorials Dojo, Piper/Clinton, *AWS in Action*, *System Design on AWS*) |
 | **2. Lectures** | [`references/decision-tables/`](references/decision-tables/) · [`02_lectures/`](02_lectures/) | Comparative service-selection matrices and `SAA -> SAP` trap syntheses |
 | **3. Recitations** | [`03_recitations/`](03_recitations/) · [`plan/ERROR_LOG_TEMPLATE.md`](plan/ERROR_LOG_TEMPLATE.md) | 4-option distractor elimination drills and spaced error re-testing |
 | **4. Assignments** | [`labs/LAB_CHECKLIST.md`](labs/LAB_CHECKLIST.md) · [`plan/MASTER_CHECKLIST.md`](plan/MASTER_CHECKLIST.md) | 19 hands-on architecture and IaC builds (`L01-L19`) |
@@ -39,7 +37,10 @@
 
 ---
 
-## IV. Graduation & External Verification
+## IV. Completion and outside assessment
 
-- **External Proof Requirement ([`ledger/external_proofs.json`](../ledger/external_proofs.json)):** Public Credly verification URLs for **`SAA-C03`** (`>= 800/1000`, Day 40) and **`SAP-C02`** (Day 90, after Gate C `>= 90%` x 2 mocks), plus Checkov-clean Terraform repo.
-- **Advanced Depth Extensions:** [`00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md`](../00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md#3-cld-502-aws-solutions-architect-saa-c03---sap-c02) (4-Account TGW Appliance Mode Inspection & Partial-AZ Gray-Failure Architecture).
+- **Pass bar:** SAA-C03 passed (AWS pass mark 720 of 1000) and SAP-C02 passed (AWS pass mark 750 of 1000), each with a public Credly badge.
+- **Stretch:** Terraform repository for the 19 labs with a clean Checkov scan in CI.
+- **Readiness check before the outside assessment:** Two timed practice exams at 80% or higher before booking each exam.
+- **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
+- **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#cld-502).

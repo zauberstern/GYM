@@ -1,0 +1,101 @@
+\documentclass[10.5pt, a4paper]{article}
+\usepackage{handbook}
+\input{courses.tex}
+
+\begin{document}
+
+\doctitle{Handbook 2 of 5}{Study Record}{Printable sheets: the results record, the weekly review and the quarter review. The live record is generated from the ledger and published at the address below.}
+
+\begin{notebox}{Which record counts}
+The record that counts is the one generated from the repository: \url{\SiteUrl}. These sheets are for working on paper. A result written here means nothing until its public link is in \texttt{ledger/external\_proofs.json} and \texttt{make audit} passes.
+\end{notebox}
+
+\section{Results}
+
+One line per course. ``Link'' is the public URL of the certificate, badge, contest profile, recording or repository.
+
+{\small
+\begin{tabularx}{\textwidth}{@{} L{1.35cm} L{3.9cm} R{0.8cm} L{2.0cm} L{1.6cm} Y @{}}
+\toprule
+\hd{Code} & \hd{Decided by} & \hd{Units} & \hd{Date passed} & \hd{Score} & \hd{Link} \\
+\midrule
+\code{ALG-601} & Codeforces rated contests & 6 & & & \\[7pt]
+\code{SYS-601} & Repository; recorded defences & 5 & & & \\[7pt]
+\code{CLD-502} & AWS: SAA-C03 & \multirow{2}{*}{6} & & & \\[7pt]
+ & AWS: SAP-C02 & & & & \\[7pt]
+\code{GER-402} & Four recorded defences at C2 & 30 & & & \\[7pt]
+\code{DBS-701} & Repository; recorded defences & 10 & & & \\[7pt]
+\code{FIN-501} & Unedited recordings & 2 & & & \\[7pt]
+\code{MUS-101} & Unedited recording & 1.5 & & & \\[7pt]
+\code{FIN-502} & CFA Institute & 10 & & & \\[7pt]
+\midrule
+\code{SIL-701} & Course autograders & 8 & & & \\[7pt]
+\code{THY-801} & Public proof portfolio & 6 & & & \\[7pt]
+\code{QNT-801} & Replication repository & 6 & & & \\[7pt]
+\code{RES-901} & Preprint; recorded defence & 8 & & & \\[7pt]
+\bottomrule
+\end{tabularx}
+}
+
+Units earned: \blank{1.4cm} of \TotalUnits{}.
+
+\section{Mock exam scores}
+
+Readiness checks before booking an outside assessment. Record the source of the paper and whether it was timed.
+
+\begin{tabularx}{\textwidth}{@{} L{2.0cm} L{1.5cm} Y L{1.6cm} L{1.4cm} L{2.6cm} @{}}
+\toprule
+\hd{Date} & \hd{Course} & \hd{Paper and source} & \hd{Score} & \hd{Timed} & \hd{Ready to book?} \\
+\midrule
+ & & & & & \\[9pt] & & & & & \\[9pt] & & & & & \\[9pt] & & & & & \\[9pt]
+ & & & & & \\[9pt] & & & & & \\[9pt] & & & & & \\[9pt] & & & & & \\[9pt]
+\bottomrule
+\end{tabularx}
+
+\newpage
+\section{Weekly review}
+
+Fifteen minutes on Sunday evening. Copy the numbers from \texttt{make week}.
+
+\begin{tabularx}{\textwidth}{@{} L{5.2cm} Y @{}}
+\toprule
+\hd{Question} & \hd{Answer} \\
+\midrule
+Quarter and week & \\[10pt]
+Hours planned and hours logged & \\[10pt]
+Of the logged hours: traced, timed, self-reported & \\[10pt]
+Mock scores this week & \\[10pt]
+Cards reviewed; measured recall & \\[10pt]
+One thing that worked & \\[22pt]
+One thing to change next week & \\[22pt]
+The three most repeated errors in the error logs & \\[34pt]
+Next week's deliverable for each active course & \\[46pt]
+\bottomrule
+\end{tabularx}
+
+\section{Quarter review}
+
+Written in assessment week.
+
+\begin{tabularx}{\textwidth}{@{} L{5.2cm} Y @{}}
+\toprule
+\hd{Question} & \hd{Answer} \\
+\midrule
+Outside results due this quarter, and which exist & \\[34pt]
+Hours planned against logged, by course & \\[34pt]
+Courses where scores are not moving, and the likely cause & \\[34pt]
+Pass bars changed this quarter, with the reason & \\[28pt]
+Hours per week for each course next quarter & \\[34pt]
+What is being dropped or deferred & \\[28pt]
+\bottomrule
+\end{tabularx}
+
+\section{Declaration}
+
+The entries on these sheets and in the repository's ledger are my own work and are recorded as they happened. Where I used an AI model, a solution or another person's help, the session note says so.
+
+\vspace{22pt}
+\blank{6cm}\hspace{1.5cm}\blank{4cm}\\
+{\footnotesize\color{hbSoft}Signature\hspace{6.4cm}Date}
+
+\end{document}

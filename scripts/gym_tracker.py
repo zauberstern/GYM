@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """
-GYM (ZITP Neo-University): Cryptographic Proof-of-Work & Keystroke Telemetry Recorder.
+Session log for the study program (`ledger/chain.jsonl`).
 
-Privacy-First Design:
-  - NEVER records raw characters, passwords, or private text.
-  - Records ONLY quantitative telemetry: keystroke count, cadence (WPM),
-    session duration, Zone A/B classification, git diff stats, XP, and artifacts.
-  - Chains every session into an append-only SHA-256 hash ledger (`ledger/chain.jsonl`)
-    so any observer on GitHub can mathematically verify progressive mastery over time.
+Each line is one logged event: a study session, a card review, a score or a note.
+Every line stores the SHA-256 hash of the previous line, so a line cannot be edited
+or removed later without `verify_chain.py` noticing. That makes the log tamper-evident.
+It does not make it true: a session logged with `log` is a typed-in number, and is
+labelled `self_reported` for that reason.
+
+Nothing here records keystrokes, file contents or clipboard data.
+
+Usage:
+  python3 scripts/gym_tracker.py init
+  python3 scripts/gym_tracker.py log   --course CLD-502 --minutes 120 --artifact "Lab L01"
+  python3 scripts/gym_tracker.py live  --course ALG-601 --artifact "Timed set 3"
+  python3 scripts/gym_tracker.py score --course CLD-502 --score 46 --max 65 --source "Practice exam 1"
 """
 
 from __future__ import annotations
@@ -17,21 +24,28 @@ import hashlib
 import json
 import subprocess
 import sys
-import termios
 import time
-import tty
 from datetime import datetime, timezone
 from pathlib import Path
 
+import gym_anchor
+
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER_PATH = ROOT / "ledger" / "chain.jsonl"
+PROGRAM_PATH = ROOT / "program.json"
 GENESIS_PREV_HASH = "0" * 64
 
-VALID_COURSES = {
-    "SYS-601", "ALG-601", "CLD-502", "GER-402", "DBS-701",
-    "MUS-101", "FIN-501", "FIN-501b", "SIL-701", "THY-801",
-    "QNT-801", "PHD-901", "GENESIS",
-}
+BLOCKS = ("deep", "practice", "lab", "exam")
+EVIDENCE = ("traced", "timed", "self_reported")
+KINDS = ("study", "review", "score", "note", "genesis")
+
+
+def load_program() -> dict:
+    return json.loads(PROGRAM_PATH.read_text(encoding="utf-8"))
+
+
+def course_codes() -> set[str]:
+    return {c["code"] for c in load_program()["courses"]}
 
 
 def utc_now_iso() -> str:
@@ -47,193 +61,154 @@ def canonical_hash(payload: dict) -> str:
 def read_chain() -> list[dict]:
     if not LEDGER_PATH.exists():
         return []
-    blocks = []
-    with LEDGER_PATH.open("r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                blocks.append(json.loads(line))
-    return blocks
+    return [json.loads(ln) for ln in LEDGER_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
 
 def git_head_sha() -> str:
     try:
-        out = subprocess.check_output(
-            ["git", "rev-parse", "--short=12", "HEAD"],
-            cwd=ROOT,
-            stderr=subprocess.DEVNULL,
-        )
+        out = subprocess.check_output(["git", "rev-parse", "--short=12", "HEAD"], cwd=ROOT, stderr=subprocess.DEVNULL)
         return out.decode().strip()
     except Exception:
         return "uncommitted"
 
 
-def git_diff_stats() -> tuple[int, int]:
-    try:
-        out = subprocess.check_output(
-            ["git", "diff", "--numstat"],
-            cwd=ROOT,
-            stderr=subprocess.DEVNULL,
-        ).decode()
-        added, deleted = 0, 0
-        for line in out.splitlines():
-            parts = line.split("\t")
-            if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
-                added += int(parts[0])
-                deleted += int(parts[1])
-        return added, deleted
-    except Exception:
-        return 0, 0
-
-
 def append_block(
     *,
     course: str,
-    zone: str,
+    kind: str,
+    evidence: str,
     duration_min: float,
-    keystrokes: int,
     artifact: str,
-    xp: int,
-    note: str,
-    mode: str = "cli",
+    block: str = "practice",
+    note: str = "",
+    extra: dict | None = None,
+    beacon: dict | None = None,
 ) -> dict:
-    if course not in VALID_COURSES:
-        raise ValueError(f"Unknown course '{course}'. Valid: {sorted(VALID_COURSES)}")
+    """Append one event to the session log and return it.
+
+    `beacon` is the public random value fetched when the session started. It goes inside
+    the hashed line, so the line cannot have been written before that value existed. After
+    the line is written its hash is sent to two timestamp authorities; their signed replies
+    are stored in `ledger/anchors/`. A timed or traced session that ends up without both
+    is counted as self-reported.
+    """
+    if kind != "genesis" and course not in course_codes():
+        raise ValueError(f"Unknown course '{course}'. Valid: {sorted(course_codes())}")
+    if kind not in KINDS:
+        raise ValueError(f"Unknown kind '{kind}'")
+    if kind != "genesis" and evidence not in EVIDENCE:
+        raise ValueError(f"Unknown evidence label '{evidence}'")
+    if duration_min < 0:
+        raise ValueError("duration_min cannot be negative")
 
     LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
     chain = read_chain()
-    index = len(chain)
-    prev_hash = chain[-1]["block_hash"] if chain else GENESIS_PREV_HASH
-    lines_added, lines_deleted = git_diff_stats()
-    cadence_wpm = round((keystrokes / 5.0) / max(duration_min, 0.1), 1) if keystrokes > 0 else 0.0
-
-    block = {
-        "index": index,
+    entry = {
+        "index": len(chain),
         "timestamp_utc": utc_now_iso(),
-        "prev_hash": prev_hash,
+        "prev_hash": chain[-1]["block_hash"] if chain else GENESIS_PREV_HASH,
         "course": course,
-        "zone": zone,
-        "mode": mode,
-        "duration_min": round(duration_min, 2),
-        "keystrokes": int(keystrokes),
-        "cadence_wpm": cadence_wpm,
-        "git_head": git_head_sha(),
-        "lines_added": lines_added,
-        "lines_deleted": lines_deleted,
+        "kind": kind,
+        "evidence": evidence,
+        "block": block,
+        "duration_min": round(float(duration_min), 2),
         "artifact": artifact,
-        "xp": int(xp),
         "note": note,
+        "git_head": git_head_sha(),
+        "beacon": beacon if beacon is not None else gym_anchor.beacon(),
     }
-    block["block_hash"] = canonical_hash(block)
-
+    if extra:
+        entry.update(extra)
+    entry["block_hash"] = canonical_hash(entry)
     with LEDGER_PATH.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(block, sort_keys=True) + "\n")
-    return block
+        f.write(json.dumps(entry, sort_keys=True) + "\n")
+    if LEDGER_PATH == ROOT / "ledger" / "chain.jsonl":
+        stamped = gym_anchor.stamp(entry["block_hash"], f"chain_{entry['index']:06d}")
+        if gym_anchor.enabled():
+            print(f"Outside timestamp: {', '.join(stamped) if stamped else 'none (offline); run `make anchor` when back online'}.")
+    return entry
+
+
+def rebuild_outputs() -> None:
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_chain.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_dashboard.py")], check=True)
 
 
 def cmd_init(_args: argparse.Namespace) -> None:
-    if LEDGER_PATH.exists() and read_chain():
-        print(f"Ledger already initialized at {LEDGER_PATH} ({len(read_chain())} blocks).")
+    if read_chain():
+        print(f"Session log already exists at {LEDGER_PATH} ({len(read_chain())} lines).")
         return
-    blk = append_block(
-        course="GENESIS",
-        zone="INIT",
-        duration_min=0.0,
-        keystrokes=0,
-        artifact="ZITP Neo-University GYM Genesis",
-        xp=0,
-        note="Genesis block anchoring the cryptographic breadcrumb trail for GYM (ZITP).",
-        mode="genesis",
-    )
-    print(f"Minted Genesis Block #0 -> {blk['block_hash']}")
+    blk = append_block(course="GENESIS", kind="genesis", evidence="none", duration_min=0.0, artifact=f"{load_program()['name']} study record opened")
+    print(f"Created the session log. First hash: {blk['block_hash']}")
 
 
 def cmd_log(args: argparse.Namespace) -> None:
     blk = append_block(
-        course=args.course,
-        zone=args.zone,
-        duration_min=args.minutes,
-        keystrokes=args.keystrokes,
-        artifact=args.artifact,
-        xp=args.xp,
-        note=args.note,
-        mode="log",
+        course=args.course, kind="study", evidence="self_reported", duration_min=args.minutes,
+        artifact=args.artifact, block=args.block, note=args.note,
     )
-    print(f"Sealed Block #{blk['index']} [{blk['course']}] -> {blk['block_hash'][:16]}...")
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_chain.py")], check=True)
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_dashboard.py")], check=True)
+    print(f"Logged #{blk['index']} {blk['course']} {blk['duration_min']} min (self-reported).")
+    rebuild_outputs()
 
 
 def cmd_live(args: argparse.Namespace) -> None:
-    """Privacy-safe live terminal keystroke cadence & duration tracker (never stores characters)."""
-    print(f"\n[GYM LIVE TELEMETRY] Course: {args.course} | Zone: {args.zone} | Artifact: {args.artifact}")
-    print("Privacy Mode: Counting keystroke timestamps ONLY (zero plaintext stored).")
-    print("Type/drill freely or press Ctrl+D to seal cryptographic block...\n")
-
-    fd = sys.stdin.fileno()
-    old_settings = termios.tcgetattr(fd)
-    start_ts = time.time()
-    keystrokes = 0
+    """Time a session from start to Ctrl+C. The tool measures the duration; nothing else is recorded."""
+    print(f"Timing {args.course}: {args.artifact}. Press Ctrl+C to stop and log.")
+    start_beacon = gym_anchor.beacon()
+    start = time.time()
     try:
-        tty.setraw(fd)
         while True:
-            ch = sys.stdin.read(1)
-            if not ch or ord(ch) == 4:  # Ctrl+D
-                break
-            keystrokes += 1
-            elapsed_m = max((time.time() - start_ts) / 60.0, 0.01)
-            wpm = (keystrokes / 5.0) / elapsed_m
-            sys.stdout.write(f"\r  Keystrokes: {keystrokes:6d} | Elapsed: {elapsed_m:5.1f}m | Cadence: {wpm:5.1f} WPM  ")
-            sys.stdout.flush()
-    finally:
-        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
-        print("\n")
-
-    duration_min = max((time.time() - start_ts) / 60.0, 0.1)
+            time.sleep(30)
+            print(f"  {(time.time() - start) / 60.0:5.1f} min", end="\r", flush=True)
+    except KeyboardInterrupt:
+        print()
+    minutes = max((time.time() - start) / 60.0, 0.1)
     blk = append_block(
-        course=args.course,
-        zone=args.zone,
-        duration_min=duration_min,
-        keystrokes=keystrokes,
-        artifact=args.artifact,
-        xp=args.xp,
-        note=args.note,
-        mode="live_keystroke",
+        course=args.course, kind="study", evidence="timed", duration_min=minutes,
+        artifact=args.artifact, block=args.block, note=args.note, beacon=start_beacon,
     )
-    print(f"Sealed LIVE Block #{blk['index']} -> {blk['block_hash']}")
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_chain.py")], check=True)
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_dashboard.py")], check=True)
+    print(f"Logged #{blk['index']} {blk['course']} {blk['duration_min']} min (timed).")
+    rebuild_outputs()
+
+
+def cmd_score(args: argparse.Namespace) -> None:
+    if args.max <= 0 or args.score < 0 or args.score > args.max:
+        raise SystemExit("score must be between 0 and max, and max must be positive")
+    blk = append_block(
+        course=args.course, kind="score", evidence="self_reported", duration_min=args.minutes,
+        artifact=args.source, block="exam", note=args.note,
+        extra={"score": args.score, "max_score": args.max, "timed": bool(args.timed)},
+    )
+    pct = 100.0 * args.score / args.max
+    print(f"Logged #{blk['index']} {blk['course']} score {args.score:g}/{args.max:g} ({pct:.0f}%) from {args.source}.")
+    rebuild_outputs()
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="GYM Cryptographic Mastery & Keystroke Telemetry")
+    parser = argparse.ArgumentParser(description="Session log for the study program")
     sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init", help="Create the session log")
 
-    sub.add_parser("init", help="Mint Genesis Block #0")
+    p_log = sub.add_parser("log", help="Log a finished session by hand (self-reported)")
+    p_live = sub.add_parser("live", help="Time a session until Ctrl+C (timed)")
+    for p in (p_log, p_live):
+        p.add_argument("--course", required=True, help="Course code, for example CLD-502")
+        p.add_argument("--artifact", required=True, help="What was worked on")
+        p.add_argument("--block", default="practice", choices=BLOCKS, help="deep = demanding new material")
+        p.add_argument("--note", default="")
+    p_log.add_argument("--minutes", type=float, required=True)
 
-    p_log = sub.add_parser("log", help="Seal a completed study/coding session block")
-    p_log.add_argument("--course", required=True, help="Course code (e.g., CLD-502, SYS-601, DBS-701)")
-    p_log.add_argument("--zone", default="A", choices=["A", "B", "EXAM", "LAB"], help="Cognitive zone")
-    p_log.add_argument("--minutes", type=float, required=True, help="Session duration in minutes")
-    p_log.add_argument("--keystrokes", type=int, default=0, help="Verified keystrokes count")
-    p_log.add_argument("--artifact", required=True, help="Shipped artifact / lab / exam name")
-    p_log.add_argument("--xp", type=int, default=50, help="XP earned")
-    p_log.add_argument("--note", default="", help="Concise session note / invariant learned")
-
-    p_live = sub.add_parser("live", help="Run a live privacy-safe keystroke cadence session")
-    p_live.add_argument("--course", required=True)
-    p_live.add_argument("--zone", default="A", choices=["A", "B", "EXAM", "LAB"])
-    p_live.add_argument("--artifact", required=True)
-    p_live.add_argument("--xp", type=int, default=100)
-    p_live.add_argument("--note", default="Live keystroke-verified session")
+    p_score = sub.add_parser("score", help="Log a mock-exam or practice score")
+    p_score.add_argument("--course", required=True)
+    p_score.add_argument("--score", type=float, required=True)
+    p_score.add_argument("--max", type=float, required=True)
+    p_score.add_argument("--source", required=True, help="Which paper or problem set")
+    p_score.add_argument("--minutes", type=float, default=0.0, help="Time taken, if it was not logged separately")
+    p_score.add_argument("--timed", action="store_true", help="Taken under exam timing, closed book")
+    p_score.add_argument("--note", default="")
 
     args = parser.parse_args()
-    if args.cmd == "init":
-        cmd_init(args)
-    elif args.cmd == "log":
-        cmd_log(args)
-    elif args.cmd == "live":
-        cmd_live(args)
+    {"init": cmd_init, "log": cmd_log, "live": cmd_live, "score": cmd_score}[args.cmd](args)
 
 
 if __name__ == "__main__":

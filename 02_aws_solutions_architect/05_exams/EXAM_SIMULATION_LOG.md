@@ -1,4 +1,4 @@
-# 🧪 AWS Solutions Architect: Timed Exam Simulation Log
+# AWS Solutions Architect: Timed Exam Simulation Log
 
 Enforces [`../plan/GO_NO_GO_GATES.md`](../plan/GO_NO_GO_GATES.md):
 - **SAA-C03:** `65` questions in `130 minutes` (Target `>= 800/1000` / `80%+`)

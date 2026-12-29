@@ -1,121 +1,141 @@
-<div align="center">
-  <img src="assets/sigils/athenaeum_grand_seal.png" width="148" alt="The Athenaeum: Grand Seal" />
-  <br/><br/>
-  <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/masthead.svg" width="100%" alt="The Athenaeum: Academic Progress & Coursework Verification" />
-  </a>
-  <p>
-    <a href="https://zauberstern.github.io/GYM/"><strong>Live Interactive Dashboard</strong></a>
-    &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day 1 Checklist</strong></a>
-    &nbsp;·&nbsp; <a href="00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md"><strong>108-Credit Requirements</strong></a>
-    &nbsp;·&nbsp; <a href="00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md"><strong>Advanced Challenges</strong></a>
-    &nbsp;·&nbsp; <a href="ledger/external_proofs.json"><strong>External Proofs</strong></a>
-    &nbsp;·&nbsp; <a href="00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md"><strong>Verification Model</strong></a>
-    &nbsp;·&nbsp; <a href="https://github.com/zauberstern/GYM/actions"><strong>CI Audit</strong></a>
-  </p>
-</div>
+<p align="center"><img src="assets/identity/arms.svg" width="96" alt="Arms of Zauberstern University: a gold eight-point star on a midnight shield" /></p>
 
-> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum backed by `146` transformative book digests, `144` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
+<h1 align="center">Zauberstern University</h1>
 
-<br/>
+<p align="center"><em>Stern für Stern</em><br /><sub>Star by star</sub></p>
 
-<p align="center">
-  <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/heatmap.svg" width="100%" alt="16-Week Verified Study Activity" />
-  </a>
-</p>
+Independent study program in computer science, cloud architecture, finance, German and music, run from Frankfurt am Main. A personal, self-directed study program run by one person with AI tools. It is not an accredited institution and awards no degree. Units measure planned workload; they are counted as earned only when an outside body or a public, timestamped artifact confirms the result.
 
-<p align="center">
-  <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/progress.svg" width="100%" alt="Twelve-Course Curriculum Progress" />
-  </a>
-</p>
+**Status on 2026-12-29:** Not started. No sessions are logged and no results exist yet.
 
-<p align="center">
-  <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/forgetting_curve.svg" width="100%" alt="Ebbinghaus vs. FSRS Power-Law Forgetting Curve and Cognitive Telemetry" />
-  </a>
-</p>
+[Dashboard](https://zauberstern.github.io/GYM/) · [Start here](00_START_HERE.md) · [Requirements](00_REQUIREMENTS.md) · [Schedule](00_SCHEDULE.md) · [Methods](00_METHODS.md) · [Honor code and verification](00_VERIFICATION.md) · [Identity, ranks and honours](00_IDENTITY.md) · [Study record](00_STUDY_RECORD.md)
 
----
+<img src="assets/status/status.svg" width="100%" alt="Standing: Candidate, level 1, 0 XP. Scholar needs 1,000 more XP. Not started. No sessions are logged and no results exist yet." />
 
-### Core Specializations & Distinctions
+## The seal
 
-| <img src="assets/sigils/accademia_ferri.png" width="108" alt="Accademia Ferri"/><br/><sub><b>Accademia Ferri</b><br/><code>DBS-701</code></sub> | <img src="assets/sigils/accademia_euclidea.png" width="108" alt="Accademia Euclidea"/><br/><sub><b>Accademia Euclidea</b><br/><code>ALG-601</code></sub> | <img src="assets/sigils/accademia_causalis.png" width="108" alt="Accademia Causalis"/><br/><sub><b>Accademia Causalis</b><br/><code>SYS-601</code></sub> | <img src="assets/sigils/accademia_aetheria.png" width="108" alt="Accademia Aetheria"/><br/><sub><b>Accademia Aetheria</b><br/><code>CLD-502</code></sub> | <img src="assets/sigils/frankfurter_salon.png" width="108" alt="Der Frankfurter Salon"/><br/><sub><b>Der Frankfurter Salon</b><br/><code>GER-402</code></sub> | <img src="assets/sigils/accademia_linceorum.png" width="108" alt="Accademia Linceorum"/><br/><sub><b>Accademia Linceorum</b><br/><code>PHD-901</code></sub> |
-| :-: | :-: | :-: | :-: | :-: | :-: |
+<img src="assets/status/seal.svg" width="300" align="right" alt="The seal of Zauberstern University, drawn from the study record" />
 
----
+The seal is drawn from the record every time the ledger changes. Nothing on it can be set by hand.
 
-<details open>
-<summary><strong>Course Directory &amp; Syllabi (12 Tracks · 146/146 Compendium Digests)</strong></summary>
-<br/>
+- **Eight points, eight core courses.** A point turns gold when its course has an outside result with a public link. Until then it is an outline.
+- **Four small stars, four electives.** Same rule.
+- **The centre is the mathematics foundation.** It turns gold when that course has its result.
+- **The rim is a year.** It carries 364 marks, one per day, ending on the date of the latest log line. A day with a logged session is drawn in full.
 
-| Code | Priority | Course &amp; Syllabus | Credits | Verified Hours | External Judge |
-| :---: | :---: | :--- | :---: | :---: | :---: |
-| **`SYS-601`** | `P0-#1` | [System Design & HackerRank SWE](05_system_design_and_eng/README.md) | `0.0/12` | `0.0h / 120h` | `PENDING` |
-| **`ALG-601`** | `P0-#1` | [Algorithmic Reasoning & Competitive Programming](07_algorithmic_thinker/README.md) | `0.0/12` | `0.0h / 100h` | `PENDING` |
-| **`CLD-502`** | `P0-#2` | [AWS Solutions Architect (SAA -> SAP)](02_aws_solutions_architect/README.md) | `0.0/10` | `0.0h / 180h` | `PENDING` |
-| **`GER-402`** | `P0-#3` | [Deutsch A2 -> C2 (GDS) Mastery](03_deutsch_b2_beruf/README.md) | `0.0/8` | `0.0h / 120h` | `PENDING` |
-| **`DBS-701`** | `P0-#4` | [Flagship DBMS v0.1, DST & Tier-1 OSS](06_dbms_and_oss_creator/README.md) | `0.0/16` | `0.0h / 200h` | `PENDING` |
-| **`MUS-101`** | `P1` | [Beginner Piano (Daily 5-5-5 Motor)](04_piano_beginner/README.md) | `0.0/4` | `0.0h / 40h` | `PENDING` |
-| **`FIN-501`** | `P1` | [Institutional Excel & Twitch Speedruns](excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md) | `0.0/6` | `0.0h / 60h` | `PENDING` |
-| **`FIN-501b`** | `P2` | [CFA Level 1 (Staged Exam Window)](01_cfa_level_1/README.md) | `-` | `0.0h / 300h` | `-` |
-| **`SIL-701`** | `P3 Adv` | [OS Kernels (rCore), Compilers & Performance](08_os_compilers_and_silicon/README.md) | `0.0/12` | `0.0h / 180h` | `PENDING` |
-| **`THY-801`** | `P3 Adv` | [Complexity, Lattice Crypto & Quantum](09_theory_crypto_and_quantum/README.md) | `0.0/8` | `0.0h / 160h` | `PENDING` |
-| **`QNT-801`** | `P3 Adv` | [Stochastic Calculus, Diffusion & Deep RL](10_stochastic_ml_rl_and_quant/README.md) | `0.0/10` | `0.0h / 160h` | `PENDING` |
-| **`PHD-901`** | `P3 Adv` | [Original Research & External Peer Review](11_phd_research_and_ccf_gauntlet/README.md) | `0.0/10` | `0.0h / 200h` | `PENDING` |
+Today 0 of 13 lights are lit and 0 of the last 364 days carry a session.
 
-</details>
+<br clear="right" />
 
-<details>
-<summary><strong>External Verification Requirements (Zero Self-Grading)</strong></summary>
-<br/>
+## Courses
 
-| Code | Indifferent External Judge | Graduation Bar | Status |
-| :---: | :--- | :--- | :---: |
-| **`SYS-601`** | Public Chaos Repo + Hostile Engineer Review (Show HN / Lobste.rs) | Runnable cascading-failure harness + perf/eBPF Flame-Graph postmortem + >= 6/8 Staff Strong Hire mocks | `PENDING` |
-| **`ALG-601`** | Codeforces / AtCoder Rated Contests (Public Handle) | Public rated profile >= 1900 (Core) -> >= 2100 (Titan) + ASan/UBSan stress_kit logs | `PENDING` |
-| **`CLD-502`** | Pearson VUE / PSI Proctored AWS Certification (Credly) + Zero-ClickOps IaC CI | Verified Credly URLs for SAA-C03 (Day 40) & SAP-C02 (Day 90) + Checkov-clean Terraform repo | `PENDING` |
-| **`GER-402`** | Proctored telc / Goethe-Institut Examiners + Unedited German Broadcast | Verified certificate IDs: telc B2+ Beruf -> Goethe C1 -> Goethe C2 GDS + 30m unedited German defense | `PENDING` |
-| **`DBS-701`** | Tier-1 Upstream Maintainers + TLA+ TLC + 100k-Seed DST + Public Bug Bounty | >= 5 merged PRs (DataFusion/DuckDB/Limbo/Postgres) + TLA+ 0-error log + 100k DST log + v0.1 public launch | `PENDING` |
-| **`FIN-501`** | Unedited Live Twitch Blank-Sheet VOD + Institutional Audit == 0.00 | 4 unedited blank-sheet Twitch speedrun VODs + GIPS Brinson-Fachler/Carino workbook | `PENDING` |
-| **`MUS-101`** | Unedited Single-Take Video Recital | Phase 4 unedited single-take solo recital recording (zero cuts/stops) | `PENDING` |
-| **`SIL-701`** | Automated Tsinghua rCore / minidecaf / CS144 Suites + ThreadSanitizer | CI-green rCore QEMU, minidecaf RISC-V, CS144 TCP, and C++20 SPSC ring buffer (0 TSan races) | `PENDING` |
-| **`THY-801`** | Public LaTeX Proof Portfolio + Verified Rust ZK/LWE Repo | 12 typeset proof PSETs + property-tested Rust Schnorr/Ring-LWE repo + 30m unedited chalkboard proof | `PENDING` |
-| **`QNT-801`** | Reproducible Deterministic Research Replication Repo | Seed-locked PyTorch Rectified Flow / Deep RL replication with ablation & leakage audit | `PENDING` |
-| **`PHD-901`** | External Anonymous Peer Review & Cold-Machine Artifact Evaluation | Public arXiv preprint + one-command Docker artifact + external conference/workshop peer reviews | `PENDING` |
+<table>
+<tr><td align="center" width="14%"><a href="07_algorithmic_thinker/README.md"><img src="assets/identity/crests/ALG-601.svg" width="84" alt="Crest of Algorithms &amp; Problem Solving" /></a><br /><sub><code>ALG-601</code><br />Algorithms &amp; Problem Solving</sub></td><td align="center" width="14%"><a href="05_system_design_and_eng/README.md"><img src="assets/identity/crests/SYS-601.svg" width="84" alt="Crest of Distributed Systems &amp; System Design" /></a><br /><sub><code>SYS-601</code><br />Distributed Systems &amp; System Design</sub></td><td align="center" width="14%"><a href="02_aws_solutions_architect/README.md"><img src="assets/identity/crests/CLD-502.svg" width="84" alt="Crest of AWS Solutions Architecture" /></a><br /><sub><code>CLD-502</code><br />AWS Solutions Architecture</sub></td><td align="center" width="14%"><a href="03_deutsch_c2/README.md"><img src="assets/identity/crests/GER-402.svg" width="84" alt="Crest of German to Full Fluency (A2 to C2)" /></a><br /><sub><code>GER-402</code><br />German to Full Fluency (A2 to C2)</sub></td><td align="center" width="14%"><a href="06_dbms_and_oss_creator/README.md"><img src="assets/identity/crests/DBS-701.svg" width="84" alt="Crest of Database Systems" /></a><br /><sub><code>DBS-701</code><br />Database Systems</sub></td><td align="center" width="14%"><a href="excel-portfolio/README.md"><img src="assets/identity/crests/FIN-501.svg" width="84" alt="Crest of Financial Modeling in Excel" /></a><br /><sub><code>FIN-501</code><br />Financial Modeling in Excel</sub></td><td align="center" width="14%"><a href="04_piano_beginner/README.md"><img src="assets/identity/crests/MUS-101.svg" width="84" alt="Crest of Piano for Beginners" /></a><br /><sub><code>MUS-101</code><br />Piano for Beginners</sub></td></tr>
+<tr><td align="center" width="14%"><a href="01_cfa_level_1/README.md"><img src="assets/identity/crests/FIN-502.svg" width="84" alt="Crest of CFA Level I" /></a><br /><sub><code>FIN-502</code><br />CFA Level I</sub></td><td align="center" width="14%"><a href="12_mathematics_foundation/README.md"><img src="assets/identity/crests/MTH-501.svg" width="84" alt="Crest of Probability, Linear Algebra &amp; Discrete Mathematics" /></a><br /><sub><code>MTH-501</code><br />Probability, Linear Algebra &amp; Discrete Mathematics</sub></td><td align="center" width="14%"><a href="08_os_compilers_and_silicon/README.md"><img src="assets/identity/crests/SIL-701.svg" width="84" alt="Crest of Operating Systems &amp; Compilers" /></a><br /><sub><code>SIL-701</code><br />Operating Systems &amp; Compilers</sub></td><td align="center" width="14%"><a href="09_theory_crypto_and_quantum/README.md"><img src="assets/identity/crests/THY-801.svg" width="84" alt="Crest of Theory of Computation &amp; Cryptography" /></a><br /><sub><code>THY-801</code><br />Theory of Computation &amp; Cryptography</sub></td><td align="center" width="14%"><a href="10_stochastic_ml_rl_and_quant/README.md"><img src="assets/identity/crests/QNT-801.svg" width="84" alt="Crest of Probability, Machine Learning &amp; Quantitative Methods" /></a><br /><sub><code>QNT-801</code><br />Probability, Machine Learning &amp; Quantitative Methods</sub></td><td align="center" width="14%"><a href="11_independent_research/README.md"><img src="assets/identity/crests/RES-901.svg" width="84" alt="Crest of Independent Research Project" /></a><br /><sub><code>RES-901</code><br />Independent Research Project</sub></td></tr>
+</table>
 
-</details>
+Each crest carries the university star above one plain charge. The star in a crest is gold only once that course has its outside result.
 
-<details>
-<summary><strong>Curriculum Handbooks &amp; Syllabi (PDF)</strong></summary>
-<br/>
+<img src="assets/status/courses.svg" width="100%" alt="Logged against planned hours per course" />
 
-- **[Vol. I: Academic Charter & Course Catalog](00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf)**
-- **[Vol. II: Official Transcript & Exam Sign-Off](00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf)**
-- **[Vol. III: Intensive Assessments & Oral Defense Rubric](00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf)**
-- **[Vol. IV: Theoretical Foundations & External Verification](00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf)**
-- **[Vol. V: Post-Graduate Curriculum: Systems, Theory & Research](00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf)**
+One unit is 30 hours of workload, on the same scale as an ECTS credit. Units count as earned only when the outside result exists and is linked. Hours are logged by the student and are shown as workload.
 
-</details>
+### Core program (76.5 units, 2,295 hours)
 
-<details>
-<summary><strong>Recent Verified Session &amp; Exam Entries (Latest 10)</strong></summary>
-<br/>
+| Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| `ALG-601` | [Algorithms & Problem Solving](07_algorithmic_thinker/README.md) | 10 | 0 / 300 | none | Codeforces rated contests and a recorded closed-book exam (A2) | None yet |
+| `SYS-601` | [Distributed Systems & System Design](05_system_design_and_eng/README.md) | 7 | 0 / 210 | none | Public repository, the Maelstrom checker, a 90-day public service and recorded defences (B) | None yet |
+| `CLD-502` | [AWS Solutions Architecture](02_aws_solutions_architect/README.md) | 6 | 0 / 180 | none | AWS Certification (Pearson VUE test centre) (A1) | None yet |
+| `GER-402` | [German to Full Fluency (A2 to C2)](03_deutsch_c2/README.md) | 30 | 0 / 900 | none | Keyed C2 model papers and recorded defences on beacon-picked material (B) | None yet |
+| `DBS-701` | [Database Systems](06_dbms_and_oss_creator/README.md) | 10 | 0 / 300 | none | Public engine repository, the Elle checker and recorded defences (B) | None yet |
+| `FIN-501` | [Financial Modeling in Excel](excel-portfolio/README.md) | 2 | 0 / 60 | none | Unedited recordings of timed builds (B) | None yet |
+| `MUS-101` | [Piano for Beginners](04_piano_beginner/README.md) | 1.5 | 0 / 45 | none | Unedited single-take recording (B) | None yet |
+| `FIN-502` | [CFA Level I](01_cfa_level_1/README.md) | 10 | 0 / 300 | none | CFA Institute (proctored exam, in person) (A1) | None yet |
 
-| Blk | UTC Timestamp | Course | Zone | Dur | Keystrokes | Artifact / Milestone | SHA-256 |
-| :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `#0` | `2026-12-18T18:53:16Z` | **`GENESIS`** | `INIT` | `0.0m` | `0` | ZITP Neo-University GYM Genesis | `478b876c74ae…` |
+### Mathematics foundation (10 units, 300 hours)
 
-</details>
+| Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| `MTH-501` | [Probability, Linear Algebra & Discrete Mathematics](12_mathematics_foundation/README.md) | 10 | 0 / 300 | none | Society of Actuaries (Exam P, test centre) and a recorded closed-book exam (A1) | None yet |
 
----
+### Advanced electives (28 units, 840 hours)
 
-### Verify Independently (10 Seconds)
+Scheduled in quarters 5 to 8, after the foundation. See the [schedule](00_SCHEDULE.md).
+
+| Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| `SIL-701` | [Operating Systems & Compilers](08_os_compilers_and_silicon/README.md) | 8 | 0 / 240 | none | Published course autograders and a recorded closed-book exam (B) | None yet |
+| `THY-801` | [Theory of Computation & Cryptography](09_theory_crypto_and_quantum/README.md) | 6 | 0 / 180 | none | Public proof portfolio, a tested implementation and a recorded closed-book exam (B) | None yet |
+| `QNT-801` | [Probability, Machine Learning & Quantitative Methods](10_stochastic_ml_rl_and_quant/README.md) | 6 | 0 / 180 | none | Reproducible replication repository and a public leaderboard (B) | None yet |
+| `RES-901` | [Independent Research Project](11_independent_research/README.md) | 8 | 0 / 240 | none | Public preprint, reproducible artifact and a recorded defence (B) | None yet |
+
+## How this compares
+
+- All 13 courses come to 3,435 planned hours, 64% of a three-year bachelor's degree of 180 credits (5,400 hours on the same scale).
+- By how the result is decided: 23% in tier A1, 9% in tier A2, 69% in tier B. Only tier A1 is sat in person under an identity check.
+- Failures on record: 0 of 0 registered exam sitting(s), and 0 failed plus 0 abandoned of 0 recorded defence(s).
+- An outside comparison with university and professional programmes scored the design 5 out of 10 on 2026-12-29, before the changes it led to.
+
+The full comparison, with sources, is in [`research/curriculum_benchmark.md`](research/curriculum_benchmark.md).
+
+## Rank, XP and honours
+
+**Candidate, level 1, 0 XP. Scholar needs 1,000 more XP.**
+
+Rank and XP are the game layer. They are computed from the ledger by `scripts/gym_telemetry.py` and are not evidence of anything; the evidence is the outside results above. Rank needs both XP and linked outside results, so logging alone cannot carry anyone past Scholar.
+
+| Rank | XP needed | Outside results needed |
+| :--- | ---: | ---: |
+| **Candidate** | 0 | 0 |
+| Scholar | 1,000 | 0 |
+| Fellow | 5,000 | 1 |
+| Senior Fellow | 12,000 | 3 |
+| Master | 25,000 | 8 |
+| Laureate | 40,000 | 13 |
+
+XP per logged hour: 10 traced, 6 timed, 3 self-reported. 1 per card review, 20 per timed mock, 5 per published note, 300 per unit earned from an outside result. Hours beyond the weekly cap earn no XP.
+
+<img src="assets/status/honours.svg" width="100%" alt="Honours earned: 0 of 12" />
+
+<img src="assets/status/activity.svg" width="100%" alt="Logged hours per day over 16 weeks" />
+
+## How to read the evidence
+
+| Tier | Meaning |
+| :---: | :--- |
+| **A1** | Proctored in person with a government ID check, decided by an outside body. Bound to a person. |
+| **A2** | Decided by an outside platform but bound to an account: a contest rating. It does not show who did the work, so it also needs a recorded defence. |
+| **B** | Public artifact anyone can run, watch or read, plus a recorded defence of it on material picked by a public random beacon, marked against a pass mark published beforehand. It shows the artifact works and that the student could handle unprepared material on camera. |
+| **C** | Self-reported log: hours, notes and practice scores recorded by the student. Workload only, never a result. |
+
+Each line of the session log carries the hash of the line before it, a public random value from the moment it was started, and timestamps signed by two outside authorities (1 of 1 lines so far). Pass bars, outside accounts and exam bookings are registered and timestamped before their outcome is known (21 of 21 register lines stamped, 0 exam booking(s)). That shows the record was written when it says and was not edited afterwards. It does not show that a logged session was spent studying, or that unsupervised work was unaided, which is why hours earn no units here. What this record can and cannot show: [`00_VERIFICATION.md`](00_VERIFICATION.md).
+
+```bash
+make verify-external
+```
+
+That command re-checks the timestamps, the beacon values, the archives and each outside result against servers the student does not control.
+
+## Latest log entries
+
+No sessions logged yet. The first one starts Quarter 1: see [`00_START_HERE.md`](00_START_HERE.md).
+
+## Handbook (PDF)
+
+- [Program guide](handbook/01_program_guide.pdf): courses, units, schedule and rules
+- [Study record](handbook/02_study_record.pdf): printable record sheet and exam sign-off
+- [Assessment guide](handbook/03_assessment_guide.pdf): assessment weeks, mock exams and oral exam rubric
+- [Methods and verification](handbook/04_methods_and_verification.pdf): study methods with sources; what the logs can show
+- [Advanced courses](handbook/05_advanced_courses.pdf): the mathematics foundation and the four electives
+
+## Check it yourself
 
 ```bash
 git clone https://github.com/zauberstern/GYM.git && cd GYM
-make audit   # Runs all 11 CI invariants: SHA-256 chain, Merkle traces, link integrity, hygiene & degree audit
+make audit
 ```
 
-<p align="right"><sub>Auto-generated from <code>ledger/chain.jsonl</code> · HEAD <code>478b876c74aea603</code> · <a href="https://zauberstern.github.io/GYM/">Open Full Interactive Dashboard →</a></sub></p>
+`make audit` needs only Python 3.11 or later and `openssl`. It runs the tools' tests, verifies the session log, the commitment register and their outside timestamps, checks that every number and image on this page matches `program.json` and the ledger, and prints the full report.
+
+<sub>Generated by <code>scripts/build_dashboard.py</code> from <code>program.json</code> and <code>ledger/</code>. Latest log hash <code>624ad3d9e02c9583</code>. Typefaces: Fraunces, Source Serif 4 and JetBrains Mono, under the SIL Open Font License.</sub>

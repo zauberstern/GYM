@@ -1,10 +1,8 @@
-<img src="../assets/sigils/athenaeum_grand_seal.png" align="right" width="84" alt="The Athenaeum Seal" />
+# FIN-502: CFA Level I
 
-# FIN-501b: CFA Level I & Quantitative Finance Foundations
-
-| Priority | Credits | Target Hours | External Judge |
-| :--- | :---: | :---: | :--- |
-| `P2` (Staged Post-AWS) | `0` (Staged) | `300h` | Proctored CFA Institute Level I Exam (`2 x 135 min`, `180` items) |
+| Group | Units | Planned hours | Result decided by | Evidence tier |
+| :--- | :---: | :---: | :--- | :--- |
+| Core | `10` | `300h` | CFA Institute (proctored exam, in person) | A1 (proctored in person) |
 
 ---
 
@@ -12,11 +10,11 @@
 
 1. **Accounting-to-Cash-Flow Realism:** Memorizing isolated ratios fails when comparing IFRS and US GAAP firms with differing lease capitalization, inventory methods (LIFO vs. FIFO), or capitalized R&D. Every Financial Statement Analysis topic is anchored back to free cash flow and balance-sheet integrity.
 2. **Ethics as Disqualifying Weight:** Ethical and Professional Standards carries the single highest exam weight (`15-20%`) and acts as the CFA Institute's borderline tie-breaker; nuance lies in distinguishing mosaic theory from material nonpublic information and separating diligence from misrepresentation.
-3. **Applied Modeling Integration:** Abstract formulas are grounded in runnable spreadsheets inside [`excel-portfolio/`](../excel-portfolio/README.md) and [`TWITCH_SPEEDRUN_PLAYBOOK.md`](../excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md), including Carl R. Bacon's GIPS return and Brinson-Fachler attribution models.
+3. **Applied Modeling Integration:** Abstract formulas are grounded in runnable spreadsheets inside [`excel-portfolio/`](../excel-portfolio/README.md) and [`TIMED_BUILD_PLAYBOOK.md`](../excel-portfolio/TIMED_BUILD_PLAYBOOK.md), including Carl R. Bacon's GIPS return and Brinson-Fachler attribution models.
 
 ---
 
-## II. Five-Stage Curriculum Map
+## II. Course materials
 
 | Stage | Directory / Artifact | Purpose |
 | :--- | :--- | :--- |
@@ -44,7 +42,9 @@
 
 ---
 
-## IV. Graduation & External Verification
+## IV. Completion and outside assessment
 
-- **Internal Readiness Gate:** Score `>= 72%` across 4 consecutive timed `180`-question mocks with balanced topic floors (`>= 65%` in Ethics and FSA).
-- **Advanced Depth Extensions:** [`00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md`](../00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md#6-fin-501--fin-501b-institutional-financial-modeling--cfa) (Discrete-Hedging P&L Attribution & Multi-Period Brinson-Fachler/Karnosky-Singer FX Attribution).
+- **Pass bar:** CFA Level I exam passed.
+- **Readiness check before the outside assessment:** Two full mock exams at 70% or higher.
+- **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
+- **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#fin-502).

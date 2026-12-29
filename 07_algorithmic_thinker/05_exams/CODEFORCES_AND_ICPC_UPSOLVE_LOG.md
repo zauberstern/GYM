@@ -1,4 +1,4 @@
-# 🏆 Codeforces, AtCoder & 5-Hour Virtual ICPC Upsolve Ledger
+# Codeforces, AtCoder & 5-Hour Virtual ICPC Upsolve Ledger
 
 > **The ITMO Law:** Every contest MUST be followed within 24 hours by **`+2` upsolved problems** (no editorial code copy-pasting) and FSRS card extraction.
 

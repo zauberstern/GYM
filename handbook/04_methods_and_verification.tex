@@ -1,0 +1,188 @@
+\documentclass[10.5pt, a4paper]{article}
+\usepackage{handbook}
+\input{courses.tex}
+
+\begin{document}
+
+\doctitle{Handbook 4 of 5}{Methods and Verification}{The study methods in use and the research behind each; what the repository's logs can and cannot show; how to check the record yourself.}
+
+\section{Study methods}
+
+Each method is listed with the finding it rests on, where it is applied and how its effect is checked here. Full references with DOIs are in \texttt{00\_METHODS.md}.
+
+{\small
+\begin{tabularx}{\textwidth}{@{} L{2.5cm} Y L{3.7cm} L{3.1cm} @{}}
+\toprule
+\hd{Method} & \hd{What the research found} & \hd{Where it is applied} & \hd{How it is checked} \\
+\midrule
+\endhead
+Retrieval practice & Testing yourself beats re-reading for retention a week later (Roediger \& Karpicke, 2006). One of two high-utility techniques in a review of ten (Dunlosky et al., 2013) & Notes written from memory; recall cards; closed-book drills & Measured card recall; mock scores \\
+Spacing & Spreading study over time beats massing it; the best gap grows with the retention interval (Cepeda et al., 2006) & Card scheduler; missed problems re-solved after 1, 4 and 14 days & Predicted against measured recall \\
+Relearning to a criterion & About three correct recalls across spaced sessions gives durable retention at reasonable cost (Rawson \& Dunlosky, 2011) & A card counts as retained after 3 consecutive correct spaced recalls & Count of retained cards \\
+Interleaving & Mixing problem types lowers practice scores and raises later test scores (Rohrer \& Taylor, 2007; Rohrer, Dedrick \& Stershic, 2015) & Two courses in each day's deep work; mixed-topic problem sets & Spread of weekly hours; scores on mixed papers \\
+Attempt before instruction & Trying to answer before being taught improves learning, even when the attempt fails (Kornell, Hays \& Bjork, 2009) & 20 minutes on a problem before any hint & Share of error-log entries that recur \\
+Short tests between segments & Brief quizzes between lecture segments reduced mind-wandering (Szpunar, Khan \& Schacter, 2013) & A 5-minute closed-book check between blocks & Not measured separately \\
+Self-explanation & A moderate positive effect across 64 studies (Bisra et al., 2018) & Design documents, postmortems, one-page notes & Note reproduced closed-book a week later \\
+Deliberate practice & Practice aimed at specific weaknesses with feedback (Ericsson et al., 1993). Practice time alone explains a minority of skill differences (Macnamara et al., 2014) & Error logs drive what is practised next & Recurring error categories shrink \\
+Short rests in motor practice & Gains appeared during short rests in one keyboard-sequence task (B\"onstrup et al., 2019). A single lab result & Piano sessions only & Weekly recording against the last \\
+Four strands & Equal time for input, output, language study and fluency (Nation, 2007). A design principle, not an experiment & German weekly plan & Section scores in level checks \\
+If-then plans & Deciding when and where to act raises follow-through (Gollwitzer \& Sheeran, 2006) & Monday plan names session and time & Planned against logged sessions \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{Why hours are not the measure}
+
+Time spent is a weak predictor of skill. In the largest meta-analysis of deliberate practice, practice time explained about a quarter of the variance in games, about a fifth in music, and under one percent in professional work (Macnamara, Hambrick \& Oswald, 2014). Long weeks also cost output: above roughly 50 hours a week, output per hour falls sharply (Pencavel, 2014). So the program caps hours and counts results.
+
+\subsection{Claims removed from earlier versions}
+
+\begin{tabularx}{\textwidth}{@{} Y Y @{}}
+\toprule
+\hd{Earlier claim} & \hd{Why it went} \\
+\midrule
+Pretesting ``primes encoding 1.5 to 2 times'' & No such general multiplier is in the cited papers \\
+Micro-breaks give ``20 times neural replay'' for Excel practice & The finding is from brain recordings in one simple motor task \\
+The scheduler needs ``20 to 30\% fewer reviews'' & That figure is for a fitted model; this one uses defaults, so its accuracy is measured instead \\
+100-hour weeks & Contradicted the research the plan cited \\
+\bottomrule
+\end{tabularx}
+
+\needspace{14\baselineskip}
+\section{What each record shows}
+
+\begin{tabularx}{\textwidth}{@{} L{2.9cm} Y Y @{}}
+\toprule
+\hd{Record} & \hd{What it shows} & \hd{What it does not show} \\
+\midrule
+Outside results & An exam board or contest platform reached a decision, or a public artifact and its recorded defence exist; there is a link to each & Anything beyond the scope of that assessment \\
+Session log & Which sessions were logged and when. Each line carries the hash of the one before, so later edits are detectable & That the session happened, or that anything was learned \\
+Work traces & For traced sessions: file sizes and hashes every 30 seconds, so growth over time is visible & Who typed, or where the text came from \\
+Review log & Each card review, the rating and the recall the scheduler predicted & Ratings are self-reported \\
+Scores & Mock and practice scores with the source of the paper & Self-marked unless the source marks automatically \\
+Commitment register & That each pass bar, outside account, exam booking and defence was written down and timestamped before its outcome & An exam that was never registered \\
+Outside clocks & Each log line holds a public random value from when it started and timestamps signed by two outside authorities, so it cannot be backdated or prepared in advance & That anyone was studying between the start and the end \\
+Rank, XP and honours & Nothing. They are a game computed from the records above & Anything \\
+\bottomrule
+\end{tabularx}
+
+\subsection{How sessions are labelled}
+
+\begin{tabularx}{\textwidth}{@{} L{2.9cm} Y @{}}
+\toprule
+\hd{Label} & \hd{Meaning} \\
+\midrule
+Traced & File growth was sampled every 30 seconds for the whole session \\
+Timed & The tool measured the duration itself \\
+Self-reported & The duration was typed in afterwards \\
+\bottomrule
+\end{tabularx}
+
+A traced or timed session with no outside clock is counted as self-reported.
+
+\needspace{14\baselineskip}
+\section{Known ways to fake the record}
+
+\begin{tabularx}{\textwidth}{@{} Y Y @{}}
+\toprule
+\hd{Attack} & \hd{Answer} \\
+\midrule
+Write months of log lines in one afternoon & Each line needs a timestamp from an outside authority dated within ten minutes of its claimed time, and contains a public random value that did not exist before the session started. Tokens for past dates cannot be obtained \\
+Edit an old line to change hours & The hash chain breaks at that line and the audit fails \\
+Paste generated code and log two hours & A traced session shows the jump. A self-reported one shows nothing, which is why hours earn nothing \\
+Type notes without understanding them & Not detectable from logs. This is the reason units depend only on outside results \\
+Mark a course passed without proof & The audit fails if a passed course has no link, and the link is public \\
+Sit an exam several times and show only the pass & Every sitting is registered and timestamped before its date. A pass with no earlier booking fails the audit, and so does a booking with no outcome \\
+Lower a pass bar after seeing a result & The bar must equal the last one registered, and registrations are timestamped \\
+Have a model or a helper do unsupervised work & Not detectable. An exam sat in person with an identity check answers it. Elsewhere a recorded defence is required: a public random value picks the material, the student answers on camera in one take, and the file is timestamped and published \\
+\bottomrule
+\end{tabularx}
+
+\section{Recorded defence}
+
+The program is run by one person with AI tools and does not rely on recruiting an examiner. Every course whose evidence is an account or an artifact needs a recorded defence before it counts as passed.
+
+\begin{enumerate}
+\item \textbf{Open.} A command fetches the newest value of a public random beacon and uses it to pick the material. Nobody, the student included, could know the pick a minute earlier.
+\item \textbf{Record.} One take, with face, hands and screen visible. An AI model asks follow-up questions.
+\item \textbf{Close, with a verdict.} The recording is closed as passed or failed against the pass mark below, with a score a viewer can recount, and its hash is timestamped by outside authorities. More than \DefenceLimit{} minutes after the pick fails the audit; a closed-book exam paper has \ExamLimit.
+\item \textbf{Publish.} The file is published unedited. Anyone can hash it and compare.
+\item \textbf{No quiet retries.} Every opened defence stays in the register, abandoned ones included.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\subsection{Pass marks}
+
+A test nobody can fail is not a test. Each defence is marked against one of these lines, published before it is opened. The student applies the mark; a viewer with the recording can apply it too.
+
+{\small
+\begin{tabularx}{\textwidth}{@{} L{3.2cm} Y @{}}
+\toprule
+\hd{Course} & \hd{A defence passes when} \\
+\midrule
+\PassMarkRows
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{How many defences}
+
+A course not listed needs one general defence in tier A2 or B, and none in tier A1.
+
+\begin{tabularx}{\textwidth}{@{} L{3.2cm} Y @{}}
+\toprule
+\hd{Course} & \hd{Passed defences needed} \\
+\midrule
+\DefenceCountRows
+\bottomrule
+\end{tabularx}
+
+\subsection{Exam papers written by someone else}
+
+Six courses include a past exam from a public university course whose staff published the solutions. The beacon picks the paper from the registered list; it is sat closed-book in one take and marked against the published solutions, and the marked script is published. The questions and the marking scheme come from an outside faculty. Old papers are public, so one may have been seen before; a list of several years limits that and does not remove it.
+
+\subsection{German without a certificate}
+
+Reading and listening are sat on a published C2 model paper and marked against its official key; 60\% passes. Writing and speaking are scored by two different AI models run separately on six published criteria, and both must place the work at C2. That scoring has not been validated against trained examiners. A proctored C2 exam would be stronger evidence, and the program has chosen not to use one.
+
+\subsection{Comprehensive defence}
+
+\ComprehensiveRule
+
+\section{Limits}
+
+No self-run record can show these, and this one does not claim to.
+
+\begin{itemize}
+\item That a logged session was spent studying. The clocks show a timer ran.
+\item That unsupervised work was done without a model or a helper.
+\item That a recording was unassisted. It does not show what was outside the frame; a defence makes hidden help hard, not impossible.
+\item That a defence covers the whole course. It samples it.
+\item That the pass mark was applied fairly. The student marks their own defence; a viewer can re-mark it.
+\item That an exam paper was unseen. Past papers and their solutions are public.
+\item That there were no attempts other than the ones registered.
+\item That the skill persists. Every result is dated; the comprehensive defence re-tests a sample once a year.
+\end{itemize}
+
+\section{Honor code}
+
+\begin{enumerate}
+\item Timed papers are closed book: no notes, no search, no AI help.
+\item A session note says when an AI model, a published solution or another person helped.
+\item Hours are logged on the day, as they happened. A missed day stays missed.
+\item A result is claimed only with a public link.
+\item Every exam and every defence is registered before its outcome is known, and failures stay on the record.
+\end{enumerate}
+
+\section{Check it yourself}
+
+\begin{notebox}{Four commands}
+\texttt{git clone \RepoUrl.git}\\
+\texttt{cd GYM}\\
+\texttt{make audit}\\
+\texttt{make verify-external}
+\end{notebox}
+
+The audit needs only Python 3.11 or later and \texttt{openssl}, and works offline. The last command needs a network connection and re-checks the timestamps, the archives and each outside result against servers the student does not control. The audit runs the tools' tests, verifies the session log, the commitment register and their outside timestamps, fails if any course is marked passed without a link, fails if a printed requirement differs from \texttt{program.json}, and fails if the public README or dashboard does not match the ledger.
+
+\end{document}

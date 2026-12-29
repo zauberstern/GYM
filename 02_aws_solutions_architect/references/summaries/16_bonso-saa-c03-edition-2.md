@@ -1,13 +1,13 @@
-# Transformative Architectural Digest: AWS Certified Solutions Architect Associate (SAA-C03) Study Guide
+# Architectural Digest: AWS Certified Solutions Architect Associate (SAA-C03) Study Guide
 
 - **Author / Source:** Jon Bonso (Tutorials Dojo): *SAA-C03 Study Guide (2nd Ed.)*
 - **Track / Course:** `CLD-502` (AWS Solutions Architect: Priority #2)
 - **Format & Role:** High-density exam-decision reference & service-comparison matrix (`288 pages`, local source gitignored)
-- **Distribution Notice:** Original transformative synthesis: zero verbatim excerpts, exercises, or publisher copy.
+- **Distribution Notice:** Original synthesis: zero verbatim excerpts, exercises, or publisher copy.
 
 ---
 
-## I. Problem Space (What Breaks Without This)
+## 1. The problem the book addresses
 
 1. **Feature-List Memorization Failure:** Candidates who study AWS service-by-service in isolation fail scenario-based architecture questions because `SAA-C03` tests *comparative trade-offs* under competing constraints (RTO/RPO, cost per GB-month, operational overhead, compliance boundary, and blast radius).
 2. **Subtle Service-Overlap Traps:** Real-world AWS architectures: and exam distractors: hinge on edge-case boundaries: `EBS` (single-AZ block) vs. `EFS` (multi-AZ POSIX NFS) vs. `FSx` (Windows SMB / Lustre HPC); `SQS FIFO` vs. `Kinesis Data Streams` vs. `EventBridge`; `Gateway Endpoints` (free, route-table based, S3/DynamoDB only) vs. `Interface Endpoints` (PrivateLink ENI, hourly + per-GB cost).

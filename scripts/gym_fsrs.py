@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-GYM FSRS (Free Spaced Repetition Scheduler: DSR Memory Model, Ye et al., KDD 2022)
-+ Successive Relearning to Criterion (Rawson & Dunlosky, 2013/2018).
+Spaced-repetition scheduler for the recall cards in `ledger/fsrs_cards.jsonl`.
 
-Zero-dependency Python implementation of the core DSR (Difficulty, Stability, Retrievability)
-power-law forgetting curve:
-    R(t, S) = (1 + t / (9 * S)) ^ (-1)
-Targets 90% retention while enforcing Successive Relearning (3 consecutive clean spaced recalls
-before a concept is promoted to MASTERED). Seals every completed review session directly into
-`ledger/chain.jsonl`.
+Forgetting curve (FSRS version 4): R(t) = 1 / (1 + t / (9 S)), with S the stability in
+days. A card is due when predicted recall falls to 90%. The update rules for difficulty
+and stability below are a simplified version with fixed default parameters; they are not
+fitted to this student's review history. To keep that honest, every review is appended to
+`ledger/reviews.jsonl` together with the recall the model predicted, so predicted and
+measured recall can be compared (`gym_telemetry.py`).
+
+A card counts as retained after 3 consecutive correct spaced recalls and a stability of at
+least 21 days (relearning to criterion: Rawson & Dunlosky, 2011).
 
 Usage:
-  python3 scripts/gym_fsrs.py add --course CLD-502 --front "Cut NAT GW cost to S3/DDB?" \\
-      --back "Use free VPC Gateway Endpoints (not Interface/PrivateLink)."
+  python3 scripts/gym_fsrs.py add --course CLD-502 --front "..." --back "..."
   python3 scripts/gym_fsrs.py due
   python3 scripts/gym_fsrs.py review
 """
@@ -22,18 +23,17 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import subprocess
-import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from gym_tracker import append_block, utc_now_iso
+from gym_tracker import append_block, rebuild_outputs, utc_now_iso
 
 ROOT = Path(__file__).resolve().parent.parent
 CARDS_PATH = ROOT / "ledger" / "fsrs_cards.jsonl"
+REVIEWS_PATH = ROOT / "ledger" / "reviews.jsonl"
 
-# Default FSRS-inspired DSR parameters (calibrated for 90% target retention)
+# Default parameters, not fitted to personal data. Target recall at review time: 90%.
 TARGET_RETENTION = 0.90
 INIT_STABILITY = {1: 0.4, 2: 1.2, 3: 3.0, 4: 7.5}  # Again, Hard, Good, Easy (days)
 INIT_DIFFICULTY = {1: 7.2, 2: 6.0, 3: 4.8, 4: 3.2}
@@ -54,6 +54,29 @@ def save_cards(cards: list[dict]) -> None:
     with CARDS_PATH.open("w", encoding="utf-8") as f:
         for c in cards:
             f.write(json.dumps(c, sort_keys=True) + "\n")
+
+
+def log_review(card: dict, rating: int, elapsed_days: float, predicted_r: float | None) -> None:
+    """Append one review to the review log. `predicted_r` is None on a card's first review."""
+    REVIEWS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    rec = {
+        "timestamp_utc": utc_now_iso(),
+        "card_id": card.get("id"),
+        "course": card.get("course", ""),
+        "rating": rating,
+        "recalled": rating >= 2,
+        "elapsed_days": round(elapsed_days, 3),
+        "predicted_recall": None if predicted_r is None else round(predicted_r, 4),
+        "reps_before": int(card.get("reps", 0)),
+    }
+    with REVIEWS_PATH.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, sort_keys=True) + "\n")
+
+
+def load_reviews() -> list[dict]:
+    if not REVIEWS_PATH.exists():
+        return []
+    return [json.loads(ln) for ln in REVIEWS_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
 
 def retrievability(elapsed_days: float, stability: float) -> float:
@@ -127,7 +150,7 @@ def cmd_add(args: argparse.Namespace) -> None:
     }
     cards.append(card)
     save_cards(cards)
-    print(f"[FSRS] Added Card #{card['id']} [{card['course']}]: {card['front'][:60]}")
+    print(f"Added card #{card['id']} [{card['course']}]: {card['front'][:60]}")
 
 
 def cmd_due(_args: argparse.Namespace) -> None:
@@ -135,7 +158,8 @@ def cmd_due(_args: argparse.Namespace) -> None:
     now_iso = utc_now_iso()
     due = [c for c in cards if c.get("due_utc", "") <= now_iso]
     mastered = sum(1 for c in cards if c.get("mastered"))
-    print(f"[FSRS STATUS] Total: {len(cards)} | Due Now: {len(due)} | Mastered (3x Criterion & S>=21d): {mastered}")
+    reviewed = sum(1 for c in cards if c.get("reps", 0) > 0)
+    print(f"Cards: {len(cards)} | reviewed at least once: {reviewed} | due now: {len(due)} | retained (3 spaced recalls, S >= 21 d): {mastered}")
     for c in due[:15]:
         print(f"  #{c['id']:03d} [{c['course']}] D={c['difficulty']} S={c['stability']}d Streak={c['criterion_streak']}/3 | {c['front'][:65]}")
 
@@ -145,10 +169,10 @@ def cmd_review(_args: argparse.Namespace) -> None:
     now_iso = utc_now_iso()
     due_indices = [i for i, c in enumerate(cards) if c.get("due_utc", "") <= now_iso]
     if not due_indices:
-        print("[FSRS] Zero cards due right now. Queue clear!")
+        print("No cards due.")
         return
 
-    print(f"\n[GYM FSRS MORNING QUEUE] {len(due_indices)} card(s) due. Ratings: 1=Again 2=Hard 3=Good 4=Easy (q=quit)\n")
+    print(f"\n{len(due_indices)} card(s) due. Answer from memory before revealing. Ratings: 1=forgot 2=hard 3=good 4=easy (q=quit)\n")
     start_ts = time.time()
     reviewed_courses: list[str] = []
 
@@ -169,9 +193,11 @@ def cmd_review(_args: argparse.Namespace) -> None:
         if c.get("last_review_utc"):
             last_dt = datetime.strptime(c["last_review_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
             elapsed = max(0.0, (now_utc() - last_dt).total_seconds() / 86400.0)
+        predicted = retrievability(elapsed, float(c.get("stability", 0.0))) if c.get("reps", 0) > 0 else None
+        log_review(c, rating, elapsed, predicted)
         cards[idx] = update_dsr(c, rating, elapsed)
         reviewed_courses.append(c["course"])
-        print(f"  -> Next due: {cards[idx]['due_utc']} | S={cards[idx]['stability']}d | Mastered={cards[idx]['mastered']}\n")
+        print(f"  next due {cards[idx]['due_utc'][:10]} | stability {cards[idx]['stability']} d\n")
 
     reviewed = len(reviewed_courses)
     if reviewed > 0:
@@ -184,31 +210,30 @@ def cmd_review(_args: argparse.Namespace) -> None:
         breakdown = ", ".join(f"{k}:{v}" for k, v in sorted(course_counts.items()))
         blk = append_block(
             course=primary_course,
-            zone="B",
+            kind="review",
+            evidence="timed",
             duration_min=dur_min,
-            keystrokes=reviewed * 4,
-            artifact=f"FSRS SRS Review ({reviewed} cards)",
-            xp=reviewed * 5,
-            note=f"FSRS DSR review ({breakdown}) at 90% target retention.",
-            mode="fsrs_review",
+            artifact=f"Card review ({reviewed} cards)",
+            block="practice",
+            note=breakdown,
+            extra={"cards_reviewed": reviewed},
         )
-        print(f"[FSRS] Sealed Block #{blk['index']} [{primary_course}] -> {blk['block_hash'][:16]}...")
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_chain.py")], check=True)
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_dashboard.py")], check=True)
+        print(f"Logged #{blk['index']} {primary_course}: {reviewed} cards in {dur_min:.1f} min.")
+        rebuild_outputs()
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="GYM FSRS DSR Spaced-Repetition Engine")
+    parser = argparse.ArgumentParser(description="Spaced-repetition scheduler")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_add = sub.add_parser("add", help="Add an atomic FSRS card")
+    p_add = sub.add_parser("add", help="Add a card")
     p_add.add_argument("--course", required=True)
     p_add.add_argument("--front", required=True)
     p_add.add_argument("--back", required=True)
     p_add.add_argument("--tag", default="")
 
-    sub.add_parser("due", help="Show due cards and mastery stats")
-    sub.add_parser("review", help="Run interactive FSRS review and seal SHA-256 block")
+    sub.add_parser("due", help="Show due cards")
+    sub.add_parser("review", help="Review due cards and log the session")
 
     args = parser.parse_args()
     if args.cmd == "add":

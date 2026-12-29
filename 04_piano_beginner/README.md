@@ -1,10 +1,8 @@
-<img src="../assets/sigils/athenaeum_grand_seal.png" align="right" width="84" alt="The Athenaeum Seal" />
+# MUS-101: Piano for Beginners
 
-# MUS-101: Classical Piano & Motor Consolidation
-
-| Priority | Credits | Target Hours | External Judge |
-| :--- | :---: | :---: | :--- |
-| `P1` (Daily Reset) | `4` | `40h` | Unedited Single-Take Phase 4 Solo Mini-Recital Video |
+| Group | Units | Planned hours | Result decided by | Evidence tier |
+| :--- | :---: | :---: | :--- | :--- |
+| Core | `1.5` | `45h` | Unedited single-take recording | B (public artifact with a recorded defence) |
 
 ---
 
@@ -16,7 +14,7 @@
 
 ---
 
-## II. Five-Stage Curriculum Map
+## II. Course materials
 
 | Stage | Directory / Artifact | Purpose |
 | :--- | :--- | :--- |
@@ -39,7 +37,12 @@
 
 ---
 
-## IV. Graduation & External Verification
+## IV. Completion and outside assessment
 
-- **External Proof Requirement ([`ledger/external_proofs.json`](../ledger/external_proofs.json)):** Unedited single-take Phase 4 recital recording with clean voicing, steady pulse, and zero restarts.
-- **Advanced Depth Extensions:** [`00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md`](../00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md#7-mus-101-piano-motor-consolidation) (Polyphonic Voice Dominance Inversion).
+- **Pass bar:** One unedited single-take recording of the recital programme.
+- **Stretch:** ABRSM Grade 1 exam.
+- **Readiness check before the outside assessment:** 180 daily 15-minute sessions and 12 weekly recordings.
+- **Recorded defences needed:** 1 on beacon-picked course material. Each is registered before it starts and published whether it passes or fails.
+- **Pass mark for a defence:** The whole recital programme is played in one take with no restart.
+- **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
+- **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#mus-101).

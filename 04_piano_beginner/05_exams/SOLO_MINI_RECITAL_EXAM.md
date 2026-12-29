@@ -1,4 +1,4 @@
-# 🎼 Piano: Phase 4 Solo Mini-Recital Examination
+# Piano: Phase 4 Solo Mini-Recital Examination
 
 ## Performance Gate (Weeks 10–12)
 Simulate the live unedited recital **3 times** under continuous camera/audio recording:

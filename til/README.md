@@ -1,3 +1,3 @@
-# 💡 GYM: Today I Learned (TIL) Index
+# Today I Learned
 
-Total atomic engineering TILs: **0**
+Short notes written after sessions: **0**

@@ -1,38 +1,39 @@
 #!/usr/bin/env python3
 """
-THE ATHENAEUM (GYM): Granular Cognitive Telemetry & Memory-Decay Analytics Engine.
+Progress statistics for the study program, computed from the ledger files only.
 
-Computes scientifically grounded learning metrics directly from `ledger/fsrs_cards.jsonl`
-and `ledger/chain.jsonl` with zero third-party dependencies:
-  1. Granular Ebbinghaus / FSRS Power-Law Forgetting Curve: R(t, S) = (1 + t / (9 * S)) ^ (-1)
-  2. Per-Track Memory Health: Mean Retrievability R, Median Stability S50, Mean Difficulty D, At-Risk (<85%)
-  3. 30-Day Review Load Forecast (upcoming due cards per day)
-  4. Interleaving Diversity (Normalized Shannon Entropy H across tracks over active sessions)
-  5. Ericsson Zone-A Cognitive Utilization (novel synthesis hours vs. 5.5h/day ceiling)
+Reported in order of how much each number can be trusted:
+  1. outside results (`ledger/external_proofs.json`) and the units they earn
+  2. mock-exam and practice scores logged with `gym_tracker.py score`
+  3. measured recall on spaced cards, compared with what the scheduler predicted
+  4. logged hours, split by how they were recorded (traced, timed, self-reported)
 
 Usage:
-  python3 scripts/gym_telemetry.py           # Live terminal report (uses current UTC clock)
-  python3 scripts/gym_telemetry.py --json    # Machine-readable JSON snapshot
+  python3 scripts/gym_telemetry.py          # text report
+  python3 scripts/gym_telemetry.py --week   # this week's hours against the plan
+  python3 scripts/gym_telemetry.py --json
 """
 
 from __future__ import annotations
 
 import argparse
-import html
 import json
 import math
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from statistics import median
 
-from gym_fsrs import retrievability
+import gym_anchor
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER_PATH = ROOT / "ledger" / "chain.jsonl"
 CARDS_PATH = ROOT / "ledger" / "fsrs_cards.jsonl"
+REVIEWS_PATH = ROOT / "ledger" / "reviews.jsonl"
+RESULTS_PATH = ROOT / "ledger" / "external_proofs.json"
+PROGRAM_PATH = ROOT / "program.json"
 
-ERICSSON_ZONE_A_CAP_HRS = 5.5
+EVIDENCE = ("traced", "timed", "self_reported")
+MIN_REVIEWS_FOR_CALIBRATION = 30
 
 
 def parse_utc(ts: str | None) -> datetime | None:
@@ -44,296 +45,443 @@ def parse_utc(ts: str | None) -> datetime | None:
         return None
 
 
-def compute_telemetry(ref_dt: datetime | None = None) -> dict:
-    chain = []
-    if LEDGER_PATH.exists():
-        chain = [json.loads(ln) for ln in LEDGER_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    sessions = [b for b in chain if b.get("course") != "GENESIS"]
+def _jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
-    if ref_dt is None:
-        ref_dt = datetime.now(timezone.utc)
 
-    cards = []
-    if CARDS_PATH.exists():
-        cards = [json.loads(ln) for ln in CARDS_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
+def units_for(hours: float, hours_per_unit: float) -> float:
+    return round(hours / hours_per_unit * 2) / 2
 
-    # 1. Per-track granular memory metrics
-    by_track_raw: dict[str, list[dict]] = defaultdict(list)
-    all_stabilities: list[float] = []
-    all_retrievabilities: list[float] = []
-    all_difficulties: list[float] = []
-    at_risk_cards: list[dict] = []
-    forecast_30d = [0] * 30
 
-    for c in cards:
-        course = c.get("course", "GENERAL")
-        reps = int(c.get("reps", 0))
-        s = float(c.get("stability", 0.0))
-        d = float(c.get("difficulty", 5.0))
-        mastered = bool(c.get("mastered", False))
+def load_results() -> dict[str, dict]:
+    if not RESULTS_PATH.exists():
+        return {}
+    return json.loads(RESULTS_PATH.read_text(encoding="utf-8")).get("courses", {})
 
-        last_dt = parse_utc(c.get("last_review_utc")) or parse_utc(c.get("created_utc")) or ref_dt
-        elapsed_days = max(0.0, (ref_dt - last_dt).total_seconds() / 86400.0)
-        eff_s = s if s > 0 else 0.0
-        r_now = retrievability(elapsed_days, eff_s) if reps > 0 else 0.0
 
-        rec = {
-            "id": c.get("id", ""),
-            "course": course,
-            "front": c.get("front", ""),
-            "reps": reps,
-            "stability": eff_s,
-            "difficulty": d,
-            "retrievability": r_now,
-            "mastered": mastered,
-            "elapsed_days": round(elapsed_days, 2),
-        }
-        by_track_raw[course].append(rec)
+def is_passed(result: dict | None) -> bool:
+    return bool(result) and result.get("status") == "passed" and bool(result.get("proof_urls"))
 
-        if reps > 0:
-            all_stabilities.append(eff_s)
-            all_retrievabilities.append(r_now)
-            all_difficulties.append(d)
-            if r_now < 0.85 and not mastered:
-                at_risk_cards.append(rec)
 
-        # 30-day review load forecast
-        due_dt = parse_utc(c.get("due_utc"))
-        if due_dt is not None and not mastered:
-            delta = (due_dt.date() - ref_dt.date()).days
-            if delta <= 0:
-                forecast_30d[0] += 1
-            elif delta < 30:
-                forecast_30d[delta] += 1
-
-    track_summary = []
-    for course in sorted(by_track_raw.keys()):
-        items = by_track_raw[course]
-        rev = [x for x in items if x["reps"] > 0]
-        mastered_cnt = sum(1 for x in items if x["mastered"])
-        risk_cnt = sum(1 for x in rev if x["retrievability"] < 0.85 and not x["mastered"])
-        mean_r = round((sum(x["retrievability"] for x in rev) / len(rev)) * 100.0, 1) if rev else 0.0
-        med_s = round(median(x["stability"] for x in rev), 2) if rev else 0.0
-        mean_d = round(sum(x["difficulty"] for x in items) / len(items), 2) if items else 5.0
-        track_summary.append({
-            "course": course,
-            "total": len(items),
-            "reviewed": len(rev),
-            "unseen": len(items) - len(rev),
-            "mastered": mastered_cnt,
-            "at_risk": risk_cnt,
-            "mean_r_pct": mean_r,
-            "median_s_days": med_s,
-            "mean_difficulty": mean_d,
-        })
-
-    # 2. Interleaving Shannon Entropy (normalized 0.0 - 1.0 across active tracks)
-    course_mins: dict[str, float] = defaultdict(float)
-    zone_a_by_day: dict[str, float] = defaultdict(float)
-    for b in sessions:
-        mins = float(b.get("duration_min", 0.0))
-        if mins <= 0:
-            continue
-        course_mins[b.get("course", "OTHER")] += mins
-        if b.get("zone") == "A":
-            day_key = str(b.get("timestamp_utc", ""))[:10]
-            if day_key:
-                zone_a_by_day[day_key] += mins / 60.0
-
-    total_mins = sum(course_mins.values())
-    if total_mins > 0 and len(course_mins) > 1:
-        probs = [m / total_mins for m in course_mins.values() if m > 0]
-        entropy = -sum(p * math.log2(p) for p in probs)
-        norm_entropy = round(entropy / math.log2(len(probs)), 3)
-    else:
-        norm_entropy = 0.0
-
-    # 3. Ericsson Zone-A Cognitive Ceiling Utilization
-    if zone_a_by_day:
-        avg_zone_a = round(sum(zone_a_by_day.values()) / len(zone_a_by_day), 2)
-        over_cap_days = sum(1 for h in zone_a_by_day.values() if h > ERICSSON_ZONE_A_CAP_HRS)
-    else:
-        avg_zone_a = 0.0
-        over_cap_days = 0
-
-    median_s_global = round(median(all_stabilities), 2) if all_stabilities else 0.0
-    p75_s_global = round(sorted(all_stabilities)[int(0.75 * (len(all_stabilities) - 1))], 2) if all_stabilities else 0.0
-    mean_r_global = round((sum(all_retrievabilities) / len(all_retrievabilities)) * 100.0, 1) if all_retrievabilities else 0.0
-    mean_d_global = round(sum(all_difficulties) / len(all_difficulties), 2) if all_difficulties else 5.0
-
+def calibration(reviews: list[dict]) -> dict:
+    """Predicted against measured recall on reviews where the scheduler made a prediction."""
+    scored = [r for r in reviews if r.get("predicted_recall") is not None]
+    n = len(scored)
+    if n == 0:
+        return {"n": 0, "enough": False, "predicted_pct": None, "measured_pct": None, "gap_pts": None, "bins": []}
+    measured = sum(1 for r in scored if r.get("recalled")) / n
+    predicted = sum(float(r["predicted_recall"]) for r in scored) / n
+    bins = []
+    for lo, hi in ((0.0, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1.0001)):
+        grp = [r for r in scored if lo <= float(r["predicted_recall"]) < hi]
+        if grp:
+            bins.append({
+                "range": f"{int(lo * 100)}-{min(100, int(hi * 100))}%",
+                "n": len(grp),
+                "predicted_pct": round(100 * sum(float(r["predicted_recall"]) for r in grp) / len(grp), 1),
+                "measured_pct": round(100 * sum(1 for r in grp if r.get("recalled")) / len(grp), 1),
+            })
     return {
-        "ref_utc": ref_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "total_cards": len(cards),
-        "reviewed_cards": len(all_stabilities),
-        "unseen_cards": len(cards) - len(all_stabilities),
-        "mastered_cards": sum(1 for c in cards if c.get("mastered")),
-        "at_risk_count": len(at_risk_cards),
-        "at_risk_top": sorted(at_risk_cards, key=lambda x: x["retrievability"])[:5],
-        "due_preview": [
-            {
-                "course": c.get("course", "GENERAL"),
-                "front": str(c.get("front", ""))[:96],
-                "reps": int(c.get("reps", 0)),
-                "stability": float(c.get("stability", 0.0)),
-                "last_review_utc": c.get("last_review_utc") or c.get("created_utc") or "",
-            }
-            for c in cards
-            if not c.get("mastered")
-        ][:12],
-        "mean_r_pct": mean_r_global,
-        "median_s_days": median_s_global,
-        "p75_s_days": p75_s_global,
-        "mean_difficulty": mean_d_global,
-        "interleaving_entropy": norm_entropy,
-        "avg_zone_a_hrs": avg_zone_a,
-        "zone_a_over_cap_days": over_cap_days,
-        "forecast_30d": forecast_30d,
-        "tracks": track_summary,
+        "n": n,
+        "enough": n >= MIN_REVIEWS_FOR_CALIBRATION,
+        "predicted_pct": round(100 * predicted, 1),
+        "measured_pct": round(100 * measured, 1),
+        "gap_pts": round(100 * (measured - predicted), 1),
+        "bins": bins,
     }
 
 
-def render_forgetting_curve_svg(metrics: dict) -> str:
-    """Render a publication-grade Tufte SVG: Ebbinghaus vs. FSRS Power-Law Decay + 30-Day Review Load."""
-    # Chart 1 (Left): 0..30 day Retention Curves
-    x0, y0, cw, ch = 64, 46, 420, 168
-    days_max = 30.0
+def spread(hours_by_course: dict[str, float]) -> float:
+    """How evenly hours are spread across courses: 0 = one course only, 1 = perfectly even."""
+    vals = [h for h in hours_by_course.values() if h > 0]
+    total = sum(vals)
+    if total <= 0 or len(vals) < 2:
+        return 0.0
+    probs = [v / total for v in vals]
+    return round(-sum(p * math.log2(p) for p in probs) / math.log2(len(probs)), 2)
 
-    def pt(day: float, ret: float) -> tuple[float, float]:
-        px = x0 + (day / days_max) * cw
-        py = y0 + (1.0 - max(0.0, min(1.0, ret))) * ch
-        return round(px, 1), round(py, 1)
 
-    def curve_path(stability: float) -> str:
-        pts = []
-        for step in range(0, 61):
-            t = (step / 60.0) * days_max
-            r = retrievability(t, stability)
-            px, py = pt(t, r)
-            pts.append(f"{'M' if step == 0 else 'L'}{px},{py}")
-        return " ".join(pts)
+def week_key(day: str) -> str:
+    """ISO year and week of a YYYY-MM-DD date, for example 2027-W03."""
+    y, w, _ = datetime.strptime(day, "%Y-%m-%d").isocalendar()
+    return f"{y}-W{w:02d}"
 
-    # Curves: Unreviewed Ebbinghaus baseline (S=0.8d), First-Good FSRS (S=3.0d), Current Deck Median (or S=7.5d target), Mastered (S=21.0d)
-    p_ebbinghaus = curve_path(0.8)
-    p_mastered = curve_path(21.0)
-    active_s = metrics["median_s_days"] if metrics["median_s_days"] > 0 else 3.0
-    active_lbl = f"Current Deck Median (S = {active_s}d)" if metrics["median_s_days"] > 0 else "First-Pass FSRS Target (S = 3.0d)"
-    p_active = curve_path(active_s)
 
-    y_90 = pt(0, 0.90)[1]
-    y_50 = pt(0, 0.50)[1]
+def effective_evidence(b: dict) -> str:
+    """A session counts as timed or traced only if outside clocks bracket it; otherwise it is self-reported."""
+    ev = b.get("evidence") if b.get("evidence") in EVIDENCE else "self_reported"
+    if ev != "self_reported" and not gym_anchor.is_anchored("chain", b):
+        return "self_reported"
+    return ev
 
-    # Grid lines & ticks
-    y_ticks = []
-    for pct in (100, 90, 75, 50, 25, 0):
-        _, ty = pt(0, pct / 100.0)
-        stroke = "#1F5C4A" if pct == 90 else "#E9E7E1"
-        dash = ' stroke-dasharray="4,3"' if pct == 90 else ""
-        y_ticks.append(
-            f'<line x1="{x0}" y1="{ty}" x2="{x0 + cw}" y2="{ty}" stroke="{stroke}" stroke-width="{"1.1" if pct == 90 else "0.8"}"{dash}/>'
-            f'<text x="{x0 - 8}" y="{ty + 3}" text-anchor="end" fill="{"#1F5C4A" if pct == 90 else "#6E6E6A"}" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9">{pct}%</text>'
-        )
 
-    x_ticks = []
-    for d in (0, 5, 10, 15, 20, 25, 30):
-        tx, _ = pt(d, 0)
-        x_ticks.append(
-            f'<text x="{tx}" y="{y0 + ch + 15}" text-anchor="middle" fill="#6E6E6A" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9">D+{d}</text>'
-        )
+def compute_standing(program: dict, events: list[dict], per: dict[str, dict], reviews: list[dict], total_hours: float) -> dict:
+    """XP, level, rank and honours. Everything here is derived from the ledger; none of it is evidence."""
+    cfg = program["standing"]
+    xp_cfg = cfg["xp"]
+    cap = program["workload_rule"]["weekly_hours_cap"]
 
-    # Chart 2 (Right): Per-Track Concept Inventory & 30-Day Due Forecast Summary
-    rx0 = 534
-    rw = 396
-    forecast = metrics["forecast_30d"]
-    max_due = max(max(forecast), 1)
-    bar_w = rw / 30.0
-    f_bars = []
-    fy0, fh = 150, 64
-    for i, cnt in enumerate(forecast):
-        bh = round((cnt / max_due) * fh, 1) if cnt > 0 else 1.5
-        bx = round(rx0 + i * bar_w + 1, 1)
-        by = round(fy0 + fh - bh, 1)
-        fill = "#1B365D" if i == 0 else "#8BA9C7"
-        f_bars.append(f'<rect x="{bx}" y="{by}" width="{max(2.0, bar_w - 2.5):.1f}" height="{bh}" rx="1" fill="{fill}"/>')
+    week_hours: dict[str, float] = defaultdict(float)
+    week_days: dict[str, set] = defaultdict(set)
+    xp_hours = 0.0
+    first_session = first_mock = ""
+    clocked_h = 0.0
+    clocked_date = hundred_date = thousand_date = ""
+    running = 0.0
+    timed_mocks = notes = 0
+    for b in events:
+        if b.get("course") not in per:
+            continue
+        day = str(b.get("timestamp_utc", ""))[:10]
+        hrs = float(b.get("duration_min", 0.0)) / 60.0
+        ev = effective_evidence(b)
+        if hrs > 0:
+            wk = week_key(day)
+            counted = max(0.0, min(hrs, cap - week_hours[wk]))
+            week_hours[wk] += hrs
+            week_days[wk].add(day)
+            xp_hours += counted * xp_cfg["per_hour"][ev]
+            first_session = first_session or day
+            running += hrs
+            if ev in ("traced", "timed"):
+                clocked_h += hrs
+                if clocked_h >= 10 and not clocked_date:
+                    clocked_date = day
+            if running >= 100 and not hundred_date:
+                hundred_date = day
+            if running >= 1000 and not thousand_date:
+                thousand_date = day
+        if b.get("kind") == "score" and b.get("timed"):
+            timed_mocks += 1
+            first_mock = first_mock or day
+        if b.get("kind") == "note":
+            notes += 1
 
-    due_today = forecast[0]
-    due_7d = sum(forecast[:7])
+    passed = [p for p in per.values() if is_passed(p["result"])]
+    units_earned = sum(p["units"] for p in passed)
+    parts = {
+        "hours": round(xp_hours),
+        "card_reviews": len(reviews) * xp_cfg["per_card_review"],
+        "timed_mocks": timed_mocks * xp_cfg["per_timed_mock"],
+        "notes": notes * xp_cfg["per_note"],
+        "outside_results": round(units_earned * xp_cfg["per_unit_earned"]),
+    }
+    xp = sum(parts.values())
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="100%" role="img" aria-label="Ebbinghaus Forgetting Curve and FSRS Retention Analytics">
-  <rect width="960" height="270" rx="3" fill="#FAF9F6" stroke="#DCDAD3" stroke-width="1"/>
-  <text x="30" y="28" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">MEMORY RETENTION MODEL (EBBINGHAUS VS. FSRS)</text>
-  <text x="{rx0}" y="28" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">COGNITIVE TELEMETRY &amp; 30-DAY REVIEW FORECAST</text>
-  <line x1="508" y1="20" x2="508" y2="252" stroke="#DCDAD3" stroke-width="1"/>
+    rank_i = 0
+    for i, r in enumerate(cfg["ranks"]):
+        if xp >= r["min_xp"] and len(passed) >= r["min_results"]:
+            rank_i = i
+        else:
+            break
+    rank = cfg["ranks"][rank_i]
+    nxt = cfg["ranks"][rank_i + 1] if rank_i + 1 < len(cfg["ranks"]) else None
+    need = None
+    if nxt:
+        need = {
+            "name": nxt["name"],
+            "xp": max(0, nxt["min_xp"] - xp),
+            "results": max(0, nxt["min_results"] - len(passed)),
+        }
 
-  {''.join(y_ticks)}
-  {''.join(x_ticks)}
-  <line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + ch}" stroke="#2C2C2A" stroke-width="1"/>
-  <line x1="{x0}" y1="{y0 + ch}" x2="{x0 + cw}" y2="{y0 + ch}" stroke="#2C2C2A" stroke-width="1"/>
+    # kept weeks: 5 or more study days and no more hours than the cap
+    kept = sorted(w for w in week_hours if len(week_days[w]) >= 5 and week_hours[w] <= cap)
+    best = run = 0
+    prev = None
+    run_end = {}
+    for w in sorted(week_hours):
+        if w in kept and prev is not None and _next_week(prev) == w:
+            run += 1
+        elif w in kept:
+            run = 1
+        else:
+            run = 0
+        prev = w if w in kept else None
+        best = max(best, run)
+        run_end[w] = run
+    current = run_end[sorted(week_hours)[-1]] if week_hours else 0
 
-  <path d="{p_ebbinghaus}" fill="none" stroke="#9A9890" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <path d="{p_active}" fill="none" stroke="#1B365D" stroke-width="2.2"/>
-  <path d="{p_mastered}" fill="none" stroke="#1F5C4A" stroke-width="2"/>
+    def first_week_with_run(n: int) -> str:
+        return next((w for w in sorted(run_end) if run_end[w] >= n), "")
 
-  <text x="{x0 + cw - 4}" y="{y_90 - 4}" text-anchor="end" fill="#1F5C4A" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5">90% TARGET RETENTION</text>
+    cal = calibration(reviews)
+    core_codes = [p for p in per.values() if p["group"] == "core"]
+    result_dates = sorted(p["result"].get("date", "") for p in passed)
+    earned = {
+        "first_light": first_session,
+        "on_the_clock": clocked_date,
+        "kept_week": first_week_with_run(1),
+        "four_square": first_week_with_run(4),
+        "full_quarter": first_week_with_run(12),
+        "under_exam": first_mock,
+        "true_aim": "yes" if cal["n"] >= 100 and abs(cal["gap_pts"]) <= 5 else "",
+        "hundred_hours": hundred_date,
+        "thousand_hours": thousand_date,
+        "examined": result_dates[0] if result_dates else "",
+        "core_complete": result_dates[-1] if core_codes and all(is_passed(p["result"]) for p in core_codes) else "",
+        "all_twelve": result_dates[-1] if len(passed) == len(per) else "",
+    }
+    honours = [{**h, "earned": bool(earned.get(h["id"])), "when": earned.get(h["id"], "")} for h in cfg["honours"]]
 
-  <!-- Legend -->
-  <line x1="64" y1="246" x2="80" y2="246" stroke="#9A9890" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <text x="85" y="249" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9">Unreviewed (S=0.8d)</text>
-  <line x1="202" y1="246" x2="218" y2="246" stroke="#1B365D" stroke-width="2.2"/>
-  <text x="223" y="249" fill="#1E1E1E" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9">{html.escape(active_lbl)}</text>
-  <line x1="380" y1="246" x2="396" y2="246" stroke="#1F5C4A" stroke-width="2"/>
-  <text x="401" y="249" fill="#1F5C4A" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9">Mastered (S=21d)</text>
+    return {
+        "xp": xp,
+        "xp_parts": parts,
+        "level": xp // cfg["xp_per_level"] + 1,
+        "level_progress": (xp % cfg["xp_per_level"]) / cfg["xp_per_level"],
+        "rank": rank["name"],
+        "rank_index": rank_i,
+        "pips": rank["pips"],
+        "next_rank": need,
+        "ranks": cfg["ranks"],
+        "kept_weeks": len(kept),
+        "kept_run": current,
+        "kept_run_best": best,
+        "honours": honours,
+        "honours_earned": sum(1 for h in honours if h["earned"]),
+        "rule": cfg["rule"],
+    }
 
-  <!-- Right Panel Metrics -->
-  <text x="{rx0}" y="58" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">Deck Inventory (Reviewed / Unseen / Mastered)</text>
-  <text x="{rx0 + rw}" y="58" text-anchor="end" fill="#1E1E1E" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">{metrics['reviewed_cards']} / {metrics['unseen_cards']} / {metrics['mastered_cards']} ({metrics['total_cards']} total)</text>
-  <line x1="{rx0}" y1="67" x2="{rx0 + rw}" y2="67" stroke="#E9E7E1" stroke-width="1"/>
 
-  <text x="{rx0}" y="86" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">Mean Retrievability R(t) / At-Risk (&lt;85%)</text>
-  <text x="{rx0 + rw}" y="86" text-anchor="end" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">{metrics['mean_r_pct']}% · {metrics['at_risk_count']} at-risk</text>
-  <line x1="{rx0}" y1="95" x2="{rx0 + rw}" y2="95" stroke="#E9E7E1" stroke-width="1"/>
+def _next_week(wk: str) -> str:
+    y, w = wk.split("-W")
+    d = datetime.fromisocalendar(int(y), int(w), 1) + timedelta(days=7)
+    yy, ww, _ = d.isocalendar()
+    return f"{yy}-W{ww:02d}"
 
-  <text x="{rx0}" y="114" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">Interleaving Entropy (H) / Zone-A Avg</text>
-  <text x="{rx0 + rw}" y="114" text-anchor="end" fill="#1E1E1E" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">H={metrics['interleaving_entropy']:.2f} · {metrics['avg_zone_a_hrs']}h / 5.5h</text>
-  <line x1="{rx0}" y1="123" x2="{rx0 + rw}" y2="123" stroke="#E9E7E1" stroke-width="1"/>
 
-  <text x="{rx0}" y="142" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">30-DAY DUE FORECAST ({due_today} DUE NOW · {due_7d} NEXT 7 DAYS)</text>
-  {''.join(f_bars)}
-  <line x1="{rx0}" y1="{fy0 + fh}" x2="{rx0 + rw}" y2="{fy0 + fh}" stroke="#2C2C2A" stroke-width="0.9"/>
-  <text x="{rx0}" y="232" fill="#6E6E6A" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5">Today</text>
-  <text x="{rx0 + rw / 2:.1f}" y="232" text-anchor="middle" fill="#6E6E6A" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5">Day +15</text>
-  <text x="{rx0 + rw}" y="232" text-anchor="end" fill="#6E6E6A" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5">Day +30</text>
-  <text x="{rx0}" y="250" fill="#6E6E6A" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9">Model: FSRS Power-Law R(t, S) = (1 + t / 9S)^(-1) · 3x Criterion</text>
-</svg>
-"""
+def scale(program: dict, per: dict) -> dict:
+    """How large the program is next to a degree, how its hours are evidenced, and every failure on record."""
+    import gym_commit
+
+    b = program.get("benchmark") or {}
+    planned = sum(p["hours"] for p in per.values())
+    degree_h = b.get("reference_degree_units", 180) * program["unit_rule"]["hours_per_unit"]
+    by_tier: dict[str, int] = {}
+    for p in per.values():
+        by_tier[p["tier"]] = by_tier.get(p["tier"], 0) + p["hours"]
+    lines = gym_commit.read_register()
+    sittings = gym_commit.attempts_summary(lines)
+    return {
+        "planned_hours": planned,
+        "degree_hours": degree_h,
+        "degree_pct": round(100 * planned / degree_h),
+        "reference": b.get("reference", ""),
+        "tier_hours": by_tier,
+        "tier_pct": {t: round(100 * h / planned) for t, h in sorted(by_tier.items())},
+        "sittings": {k: sum(s[k] for s in sittings.values()) for k in ("booked", "passed", "failed", "open", "other")},
+        "defences": gym_commit.defence_summary(lines),
+        "report": b.get("report", ""),
+        "score": b.get("score_as_designed"),
+        "score_out_of": b.get("score_out_of", 10),
+        "score_date": b.get("date", ""),
+    }
+
+
+def compute_stats() -> dict:
+    program = json.loads(PROGRAM_PATH.read_text(encoding="utf-8"))
+    hpu = program["unit_rule"]["hours_per_unit"]
+    caps = program["workload_rule"]
+    chain = _jsonl(LEDGER_PATH)
+    cards = _jsonl(CARDS_PATH)
+    reviews = _jsonl(REVIEWS_PATH)
+    results = load_results()
+
+    events = [b for b in chain if b.get("course") != "GENESIS"]
+    timed_events = [b for b in events if float(b.get("duration_min", 0.0)) > 0]
+    head = chain[-1] if chain else {}
+    first_dt = parse_utc(timed_events[0]["timestamp_utc"]) if timed_events else None
+    last_dt = parse_utc(timed_events[-1]["timestamp_utc"]) if timed_events else None
+
+    per: dict[str, dict] = {}
+    for c in program["courses"]:
+        per[c["code"]] = {
+            **c,
+            "units": units_for(c["hours"], hpu),
+            "logged_h": 0.0,
+            "by_evidence": {e: 0.0 for e in EVIDENCE},
+            "sessions": 0,
+            "last_date": "",
+            "scores": [],
+            "cards": 0, "cards_reviewed": 0, "cards_retained": 0,
+            "result": results.get(c["code"], {"status": "pending", "proof_urls": []}),
+        }
+
+    by_day: dict[str, float] = defaultdict(float)
+    deep_by_day: dict[str, float] = defaultdict(float)
+    by_evidence = {e: 0.0 for e in EVIDENCE}
+    review_flags = 0
+    notes = 0
+    for b in events:
+        code = b.get("course")
+        if code not in per:
+            continue
+        hrs = float(b.get("duration_min", 0.0)) / 60.0
+        ev = effective_evidence(b)
+        day = str(b.get("timestamp_utc", ""))[:10]
+        p = per[code]
+        p["logged_h"] += hrs
+        p["by_evidence"][ev] += hrs
+        by_evidence[ev] += hrs
+        if hrs > 0:
+            p["sessions"] += 1
+            p["last_date"] = day
+            by_day[day] += hrs
+            if b.get("block") == "deep":
+                deep_by_day[day] += hrs
+        if b.get("kind") == "score" and b.get("max_score"):
+            p["scores"].append({
+                "date": day,
+                "pct": round(100.0 * float(b["score"]) / float(b["max_score"]), 1),
+                "source": b.get("artifact", ""),
+                "timed": bool(b.get("timed")),
+            })
+        if b.get("kind") == "note":
+            notes += 1
+        review_flags += int(b.get("review_flags", 0) or 0)
+
+    for card in cards:
+        p = per.get(card.get("course", ""))
+        if not p:
+            continue
+        p["cards"] += 1
+        if int(card.get("reps", 0)) > 0:
+            p["cards_reviewed"] += 1
+        if card.get("mastered"):
+            p["cards_retained"] += 1
+
+    def group_totals(group: str) -> dict:
+        cs = [p for p in per.values() if p["group"] == group]
+        return {
+            "units": sum(p["units"] for p in cs),
+            "units_earned": sum(p["units"] for p in cs if is_passed(p["result"])),
+            "hours": sum(p["hours"] for p in cs),
+            "logged_h": round(sum(p["logged_h"] for p in cs), 1),
+            "courses": len(cs),
+            "passed": sum(1 for p in cs if is_passed(p["result"])),
+        }
+
+    core, adv, found = group_totals("core"), group_totals("advanced"), group_totals("foundation")
+    total_h = sum(by_evidence.values())
+
+    # week of the plan, counted from the first logged session
+    week_no = quarter = None
+    week_hours: dict[str, float] = {}
+    week_plan: dict[str, float] = {}
+    if first_dt and last_dt:
+        week_no = (last_dt.date() - first_dt.date()).days // 7 + 1
+        quarter = (week_no - 1) // caps["quarter_weeks"] + 1
+        wk_start = first_dt.date() + timedelta(days=7 * (week_no - 1))
+        for b in events:
+            d = parse_utc(b.get("timestamp_utc"))
+            if d and wk_start <= d.date() < wk_start + timedelta(days=7) and b.get("course") in per:
+                week_hours[b["course"]] = week_hours.get(b["course"], 0.0) + float(b.get("duration_min", 0.0)) / 60.0
+        week_plan = {p["code"]: float(p["quarters"].get(f"Q{quarter}", 0)) for p in per.values() if p["quarters"].get(f"Q{quarter}")}
+
+    for p in per.values():
+        p["logged_h"] = round(p["logged_h"], 1)
+        p["by_evidence"] = {k: round(v, 1) for k, v in p["by_evidence"].items()}
+        p["passed"] = is_passed(p["result"])
+
+    return {
+        "program": {k: program[k] for k in ("name", "short_name", "kind", "disclaimer", "student", "city", "repo_url", "site_url", "motto", "motto_english", "founded")},
+        "faculties": program["faculties"],
+        "standing": compute_standing(program, events, per, reviews, total_h),
+        "unit_rule": program["unit_rule"],
+        "caps": caps,
+        "evidence_tiers": program["evidence_tiers"],
+        "courses": list(per.values()),
+        "core": core,
+        "advanced": adv,
+        "foundation": found,
+        "scale": scale(program, per),
+        "units_total": core["units"] + adv["units"] + found["units"],
+        "units_earned": core["units_earned"] + adv["units_earned"] + found["units_earned"],
+        "results_passed": core["passed"] + adv["passed"] + found["passed"],
+        "hours": {
+            "total": round(total_h, 1),
+            "by_evidence": {k: round(v, 1) for k, v in by_evidence.items()},
+            "active_days": len(by_day),
+            "by_day": {k: round(v, 2) for k, v in sorted(by_day.items())},
+            "deep_avg_per_day": round(sum(deep_by_day.values()) / len(deep_by_day), 1) if deep_by_day else 0.0,
+            "days_over_deep_cap": sum(1 for h in deep_by_day.values() if h > caps["deep_work_hours_per_day_cap"]),
+        },
+        "week": {
+            "number": week_no, "quarter": quarter,
+            "logged": {k: round(v, 1) for k, v in week_hours.items()},
+            "plan": week_plan,
+            "logged_total": round(sum(week_hours.values()), 1),
+            "plan_total": round(sum(week_plan.values()), 2),
+            "spread": spread(week_hours),
+        },
+        "cards": {
+            "total": len(cards),
+            "reviewed": sum(1 for c in cards if int(c.get("reps", 0)) > 0),
+            "retained": sum(1 for c in cards if c.get("mastered")),
+            "due": sum(1 for c in cards if not c.get("mastered") and str(c.get("due_utc", "")) <= str(head.get("timestamp_utc", ""))),
+        },
+        "reviews": {"count": len(reviews), "calibration": calibration(reviews)},
+        "scores_count": sum(len(p["scores"]) for p in per.values()),
+        "notes_count": notes,
+        "review_flags": review_flags,
+        "log": {
+            "lines": len(chain),
+            "sessions": len(timed_events),
+            "head_hash": head.get("block_hash", "0" * 64),
+            "head_ts": head.get("timestamp_utc", ""),
+            "first_session": first_dt.strftime("%Y-%m-%d") if first_dt else "",
+            "last_session": last_dt.strftime("%Y-%m-%d") if last_dt else "",
+        },
+        "recent": list(reversed(events[-10:])),
+    }
+
+
+def print_week(s: dict) -> None:
+    w = s["week"]
+    if w["number"] is None:
+        print("No sessions logged yet. Quarter 1, week 1 starts with the first logged session.")
+        return
+    print(f"Quarter {w['quarter']}, week {w['number']} (cap {s['caps']['weekly_hours_cap']} h)")
+    print(f"  {'course':<9} {'planned':>8} {'logged':>8}")
+    for code in sorted(set(w["plan"]) | set(w["logged"])):
+        print(f"  {code:<9} {w['plan'].get(code, 0):>7.2f}h {w['logged'].get(code, 0):>7.1f}h")
+    print(f"  {'total':<9} {w['plan_total']:>7.2f}h {w['logged_total']:>7.1f}h   spread across courses: {w['spread']:.2f}")
+    if w["logged_total"] > s["caps"]["weekly_hours_cap"]:
+        print("  Over the weekly cap. Take the rest day.")
+
+
+def print_report(s: dict) -> None:
+    print(f"{s['program']['name']} ({s['program']['kind'].lower()})")
+    st = s["standing"]
+    nxt = st["next_rank"]
+    to_go = f"; {nxt['name']} needs {nxt['xp']} more XP and {nxt['results']} more outside result(s)" if nxt else ""
+    print(f"Rank: {st['rank']}, level {st['level']}, {st['xp']} XP, {st['honours_earned']} of {len(st['honours'])} honours{to_go}")
+    print(f"Units earned: {s['units_earned']:g} of {s['units_total']:g}   outside results: {s['results_passed']} of {len(s['courses'])}")
+    h = s["hours"]
+    print(f"Logged hours: {h['total']} (traced {h['by_evidence']['traced']}, timed {h['by_evidence']['timed']}, self-reported {h['by_evidence']['self_reported']}) over {h['active_days']} day(s)")
+    cal = s["reviews"]["calibration"]
+    if cal["n"] == 0:
+        print(f"Cards: {s['cards']['reviewed']} of {s['cards']['total']} reviewed. No spaced reviews yet, so recall is unmeasured.")
+    else:
+        tail = "" if cal["enough"] else f" (only {cal['n']} reviews; too few to judge)"
+        print(f"Cards: {s['cards']['reviewed']} of {s['cards']['total']} reviewed, {s['cards']['retained']} retained. Recall predicted {cal['predicted_pct']}%, measured {cal['measured_pct']}%{tail}")
+    print()
+    print_week(s)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="GYM Granular Cognitive Telemetry & Forgetting Curve Report")
-    parser.add_argument("--json", action="store_true", help="Output raw JSON snapshot")
-    args = parser.parse_args()
-
-    m = compute_telemetry()
+    ap = argparse.ArgumentParser(description="Progress statistics from the ledger")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--week", action="store_true")
+    args = ap.parse_args()
+    s = compute_stats()
     if args.json:
-        print(json.dumps(m, indent=2))
-        return
-
-    print("=" * 84)
-    print("  THE ATHENAEUM (GYM): COGNITIVE TELEMETRY & MEMORY-DECAY REPORT")
-    print("=" * 84)
-    print(f"  Timestamp (UTC)      : {m['ref_utc']}")
-    print(f"  FSRS Concept Deck    : {m['total_cards']} total ({m['reviewed_cards']} active, {m['unseen_cards']} unseen, {m['mastered_cards']} mastered 3x)")
-    print(f"  Global Memory Health : Mean R(t) = {m['mean_r_pct']}% | Median S50 = {m['median_s_days']}d | Mean D = {m['mean_difficulty']}/10")
-    print(f"  At-Risk (<85% R)     : {m['at_risk_count']} concept(s) | Due Now: {m['forecast_30d'][0]} | Due Next 7d: {sum(m['forecast_30d'][:7])}")
-    print(f"  Cognitive Efficiency : Interleaving Entropy H = {m['interleaving_entropy']:.3f} | Zone-A Avg = {m['avg_zone_a_hrs']}h / 5.5h cap")
-    print("-" * 84)
-    print(f"  {'TRACK':<10} {'TOTAL':>6} {'ACTIVE':>7} {'MASTERED':>9} {'MEAN R':>8} {'MED S':>8} {'DIFF':>6} {'AT-RISK':>8}")
-    print("-" * 84)
-    for t in m["tracks"]:
-        print(
-            f"  {t['course']:<10} {t['total']:>6} {t['reviewed']:>7} {t['mastered']:>9} "
-            f"{t['mean_r_pct']:>7.1f}% {t['median_s_days']:>7.1f}d {t['mean_difficulty']:>6.2f} {t['at_risk']:>8}"
-        )
-    print("=" * 84)
+        print(json.dumps(s, indent=2, sort_keys=True))
+    elif args.week:
+        print_week(s)
+    else:
+        print_report(s)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# 🏗️ CFA Level 1: Applied Valuation & Quant Labs
+# CFA Level 1: Applied Valuation & Quant Labs
 
 These assignments bridge CFA theory directly into institutional-grade financial models inside [`excel-portfolio/`](../../excel-portfolio/README.md).
 
@@ -12,5 +12,5 @@ These assignments bridge CFA theory directly into institutional-grade financial 
 | **Lab 04** | Portfolio Management, Quant | `Model 04: Portfolio & Risk` | Compute FF5 factor exposures, efficient frontier weights, Sharpe/Treynor, and parametric/historical VaR. |
 | **Lab 05** | Fixed Income, Structured Credit | `Model 07: Structured Credit` | Model 12-period cash-flow waterfall, overcollateralization/interest coverage triggers, and duration/convexity. |
 
-## Twitch Speedrun Integration
-Once you pass each lab cleanly, drill rebuilding the core engine from a **blank sheet** under the [`TWITCH_SPEEDRUN_PLAYBOOK.md`](../../excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md).
+## Twitch Timed Build Integration
+Once you pass each lab cleanly, drill rebuilding the core engine from a **blank sheet** under the [`TIMED_BUILD_PLAYBOOK.md`](../../excel-portfolio/TIMED_BUILD_PLAYBOOK.md).

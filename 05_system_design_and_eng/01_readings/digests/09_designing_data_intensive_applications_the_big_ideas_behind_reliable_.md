@@ -1,20 +1,20 @@
-# Transformative Digest: Designing Data-Intensive Applications The Big Ideas Behind Reliable, Scalable, and Maintainable Systems (Martin Kleppmann, Chris Riccomini)
+# Reading Guide: Designing Data-Intensive Applications The Big Ideas Behind Reliable, Scalable, and Maintainable Systems (Martin Kleppmann, Chris Riccomini)
 
-- **Canonical Work:** *Designing Data-Intensive Applications (DDIA)*: Martin Kleppmann
+- **Work:** *Designing Data-Intensive Applications (DDIA)*: Martin Kleppmann
 - **Track / Course:** `DBS-701 / SYS-601`
-- **Curricular Role:** The canonical bible of storage engines, replication, consensus & stream processing
+- **Why it is on the list:** The canonical bible of storage engines, replication, consensus & stream processing
 - **Format & Scope:** `PDF` · `673 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
+- **What this file is:** A pre-reading outline written before the book was read. It contains no text from the book and is not evidence that the book has been read. My own notes go in section 6.
 
 ---
 
-## I. Problem Space (What Breaks Without This)
+## 1. The problem the book addresses
 
 1. Distributed data systems fail in partial, non-deterministic ways: network partitions, unbounded GC pauses, clock skew, split-brain leaders, and subtle isolation anomalies (write skew, phantom reads, lost updates).
 
 ---
 
-## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
+## 2. Main ideas
 
 1. **Storage Engine Physics:** Compare LSM-Trees + SSTables (write-optimized, sequential I/O, compaction trade-offs) against B-Trees (read-optimized, in-place page updates, WAL).
 2. **Replication & Partitioning:** Master leader-based, multi-leader, and leaderless (Dynamo/quorum) replication, plus key-range vs. hash partitioning and rebalancing.
@@ -23,9 +23,9 @@
 
 ---
 
-## III. End-to-End Trade-Off Matrix (Pros, Cons, Failure Modes & Alternatives)
+## 3. Trade-offs
 
-| Dimension / Mechanism | Pros (Where It Shines) | Cons & Blind Spots (Where It Fails) | Alternatives / Complements |
+| Choice | Works well when | Breaks down when | Alternatives |
 | :--- | :--- | :--- | :--- |
 | **LSM-Trees vs. B-Trees** | LSM excels at write-heavy workloads and compression; B-Trees offer predictable read latency and native single-location row locks. | LSM suffers write/read amplification and compaction tail-latency spikes; B-Trees suffer random write I/O and page fragmentation. | Hybrid engines or workload-matched choice (RocksDB/LSM vs. PostgreSQL/InnoDB B-Tree). |
 | **Snapshot Isolation (MVCC) vs. Strict Serializability** | Readers never block writers; high OLTP concurrency. | Vulnerable to Write Skew anomalies across disjoint rows. | Serializable Snapshot Isolation (SSI) or explicit SELECT FOR UPDATE. |
@@ -33,23 +33,23 @@
 
 ---
 
-## IV. Non-Verbatim Thematic Mastery Map
+## 4. Topics to cover
 
-*(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
+*Before each topic, write two questions it should answer. Tick it off only after explaining it from memory with the book closed.*
 
-- [ ] **Unit 01 , ** Reliability, Scalability & Maintainability Foundations
-- [ ] **Unit 02 , ** Storage Engines: B-Trees, LSM-Trees, SSTables & Columnar Compression
-- [ ] **Unit 03 , ** Encoding & Schema Evolution (Protobuf, Avro, Thrift)
-- [ ] **Unit 04 , ** Replication: Single-Leader, Multi-Leader & Leaderless Quorums
-- [ ] **Unit 05 , ** Partitioning, Secondary Indexes & Request Routing
-- [ ] **Unit 06 , ** Transactions & Isolation Levels (MVCC, 2PL, SSI, Write Skew)
-- [ ] **Unit 07 , ** Distributed Failure Modes: Unreliable Networks, Clocks & Fencing Tokens
-- [ ] **Unit 08 , ** Linearizability, Total Order Broadcast & Consensus (Raft/Paxos)
-- [ ] **Unit 09 , ** Batch & Stream Processing, Event Sourcing & Derived Data
+- [ ] **01.** Reliability, Scalability & Maintainability Foundations
+- [ ] **02.** Storage Engines: B-Trees, LSM-Trees, SSTables & Columnar Compression
+- [ ] **03.** Encoding & Schema Evolution (Protobuf, Avro, Thrift)
+- [ ] **04.** Replication: Single-Leader, Multi-Leader & Leaderless Quorums
+- [ ] **05.** Partitioning, Secondary Indexes & Request Routing
+- [ ] **06.** Transactions & Isolation Levels (MVCC, 2PL, SSI, Write Skew)
+- [ ] **07.** Distributed Failure Modes: Unreliable Networks, Clocks & Fencing Tokens
+- [ ] **08.** Linearizability, Total Order Broadcast & Consensus (Raft/Paxos)
+- [ ] **09.** Batch & Stream Processing, Event Sourcing & Derived Data
 
 ---
 
-## V. Adversarial Oral Defense & FSRS Active-Recall Cards
+## 5. Recall questions
 
 <!-- Q: Why does Snapshot Isolation (MVCC) still allow Write Skew, and how do you prevent it? -->
 <!-- A: Under Snapshot Isolation, two concurrent transactions read an overlapping snapshot, check a shared invariant, and update *disjoint* rows, so write-write conflict detection never triggers. Prevent it with Serializable Snapshot Isolation (SSI), explicit row locking (SELECT FOR UPDATE), or materializing conflicts onto a single lock row. -->
@@ -59,5 +59,5 @@
 
 ---
 
-## VI. Personal Feynman Synthesis & Field Notes
-*(Add your own closed-book invariants, production benchmarks, or extra `<!-- Q: ... --><!-- A: ... -->` cards below, then run `make sync`.)*
+## 6. My notes
+*Write notes from memory here after reading. Add `<!-- Q: ... --><!-- A: ... -->` cards and run `make sync` to schedule them.*

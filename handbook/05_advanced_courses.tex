@@ -1,0 +1,106 @@
+\documentclass[10.5pt, a4paper]{article}
+\usepackage{handbook}
+\input{courses.tex}
+
+\begin{document}
+
+\doctitle{Handbook 5 of 5}{Advanced Courses}{The mathematics foundation and four electives in operating systems, theory, quantitative methods and research. \FoundationUnits{} and \AdvancedUnits{} units, in quarters 4 to 8.}
+
+\begin{notebox}{When these run}
+The mathematics foundation runs in quarters 4 and 5 and the electives in quarters 5 to 8, beside German. If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first and the elective moves back.
+\end{notebox}
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Units} & \hd{Hours} & \hd{Result decided by} & \hd{Tier} \\
+\midrule
+\FoundationRows
+\bottomrule
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Units} & \hd{Hours} & \hd{Result decided by} & \hd{Tier} \\
+\midrule
+\AdvancedRows
+\bottomrule
+\end{tabularx}
+
+\subsection*{Prerequisites}
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} Y @{}}
+\toprule
+\hd{Code} & \hd{Builds on} \\
+\midrule
+\code{MTH-501} & None \\
+\code{SIL-701} & \code{DBS-701} \\
+\code{THY-801} & \code{ALG-601} and \code{MTH-501} \\
+\code{QNT-801} & \code{ALG-601}, \code{FIN-502} and \code{MTH-501} \\
+\code{RES-901} & \code{DBS-701} and one other advanced course \\
+\bottomrule
+\end{tabularx}
+
+\needspace{14\baselineskip}
+\section{\code{MTH-501} Probability, Linear Algebra \& Discrete Mathematics}
+
+Probability to the standard of the Society of Actuaries Exam P, which is sat at a test centre and which more than half of candidates fail; linear algebra and discrete mathematics to the standard of a university final, sat closed-book on camera from a beacon-picked past paper. Twelve problem sets are typeset with solutions along the way. The budget follows the actuarial rule of thumb of about 100 study hours per exam hour and is tight for three strands.
+
+\needspace{14\baselineskip}
+\section{\code{SIL-701} Operating Systems \& Compilers}
+
+Build a small operating system kernel, a compiler and a TCP stack against published course labs with public test suites. The labs come from open university courses; their autograders decide whether a stage passes. The course also needs one past operating systems exam from a public course, sat closed-book on camera.
+
+{\small
+\begin{tabularx}{\textwidth}{@{} L{2.9cm} L{4.2cm} Y @{}}
+\toprule
+\hd{Module} & \hd{Public lab material} & \hd{Reading and deliverable} \\
+\midrule
+Operating system kernel in Rust & rCore Tutorial Book v3 (Tsinghua, \texttt{rcore-os}); MIT 6.S081 \texttt{xv6} labs & \emph{Operating Systems: Three Easy Pieces}. A RISC-V kernel with virtual memory, traps, a scheduler, a file system and IPC \\
+Compilers & minidecaf tutorial (Tsinghua, \texttt{decaf-lang}) & Cooper \& Torczon, \emph{Engineering a Compiler}. Five stages from parser to RISC-V register allocation \\
+Networking & Stanford CS144 labs & A TCP implementation that passes the course test suite \\
+Architecture & \texttt{thu-cs-lab} lab documents; CMU 15-418 & Hennessy \& Patterson. Optional: SIMD kernels with measured speed-up \\
+\bottomrule
+\end{tabularx}
+}
+
+\section{\code{THY-801} Theory of Computation \& Cryptography}
+
+Proof-based. The deliverable is a public portfolio of typeset problem sets and one tested implementation, and one past theory of computation exam from a public course is sat closed-book on camera. It builds on \code{MTH-501}.
+
+\begin{itemize}
+\item \textbf{Computability and complexity.} Sipser; Arora \& Barak, \emph{Computational Complexity}. Cook--Levin, Savitch, the statement and consequences of IP = PSPACE.
+\item \textbf{Cryptography.} Boneh \& Shoup, \emph{A Graduate Course in Applied Cryptography}. Sigma protocols, the Fiat--Shamir transform, learning with errors. Implementation: a Schnorr proof and a Ring-LWE scheme in Rust with property tests.
+\item \textbf{Algorithmic game theory.} Nisan, Roughgarden, Tardos \& Vazirani. Myerson's lemma, VCG auctions.
+\item \textbf{Quantum computing.} Nielsen \& Chuang. Simulate Grover's search and the period-finding step of Shor's algorithm.
+\end{itemize}
+
+\section{\code{QNT-801} Probability, Machine Learning \& Quantitative Methods}
+
+The deliverable is a replication: a published result reproduced from fixed seeds with one command, with an ablation table and a check for data leakage. One closed competition on a public leaderboard, entered from an account registered beforehand, must also be finished in the top 20\%. It builds on \code{MTH-501}.
+
+\begin{itemize}
+\item \textbf{Learning theory.} Shalev-Shwartz \& Ben-David, \emph{Understanding Machine Learning}; Vershynin, \emph{High-Dimensional Probability}.
+\item \textbf{Stochastic calculus.} It\^o's lemma and Girsanov's theorem, to the level of deriving Black--Scholes; Hull for context.
+\item \textbf{Optimisation and bandits.} Stochastic gradient methods with variance reduction; UCB and contextual bandits; Lyapunov drift arguments for queues (Neely, 2010).
+\item \textbf{Reinforcement learning.} UC Berkeley CS 285 lectures and homework.
+\item \textbf{Financial machine learning.} L\'opez de Prado, \emph{Advances in Financial Machine Learning}, chiefly for its treatment of leakage and backtest overfitting.
+\end{itemize}
+
+\section{\code{RES-901} Independent Research Project}
+
+One research question, taken from proposal to a public preprint. The course is passed when the preprint is public, an artifact reproduces every figure from one command, and a recorded defence has been published in which a public random value picks the figure to reproduce live and the claims to defend. Submitting to a peer-reviewed venue is a stretch target, not the bar.
+
+\begin{tabularx}{\textwidth}{@{} L{0.6cm} L{3.4cm} Y L{3.4cm} @{}}
+\toprule
+ & \hd{Stage} & \hd{What is produced} & \hd{Who reviews it} \\
+\midrule
+1 & Proposal & Ten pages: the question, related work, method and what result would count as a failure & Self, against a published checklist, after a critique by an AI model \\
+2 & Reproduction & An existing result from the literature reproduced, to show the tooling works & Self; the artifact is public \\
+3 & Artifact & Every figure and table in the draft regenerated from one command on a clean machine & Self; the artifact is public \\
+4 & Defence & A recorded 90-minute defence: a beacon-picked figure reproduced live, then the claims defended against an AI model's questions & Anyone; the recording is public \\
+\bottomrule
+\end{tabularx}
+
+Reviews written by an AI model are useful for finding weak arguments before submission. They are practice and are recorded as practice.
+
+\end{document}

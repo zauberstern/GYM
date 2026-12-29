@@ -1,5 +1,5 @@
 # ==============================================================================
-# GYM (ZITP Neo-University) — Strict Copyright, Binary & Privacy Ignore Rules
+# Ignore rules: nothing copyrighted, binary or private is tracked
 # ==============================================================================
 
 # 1. OS, Editor & Tool Junk
@@ -15,7 +15,7 @@ frankfurt_date_vault.yaml
 youtube_studio/
 
 # 3. Third-Party Copyrighted Textbooks, Courses & Large Binaries
-#    (Whitelist ONLY our custom ZITP LaTeX PDFs below!)
+#    (only the handbook PDFs built from handbook/*.tex are tracked)
 *.pdf
 *.epub
 *.zip
@@ -25,8 +25,8 @@ youtube_studio/
 *.mp4
 *.wav
 *.mov
-!00_ZITP_ADMIN_LATEX/*.pdf
-!docs/monographs/*.pdf
+!handbook/*.pdf
+!docs/handbook/*.pdf
 
 # 4. Python / Node / Build Artifacts
 __pycache__/
@@ -40,7 +40,11 @@ excel-portfolio/data/raw/
 excel-portfolio/resources/
 
 # 5. LaTeX Intermediates
-00_ZITP_ADMIN_LATEX/*.aux
-00_ZITP_ADMIN_LATEX/*.log
-00_ZITP_ADMIN_LATEX/*.out
-00_ZITP_ADMIN_LATEX/*.toc
+handbook/*.aux
+handbook/*.log
+handbook/*.out
+handbook/*.toc
+
+# Local preview and agent settings
+preview/
+.claude/
