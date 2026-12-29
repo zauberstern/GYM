@@ -61,6 +61,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: python3 scripts/gym_proofs.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   handbook:
     # The PDFs build from the fonts in assets/fonts, so they build on any machine.

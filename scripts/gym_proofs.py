@@ -7,7 +7,8 @@ It prints one line per check: PASS, FAIL, SKIPPED or MANUAL, with the reason. Ne
 
 Checks:
   1. the session log and the commitment register are intact
-  2. every outside timestamp verifies and every beacon round matches the public value
+  2. every outside timestamp verifies and every beacon round matches the public value,
+     including the checkpoints inside each edit replay
   3. the repository's history has not been force-pushed, and a rule forbids it
   4. a third-party archive holds a copy of the repository
   5. each outside result is re-read from its issuer and compared with the pass bar
@@ -21,6 +22,7 @@ Proofs live in `ledger/external_proofs.json` under each course as `checks`, for 
 from __future__ import annotations
 
 import json
+import os
 import sys
 import urllib.parse
 import urllib.request
@@ -28,6 +30,7 @@ from pathlib import Path
 
 import gym_anchor
 import gym_commit
+import gym_replay
 from verify_chain import verify as verify_log
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +39,11 @@ PROGRAM_PATH = ROOT / "program.json"
 
 
 def _json(url: str):
-    req = urllib.request.Request(url, headers={"User-Agent": "gym-proofs", "Accept": "application/json"})
+    headers = {"User-Agent": "gym-proofs", "Accept": "application/json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and urllib.parse.urlparse(url).hostname == "api.github.com":
+        headers["Authorization"] = f"Bearer {token}"   # only raises the rate limit; everything read here is public
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=15) as r:
         return json.loads(r.read())
 
@@ -116,13 +123,13 @@ def check_repository(repo_url: str) -> list[tuple[str, str, str]]:
     slug = urllib.parse.urlparse(repo_url).path.strip("/")
     out = []
     try:
-        pushes = _json(f"https://api.github.com/repos/{slug}/activity?activity_type=force_push&per_page=100")
-        out.append(("PASS" if not pushes else "FAIL", "history", f"{len(pushes)} force push(es) in GitHub's activity log for {slug}"))
+        pushes = _json(f"https://api.github.com/repos/{slug}/activity?activity_type=force_push&ref=refs/heads/main&per_page=100")
+        out.append(("PASS" if not pushes else "FAIL", "history", f"{len(pushes)} force push(es) to main in GitHub's activity log for {slug}"))
     except Exception as ex:
         out.append(("SKIPPED", "history", f"could not read the activity log ({type(ex).__name__})"))
     try:
-        rules = _json(f"https://api.github.com/repos/{slug}/rulesets")
-        out.append(("PASS" if rules else "FAIL", "history", f"{len(rules)} ruleset(s) on the repository" + ("" if rules else "; nothing forbids rewriting main")))
+        rules = [r for r in _json(f"https://api.github.com/repos/{slug}/rulesets") if r.get("enforcement") == "active" and r.get("target") == "branch"]
+        out.append(("PASS" if rules else "FAIL", "history", f"{len(rules)} active branch ruleset(s) on the repository" + ("" if rules else "; nothing forbids rewriting main")))
     except Exception as ex:
         out.append(("SKIPPED", "history", f"could not read the rulesets ({type(ex).__name__})"))
     try:
@@ -146,6 +153,9 @@ def main() -> None:
     ok, problems, summary = gym_anchor.verify(online=True)
     rows.append(("PASS" if ok else "FAIL", "clocks", gym_anchor.describe(summary)))
     rows += [("FAIL", "clocks", p) for p in problems]
+    problems, total = gym_replay.check_all(online=True)
+    rows.append(("FAIL" if problems else "PASS" if total["replays"] else "SKIPPED", "replays", gym_replay.describe(total)))
+    rows += [("FAIL", "replays", p) for p in problems]
     rows += check_repository(program["repo_url"])
     rows += check_results() or [("SKIPPED", "results", "no course is marked passed yet, so there is nothing to re-read from an issuer")]
     for status, what, msg in rows:

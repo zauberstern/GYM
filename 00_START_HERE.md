@@ -19,7 +19,10 @@ Four sessions, about six hours in total. Log each one as you finish it.
 ## Logging
 
 ```bash
-# a session with file tracing (preferred for anything you type)
+# a session with file tracing and an edit replay (preferred for anything you type; turn on autosave in your editor)
+make trace COURSE=DBS-701 ARTIFACT="WAL record format" WATCH=path/to/file.rs
+
+# the same without the replay: only sizes and hashes are stored
 python3 scripts/gym_watch.py --course DBS-701 --artifact "WAL record format" --watch path/to/file.rs
 
 # a session you time yourself

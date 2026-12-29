@@ -11,8 +11,14 @@ What a trace shows: the files grew gradually over the stated time.
 What it does not show: who typed, or where the text came from. A single 30-second jump
 of more than 2,500 bytes is counted as a flag for review; it is not proof of anything.
 
+With `--replay` the session also keeps an edit replay: every change to the text of the
+watched files, in order, so a reader can play back how the work was written. Only the
+files named with `--watch` are read. See `scripts/gym_replay.py` for what that adds and
+what it still does not show.
+
 Usage:
   python3 scripts/gym_watch.py --course DBS-701 --artifact "WAL CRC32C" --watch path/to/file.rs
+  python3 scripts/gym_watch.py --replay --course DBS-701 --artifact "WAL CRC32C" --watch path/to/file.rs
 """
 
 from __future__ import annotations
@@ -20,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import signal
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -87,7 +94,12 @@ def main() -> None:
     parser.add_argument("--watch", nargs="+", required=True, help="File(s) or directory to watch")
     parser.add_argument("--interval", type=int, default=30, help="Snapshot interval in seconds (default: 30)")
     parser.add_argument("--note", default="")
+    parser.add_argument("--replay", action="store_true", help="Also keep a replayable history of every edit to the watched files")
+    parser.add_argument("--replay-interval", type=float, default=2.0, help="Seconds between reads of the watched files for the replay (default: 2)")
+    parser.add_argument("--checkpoint-every", type=float, default=10.0, help="Minutes between outside timestamps inside a replay (default: 10)")
     args = parser.parse_args()
+    if args.interval < 1 or args.replay_interval < 0.2 or args.checkpoint_every < 1:
+        parser.error("--interval must be at least 1 s, --replay-interval at least 0.2 s and --checkpoint-every at least 1 min")
 
     watch_paths = [Path(w).resolve() for w in args.watch]
     SESSIONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -101,6 +113,14 @@ def main() -> None:
     import gym_anchor
     start_beacon = gym_anchor.beacon()
     start_ts = time.time()
+    recorder = None
+    if args.replay:
+        import gym_replay
+        recorder = gym_replay.Recorder(
+            SESSIONS_DIR / f"{session_id}{gym_replay.SUFFIX}", watch_paths, session_id, args.course, start_beacon,
+            interval_ms=int(args.replay_interval * 1000),
+        )
+        print(f"Recording an edit replay of {len(recorder.text)} text file(s). Turn on autosave in your editor so the replay is fine-grained.\n")
     prev = snapshot_targets(watch_paths)
     tick = 0
     tick_hashes: list[str] = []
@@ -129,9 +149,35 @@ def main() -> None:
 
     record_tick(prev, 0, 0)
 
+    # Ctrl+C sets a flag, so a stop never lands in the middle of writing an event. A second Ctrl+C quits at once.
+    stopping = False
+
+    def on_interrupt(_signum, _frame) -> None:
+        nonlocal stopping
+        if stopping:
+            raise KeyboardInterrupt
+        stopping = True
+
+    previous_handler = signal.signal(signal.SIGINT, on_interrupt)
+    next_tick = start_ts + args.interval
+    next_checkpoint = start_ts + args.checkpoint_every * 60.0
+    step = args.replay_interval if recorder else args.interval
     try:
-        while True:
-            time.sleep(args.interval)
+        while not stopping:
+            wake = time.time() + step
+            while not stopping and time.time() < wake:
+                time.sleep(min(0.25, max(wake - time.time(), 0.01)))
+            if stopping:
+                break
+            if recorder:
+                recorder.poll()
+                if time.time() >= next_checkpoint:
+                    mark = recorder.checkpoint()
+                    print(f"  checkpoint | outside timestamp: {', '.join(mark['tokens']) or 'none (offline)'}")
+                    next_checkpoint = time.time() + args.checkpoint_every * 60.0
+            if time.time() < next_tick:
+                continue
+            next_tick += args.interval
             curr = snapshot_targets(watch_paths)
             delta_b = curr["total_bytes"] - prev["total_bytes"]
             delta_l = curr["total_lines"] - prev["total_lines"]
@@ -149,12 +195,16 @@ def main() -> None:
                 f"| lines={curr['total_lines']:4d} ({delta_l:+4d}) | flags={paste_flags}"
             )
             prev = curr
-    except KeyboardInterrupt:
-        print("\nStopping and logging the session.")
+    finally:
+        signal.signal(signal.SIGINT, previous_handler)
+    print("\nStopping and logging the session.")
 
     duration_min = max((time.time() - start_ts) / 60.0, 0.1)
     m_root = merkle_root(tick_hashes)
     revision_ratio = round(neg_bytes / max(pos_bytes, 1), 3)
+    replay_ref = None
+    if recorder:
+        replay_ref = {"file": f"ledger/sessions/{session_id}{gym_replay.SUFFIX}", **recorder.close()}
 
     blk = append_block(
         course=args.course,
@@ -173,10 +223,15 @@ def main() -> None:
             "revision_ratio": revision_ratio,
             "max_jump_bytes": max_burst,
             "review_flags": paste_flags,
+            **({"replay": replay_ref} if replay_ref else {}),
         },
     )
     print(f"Logged #{blk['index']} {blk['course']} {blk['duration_min']} min (traced, {len(tick_hashes)} samples).")
     print(f"Added {pos_bytes} B, removed {neg_bytes} B, largest single jump {max_burst} B, flags for review: {paste_flags}")
+    if replay_ref:
+        print(f"Edit replay: {replay_ref['edits']} edits, {replay_ref['chars_in']} characters written, {replay_ref['chars_out']} removed, "
+              f"{replay_ref['large_inserts']} marked for review, {replay_ref['checkpoints']} checkpoint(s).")
+        print(f"Look at it: python3 scripts/gym_replay.py stats {session_id}")
     rebuild_outputs()
 
 

@@ -8,6 +8,8 @@ Walks `ledger/chain.jsonl` from the first line and checks:
   3. each line's own SHA-256 matches its contents
   4. timestamps never go backwards
   5. every referenced work trace exists and hashes to the recorded Merkle root
+  6. every referenced edit replay is intact, rebuilds each state it records, and ends in
+     the hash, counts and start value its log line states
 
 Passing means the log has not been edited since it was written. It says nothing about
 whether the logged sessions happened.
@@ -74,6 +76,7 @@ def verify() -> tuple[bool, str]:
     prev_hash = GENESIS_PREV_HASH
     prev_ts = ""
     traces_verified = 0
+    replays_verified = 0
 
     for expected_idx, raw in enumerate(lines):
         blk = json.loads(raw)
@@ -87,15 +90,24 @@ def verify() -> tuple[bool, str]:
         ts = blk.get("timestamp_utc", "")
         if prev_ts and ts < prev_ts:
             return False, f"Non-monotonic timestamp at line #{expected_idx}: {ts} < {prev_ts}"
+        if blk.get("evidence") == "traced" and not (blk.get("trace") and blk.get("merkle")):
+            return False, f"Line #{expected_idx}: labelled traced but names no work trace"
         if blk.get("trace") and blk.get("merkle"):
             ok_t, msg_t = verify_trace(blk["trace"], blk["merkle"])
             if not ok_t:
                 return False, f"Line #{expected_idx}: {msg_t}"
             traces_verified += 1
+        if "replay" in blk:
+            import gym_replay
+            ok_r, msg_r = gym_replay.verify_against_line(blk, ROOT)
+            if not ok_r:
+                return False, f"Line #{expected_idx}: {msg_r}"
+            replays_verified += 1
         prev_hash = blk["block_hash"]
         prev_ts = ts
 
-    return True, f"{len(lines)} line(s) and {traces_verified} trace(s) intact. Latest hash: {prev_hash}"
+    replays = f", {replays_verified} edit replay(s)" if replays_verified else ""
+    return True, f"{len(lines)} line(s) and {traces_verified} trace(s){replays} intact. Latest hash: {prev_hash}"
 
 
 if __name__ == "__main__":

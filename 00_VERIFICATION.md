@@ -40,6 +40,7 @@ The answer for tiers A2 and B is the recorded defence described below, and the a
 | **Commitment register** in `ledger/commitments.jsonl` | That each pass bar, outside account and exam booking was written down, and timestamped by outside authorities, before its outcome | An exam that was never registered. Exam bodies do not publish a candidate's attempt history |
 | **Session log** in `ledger/chain.jsonl` | Which sessions were logged, for which course, and when. Each line carries the hash of the one before it, a public random value from when the session started, and timestamps from two outside authorities | That anyone was studying between the start and the end. A timer can run in an empty room |
 | **Work traces** in `ledger/sessions/` | For sessions recorded with `scripts/gym_watch.py`: the size and hash of the watched files every 30 seconds. Shows that the files grew gradually over the stated time | Who typed, or where the text came from |
+| **Edit replays** in `ledger/sessions/*.replay.jsonl` | For sessions recorded with `make trace`: every change to the text of the watched files, in order. Anyone can [play one back](https://zauberstern.github.io/GYM/replay.html) and watch the work being written, with its false starts and deletions. Checkpoints signed by outside clocks show the edits happened at the pace the file says | Who typed, or where the text came from. Text can be retyped from another screen |
 | **Review log** in `ledger/reviews.jsonl` | Each card review, the self-given rating and the recall the scheduler predicted | Ratings are self-reported |
 | **Scores** logged with `make score` | Mock-exam and practice scores, with the source of the paper | Self-marked unless the source marks automatically |
 | **Rank, XP and honours** | Nothing. They are a game computed from the records above | Anything |
@@ -53,15 +54,29 @@ The student's own clock is never the only witness to when a line was written.
 
 `make audit` fails if a line claims a time earlier than its beacon value, if a token does not match the line's hash, if a token is dated more than ten minutes after the line's claimed time, or if token times run backwards. Because every line's hash covers all the lines before it, the whole history up to a stamped line is pinned by that stamp.
 
+A line written while offline gets no token. `make anchor` adds one only within ten minutes of the line; after that the line stays unstamped and is counted as self-reported, because a token dated long after a line is exactly what a backdated line would carry.
+
 ### How each session is labelled
 
 | Label | Recorded by | Meaning |
 | :--- | :--- | :--- |
-| `traced` | `gym_watch.py` | File growth was sampled every 30 seconds for the whole session, and outside clocks bracket it |
+| `traced` | `gym_watch.py`, `make trace` | File growth was sampled every 30 seconds for the whole session, and outside clocks bracket it. With `make trace` the session also carries an edit replay |
 | `timed` | `gym_tracker.py live`, `gym_fsrs.py review` | The tool measured the duration, and outside clocks bracket it |
 | `self_reported` | `gym_tracker.py log`, or any session written while offline | Duration was typed in, or no outside clock saw it |
 
 A timed or traced session with no beacon or no token is counted as self-reported.
+
+### Edit replays
+
+A byte count every 30 seconds shows that a file grew. It does not show how. A session started with `make trace` (or `gym_watch.py --replay`) also keeps an edit replay.
+
+- **What is recorded.** The tool reads the watched files every two seconds. When one has changed, it stores the change: at this position, remove this many characters and insert this text. Played in order, the events rebuild every state the file went through.
+- **What makes it hard to forge afterwards.** Every event carries the hash of the one before it. The first event contains the beacon value from the start of the session. The last hash is stored in the session's log line, which two timestamp authorities sign. Every ten minutes a checkpoint has the running hash signed by an outside authority and stores a fresh beacon value, so each stretch of the history sits between two outside clocks. The edits therefore happened at the pace the file says, not in a burst at the end.
+- **How to look at one.** Open the [replay page](https://zauberstern.github.io/GYM/replay.html) and pick a session. The page recomputes every hash and rebuilds every state in the browser, then plays the session at any speed. From a clone: `python3 scripts/gym_replay.py stats SESSION`, `log SESSION`, or `export SESSION --out DIR` to rebuild the files and compare them with the published work.
+- **What is marked for review.** Any single step that adds 1,000 characters or more. That is what a paste looks like. It is also what a save looks like in an editor with autosave turned off, so it is a prompt to look, not a verdict.
+- **What it does not show.** Who was typing, or where the text came from. A person can retype a model's answer from a second screen, and a script can type a prepared file at human speed. A replay costs a forger the full length of the session in real time and the work of inventing plausible mistakes. That raises the price of faking. It does not prove the work was unaided, and a replay earns no units.
+
+`make audit` fails if a replay does not rebuild the states it records, if it does not end in the hash its log line states, if a checkpoint token does not match the event it signs or is dated away from the time the replay claims, or if a checkpoint's beacon value is stale.
 
 ## Known ways to fake this, and the answer to each
 
@@ -70,8 +85,13 @@ A timed or traced session with no beacon or no token is counted as self-reported
 | Log sessions that never happened | Not preventable by any tool. Sessions are tier C and earn no units |
 | Write months of log lines in one afternoon with old dates | Each line needs a timestamp token dated within ten minutes of its claimed time. Tokens for past dates cannot be obtained |
 | Prepare lines in advance and release them on schedule | Each line contains a random value that did not exist before the session started |
+| Paste a finished solution into the file and let the tracer run | The edit replay shows one step of several thousand characters and marks it. A reader who plays it back sees a paste |
+| Write a convincing edit replay after the fact | Its checkpoints would need tokens dated during the session, which cannot be obtained later. A replay built in real time by a script is not detectable, which is why replays are context and earn nothing |
 | Edit or delete an old line, or rebuild the log from the start | The hash chain breaks, and the old tokens no longer match. New tokens would carry today's date |
-| Sit an exam several times and show only the pass | Every sitting is registered before its date. A booking with no outcome 30 days later fails the audit. A pass with no earlier booking fails the audit |
+| Sit an exam several times and show only the pass | Every sitting is registered before its date. A booking with no outcome 30 days after its date fails the audit, by the real calendar. A pass counts only if its booking carries an outside timestamp dated on or before the result |
+| Add the booking after passing, with an old date | The booking's own date is not trusted. The audit reads the date on its outside timestamp token, and a token for a past date cannot be obtained |
+| Open a defence with an old beacon value whose pick is convenient | The beacon value must be at most three minutes old when the defence is opened |
+| Change the question bank after a defence so its pick can no longer be checked | Each defence stores the hash of the bank, and a copy of that version is kept in `ledger/bank_versions/`. A defence whose bank version is missing fails the audit |
 | Open several contest accounts and show the best | The handle is registered before the first contest, and the check reads the full rating history, worst contest included |
 | Lower a pass bar after seeing a result | The bar in `program.json` must equal the last one registered, and registrations are timestamped |
 | Mark a course passed with a dead or misleading link | `make verify-external` reads ratings from the issuer. For certificates it prints the issuer's address for a reader to type in by hand |
@@ -144,7 +164,7 @@ What a defence shows: that on a stated date, a person on camera handled material
 **What this record cannot show, and no self-run record can.**
 
 1. **That a logged session was spent studying.** The timestamps show that a timer started and stopped when the log says. They do not show who was at the desk.
-2. **That work done without supervision was done without help.** Code, essays, proofs and models may have been written with an AI model, copied, or done with another person. There is no reliable test for this.
+2. **That work done without supervision was done without help.** Code, essays, proofs and models may have been written with an AI model, copied, or done with another person. There is no reliable test for this. An edit replay shows how the text was built up; it cannot show whose ideas it was built from.
 3. **That an online rating belongs to the person.** A rating shows that an account performed at that level.
 4. **That a proctored exam was sat by the named person.** A pass means the body's own identity check was passed. It is as strong as that body's process and no stronger.
 5. **That there were no attempts other than the ones listed.** An exam that was never announced would not appear here.
@@ -166,8 +186,8 @@ make audit
 
 `make audit` needs Python 3.11 or later and `openssl`, and works offline. It runs:
 
-1. `scripts/test_gym.py`: the tools' own tests, including that a tampered line, a backdated line, an unannounced pass, a moved pass bar and a pass without a recorded defence are rejected.
-2. `scripts/gym_audit.py`: verifies the session log, the commitment register and every timestamp token, then prints hours, scores, calibration and results.
+1. `scripts/test_gym.py`: the tools' own tests, including that a tampered line, a backdated line, an unannounced pass, a moved pass bar, a pass without a recorded defence and an altered edit replay are rejected.
+2. `scripts/gym_audit.py`: verifies the session log, the commitment register, every edit replay and every timestamp token, then prints hours, scores, calibration and results.
 3. `scripts/build_dashboard.py --verify`: confirms that `README.md`, the dashboard, the seal and the crests were generated from the ledger and not edited by hand.
 
 ```bash
@@ -190,4 +210,6 @@ These steps need the repository owner and are not done yet. `make verify-externa
 
 ## Privacy
 
-The recording tools store counts, file sizes, hashes and timestamps. They never store keystrokes, file contents or clipboard data. Only hashes are sent to the timestamp authorities.
+The recording tools store counts, file sizes, hashes and timestamps. They never record keystrokes, the clipboard, the screen or any window. Only hashes are sent to the timestamp authorities.
+
+There is one case in which text is stored. A session started with `make trace` keeps an edit replay, which contains the text of the files named for that session and nothing else. It is opt-in for each session. Files that git ignores, files whose names look like keys or credentials, and files that are not plain text are left out, and a file larger than 512 KB is recorded by its hash only. The replay is published with the rest of the ledger, so name only files that are meant to be public.

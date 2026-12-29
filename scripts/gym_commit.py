@@ -52,7 +52,10 @@ from gym_tracker import canonical_hash, course_codes, load_program, utc_now_iso
 ROOT = Path(__file__).resolve().parent.parent
 REGISTER_PATH = ROOT / "ledger" / "commitments.jsonl"
 KINDS = ("genesis", "account", "target", "deliverable", "booking", "outcome", "defence_open", "defence_close", "defence_url")
+REAL_REGISTER = REGISTER_PATH
 BANK_PATH = ROOT / "ledger" / "defence_bank.json"
+BANK_VERSIONS = ROOT / "ledger" / "bank_versions"
+OPEN_FRESH = timedelta(seconds=180)   # a defence's random value must be this new when the defence is opened
 PROBLEMS_PATH = ROOT / "00_ADVANCED_PROBLEMS.md"
 DEFENCE_TIERS = ("A2", "B")
 RESULTS = ("passed", "failed", "withdrawn", "no_show")
@@ -121,8 +124,17 @@ def open_bookings(lines: list[dict]) -> list[dict]:
     return [b for b in lines if b["kind"] == "booking" and b["index"] not in closed]
 
 
-def check(program: dict, results: dict, today: str | None = None) -> list[str]:
-    """Audit rules for the register. `today` defaults to the date of the newest ledger line."""
+def _strict() -> bool:
+    """Rules that need the outside tokens apply to the real register, not to the temporary ones the tests write."""
+    return REGISTER_PATH == REAL_REGISTER
+
+
+def check(program: dict, results: dict, today: str | None = None, token_time=None) -> list[str]:
+    """Audit rules for the register. `today` defaults to the real date, so an open booking goes overdue
+    even if nothing is ever written again. `token_time(line)` gives the time an outside authority signed
+    a line; by default the stored tokens are used for the real register."""
+    if token_time is None and _strict() and gym_anchor.shutil.which("openssl"):
+        token_time = lambda line: gym_anchor.first_token_time("commit", line)  # noqa: E731
     lines = read_register()
     problems: list[str] = []
     if not lines:
@@ -132,7 +144,7 @@ def check(program: dict, results: dict, today: str | None = None) -> list[str]:
         if targets.get(c["code"]) != c["pass_bar"]:
             problems.append(f"{c['code']}: the pass bar in program.json is not the one last registered. Register the change with `gym_commit.py target`.")
     if today is None:
-        today = max(b["timestamp_utc"] for b in lines)[:10]
+        today = max(datetime.now(timezone.utc).strftime("%Y-%m-%d"), max(b["timestamp_utc"] for b in lines)[:10])
     now = datetime.strptime(today, "%Y-%m-%d")
     for b in open_bookings(lines):
         if now - datetime.strptime(b["due"], "%Y-%m-%d") > timedelta(days=OVERDUE_DAYS):
@@ -145,10 +157,19 @@ def check(program: dict, results: dict, today: str | None = None) -> list[str]:
             continue
         if tier.get(code) == "B":
             continue  # no sitting to announce; a tier B course needs a recorded defence instead
-        announced = [b for b in bookings.values() if b["course"] == code and b["timestamp_utc"][:10] <= r.get("date", "")
+        def in_time(b: dict) -> bool:
+            # The line's own date is the student's word. The outside token is what shows the booking came first.
+            if b["timestamp_utc"][:10] > r.get("date", ""):
+                return False
+            if token_time is None:
+                return True
+            signed = token_time(b)
+            return signed is not None and signed.strftime("%Y-%m-%d") <= r.get("date", "")
+
+        announced = [b for b in bookings.values() if b["course"] == code and in_time(b)
                      and outcomes.get(b["index"], {}).get("result") == "passed"]
         if not announced:
-            problems.append(f"{code}: marked passed, but no booking for it was registered before {r.get('date', 'the result date')} with a passed outcome.")
+            problems.append(f"{code}: marked passed, but no booking for it was registered and timestamped by an outside authority before {r.get('date', 'the result date')} with a passed outcome.")
         listed = {a.get("commitment_index") for a in r.get("attempts", [])}
         missing = [b["index"] for b in bookings.values() if b["course"] == code and b["index"] in outcomes and b["index"] not in listed]
         if missing:
@@ -156,9 +177,30 @@ def check(program: dict, results: dict, today: str | None = None) -> list[str]:
     return problems + check_defences(program, results)
 
 
-def bank_parts(course: str) -> list[str]:
+def load_bank(sha: str | None = None) -> dict | None:
+    """The question bank: the current one, or the kept copy whose SHA-256 is `sha`. None if that version is not on file."""
+    if sha is None or sha == bank_hash():
+        return json.loads(BANK_PATH.read_text(encoding="utf-8")) if BANK_PATH.exists() else {}
+    kept = BANK_VERSIONS / f"{sha}.json"
+    if re.fullmatch(r"[0-9a-f]{64}", sha or "") and kept.exists() and hashlib.sha256(kept.read_bytes()).hexdigest() == sha:
+        return json.loads(kept.read_text(encoding="utf-8"))
+    return None
+
+
+def keep_bank_version() -> str:
+    """Store a copy of the bank under its own hash, so a defence can still be checked after the bank changes."""
+    sha = bank_hash()
+    if sha and REGISTER_PATH == REAL_REGISTER:
+        BANK_VERSIONS.mkdir(parents=True, exist_ok=True)
+        kept = BANK_VERSIONS / f"{sha}.json"
+        if not kept.exists():
+            kept.write_bytes(BANK_PATH.read_bytes())
+    return sha
+
+
+def bank_parts(course: str, bank: dict | None = None) -> list[str]:
     """The named parts a course has in the bank, for example the four German skills or `exam`."""
-    bank = json.loads(BANK_PATH.read_text(encoding="utf-8")) if BANK_PATH.exists() else {}
+    bank = load_bank() if bank is None else bank
     return sorted(bank[course]) if isinstance(bank.get(course), dict) else []
 
 
@@ -171,9 +213,9 @@ def required_parts(program: dict, course: str) -> dict[str, int]:
     return {"": 1} if tier in DEFENCE_TIERS else {}
 
 
-def defence_pool(course: str, lines: list[dict], part: str = "") -> dict[str, list[str]]:
+def defence_pool(course: str, lines: list[dict], part: str = "", bank: dict | None = None) -> dict[str, list[str]]:
     """What a defence can be about: the named bank part, or with no part the course's deliverables and advanced problems."""
-    bank = json.loads(BANK_PATH.read_text(encoding="utf-8")) if BANK_PATH.exists() else {}
+    bank = load_bank() if bank is None else bank
     if part:
         return {part: bank[course][part]} if isinstance(bank.get(course), dict) and part in bank[course] else {}
     pool: dict[str, list[str]] = {}
@@ -197,15 +239,15 @@ def defence_picks(randomness: str, course: str, pool: dict[str, list[str]]) -> d
     return picks
 
 
-def comprehensive_picks(randomness: str, passed: list[str], lines: list[dict], n: int) -> dict[str, str]:
+def comprehensive_picks(randomness: str, passed: list[str], lines: list[dict], n: int, bank: dict | None = None) -> dict[str, str]:
     """The beacon value orders the passed courses, takes the first n, and picks one task from each."""
     def h(text: str) -> str:
         return hashlib.sha256(f"{randomness}|{text}".encode()).hexdigest()
     picks = {}
     for code in sorted(passed, key=h):
-        pool = dict(defence_pool(code, lines))
-        for part in bank_parts(code):
-            pool.update(defence_pool(code, lines, part))
+        pool = dict(defence_pool(code, lines, bank=bank))
+        for part in bank_parts(code, bank):
+            pool.update(defence_pool(code, lines, part, bank))
         items = [f"{part}: {x}" for part in sorted(pool) for x in pool[part]]
         if items and len(picks) < n:
             picks[code] = items[int(h(code + "|comprehensive"), 16) % len(items)]
@@ -239,22 +281,30 @@ def check_defences(program: dict, results: dict, now_utc: str | None = None) -> 
             return comp.get("limit_minutes", 150)
         return rule.get("limit_minutes_exam", 240) if opened.get("part") == "exam" else rule.get("limit_minutes", 120)
 
-    now = datetime.strptime(now_utc or max((b["timestamp_utc"] for b in lines), default=utc_now_iso()), "%Y-%m-%dT%H:%M:%SZ")
+    now = datetime.strptime(now_utc or max([b["timestamp_utc"] for b in lines] + [utc_now_iso()]), "%Y-%m-%dT%H:%M:%SZ")
     problems = []
     by_index = {b["index"]: b for b in lines}
     for b in lines:
         if b["kind"] == "defence_open":
             rnd, before = (b.get("beacon") or {}).get("randomness", ""), lines[:b["index"]]
-            if b.get("bank_sha256") != bank_hash():
-                expected = None  # the bank has changed since; the stored hash still pins what it was
-            elif b["course"] == ALL:
-                expected = comprehensive_picks(rnd, b.get("passed", []), before, comp.get("courses", 3))
+            bank = load_bank(b.get("bank_sha256"))
+            if bank is None:
+                # Without the bank as it was, the pick cannot be recomputed, and an unchecked pick is no pick.
+                problems.append(f"Defence #{b['index']} ({b['course']}): the question bank version it names ({str(b.get('bank_sha256'))[:12]}) is not on file in ledger/bank_versions/.")
             else:
-                expected = defence_picks(rnd, b["course"], defence_pool(b["course"], before, b.get("part", "")))
-            if expected is not None and expected != b["picks"]:
-                problems.append(f"Defence #{b['index']} ({b['course']}): the recorded picks are not the ones its beacon value selects.")
+                if b["course"] == ALL:
+                    expected = comprehensive_picks(rnd, b.get("passed", []), before, comp.get("courses", 3), bank)
+                else:
+                    expected = defence_picks(rnd, b["course"], defence_pool(b["course"], before, b.get("part", ""), bank))
+                if expected != b["picks"]:
+                    problems.append(f"Defence #{b['index']} ({b['course']}): the recorded picks are not the ones its beacon value selects.")
             if not b.get("beacon"):
                 problems.append(f"Defence #{b['index']} ({b['course']}) was opened without a beacon value.")
+            elif _strict():
+                # An old round is public, so its pick could be chosen. The value must be the newest one at opening.
+                age = datetime.strptime(b["timestamp_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) - gym_anchor.round_time(b["beacon"]["round"])
+                if age > OPEN_FRESH:
+                    problems.append(f"Defence #{b['index']} ({b['course']}): its beacon value was {age.total_seconds():.0f} s old when the defence was opened; it must be the newest one.")
         if b["kind"] == "defence_close" and b["result"] == "recorded":
             opened = by_index[b["open_index"]]
             if _minutes(opened, b) > limit_for(opened):
@@ -390,7 +440,7 @@ def main() -> None:
         if not beacon:
             raise SystemExit("A defence needs the public beacon. Connect to the network and try again.")
         picks = defence_picks(beacon["randomness"], args.course, pool)
-        e = append("defence_open", beacon=beacon, course=args.course, part=args.part, picks=picks, bank_sha256=bank_hash())
+        e = append("defence_open", beacon=beacon, course=args.course, part=args.part, picks=picks, bank_sha256=keep_bank_version())
         print(f"Defence #{e['index']} for {args.course}, beacon round {beacon['round']}. Start recording now and read this out:")
         print(f"  round {beacon['round']}, value {beacon['randomness'][:16]}")
         for part, what in picks.items():
@@ -409,7 +459,7 @@ def main() -> None:
         if not beacon:
             raise SystemExit("A defence needs the public beacon. Connect to the network and try again.")
         picks = comprehensive_picks(beacon["randomness"], passed, lines, rule.get("courses", 3))
-        e = append("defence_open", beacon=beacon, course=ALL, part="comprehensive", passed=passed, picks=picks, bank_sha256=bank_hash())
+        e = append("defence_open", beacon=beacon, course=ALL, part="comprehensive", passed=passed, picks=picks, bank_sha256=keep_bank_version())
         print(f"Comprehensive defence #{e['index']}, beacon round {beacon['round']}. Start recording now and read this out:")
         print(f"  round {beacon['round']}, value {beacon['randomness'][:16]}")
         for code, what in picks.items():
@@ -453,8 +503,12 @@ def main() -> None:
     elif args.cmd == "deliverable":
         e = append("deliverable", course=args.course, what=args.what)
     elif args.cmd == "booking":
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.due):
-            raise SystemExit("--due must be YYYY-MM-DD")
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.due):
+                raise ValueError
+            datetime.strptime(args.due, "%Y-%m-%d")
+        except ValueError:
+            raise SystemExit("--due must be a real date written YYYY-MM-DD")
         n = sum(1 for x in read_register() if x["kind"] == "booking" and x["course"] == args.course) + 1
         e = append("booking", course=args.course, what=args.what, due=args.due, attempt=n)
     else:

@@ -15,7 +15,8 @@ Only hashes leave the machine. Standard library only; `openssl` is used to check
 
   python3 scripts/gym_anchor.py verify        # check every token and beacon in the ledger
   python3 scripts/gym_anchor.py verify --online   # also re-fetch each beacon round
-  python3 scripts/gym_anchor.py pending       # stamp the latest line of each chain if it has no token
+  python3 scripts/gym_anchor.py pending       # stamp the latest line of each chain if it has no token yet
+                                              # and was written in the last few minutes
 """
 
 from __future__ import annotations
@@ -114,14 +115,14 @@ def token_paths(stem: str) -> list[Path]:
     return sorted(ANCHOR_DIR.glob(f"{stem}.*.tsr"))
 
 
-def stamp(digest_hex: str, stem: str) -> list[str]:
-    """Ask two authorities to timestamp a hash. Returns the names that answered."""
+def stamp(digest_hex: str, stem: str, want: int = 2, order: tuple[str, ...] | None = None) -> list[str]:
+    """Ask `want` authorities to timestamp a hash, trying them in `order`. Returns the names that answered."""
     if not enabled():
         return []
     ANCHOR_DIR.mkdir(parents=True, exist_ok=True)
     got = []
-    for name in PRIMARY + tuple(n for n in AUTHORITIES if n not in PRIMARY):
-        if len(got) >= 2:
+    for name in order or PRIMARY + tuple(n for n in AUTHORITIES if n not in PRIMARY):
+        if len(got) >= want:
             break
         token = _request_token(name, digest_hex)
         if token:
@@ -156,6 +157,15 @@ def token_verifies(path: Path, digest_hex: str) -> bool:
         cmd += ["-untrusted", str(TSA_DIR / untrusted)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode == 0 and "Verification: OK" in (r.stdout + r.stderr)
+
+
+def first_token_time(prefix: str, line: dict) -> datetime | None:
+    """The earliest time an outside authority signed this line's hash, or None when no token verifies."""
+    if shutil.which("openssl") is None:
+        return None
+    times = [token_time(t) for t in token_paths(f"{prefix}_{int(line['index']):06d}") if token_verifies(t, line["block_hash"])]
+    times = [t for t in times if t]
+    return min(times) if times else None
 
 
 # ----------------------------------------------------------------------------- rules
@@ -245,9 +255,20 @@ def describe(summary: dict) -> str:
 
 
 def stamp_pending() -> None:
+    """Stamp the newest line of each chain if it has no token and is still inside the window.
+
+    An older line is left alone: a token dated long after a line's own time is what a backdated line looks
+    like, and the audit rejects it. Such a line stays unstamped and is counted as self-reported. The next
+    stamped line pins it anyway, because every line's hash covers the lines before it.
+    """
     for prefix, fname in CHAINS.items():
         lines = read_lines(LEDGER_DIR / fname)
         if lines and not token_paths(f"{prefix}_{int(lines[-1]['index']):06d}"):
+            age = datetime.now(timezone.utc) - parse_utc(lines[-1]["timestamp_utc"])
+            if age > TOKEN_WINDOW - timedelta(minutes=1):
+                print(f"[anchor] {fname} line {lines[-1]['index']}: written {age.total_seconds() / 60:.0f} min ago, too late for a timestamp. "
+                      "It stays unstamped and is counted as self-reported; the next stamped line pins it.")
+                continue
             got = stamp(lines[-1]["block_hash"], f"{prefix}_{int(lines[-1]['index']):06d}")
             print(f"[anchor] {fname} line {lines[-1]['index']}: stamped by {', '.join(got) or 'nobody (offline?)'}")
 

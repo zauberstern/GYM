@@ -26,6 +26,7 @@ import gym_audit
 import gym_commit
 import gym_fsrs
 import gym_mnemonic
+import gym_replay
 import gym_telemetry
 import gym_tracker
 import gym_watch
@@ -434,6 +435,55 @@ Example inside code block (MUST be ignored):
             finally:
                 gym_commit.REGISTER_PATH = saved
 
+    def test_rules_that_close_known_bypasses(self) -> None:
+        program = json.loads((SCRIPTS_DIR.parent / "program.json").read_text(encoding="utf-8"))
+        day = gym_telemetry.datetime(2027, 3, 1, tzinfo=gym_anchor.timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = (gym_commit.REGISTER_PATH, gym_commit.BANK_VERSIONS)
+            try:
+                gym_commit.REGISTER_PATH, gym_commit.BANK_VERSIONS = Path(tmp) / "commitments.jsonl", Path(tmp) / "bank_versions"
+                gym_commit.cmd_init(None)
+                b = gym_commit.append("booking", course="CLD-502", what="SAA-C03", due="2027-03-01", attempt=1)
+                gym_commit.append("outcome", booking_index=b["index"], course="CLD-502", result="passed", score="800")
+                passed = {"CLD-502": {"status": "passed", "date": "2099-01-01", "sitting": "test_centre", "proof_urls": ["https://example.org/x"], "attempts": [{"commitment_index": b["index"]}]}}
+                self.assertEqual(gym_commit.check(program, passed, token_time=lambda line: day), [])
+                self.assertTrue(any("no booking" in p for p in gym_commit.check(program, passed, token_time=lambda line: None)),
+                                "a booking no outside authority timestamped does not count as announced")
+                late = {"CLD-502": dict(passed["CLD-502"], date="2027-02-01")}
+                self.assertTrue(any("no booking" in p for p in gym_commit.check(program, late, token_time=lambda line: day)),
+                                "a booking timestamped after the result date does not count as announced")
+                open_booking = gym_commit.append("booking", course="FIN-502", what="CFA Level I", due="2020-01-01", attempt=1)
+                self.assertTrue(any(f"Booking #{open_booking['index']}" in p for p in gym_commit.check(program, {})),
+                                "an open booking goes overdue by the real date, even if the register is never written again")
+                beacon = {"net": "quicknet", "round": 1, "randomness": "ab" * 32}
+                gym_commit.append("defence_open", beacon=beacon, course="GER-402", part="speaking", picks={"speaking": "a topic I prepared"}, bank_sha256="00" * 32)
+                self.assertTrue(any("not on file" in p for p in gym_commit.check_defences(program, {})),
+                                "a defence that names an unknown bank version cannot have its pick checked, so it fails")
+                self.assertIsNone(gym_commit.load_bank("00" * 32))
+                self.assertEqual(gym_commit.load_bank(gym_commit.bank_hash()), gym_commit.load_bank())
+            finally:
+                gym_commit.REGISTER_PATH, gym_commit.BANK_VERSIONS = saved
+        with tempfile.TemporaryDirectory() as tmp:
+            orig = (verify_chain.ROOT, verify_chain.LEDGER_PATH)
+            try:
+                verify_chain.ROOT, verify_chain.LEDGER_PATH = Path(tmp), Path(tmp) / "chain.jsonl"
+                line = {"index": 0, "timestamp_utc": "2027-01-01T10:00:00Z", "prev_hash": "0" * 64, "course": "DBS-701", "kind": "study", "evidence": "traced", "duration_min": 60.0}
+                line["block_hash"] = verify_chain.canonical_hash(line)
+                verify_chain.LEDGER_PATH.write_text(json.dumps(line) + "\n", encoding="utf-8")
+                ok, msg = verify_chain.verify()
+                self.assertFalse(ok, "a line labelled traced must name its trace")
+                self.assertIn("names no work trace", msg)
+            finally:
+                verify_chain.ROOT, verify_chain.LEDGER_PATH = orig
+        saved_ledger = gym_tracker.LEDGER_PATH
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                gym_tracker.LEDGER_PATH = Path(tmp) / "chain.jsonl"
+                timed = gym_tracker.append_block(course="DBS-701", kind="study", evidence="timed", duration_min=50.0, artifact="x", beacon=None)
+                self.assertIsNone(timed["beacon"], "a timed session whose start value could not be fetched must not borrow one from its end")
+            finally:
+                gym_tracker.LEDGER_PATH = saved_ledger
+
     def test_in_person_tier_needs_a_test_centre(self) -> None:
         program = {"courses": [{"code": "CLD-502", "tier": "A1"}]}
         online = {"CLD-502": {"status": "passed", "date": "2027-03-01", "proof_urls": ["https://www.credly.com/badges/x"], "sitting": "online_proctored"}}
@@ -456,6 +506,135 @@ Example inside code block (MUST be ignored):
             self.assertTrue((root / "assets" / "fonts" / f).exists(), f"bundled font file missing: {f}")
         sty = (root / "handbook" / "handbook.sty").read_text(encoding="utf-8")
         self.assertIn("Path=", sty, "handbook fonts must load from files in the repository")
+
+    def _record_replay(self, tmp: Path, beacon: dict | None = None, start: float = 1_800_000_000.0):
+        """Record a short scripted session with a hand-driven clock. Returns (replay path, summary, final text)."""
+        work = tmp / "work"
+        work.mkdir()
+        lab = work / "lab.py"
+        lab.write_text("# start\n", encoding="utf-8")
+        (work / ".env").write_text("TOKEN=abc", encoding="utf-8")
+        (work / "blob.bin").write_bytes(b"\x00\x01\x02")
+        clock = [start]
+        out = tmp / "ledger" / "sessions" / f"20270115T080000Z_DBS-701{gym_replay.SUFFIX}"
+        rec = gym_replay.Recorder(out, [work], "20270115T080000Z_DBS-701", "DBS-701", beacon, now=lambda: clock[0], quiet=True)
+        text = "# start\n"
+        for nxt in (
+            text + "def f(x):\n",
+            text + "def f(x):\n    return x+1\n",
+            text + "def f(x):\n    return x + 1  # caf\u00e9 \U0001F600 \x7f \u2028\n",
+            text + "def f(x):\n    return x + 1\n" + "X" * 1500,
+            text + "def f(x):\n    return x + 1\n",
+        ):
+            lab.write_text(nxt, encoding="utf-8")
+            clock[0] += 2
+            rec.poll()
+            text = nxt
+        rec.checkpoint()
+        clock[0] += 2
+        return out, rec.close(), text
+
+    def test_edit_replay_rebuilds_the_file_and_rejects_tampering(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out, summary, final = self._record_replay(Path(tmp))
+            ok, msg, again = gym_replay.verify_file(out)
+            self.assertTrue(ok, msg)
+            self.assertEqual(summary, again)
+            self.assertEqual((summary["edits"], summary["chars_out"], summary["large_inserts"], summary["checkpoints"]), (6, 1516, 1, 1))
+            events = gym_replay.load(out)
+            states = [dict(files) for _, files in gym_replay.walk(events)]
+            self.assertEqual(states[-1]["work/lab.py"], final, "replaying the edits must rebuild the file exactly")
+            self.assertIsNone(states[-1]["work/blob.bin"], "a binary file is recorded by hash only")
+            self.assertFalse(any(".env" in json.dumps(e) for e in events), "a credentials file must never be recorded")
+
+            def fails(mutate, why: str) -> None:
+                copy = json.loads(json.dumps(events))
+                mutate(copy)
+                self.assertFalse(gym_replay.verify_events(copy)[0], why)
+
+            fails(lambda ev: ev[3].update(ins="evil"), "an edited event must be rejected")
+            fails(lambda ev: ev.pop(4), "a removed event must be rejected")
+            fails(lambda ev: ev.pop(), "a replay with no closing event must be rejected")
+            fails(lambda ev: ev.clear(), "an empty replay must be rejected")
+
+            def rehashed(ev: list) -> None:   # a forger who recomputes every hash still cannot change what the edits rebuild
+                ev[3]["ins"] = "evil"
+                prev = gym_replay.ZERO
+                for e in ev:
+                    e["prev"] = prev
+                    e["hash"] = prev = gym_replay.event_hash(e)
+            fails(rehashed, "edits that do not rebuild the recorded state must be rejected")
+
+    def test_edit_replay_is_bound_to_its_session_log_line(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            beacon = {"net": "quicknet", "round": 1, "randomness": "00"}
+            out, summary, _ = self._record_replay(tmp_path, beacon)
+            closed = gym_replay.load(out)[-1]["utc"]
+            line = {"index": 1, "course": "DBS-701", "beacon": beacon, "timestamp_utc": closed,
+                    "replay": {"file": f"ledger/sessions/{out.name}", **summary}}
+            self.assertTrue(gym_replay.verify_against_line(line, tmp_path)[0])
+            for change, why in (
+                ({"replay": dict(line["replay"], head="ab" * 32)}, "a different last hash"),
+                ({"replay": dict(line["replay"], chars_in=5)}, "an understated count"),
+                ({"beacon": {"net": "quicknet", "round": 2, "randomness": "11"}}, "a different start value"),
+                ({"course": "ALG-601"}, "another course"),
+                ({"timestamp_utc": "2031-01-01T00:00:00Z"}, "a line written long after the replay ended"),
+                ({"replay": dict(line["replay"], file="../outside.replay.jsonl")}, "a path outside the ledger"),
+            ):
+                self.assertFalse(gym_replay.verify_against_line(dict(line, **change), tmp_path)[0], f"must reject {why}")
+
+            orig = (verify_chain.ROOT, verify_chain.LEDGER_PATH)
+            try:
+                verify_chain.ROOT, verify_chain.LEDGER_PATH = tmp_path, tmp_path / "chain.jsonl"
+                block = {"index": 0, "timestamp_utc": closed, "prev_hash": "0" * 64, "course": "DBS-701", "kind": "study", "beacon": beacon, "replay": line["replay"]}
+                block["block_hash"] = verify_chain.canonical_hash(block)
+                verify_chain.LEDGER_PATH.write_text(json.dumps(block) + "\n", encoding="utf-8")
+                ok, msg = verify_chain.verify()
+                self.assertTrue(ok, msg)
+                self.assertIn("1 edit replay", msg)
+                with out.open("a", encoding="utf-8") as f:
+                    f.write("{}\n")
+                self.assertFalse(verify_chain.verify()[0], "the session log must fail when its replay file was changed")
+            finally:
+                verify_chain.ROOT, verify_chain.LEDGER_PATH = orig
+
+    def test_edit_replay_checkpoints_must_be_fresh(self) -> None:
+        rnd = 35247728
+        born = gym_anchor.round_time(rnd).timestamp()
+        beacon = {"net": "quicknet", "round": rnd, "randomness": "00"}
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _, _ = self._record_replay(Path(tmp), beacon, start=born + 5)
+            self.assertEqual(gym_replay.check_checkpoints(out)[0], [], "a session opened seconds after its random value is honest")
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _, _ = self._record_replay(Path(tmp), beacon, start=born - 86400)
+            self.assertTrue(any("after its claimed time" in p for p in gym_replay.check_checkpoints(out)[0]), "a replay cannot predate its random value")
+        with tempfile.TemporaryDirectory() as tmp:
+            out, _, _ = self._record_replay(Path(tmp), beacon, start=born + 86400)
+            self.assertTrue(any("older than its claimed time" in p for p in gym_replay.check_checkpoints(out)[0]), "a stale random value bounds nothing")
+
+    def test_replay_page_agrees_with_the_python_verifier(self) -> None:
+        import shutil
+        page = SCRIPTS_DIR.parent / "docs" / "replay.html"
+        html = page.read_text(encoding="utf-8")
+        self.assertNotIn("innerHTML", html, "the page must never write recorded text into the document as markup")
+        if not shutil.which("node"):
+            self.skipTest("node is not installed; the page's verifier was not run")
+        harness = (
+            "const fs=require('fs');const h=fs.readFileSync(process.argv[2],'utf8');"
+            "const js=h.slice(h.indexOf('<script>')+8,h.lastIndexOf('</script>'));"
+            "const m=new Function(js+';return {parseReplay,verifyReplay};')();"
+            "(async()=>{const ev=m.parseReplay(fs.readFileSync(process.argv[3],'utf8'));const good=await m.verifyReplay(ev);"
+            "ev[3].ins='evil';const bad=await m.verifyReplay(ev);console.log(JSON.stringify({good,bad:bad.ok}));})();"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            out, summary, _ = self._record_replay(Path(tmp))
+            js = Path(tmp) / "harness.js"
+            js.write_text(harness, encoding="utf-8")
+            res = json.loads(subprocess.check_output(["node", str(js), str(page), str(out)], text=True, timeout=60))
+            self.assertTrue(res["good"]["ok"], res["good"].get("problem"))
+            self.assertEqual(res["good"]["summary"], summary, "the browser page and gym_replay.py must compute the same hashes and counts")
+            self.assertFalse(res["bad"], "the page must reject a tampered replay")
 
     def test_every_script_parses(self) -> None:
         import ast

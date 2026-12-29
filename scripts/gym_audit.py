@@ -3,7 +3,7 @@
 Audit of the study record. Run with `make audit` or `python3 scripts/gym_audit.py`.
 
 It fails (exit 1) when:
-  - the session log or one of its traces does not verify,
+  - the session log, one of its traces or one of its edit replays does not verify,
   - a course is marked passed without a proof link, or has an unknown status,
   - `ledger/external_proofs.json` and `program.json` list different courses,
   - `00_REQUIREMENTS.md` states units or hours that differ from `program.json`,
@@ -22,6 +22,7 @@ from pathlib import Path
 
 import gym_anchor
 import gym_commit
+import gym_replay
 from gym_telemetry import compute_stats, load_results, units_for
 from verify_chain import verify
 
@@ -98,10 +99,12 @@ def main() -> None:
     print(f"Commitments: {msg_r}")
     ok_a, anchor_problems, anchor_summary = gym_anchor.verify()
     print(f"Outside clocks: {gym_anchor.describe(anchor_summary)}")
+    replay_problems, replay_summary = gym_replay.check_all()
+    print(f"Edit replays: {gym_replay.describe(replay_summary)}")
 
     program = json.loads((ROOT / "program.json").read_text(encoding="utf-8"))
     problems = check_results(program, load_results()) + check_requirements_doc(program) + check_workload(program)
-    problems += check_program_doc(program) + ([] if ok_r else [msg_r]) + anchor_problems + gym_commit.check(program, load_results())
+    problems += check_program_doc(program) + ([] if ok_r else [msg_r]) + anchor_problems + replay_problems + gym_commit.check(program, load_results())
 
     s = compute_stats()
     h = s["hours"]

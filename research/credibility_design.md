@@ -2,6 +2,8 @@
 
 > **Owner decision, 2026-12-29.** Mechanism M5 (live examination by outside people) was rejected: the program must be runnable by one person with AI tools. It is replaced by the solo recorded defence in `00_VERIFICATION.md`. The telc certificate goal for `GER-402` was dropped, so the open telc questions in section 9 no longer matter. The rest of this file is kept as written.
 
+> **Added 2026-12-29, after the owner asked about keystroke logging.** System-wide keystroke logging stays rejected (section 4). A narrower mechanism was adopted and built: M11, a replayable edit history of the watched files only. An independent review of the first implementation also tightened four rules; they are listed at the end of M11.
+
 Status: research and proposal, written 2026-12-29. Nothing in this file is implemented yet. It starts from the design already in `00_VERIFICATION.md`, `00_REQUIREMENTS.md`, `program.json`, `ledger/`, `scripts/` and `.github/workflows/verify-gym.yml`.
 
 Facts marked **live-tested** were run on 2026-12-29 against the real service with throwaway data. Facts marked **unverified** could not be confirmed from a primary source and need a check before anyone relies on them.
@@ -420,12 +422,32 @@ Add the same public key to the GitHub account as a signing key. Optionally add "
 
 **A sceptic can still say.** "So it was your laptop." Yes. This only removes the suggestion that someone else pushed to the repository.
 
+### M11. Replayable edit history of the watched files
+
+**What it proves.** That the text of a watched file was built up through a specific sequence of edits, at a pace fixed by outside clocks. A reader can replay the session and see the order in which parts appeared, what was deleted and rewritten, and whether anything arrived in one large step. It does not prove who typed or where the text came from.
+
+**Why this and not a keystroke logger.** A system-wide logger captures passwords and private messages, and its output is no harder to fake than a file history: synthetic key events with human timing are a solved problem. Reading only the named files gets the same evidence (the evolution of the text) with none of the exposure. Cryptography adds integrity and time, which is all it can add; it cannot certify the origin of an idea.
+
+**Implementation in this repository (built).**
+
+1. `scripts/gym_replay.py`: a `Recorder` that reads the watched files every 2 s and writes `ledger/sessions/<session>.replay.jsonl`. Events: `open`, `file` (full text when first seen), `edit` (position, characters removed, text inserted, SHA-256 of the file after it), `opaque` (hash only, for binary or large files), `gone`, `mark` (checkpoint) and `close`. Each event stores the hash of the previous one. Positions count Unicode code points.
+2. Time binding. The `open` event holds the drand value fetched at the start. Every 10 minutes a `mark` has the running hash signed by one RFC 3161 authority (rotating Sigstore, FreeTSA, DigiCert; tokens in `ledger/anchors/replay_<session>_<seq>.<name>.tsr`) and stores a fresh drand value. The summary (last hash and counts) goes into the session's line in `ledger/chain.jsonl`, which is stamped by two authorities as before.
+3. Checks. `verify_chain.py` rebuilds every state from the edits and compares the result with the log line. `gym_audit.py` verifies each checkpoint token against the event it signs and checks that token and beacon times agree with the times the replay claims. `make verify-external` re-fetches the beacon rounds.
+4. Reading. `docs/replay.html` is a static page that fetches a replay from the repository, recomputes every hash in the browser and plays it back. `gym_replay.py stats`, `log` and `export` do the same from a clone. A test runs the page's verifier under node against the Python one so the two cannot drift.
+5. Privacy guards. Opt-in per session (`make trace`). Files that git ignores, files named like keys or credentials, non-text files and files over 512 KB are never stored as text.
+
+**Cost.** Built in about a day. No ongoing effort beyond typing `make trace`. About 1 to 6 KB of tokens per 10 minutes of session.
+
+**A sceptic can still say.** "You retyped a model's answer, or ran a script that typed it for you." Yes. A replay makes a fake cost the full session length in real time plus the invention of plausible mistakes; it does not make it impossible. It ranks below every mechanism that involves an outside party and is labelled as context in `00_VERIFICATION.md`.
+
+**Rules tightened after review of the first implementation.** A booking counts as announced only if an outside timestamp token on it is dated on or before the result. A defence must be opened with a beacon value at most three minutes old, and the question bank version it used is kept on file so its pick stays checkable. Open bookings and defences go overdue by the real date, not by the date of the last ledger line. A line stamped late is never created by the tools: `make anchor` works for ten minutes after a line.
+
 ## 4. Mechanisms rejected
 
 | Mechanism | Why not |
 | :--- | :--- |
 | **AI-text or AI-code detector scores** | They do not work as proof. Fourteen tools tested, none above 80% accuracy and all worse after paraphrasing (Weber-Wulff et al. 2023). Simple edits cut accuracy from about 39% to 17% (Perkins et al. 2024). They flag non-native English writers at high rates (Liang et al. 2023). OpenAI withdrew its own classifier in 2023 for low accuracy. A "passed the detector" badge would be evidence of nothing and a reader who knows the literature would count it against the program |
-| **Keystroke logging or full screen recording of every session** | Typing-process data does separate composing from transcribing in small studies with naive subjects, but a person who retypes model output while paraphrasing, or a replay script with human-like timing, defeats it, and browser extensions that do this are sold openly. The cost is high (privacy, storage, a promise in `00_VERIFICATION.md` not to record keystrokes) and the gain is corroboration at best. The existing byte-growth trace is the right level |
+| **System-wide keystroke logging or full screen recording of every session** | Typing-process data does separate composing from transcribing in small studies with naive subjects, but a person who retypes model output while paraphrasing, or a replay script with human-like timing, defeats it, and browser extensions that do this are sold openly. A logger that sees every key also captures passwords and private messages in a public repository. The file-scoped edit history in M11 keeps the useful part (how the text was built) without that exposure |
 | **Self-run webcam proctoring** | The owner controls the camera, the room and the file. Commercial online proctoring already fails against deliberate cheaters; a home-made version adds nothing a single-take recording does not |
 | **Self-issued Open Badges 3.0 or W3C Verifiable Credentials** | These formats prove who signed a claim. A badge the owner issues to the owner proves the owner said so. Useful only when the issuer is someone else |
 | **Storing records on a public blockchain, tokens, NFTs** | Adds cost and vocabulary. Timestamping is the only property needed and M3 and M9 give it for free |

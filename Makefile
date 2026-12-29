@@ -1,4 +1,4 @@
-.PHONY: audit test verify verify-external anchor dashboard report week sync review due log live score pdfs register booking outcome
+.PHONY: audit test verify verify-external anchor trace replays dashboard report week sync review due log live score pdfs register booking outcome
 
 # Check everything a reader would want checked. Needs only Python 3.11+.
 audit:
@@ -16,7 +16,7 @@ verify:
 verify-external:
 	python3 scripts/gym_proofs.py
 
-# Timestamp the latest line if it was written offline.
+# Timestamp the latest line if the network dropped while it was written. Works for ten minutes after the line.
 anchor:
 	python3 scripts/gym_anchor.py pending
 
@@ -59,6 +59,15 @@ log:
 # make live COURSE=CLD-502 ARTIFACT="VPC lab 3"   (timer runs until Ctrl+C)
 live:
 	python3 scripts/gym_tracker.py live --course $(COURSE) --artifact "$(ARTIFACT)"
+
+# make trace COURSE=DBS-701 ARTIFACT="WAL record format" WATCH=path/to/file.rs
+# Samples the file every 30 s and keeps a replayable history of its edits (until Ctrl+C).
+trace:
+	python3 scripts/gym_watch.py --replay --course $(COURSE) --artifact "$(ARTIFACT)" --watch $(WATCH)
+
+# Check every edit replay and its checkpoints.
+replays:
+	python3 scripts/gym_replay.py verify
 
 # make score COURSE=CLD-502 SCORE=47 MAX=65 SOURCE="Tutorials Dojo set 1"
 score:

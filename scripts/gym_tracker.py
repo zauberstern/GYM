@@ -101,6 +101,11 @@ def append_block(
     if duration_min < 0:
         raise ValueError("duration_min cannot be negative")
 
+    # A timed or traced session must carry the value fetched when it started. If that fetch failed, a value
+    # fetched now would sit at the end of the session and contradict the claimed start, so the line goes without.
+    if beacon is None and not (kind == "study" and evidence in ("timed", "traced")):
+        beacon = gym_anchor.beacon()
+
     LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
     chain = read_chain()
     entry = {
@@ -115,7 +120,7 @@ def append_block(
         "artifact": artifact,
         "note": note,
         "git_head": git_head_sha(),
-        "beacon": beacon if beacon is not None else gym_anchor.beacon(),
+        "beacon": beacon,
     }
     if extra:
         entry.update(extra)
@@ -125,7 +130,7 @@ def append_block(
     if LEDGER_PATH == ROOT / "ledger" / "chain.jsonl":
         stamped = gym_anchor.stamp(entry["block_hash"], f"chain_{entry['index']:06d}")
         if gym_anchor.enabled():
-            print(f"Outside timestamp: {', '.join(stamped) if stamped else 'none (offline); run `make anchor` when back online'}.")
+            print(f"Outside timestamp: {', '.join(stamped) if stamped else 'none (offline); run `make anchor` within ten minutes, or the line is counted as self-reported'}.")
     return entry
 
 
