@@ -1,0 +1,272 @@
+\documentclass[10.5pt, a4paper]{article}
+\usepackage{handbook}
+\input{courses.tex}
+
+\begin{document}
+
+\doctitle{Handbook 1 of 5}{Program Guide}{What the program covers, how much work each course is, who decides each result, and the limits the schedule is built around.}
+
+\begin{notebox}{What this is}
+\ProgramDisclaimer
+\end{notebox}
+
+\section{Purpose}
+
+The program has one aim: become demonstrably good at a small set of hard, slow-changing skills, and collect proof of each one that a stranger can check without taking the student's word. The name and the course codes give a long plan a structure that is easy to navigate and easy to audit. They claim nothing more.
+
+There are \CourseCount{} courses in four faculties, \TotalUnits{} units and \TotalHours{} hours, laid out over eight quarters of twelve weeks. Eight form the core: seven fall mainly in the first three quarters and German runs for all eight. One is the mathematics foundation. Four are advanced electives in quarters 5 to 8.
+
+\section{Units and evidence}
+
+One unit is \HoursPerUnit{} hours of total workload. That is the upper end of the 25 to 30 hours per credit set out in the ECTS Users' Guide (European Commission, 2015), under which a full-time academic year is 60 credits. Units here measure planned workload on that scale. They are not ECTS credits, because only an accredited institution can award those.
+
+A course's units count as \emph{earned} only when its outside assessment is passed and a public link to the result is recorded. Logged hours show workload and never earn units.
+
+\begin{tabularx}{\textwidth}{@{} C{1cm} Y @{}}
+\toprule
+\hd{Tier} & \hd{What it is and what it shows} \\
+\midrule
+\TierRows
+\bottomrule
+\end{tabularx}
+
+Tiers A1, A2 and B are shown as results, each with a link. Tier C is shown as workload only. Where a body offers both, the exam is sat at a test centre and not online.
+
+\section{Core program}
+
+\CoreUnits{} units, \CoreHours{} hours.
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Units} & \hd{Hours} & \hd{Result decided by} & \hd{Tier} \\
+\midrule
+\CoreRows
+\bottomrule
+\end{tabularx}
+
+\subsection{Pass bars}
+
+The pass bar is what must exist, with a link, for the course to count. The readiness check is met before booking or attempting the outside assessment. Stretch targets are optional.
+
+{\small
+\begin{tabularx}{\textwidth}{@{} L{1.35cm} Y L{3.6cm} L{3.1cm} @{}}
+\toprule
+\hd{Code} & \hd{Pass bar} & \hd{Readiness check} & \hd{Stretch} \\
+\midrule
+\endhead
+\CoreBars
+\bottomrule
+\end{tabularx}
+}
+
+\section{Mathematics foundation}
+
+\FoundationUnits{} units, \FoundationHours{} hours, in quarters 4 and 5. The electives in theory and quantitative methods assume it.
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Units} & \hd{Hours} & \hd{Result decided by} & \hd{Tier} \\
+\midrule
+\FoundationRows
+\bottomrule
+\end{tabularx}
+
+\section{Advanced electives}
+
+\AdvancedUnits{} units, \AdvancedHours{} hours, in quarters 5 to 8. Handbook 5 describes them.
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Units} & \hd{Hours} & \hd{Result decided by} & \hd{Tier} \\
+\midrule
+\AdvancedRows
+\bottomrule
+\end{tabularx}
+
+\section{Schedule}
+
+The plan is built around a weekly cap, not a finish date. Quarter 1 starts on the day of the first logged session.
+
+\subsection{Limits}
+
+\begin{tabularx}{\textwidth}{@{} L{3.6cm} L{2.3cm} Y @{}}
+\toprule
+\hd{Limit} & \hd{Value} & \hd{Basis} \\
+\midrule
+Study hours per week & \WeeklyCap{} at most & Output per hour falls steeply above about 50 hours a week; 70 hours produced little more than 56 (Pencavel, 2014) \\
+Demanding new work per day & \DeepCap{} hours at most & Expert performers sustained about 4 hours of deliberate practice a day (Ericsson, Krampe \& Tesch-R\"omer, 1993) \\
+Sleep & \SleepMin{} hours or more & Consensus recommendation for adults (Watson et al., 2015) \\
+Rest & One full day a week & Keeps the plan repeatable for years \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Hours per week by quarter}
+
+Each quarter is \QuarterWeeks{} weeks: eleven of study and one assessment week.
+
+{\small
+\begin{tabularx}{\textwidth}{@{} L{1.6cm} *{8}{Z} R{1.3cm} @{}}
+\toprule
+\hd{Code} & \QuarterHead & \hd{Hours} \\
+\midrule
+\QuarterRows
+\bottomrule
+\end{tabularx}
+}
+
+The first three quarters are the heavy ones. Quarters 4 to 8 carry German, the mathematics foundation, the electives, the second half of \code{ALG-601} and the 90-day service for \code{SYS-601}. If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first.
+
+In a week with job interviews, interview preparation replaces \code{ALG-601} and \code{SYS-601} hours one for one. The cap does not move.
+
+\needspace{14\baselineskip}
+\subsection{Outside results by quarter}
+
+\begin{tabularx}{\textwidth}{@{} L{1.6cm} Y Y @{}}
+\toprule
+\hd{Quarter} & \hd{Outside results due} & \hd{Internal checkpoints} \\
+\midrule
+1 & AWS SAA-C03 (week 6); AWS SAP-C02 (week 12); first 5 rated Codeforces contests & 6 design documents; 1 failure lab; German level check at B1; engine write-ahead log passing its first crash test \\
+2 & 10 rated Codeforces contests; Gossip Glomers passing in CI; 3 recorded design defences; 4 recorded Excel builds & Engine write-ahead log and LSM-tree passing crash tests; first German level check at B2 \\
+3 & Elle check passing in CI; two database engine defences and the databases exam paper; piano recording; CFA Level I at the next exam window & Engine CI with simulation tests; two CFA mocks at 70\%; two German level checks at B2 \\
+4 & Codeforces rating bar after 20 contests; algorithms exam paper; the 90-day service report; distributed systems exam paper; first comprehensive defence & Three Exam P practice papers at 75\%; service live by week 1 \\
+5 & SOA Exam P at a test centre; linear algebra exam paper & rCore labs passing in CI \\
+6 & Operating systems exam paper and lab suites; theory exam paper and proof portfolio & German level checks at C1; 100 hours of logged speaking \\
+7 & Replication repository and leaderboard result & Research proposal; artifact reproducing its first figure \\
+8 & Research preprint and defence; four German defences at C2; second comprehensive defence & Two practice C2 papers at 60\% \\
+\bottomrule
+\end{tabularx}
+
+\subsection{A normal day}
+
+Six days a week. The block lengths matter more than the clock times.
+
+\begin{tabularx}{\textwidth}{@{} L{2.4cm} L{1.9cm} Y @{}}
+\toprule
+\hd{Block} & \hd{Length} & \hd{What goes here} \\
+\midrule
+Review & 20 min & Due cards, before anything else \\
+Deep work 1 & 2 h & The hardest new material of the day \\
+Deep work 2 & 2 h & A second demanding block on a different course \\
+Practice & 2 to 3 h & Labs, German output, re-solving missed problems \\
+Piano & 15 min & Daily session \\
+Close & 15 min & Log the sessions, update error logs, write tomorrow's first task \\
+\bottomrule
+\end{tabularx}
+
+\subsection{When the plan slips}
+
+A missed week is recorded as a missed week. Hours are not made up by exceeding the cap; the quarter's milestones move instead and the move is written into the review log. If logged hours run below 60\% of plan for three weeks in a row, the weekly review names the cause and cuts scope, starting with the lowest-priority course.
+
+\needspace{14\baselineskip}
+\section{How a course is organised}
+
+Every course folder in the repository has the same five parts.
+
+\begin{tabularx}{\textwidth}{@{} L{3.5cm} Y @{}}
+\toprule
+\hd{Part} & \hd{Contents} \\
+\midrule
+Readings & Books, papers and public course material, with reading guides that list what to look for \\
+Lecture notes & One page per topic, written from memory after reading, with a diagram and a table of failure modes \\
+Sections & Timed, closed-book drills. Every miss goes into the course error log and becomes a review card \\
+Problem sets and projects & Things that run: labs, engines, models, recordings \\
+Exams & Timed mock exams with a readiness score to reach before the outside assessment \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Arms, seal, ranks and honours}
+
+The university keeps a small amount of ceremony on purpose. It makes a long plan feel like a place, and every part of it is tied to the record so that none of it can flatter.
+
+\begin{minipage}[c]{4.6cm}\hbseal{4.2cm}\end{minipage}%
+\begin{minipage}[c]{\dimexpr\textwidth-4.6cm}\setlength{\parskip}{5pt}
+\textbf{The arms} are a gold eight-point star on a midnight shield. The star has one point for each core course.
+
+\smallskip\textbf{The seal} sets the star inside a rim of 364 marks, one for each day of a year. The seal printed here is the ceremonial form with every point gold. The living seal on the website is drawn from the ledger: a point is gold only when its course has an outside result, the four small stars do the same for the electives, the centre does the same for the mathematics foundation, and a day on the rim is drawn in full only if a session was logged on it.
+
+\smallskip\textbf{The motto} is \emph{\Motto}: \MottoEnglish.
+\end{minipage}
+
+\subsection{Course crests}
+
+Every crest uses the same shield, a midnight band with the star, a field in the faculty colour and one plain charge. Blue is computing, green is finance, purple is language and music, red is research. On the website the star in a crest stays an outline until that course has its outside result.
+
+\begin{center}
+{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}*{7}{C{1.98cm}}@{}}
+\CrestGrid
+\end{tabular}}
+\end{center}
+
+\subsection{Rank and XP}
+
+\StandingRule
+
+\begin{minipage}[t]{0.47\textwidth}
+{\small\begin{tabularx}{\linewidth}{@{} L{1.55cm} Y R{0.95cm} R{1.0cm} @{}}
+\toprule
+\hd{Stars} & \hd{Rank} & \hd{XP} & \hd{Results} \\
+\midrule
+\RankRows
+\bottomrule
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+{\small\begin{tabularx}{\linewidth}{@{} Y R{1.0cm} @{}}
+\toprule
+\hd{Earned for} & \hd{XP} \\
+\midrule
+\XpRows
+\bottomrule
+\end{tabularx}}
+\end{minipage}
+
+\vspace{6pt}
+Hours beyond the weekly cap of \WeeklyCap{} earn no XP, so the game never rewards overwork.
+
+\subsection{Honours}
+
+Honours mark habits and milestones. Each is awarded by the same script that computes rank, on the date the ledger first satisfies it.
+
+\begin{tabularx}{\textwidth}{@{} L{4.2cm} Y @{}}
+\toprule
+\hd{Honour} & \hd{Awarded for} \\
+\midrule
+\HonourRows
+\bottomrule
+\end{tabularx}
+
+\needspace{12\baselineskip}
+\section{How this compares}
+
+All \CourseCount{} courses come to \TotalHours{} planned hours. That is \DegreeShare\% of \DegreeReference{} (\DegreeHours{} hours on the same scale). Most of it is not proctored:
+
+\begin{tabularx}{0.6\textwidth}{@{} C{1cm} R{2cm} Y @{}}
+\toprule
+\hd{Tier} & \hd{Planned hours} & \hd{Share} \\
+\midrule
+\TierShareRows
+\bottomrule
+\end{tabularx}
+
+A comparison with university and professional programmes in Russia, China, the United States and Singapore scored the earlier design \BenchmarkScore{} and found that a claim to be the hardest programme anywhere does not hold. The electives were then scheduled, every defence was given a pass mark, published university exams and public checkers were added, and the mathematics foundation was added. The comparison puts the ceiling for any program one person runs alone at about 6 out of 10. It is in \texttt{research/curriculum\_benchmark.md}, and the website counts every failed sitting and defence.
+
+\section{Rules}
+
+\begin{enumerate}
+\item \textbf{The pass bar is the one printed here.} Course files describe drills, mock exams and stretch targets. Where they ask for more than the pass bar, the extra is stretch work.
+\item \textbf{Readiness before booking.} Each course names a mock score to reach before paying for the outside assessment.
+\item \textbf{A changed bar is registered.} A pass bar changes only through a new, timestamped line in the commitment register, with the reason. The audit fails if the two disagree.
+\item \textbf{No result without a link.} A course is marked passed only with a URL that a stranger can open.
+\item \textbf{Announce first.} Every exam or contest series is registered before its date and closed with its outcome, passed or failed. A pass that was never announced does not count.
+\item \textbf{Defend it on camera, against a pass mark.} A course in tier A2 or B counts as passed only with its recorded defences: a public random value picks the material, the answer is one take on camera, the file is timestamped, and it is marked against a pass mark published beforehand. A failed defence is published and counted.
+\item \textbf{Somebody else's exam and checker.} Six courses include a past exam from a public university course, picked by the beacon, sat closed-book on camera and marked against the published solutions; 70\% passes. Where a public checker or leaderboard exists, it decides.
+\item \textbf{Comprehensive defence.} \ComprehensiveRule
+\item \textbf{Solo.} The program is run by one person with AI tools. No pass bar needs another person to say yes.
+\item \textbf{Practice with an AI is practice.} Mock interviews and oral drills with an AI model are logged as tier C. In a recorded defence the AI model asks the questions; the published recording is the evidence, not the model's opinion.
+\end{enumerate}
+
+\vfill
+{\footnotesize\color{hbSoft}Every number in this guide is generated from \texttt{program.json} in \url{\RepoUrl}. Live record: \url{\SiteUrl}}
+
+\end{document}

@@ -1,13 +1,13 @@
-# Transformative Architectural Digest: AWS Certified Solutions Architect Study Guide (Wiley / Sybex)
+# Architectural Digest: AWS Certified Solutions Architect Study Guide (Wiley / Sybex)
 
 - **Authors / Source:** Ben Piper & David Clinton: *AWS Certified Solutions Architect Study Guide (Wiley/Sybex)*
 - **Track / Course:** `CLD-502` (AWS Solutions Architect: Priority #2)
 - **Format & Role:** Comprehensive foundational textbook mapped to official AWS exam domains (`477 pages`, local source gitignored)
-- **Distribution Notice:** Original transformative synthesis: zero verbatim excerpts, copyright notices, or publisher questions.
+- **Distribution Notice:** Original synthesis: zero verbatim excerpts, copyright notices, or publisher questions.
 
 ---
 
-## I. Problem Space (What Breaks Without This)
+## 1. The problem the book addresses
 
 1. **Disconnected Mental Model of Cloud Infrastructure:** Engineers who only memorize cheat sheets often struggle when asked to design an end-to-end multi-tier VPC from scratch: misconfiguring route tables, stateful vs. stateless firewall rules, NAT placement, or IAM trust policies.
 2. **Well-Architected Pillar Blind Spots:** Real architecture reviews require balancing all six AWS Well-Architected pillars (Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability) rather than optimizing only for uptime or raw speed.

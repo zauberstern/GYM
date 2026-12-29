@@ -1,10 +1,8 @@
-<img src="../assets/sigils/accademia_linceorum.png" align="right" width="84" alt="Accademia Linceorum" />
+# SIL-701: Operating Systems & Compilers
 
-# SIL-701: Operating Systems, Compilers, Kernel Performance & Lock-Free C++20
-
-| Priority | Credits | Target Hours | External Judge |
-| :--- | :---: | :---: | :--- |
-| `P3` (Season III+) | `12` | `180h` | CI-Green `rCore`, `minidecaf`, `CS144` Suites + `0`-Race TSan SPSC Ring Buffer |
+| Group | Units | Planned hours | Result decided by | Evidence tier |
+| :--- | :---: | :---: | :--- | :--- |
+| Advanced elective | `8` | `240h` | Published course autograders and a recorded closed-book exam | B (public artifact with a recorded defence) |
 
 ---
 
@@ -16,15 +14,15 @@
 
 ---
 
-## II. Five-Stage Curriculum Map
+## II. Course materials
 
 | Stage | Directory / Artifact | Purpose |
 | :--- | :--- | :--- |
-| **1. Readings** | [`01_readings/digests/00_COMPENDIUM_INDEX.md`](01_readings/digests/00_COMPENDIUM_INDEX.md) | **3/3 (100%)** transformative digests (*OSTEP*, Brendan Gregg *Systems Performance*, Anthony Williams *C++ Concurrency in Action*) |
+| **1. Readings** | [`01_readings/digests/00_INDEX.md`](01_readings/digests/00_INDEX.md) | 3 reading guides (*OSTEP*, Brendan Gregg *Systems Performance*, Anthony Williams *C++ Concurrency in Action*) |
 | **2. Lectures** | [`02_lectures/`](02_lectures/) | Tsinghua DCST (`rCore`/`minidecaf`/`thu-cs-lab`) and MIT `6.S081` architecture notes |
 | **3. Recitations** | [`03_recitations/`](03_recitations/) | Manual Sv39 page-table walks, SSA liveness traces, and C++ memory-order proofs |
-| **4. Assignments** | [`04_assignments/SILICON_OS_COMPILER_LABS.md`](04_assignments/SILICON_OS_COMPILER_LABS.md) | 6 runnable systems builds (`rCore`, `minidecaf`, `CS144` TCP, C++20 SPSC ring buffer, eBPF flame-graph kill) |
-| **5. Exams** | [`05_exams/SILICON_FOUNDRY_EXAMS.md`](05_exams/SILICON_FOUNDRY_EXAMS.md) | Closed-book OS/compiler exams, live kernel perf triage, and 45m systems oral defense |
+| **4. Assignments** | [`04_assignments/OS_AND_COMPILER_LABS.md`](04_assignments/OS_AND_COMPILER_LABS.md) | 6 runnable systems builds (`rCore`, `minidecaf`, `CS144` TCP, C++20 SPSC ring buffer, eBPF flame-graph kill) |
+| **5. Exams** | [`05_exams/SYSTEMS_EXAMS.md`](05_exams/SYSTEMS_EXAMS.md) | Closed-book OS/compiler exams, live kernel perf triage, and 45m systems oral defense |
 
 ---
 
@@ -39,7 +37,13 @@
 
 ---
 
-## IV. Graduation & External Verification
+## IV. Completion and outside assessment
 
-- **External Proof Requirement ([`ledger/external_proofs.json`](../ledger/external_proofs.json)):** CI-passing `rCore` QEMU test suite, `minidecaf` RISC-V execution suite, `CS144` TCP chaos suite, and C++20 SPSC ring buffer (`10^8 msg/s`, `0` TSan races).
-- **Advanced Depth Extensions:** [`00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md`](../00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md#8-sil-701-os-kernels-compilers-perf--lock-free-c20) (ARM64 ABA Exploit & Epoch-Based Reclamation + Compiler Alias-Analysis UB Audit).
+- **Pass bar:** Public repositories whose CI passes the rCore, minidecaf and CS144 lab test suites, plus one past exam from a public operating systems course, picked by the public beacon from the registered list, sat closed-book in one recorded take and marked at 70% or higher against the published solutions.
+- **Stretch:** Lock-free SPSC ring buffer with a clean ThreadSanitizer run and a benchmark write-up.
+- **Readiness check before the outside assessment:** 9 kernel labs and 5 compiler stages.
+- **Recorded defences needed:** 1 on beacon-picked course material, 1 closed-book exam paper. Each is registered before it starts and published whether it passes or fails.
+- **Pass mark for a defence:** The change asked for in the picked lab passes that lab's published test suite on camera.
+- **Pass mark for the exam paper:** 70% or higher against the published solutions. The marked script is published with the recording so anyone can re-mark it. The papers the beacon picks from are listed in [`ledger/defence_bank.json`](../ledger/defence_bank.json).
+- **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
+- **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#sil-701).

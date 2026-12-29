@@ -1,10 +1,8 @@
-<img src="../assets/sigils/accademia_linceorum.png" align="right" width="84" alt="Accademia Linceorum" />
+# QNT-801: Probability, Machine Learning & Quantitative Methods
 
-# QNT-801: Stochastic Calculus, Statistical Learning Theory, Diffusion & Deep RL
-
-| Priority | Credits | Target Hours | External Judge |
-| :--- | :---: | :---: | :--- |
-| `P3` (Season III+) | `10` | `160h` | Seed-Locked Reproducible PyTorch Replication Repo + Quant Leakage Audit |
+| Group | Units | Planned hours | Result decided by | Evidence tier |
+| :--- | :---: | :---: | :--- | :--- |
+| Advanced elective | `6` | `180h` | Reproducible replication repository and a public leaderboard | B (public artifact with a recorded defence) |
 
 ---
 
@@ -16,7 +14,7 @@
 
 ---
 
-## II. Five-Stage Curriculum Map
+## II. Course materials
 
 | Stage | Directory / Artifact | Purpose |
 | :--- | :--- | :--- |
@@ -40,7 +38,18 @@
 
 ---
 
-## IV. Graduation & External Verification
+**A public leaderboard.** One closed competition on a public leaderboard platform, entered from an account registered in the commitment register beforehand and finished in the top 20%. The ranking is set by the platform's hidden test set. It is bound to an account, so the course still needs its recorded defence.
 
-- **External Proof Requirement ([`ledger/external_proofs.json`](../ledger/external_proofs.json)):** Public seed-locked PyTorch replication repository + passing score (`4/4` bugs caught) on the Quant Data-Leakage Forensics Exam.
-- **Advanced Depth Extensions:** [`00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md`](../00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md#10-qnt-801-stochastic-calculus-ml-theory-diffusion--deep-rl) (CPCV + Deflated Sharpe Ratio & Deep RL Plasticity Loss Recovery).
+**Prerequisite.** `MTH-501` comes first; this course assumes its probability and linear algebra.
+
+---
+
+## IV. Completion and outside assessment
+
+- **Pass bar:** Public repository that reproduces a published result from fixed seeds with one command, with an ablation table and a data-leakage check, plus one closed competition on a public leaderboard platform finished in the top 20% from an account registered beforehand.
+- **Stretch:** A second replication in a different area.
+- **Readiness check before the outside assessment:** 10 worked derivations.
+- **Recorded defences needed:** 1 on beacon-picked course material. Each is registered before it starts and published whether it passes or fails.
+- **Pass mark for a defence:** The one-command run finishes on camera and its numbers match the registered ones within the stated tolerance.
+- **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
+- **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#qnt-801).

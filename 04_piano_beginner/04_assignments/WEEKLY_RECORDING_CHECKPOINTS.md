@@ -1,4 +1,4 @@
-# 🎙️ Piano: Weekly Recording Checkpoints
+# Piano: Weekly Recording Checkpoints
 
 > **Rule:** What gets recorded gets honest. Every Sunday, record a single 30–60s video/audio take of your current target section at tempo: no edits, no restarts.
 

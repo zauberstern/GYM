@@ -1,0 +1,56 @@
+# Study Record
+
+**Student:** Kartik
+**Program:** Zauberstern University (independent study, unaccredited)
+
+The live numbers (hours, scores, units earned) are generated from the ledger and shown in [`README.md`](README.md) and on the dashboard. This page holds the two things that are written by hand: results with their links, and the weekly review.
+
+## Results
+
+Only outside results go here. Each row needs a link that a stranger can open, and the same link in [`ledger/external_proofs.json`](ledger/external_proofs.json).
+
+| Date | Course | Result | Decided by | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| | | *No results yet.* | | |
+
+## Weekly review
+
+Fifteen minutes on Sunday evening. Planned and logged hours come from `make week`.
+
+| Week of | Planned h | Logged h | Scores this week | What went wrong | One change for next week |
+| :--- | :---: | :---: | :--- | :--- | :--- |
+| | | | | | |
+
+## Quarter reviews
+
+Written in assessment week. Three questions: which pass bars were met, which hour budgets were wrong and by how much, and what changes in the next quarter's weekly plan.
+
+| Quarter | Bars met | Budget corrections | Plan changes |
+| :--- | :--- | :--- | :--- |
+| | | | |
+
+## Changes to requirements
+
+Any change to a pass bar, an hour budget or the weekly cap is listed here with its reason.
+
+| Date | Change | Reason |
+| :--- | :--- | :--- |
+| 2026-12-29 | Units redefined as 30 hours of workload; total changed from "108 credits" to 78.5 units (50.5 core), later 98.5 (70.5 core) with German at 900 hours | The old figure matched no standard; the new one follows the ECTS workload convention |
+| 2026-12-29 | Units are earned on outside results only, not on logged hours | Hours are self-reported |
+| 2026-12-29 | Weekly cap set to 45 hours; 100-hour weeks removed | Conflicted with the research cited in the plan |
+| 2026-12-29 | `ALG-601` bar changed from Codeforces 1900 to 1400 after 10 rated contests; budget 100 to 180 hours | 1900 is not reachable in the budget; see the course page |
+| 2026-12-29 | `GER-402` target set to C2 in all four skills with no certificate goal; budget 900 hours over eight quarters; core total is now 70.5 units | The aim is fluency, and 120 hours for A2 to C2 contradicted Goethe-Institut guidance |
+| 2026-12-29 | `DBS-701` bar changed from 5 merged pull requests, a TLA+ proof and a launch to 2 merged pull requests and a tested engine; budget 200 to 300 hours | Scope did not fit the hours |
+| 2026-12-29 | `DBS-701` and `RES-901` no longer need merged upstream pull requests or peer review; each is passed with a public artifact and recorded defences. Upstream contributions and a venue submission are stretch goals | A pass must not depend on another person saying yes |
+| 2026-12-29 | Every course in tier A2 or B needs a recorded defence on beacon-picked material; `SYS-601` mock interviews with human interviewers replaced by three such defences | The program is run by one person with AI tools and must not depend on recruiting anyone |
+| 2026-12-29 | `CLD-502` bar is the AWS pass mark; the 800-point and 90% targets are now readiness checks | The exam board sets the pass mark |
+| 2026-12-29 | Star counts, follower counts and offer levels removed from all targets | Not under the student's control and not a measure of skill |
+| 2026-12-29 | The four advanced electives are scheduled in quarters 5 to 8; the rule that an elective opens only after core results is replaced by "the core course takes the hours first" | A benchmark found 2,100 capped hours unused in quarters 4 to 8 while the hardest content was unscheduled |
+| 2026-12-29 | Every recorded defence is closed with a verdict and a score against a published pass mark; failed and abandoned defences are counted on the dashboard | A defence with no pass mark could not be failed |
+| 2026-12-29 | `ALG-601`, `SYS-601`, `DBS-701`, `SIL-701`, `THY-801` and `MTH-501` each add one past exam from a public university course, beacon-picked, closed-book on camera, 70% to pass | The questions and marking scheme are written by an outside faculty |
+| 2026-12-29 | New course `MTH-501` (300 hours, quarters 4 and 5): SOA Exam P at a test centre and a linear algebra paper | Every comparator programme has a mathematics foundation; this adds a third proctored body |
+| 2026-12-29 | `SYS-601`: one self-designed lab replaced by the six Gossip Glomers challenges under the Maelstrom checker; one service run in public for 90 days added; budget 150 to 210 hours. `DBS-701`: Elle check added to the bar. `QNT-801`: a top-20% finish on a public leaderboard added | Public checkers and elapsed time in place of self-designed checks |
+| 2026-12-29 | `ALG-601` bar raised from 1400 after 10 contests to 1600 after 20; budget 180 to 300 hours | 1400 was the entry of the Specialist band, too low for the course ranked first |
+| 2026-12-29 | `GER-402`: reading and listening are marked against keyed C2 model papers at 60%; writing and speaking are scored by two AI models run separately. The repeat a year later stays a stretch goal | As countable as the no-certificate rule allows; moving the repeat into the bar would push the result a year past quarter 8 |
+| 2026-12-29 | A comprehensive defence across three passed courses is held in quarters 4 and 8 | Tests retention at a delay |
+| 2026-12-29 | Totals are now 13 courses, 114.5 units, 3,435 hours (core 76.5 units). The program's share of a degree, its share of proctored hours and its failures are shown on the dashboard | The benchmark in `research/curriculum_benchmark.md` |

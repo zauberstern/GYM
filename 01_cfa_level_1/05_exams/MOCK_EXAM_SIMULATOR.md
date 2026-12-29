@@ -1,4 +1,4 @@
-# 🎯 CFA Level 1: Full Exam Simulation Protocol
+# CFA Level 1: Full Exam Simulation Protocol
 
 ## Official Exam Structure
 - **Session 1 (Morning):** `90` multiple-choice questions in `135 minutes` (`90 sec/question`): Ethics, Quant, Economics, FSA, Corporate Issuers.

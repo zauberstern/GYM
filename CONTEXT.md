@@ -1,34 +1,53 @@
-# 50_MASTERY_AND_LIFESTYLE: The Athenaeum (Schola Polymathica)
+# 50_MASTERY_AND_LIFESTYLE: Zauberstern University
 
-Your personal **Neo-University & GitHub Creator HQ**: engineered for decades-durable, undeniable top-0.1% hireability and cryptographically verifiable proof-of-work.
+Kartik's self-directed study program. Thirteen courses, a session log, a card scheduler and a generated public record. It is not an accredited institution and awards no degree; say so whenever the program is described to anyone.
 
-## ⚡ START HERE (Zero-Admin Execution Mode)
-- **Day 1 Execution Launchpad (14-Day Admin Freeze):** [`00_START_TODAY_DAY_1.md`](00_START_TODAY_DAY_1.md)
+This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages from `docs/`). Nothing private belongs in it.
 
-## Neo-University Governance
-- **LaTeX 5-Volume Suite (PDFs + Source):** [`00_ZITP_ADMIN_LATEX/`](00_ZITP_ADMIN_LATEX/) ([Vol I: Charter & Catalog](00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf) · [Vol II: Transcript](00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf) · [Vol III: Hell Weeks](00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf) · [Vol IV: Codex Philosophia](00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf) · [Vol V: Grand Yao Curriculum](00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf))
-- **Academic Integrity & Cryptographic Threat Model:** [`00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md`](00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md)
-- **108-Credit Degree & Tsinghua/KAIST/SNU PSET Standard:** [`00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md`](00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md)
-- **Charter & 100-Hr Sprint Protocol:** [`00_ZITP_NEO_UNIVERSITY_CHARTER.md`](00_ZITP_NEO_UNIVERSITY_CHARTER.md)
-- **Official Transcript & Proof-of-Work Ledger:** [`00_TRANSCRIPT_AND_HONORS_LEDGER.md`](00_TRANSCRIPT_AND_HONORS_LEDGER.md)
-- **Learning Science & GitHub Creator Flywheel:** [`00_LEARNING_SCIENCE_AND_WORKFLOW.md`](00_LEARNING_SCIENCE_AND_WORKFLOW.md)
-- **Neuro-Cognitive Priority Interleaving Matrix:** [`study_interleaving_matrix.md`](study_interleaving_matrix.md)
+## Read first
 
-## P0: Active Hireability Sprint Courses (Strict Priority Order)
-1. **`SYS-601` + `ALG-601` (P0-#1) System Design, HackerRank SWE & Algorithmic Thinker:** [`05_system_design_and_eng/README.md`](05_system_design_and_eng/README.md) · [`07_algorithmic_thinker/README.md`](07_algorithmic_thinker/README.md)
-2. **`CLD-502` (P0-#2: ACTIVE ASAP!) AWS Solutions Architect (`SAA-C03` → `SAP-C02` 90-Day Sprint):** [`02_aws_solutions_architect/README.md`](02_aws_solutions_architect/README.md)
-3. **`GER-402` (P0-#3) Deutsch B2 Beruf → C1 Workplace Fluency:** [`03_deutsch_b2_beruf/README.md`](03_deutsch_b2_beruf/README.md)
-4. **`DBS-701` (P0-#4) Science-Based DBMS Flagship, Tier-1 DB OSS & GitHub Creator:** [`06_dbms_and_oss_creator/README.md`](06_dbms_and_oss_creator/README.md)
+- [`00_START_HERE.md`](00_START_HERE.md): the first week, and the rule against changing the system during the first 14 days
+- [`program.json`](program.json): the single source for course names, hours, units, pass bars and weekly hours. Change numbers here and nowhere else
+- [`00_REQUIREMENTS.md`](00_REQUIREMENTS.md), [`00_SCHEDULE.md`](00_SCHEDULE.md), [`00_METHODS.md`](00_METHODS.md), [`00_VERIFICATION.md`](00_VERIFICATION.md), [`00_STUDY_RECORD.md`](00_STUDY_RECORD.md), [`00_PROGRAM.md`](00_PROGRAM.md)
+- [`handbook/`](handbook/): the same content as five PDFs ([program guide](handbook/01_program_guide.pdf), [study record](handbook/02_study_record.pdf), [assessment guide](handbook/03_assessment_guide.pdf), [methods and verification](handbook/04_methods_and_verification.pdf), [advanced courses](handbook/05_advanced_courses.pdf))
 
-## P1: Maintenance & Showcase Courses
-- **`MUS-101` Beginner Piano (Daily 15m Motor Anchor):** [`04_piano_beginner/README.md`](04_piano_beginner/README.md)
-- **`FIN-501` Institutional Financial Modeling & Twitch Speedruns:** [`excel-portfolio/README.md`](excel-portfolio/README.md) & [`excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md`](excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md)
+## Courses, in priority order
 
-## P2: Staged Exam-Window Courses
-- **`FIN-501b` CFA Level 1:** [`01_cfa_level_1/README.md`](01_cfa_level_1/README.md)
+| Priority | Code | Course | Folder |
+| :-: | :--- | :--- | :--- |
+| 1 | `ALG-601` | Algorithms & Problem Solving | [`07_algorithmic_thinker/`](07_algorithmic_thinker/README.md) |
+| 1 | `SYS-601` | Distributed Systems & System Design | [`05_system_design_and_eng/`](05_system_design_and_eng/README.md) |
+| 2 | `CLD-502` | AWS Solutions Architecture | [`02_aws_solutions_architect/`](02_aws_solutions_architect/README.md) |
+| 3 | `GER-402` | German to Full Fluency (A2 to C2) | [`03_deutsch_c2/`](03_deutsch_c2/README.md) |
+| 4 | `DBS-701` | Database Systems | [`06_dbms_and_oss_creator/`](06_dbms_and_oss_creator/README.md) |
+| 5 | `FIN-501` | Financial Modeling in Excel | [`excel-portfolio/`](excel-portfolio/README.md) |
+| 5 | `MUS-101` | Piano for Beginners | [`04_piano_beginner/`](04_piano_beginner/README.md) |
+| 6 | `FIN-502` | CFA Level I | [`01_cfa_level_1/`](01_cfa_level_1/README.md) |
+| 6 | `MTH-501` | Probability, Linear Algebra & Discrete Mathematics (quarters 4 and 5) | [`12_mathematics_foundation/`](12_mathematics_foundation/README.md) |
+| 7 | `SIL-701`, `THY-801`, `QNT-801` | Advanced electives, quarters 5 to 7 | [`08_…`](08_os_compilers_and_silicon/README.md), [`09_…`](09_theory_crypto_and_quantum/README.md), [`10_…`](10_stochastic_ml_rl_and_quant/README.md) |
+| 8 | `RES-901` | Independent Research Project, quarters 7 and 8 | [`11_independent_research/`](11_independent_research/README.md) |
 
-## P3: Grand Yao Class (Tsinghua IIIS / DCST) Post-Grad Frontier (Season III+ Unlock)
-- **`SIL-701` OS Kernels (`rCore`), 5-Stage Compilers (`minidecaf`), Networks & Silicon:** [`08_os_compilers_and_silicon/README.md`](08_os_compilers_and_silicon/README.md)
-- **`THY-801` Complexity, Lattice Cryptography, Game Theory & Quantum CS:** [`09_theory_crypto_and_quantum/README.md`](09_theory_crypto_and_quantum/README.md)
-- **`QNT-801` Stochastic Calculus, Diffusion, ML Theory, Deep RL & Quant:** [`10_stochastic_ml_rl_and_quant/README.md`](10_stochastic_ml_rl_and_quant/README.md)
-- **`PHD-901` Direct-PhD Research & 8-Reviewer CCF Gauntlet:** [`11_phd_research_and_ccf_gauntlet/README.md`](11_phd_research_and_ccf_gauntlet/README.md)
+## Rules an agent must keep
+
+1. **Units come only from outside results.** A course is marked `passed` in [`ledger/external_proofs.json`](ledger/external_proofs.json) only with a public https link and a date. Never mark one on the strength of logged hours, a mock score or an AI-run mock interview.
+2. **Never write to the session log by hand.** Use `make log`, `make live`, `make score`, `make review` or `scripts/gym_watch.py`. Never log a session the student did not do.
+3. **Generated files are not edited.** `README.md`, `docs/index.html`, `assets/status/`, `assets/identity/` and `handbook/courses.tex` are built by scripts. Run `make dashboard` (and `make pdfs` after changing `program.json` or the handbook).
+4. **A changed pass bar is registered first.** Run `python3 scripts/gym_commit.py target`, then edit `program.json` and the matching row in `00_REQUIREMENTS.md`, and add a line to the change log in `00_STUDY_RECORD.md`. Every exam is registered with `make booking` before it is sat and closed with `make outcome`, pass or fail.
+5. **Solo by design.** One person and AI tools. Never propose a pass bar that needs another person to say yes (examiners, interviewers, readers, maintainers, reviewers). Tier A2 and B courses are passed with recorded defences, each closed with a verdict against the pass mark in `program.json` (`defence_rule.pass_criteria`): `python3 scripts/gym_commit.py defence-open --course CODE`, then `defence-close --verdict pass|fail --score "..."`. A failed defence is registered and published like a passed one. Never lower a pass mark or a bar to fit a result. German has no certificate goal; the target is C2 in all four skills.
+5a. **Workload limits are part of the plan.** 45 hours a week, 4 hours of deep work a day. Do not propose schedules that exceed them.
+6. **Ceremony, plainly.** The arms, seal, crests, ranks, XP and honours are wanted features (see `00_IDENTITY.md`). They are computed from the ledger; never award or adjust them by hand, and never present them as evidence. No invented Latin or Greek and no faculty personas. Cite real courses and books by their real names.
+7. **House checks.** No em dashes in tracked text files, no private names, no third-party PDFs or books. `make audit` enforces these.
+
+## Commands
+
+```bash
+make audit       # tests, log verification, record audit, generated pages up to date
+make week        # this week's logged hours against the plan
+make review      # spaced review of due cards
+make log COURSE=CLD-502 MINUTES=50 ARTIFACT="VPC lab 3"
+make score COURSE=CLD-502 SCORE=47 MAX=65 SOURCE="Practice exam 1"
+make dashboard   # rebuild README.md, docs/index.html and status images
+make pdfs        # rebuild the handbook PDFs (needs tectonic; fonts are bundled)
+make verify-external   # re-check timestamps, archives and results with outside servers
+make booking COURSE=CLD-502 WHAT="AWS SAA-C03, test centre" DUE=2027-03-14
+```

@@ -1,50 +1,50 @@
-# Transformative Digest: System Design & Software Architecture Intensive Interview Workbook
+# Reading Guide: System Design & Software Architecture Intensive Interview Workbook
 
-- **Canonical Work:** *System Design & Software Architecture Intensive Interview Workbook*: System Design Interview Drill Compendium
+- **Work:** *System Design & Software Architecture Intensive Interview Workbook*: System Design Interview Drill Reading List
 - **Track / Course:** `SYS-601`
-- **Curricular Role:** Timed 45-minute architecture whiteboard structure & capacity-math drills
+- **Why it is on the list:** Timed 45-minute architecture whiteboard structure & capacity-math drills
 - **Format & Scope:** `PDF` · `3 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
+- **What this file is:** A pre-reading outline written before the book was read. It contains no text from the book and is not evidence that the book has been read. My own notes go in section 6.
 
 ---
 
-## I. Problem Space (What Breaks Without This)
+## 1. The problem the book addresses
 
-1. Engineers with strong production experience still fail staff-level system design interviews because they dive into database schemas before scoping requirements, traffic math, and bottleneck trade-offs.
+1. Engineers with strong production experience still fail senior-level system design interviews because they dive into database schemas before scoping requirements, traffic math, and bottleneck trade-offs.
 
 ---
 
-## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
+## 2. Main ideas
 
 1. **4-Phase Whiteboard Protocol:** (1) Functional + Non-Functional Requirements (5 min) → (2) Back-of-the-Envelope QPS/Storage/Bandwidth Math (5 min) → (3) High-Level API & Data Flow (10 min) → (4) Deep-Dive Bottlenecks, Failure Modes & Trade-Offs (25 min).
 
 ---
 
-## III. End-to-End Trade-Off Matrix (Pros, Cons, Failure Modes & Alternatives)
+## 3. Trade-offs
 
-| Dimension / Mechanism | Pros (Where It Shines) | Cons & Blind Spots (Where It Fails) | Alternatives / Complements |
+| Choice | Works well when | Breaks down when | Alternatives |
 | :--- | :--- | :--- | :--- |
 | **Structured Interview Drill Framework** | Prevents meandering and ensures bottleneck/failure-mode coverage under 45-min time pressure. | Can sound robotic if recited mechanically without adapting to the specific system's hardest invariant. | Anchor every drill on the 1–2 hardest invariants (consistency, tail latency, hot partitions). |
 
 ---
 
-## IV. Non-Verbatim Thematic Mastery Map
+## 4. Topics to cover
 
-*(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
+*Before each topic, write two questions it should answer. Tick it off only after explaining it from memory with the book closed.*
 
-- [ ] **Unit 01 , ** Requirements Scoping & Hard-Invariant Identification
-- [ ] **Unit 02 , ** Back-of-the-Envelope Capacity & Bandwidth Estimation
-- [ ] **Unit 03 , ** API Design, Data Modeling & Partitioning Choices
-- [ ] **Unit 04 , ** Deep-Dive Failure Modes, Hot-Key Mitigation & Trade-Off Defense
+- [ ] **01.** Requirements Scoping & Hard-Invariant Identification
+- [ ] **02.** Back-of-the-Envelope Capacity & Bandwidth Estimation
+- [ ] **03.** API Design, Data Modeling & Partitioning Choices
+- [ ] **04.** Deep-Dive Failure Modes, Hot-Key Mitigation & Trade-Off Defense
 
 ---
 
-## V. Adversarial Oral Defense & FSRS Active-Recall Cards
+## 5. Recall questions
 
 <!-- Q: What single mistake most commonly fails senior engineers in a 45-minute System Design interview? -->
 <!-- A: Jumping straight into drawing generic boxes (LB → App → DB → Redis) without quantifying scale, identifying the single hardest bottleneck (e.g., celebrity fan-out or double-spend), or defending concrete trade-offs. -->
 
 ---
 
-## VI. Personal Feynman Synthesis & Field Notes
-*(Add your own closed-book invariants, production benchmarks, or extra `<!-- Q: ... --><!-- A: ... -->` cards below, then run `make sync`.)*
+## 6. My notes
+*Write notes from memory here after reading. Add `<!-- Q: ... --><!-- A: ... -->` cards and run `make sync` to schedule them.*

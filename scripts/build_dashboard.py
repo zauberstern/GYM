@@ -1,1041 +1,772 @@
 #!/usr/bin/env python3
 """
-THE ATHENAEUM (GYM): 100% Observability Telemetry Console & README Builder.
+Builds `README.md`, `docs/index.html`, the status images in `assets/status/` and the arms, seal
+and course crests in `assets/identity/` from the ledger files and `program.json`. Nothing on those pages is typed by hand.
 
-Reads `ledger/chain.jsonl`, `ledger/fsrs_cards.jsonl`, and `til/`, verifies the
-SHA-256 + Merkle breadcrumb chain, mirrors static assets into `docs/` for zero-404
-GitHub Pages hosting, and renders:
-  1. `README.md`      : Minimalist editorial GitHub landing page
-  2. `docs/index.html`: High-density Swiss-Editorial / Observatory Telemetry Console
+  python3 scripts/build_dashboard.py            # rebuild
+  python3 scripts/build_dashboard.py --verify   # fail if the built files are stale or hand-edited
+
+All dates are taken from the last line of the session log, never from the clock, so the
+output is the same on every machine.
 """
 
 from __future__ import annotations
 
 import argparse
 import html
-import json
 import shutil
 import sys
-from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from gym_telemetry import compute_telemetry, parse_utc, render_forgetting_curve_svg
+import heraldry as H
+from gym_telemetry import compute_stats
 from verify_chain import verify
 
 ROOT = Path(__file__).resolve().parent.parent
-LEDGER_PATH = ROOT / "ledger" / "chain.jsonl"
-EXT_PROOFS_PATH = ROOT / "ledger" / "external_proofs.json"
-TELEMETRY_DIR = ROOT / "assets" / "telemetry"
+STATUS_DIR = ROOT / "assets" / "status"
+IDENTITY_DIR = ROOT / "assets" / "identity"
 README_PATH = ROOT / "README.md"
-DOCS_HTML_PATH = ROOT / "docs" / "index.html"
+DOCS_DIR = ROOT / "docs"
+DOCS_HTML_PATH = DOCS_DIR / "index.html"
+HANDBOOK_DIR = ROOT / "handbook"
 
-# (code, priority_label, tier_cls, title, syllabus_link, target_hours, max_credits)
-COURSES = [
-    ("SYS-601", "P0-#1", "p0", "System Design & HackerRank SWE", "05_system_design_and_eng/README.md", 120.0, 12),
-    ("ALG-601", "P0-#1", "p0", "Algorithmic Reasoning & Competitive Programming", "07_algorithmic_thinker/README.md", 100.0, 12),
-    ("CLD-502", "P0-#2", "p0", "AWS Solutions Architect (SAA -> SAP)", "02_aws_solutions_architect/README.md", 180.0, 10),
-    ("GER-402", "P0-#3", "p0", "Deutsch A2 -> C2 (GDS) Mastery", "03_deutsch_b2_beruf/README.md", 120.0, 8),
-    ("DBS-701", "P0-#4", "p0", "Flagship DBMS v0.1, DST & Tier-1 OSS", "06_dbms_and_oss_creator/README.md", 200.0, 16),
-    ("MUS-101", "P1", "p1", "Beginner Piano (Daily 5-5-5 Motor)", "04_piano_beginner/README.md", 40.0, 4),
-    ("FIN-501", "P1", "p1", "Institutional Excel & Twitch Speedruns", "excel-portfolio/TWITCH_SPEEDRUN_PLAYBOOK.md", 60.0, 6),
-    ("FIN-501b", "P2", "p2", "CFA Level 1 (Staged Exam Window)", "01_cfa_level_1/README.md", 300.0, 0),
-    ("SIL-701", "P3 Adv", "p3", "OS Kernels (rCore), Compilers & Performance", "08_os_compilers_and_silicon/README.md", 180.0, 12),
-    ("THY-801", "P3 Adv", "p3", "Complexity, Lattice Crypto & Quantum", "09_theory_crypto_and_quantum/README.md", 160.0, 8),
-    ("QNT-801", "P3 Adv", "p3", "Stochastic Calculus, Diffusion & Deep RL", "10_stochastic_ml_rl_and_quant/README.md", 160.0, 10),
-    ("PHD-901", "P3 Adv", "p3", "Original Research & External Peer Review", "11_phd_research_and_ccf_gauntlet/README.md", 200.0, 10),
+HANDBOOK = [
+    ("01_program_guide.pdf", "Program guide", "Courses, units, schedule and rules"),
+    ("02_study_record.pdf", "Study record", "Printable record sheet and exam sign-off"),
+    ("03_assessment_guide.pdf", "Assessment guide", "Assessment weeks, mock exams and oral exam rubric"),
+    ("04_methods_and_verification.pdf", "Methods and verification", "Study methods with sources; what the logs can show"),
+    ("05_advanced_courses.pdf", "Advanced courses", "The mathematics foundation and the four electives"),
 ]
 
-COLLEGIA = [
-    ("Accademia Ferri", "DBS-701", "assets/sigils/accademia_ferri.png", "100k DST seeds + 3 Tier-1 DB OSS PRs"),
-    ("Accademia Euclidea", "ALG-601", "assets/sigils/accademia_euclidea.png", "4x 90m HackerRank OAs + C++20 Stress Kit"),
-    ("Accademia Causalis", "SYS-601", "assets/sigils/accademia_causalis.png", "6x Staff Strong Hire + Fencing Chaos Lab"),
-    ("Accademia Aetheria", "CLD-502", "assets/sigils/accademia_aetheria.png", "SAA-C03 (Day 40) + SAP-C02 Gate C >=90%"),
-    ("Der Frankfurter Salon", "GER-402", "assets/sigils/frankfurter_salon.png", "2x telc B2+ Beruf >=75% + German CTO Pitch"),
-    ("Accademia Linceorum", "PHD-901", "assets/sigils/accademia_linceorum.png", "rCore/minidecaf + 8-Reviewer Blind Audit"),
-]
+# One palette for every output: midnight and gold for the university, paper and ink for reading.
+NIGHT, GOLD, PAPER, INK = H.MIDNIGHT, H.GOLD, "#F5F0E6", "#14110F"
+SOFT, RULE, TRACK, PASS = "#5E574E", "#D8CFBE", "#E4DCCB", "#1E6B4E"
+MIST = "#B9C2D6"  # soft text on midnight
+HEAT = ["#E4DCCB", "#B9C2D6", "#7C8DB3", "#3D5289", "#101B33"]
 
-VOLUMES = [
-    ("Vol. I", "Academic Charter & Course Catalog", "00_ZITP_ADMIN_LATEX/01_ZITP_Academic_Charter_and_Catalog.pdf"),
-    ("Vol. II", "Official Transcript & Exam Sign-Off", "00_ZITP_ADMIN_LATEX/02_ZITP_Official_Transcript_and_Exams.pdf"),
-    ("Vol. III", "Intensive Assessments & Oral Defense Rubric", "00_ZITP_ADMIN_LATEX/03_ZITP_Hell_Weeks_and_Oral_Defense_Rubric.pdf"),
-    ("Vol. IV", "Theoretical Foundations & External Verification", "00_ZITP_ADMIN_LATEX/04_ZITP_Codex_Philosophia_Collegia_and_Gamification.pdf"),
-    ("Vol. V", "Post-Graduate Curriculum: Systems, Theory & Research", "00_ZITP_ADMIN_LATEX/05_ZITP_Yao_Class_Grand_Curriculum_and_Metaphysics.pdf"),
-]
+e = html.escape
 
 
-def load_chain() -> list[dict]:
-    if not LEDGER_PATH.exists():
-        return []
-    return [json.loads(ln) for ln in LEDGER_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
+def g(x: float) -> str:
+    return f"{x:g}"
 
 
-def progress_bar(pct: float, width: int = 12) -> str:
-    clamped = max(0.0, min(100.0, pct))
-    filled = int(round((clamped / 100.0) * width))
-    return "█" * filled + "░" * (width - filled)
-
-
-def compute_stats(chain: list[dict]) -> dict:
-    sessions = [b for b in chain if b.get("course") != "GENESIS"]
-    by_course = defaultdict(lambda: {
-        "minutes": 0.0, "keystrokes": 0, "xp": 0, "sessions": 0,
-        "merkle": 0, "last_ts": "-", "fsrs_mastered": 0, "fsrs_total": 0,
-    })
-    by_day: dict[str, dict[str, float]] = defaultdict(lambda: {"minutes": 0.0, "keystrokes": 0})
-    zone_min = defaultdict(float)
-    total_min = 0.0
-    total_keys = 0
-    total_xp = 0
-    total_added = 0
-    total_deleted = 0
-    merkle_sessions = 0
-    exam_sessions = 0
-    paste_flags = 0
-
-    for b in sessions:
-        c = b["course"]
-        m = float(b.get("duration_min", 0.0))
-        k = int(b.get("keystrokes", 0))
-        xp = int(b.get("xp", 0))
-        note = b.get("note", "")
-        ts = b.get("timestamp_utc", "")
-
-        by_course[c]["minutes"] += m
-        by_course[c]["keystrokes"] += k
-        by_course[c]["xp"] += xp
-        by_course[c]["sessions"] += 1
-        by_course[c]["last_ts"] = ts[:10] if len(ts) >= 10 else "-"
-
-        if "merkle=" in note:
-            merkle_sessions += 1
-            by_course[c]["merkle"] += 1
-        if "FLAGGED_BURST" in note:
-            paste_flags += 1
-        if b.get("zone") == "EXAM":
-            exam_sessions += 1
-
-        zone_min[b.get("zone", "A")] += m
-        total_min += m
-        total_keys += k
-        total_xp += xp
-        total_added += int(b.get("lines_added", 0))
-        total_deleted += int(b.get("lines_deleted", 0))
-        if len(ts) >= 10:
-            by_day[ts[:10]]["minutes"] += m
-            by_day[ts[:10]]["keystrokes"] += k
-
-    fsrs_path = ROOT / "ledger" / "fsrs_cards.jsonl"
-    fsrs_total = fsrs_mastered = 0
-    if fsrs_path.exists():
-        for ln in fsrs_path.read_text(encoding="utf-8").splitlines():
-            if ln.strip():
-                card = json.loads(ln)
-                fsrs_total += 1
-                cc = card.get("course", "")
-                if cc:
-                    by_course[cc]["fsrs_total"] += 1
-                if card.get("mastered"):
-                    fsrs_mastered += 1
-                    if cc:
-                        by_course[cc]["fsrs_mastered"] += 1
-
-    til_dir = ROOT / "til"
-    til_count = sum(1 for p in til_dir.rglob("*.md") if p.name != "README.md") if til_dir.exists() else 0
-
-    credits_earned = round(sum(
-        max_cr * min(1.0, (by_course[code]["minutes"] / 60.0) / target_hrs)
-        for code, _t, _c, _title, _link, target_hrs, max_cr in COURSES
-        if max_cr > 0
-    ), 2)
-
-    merkle_pct = round((merkle_sessions / len(sessions)) * 100.0, 1) if sessions else 0.0
-    zone_a_hrs = round(zone_min["A"] / 60.0, 2)
-    zone_b_hrs = round((zone_min["B"] + zone_min["LAB"] + zone_min["EXAM"]) / 60.0, 2)
-    zone_a_pct = round((zone_a_hrs / max(zone_a_hrs + zone_b_hrs, 0.01)) * 100.0, 1) if (zone_a_hrs + zone_b_hrs) > 0 else 0.0
-
-    ext_tracks: dict[str, dict] = {}
-    if EXT_PROOFS_PATH.exists():
-        ext_tracks = json.loads(EXT_PROOFS_PATH.read_text(encoding="utf-8")).get("tracks", {})
-    ext_verified = sum(
-        1 for spec in ext_tracks.values()
-        if spec.get("status") == "VERIFIED" and spec.get("proof_urls")
-    )
-
-    return {
-        "blocks": len(chain),
-        "sessions": len(sessions),
-        "head_hash": chain[-1]["block_hash"] if chain else "0" * 64,
-        "head_ts": chain[-1]["timestamp_utc"] if chain else "-",
-        "total_hours": round(total_min / 60.0, 2),
-        "zone_a_hours": zone_a_hrs,
-        "zone_b_hours": zone_b_hrs,
-        "zone_a_pct": zone_a_pct,
-        "total_keys": total_keys,
-        "total_xp": total_xp,
-        "total_added": total_added,
-        "total_deleted": total_deleted,
-        "merkle_sessions": merkle_sessions,
-        "merkle_pct": merkle_pct,
-        "exam_sessions": exam_sessions,
-        "paste_flags": paste_flags,
-        "credits_earned": credits_earned,
-        "active_days": len(by_day),
-        "by_day": by_day,
-        "fsrs_total": fsrs_total,
-        "fsrs_mastered": fsrs_mastered,
-        "til_count": til_count,
-        "ext_verified": ext_verified,
-        "ext_total": len(ext_tracks) or 11,
-        "ext_tracks": ext_tracks,
-        "by_course": by_course,
-    }
-
-
-def build_heatmap_svg(by_day: dict[str, dict[str, float]], head_ts: str) -> str:
-    """Render a crisp 16-week (112-day) monochrome-gold activity matrix SVG."""
+def anchor_date(stats: dict) -> datetime:
+    ts = stats["log"]["head_ts"]
     try:
-        anchor = datetime.strptime(head_ts[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        return datetime.strptime(ts[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
     except Exception:
-        anchor = datetime(2026, 12, 19, tzinfo=timezone.utc)
+        return datetime(2026, 12, 29, tzinfo=timezone.utc)
 
-    start = anchor - timedelta(days=111)
-    cell = 13
-    gap = 3
-    rects = []
-    for idx in range(112):
-        d = start + timedelta(days=idx)
+
+def state_sentence(stats: dict) -> str:
+    if stats["log"]["sessions"] == 0:
+        return "Not started. No sessions are logged and no results exist yet."
+    return (f"{g(stats['units_earned'])} of {g(stats['units_total'])} units earned from "
+            f"{stats['results_passed']} outside result(s); {g(stats['hours']['total'])} hours logged since {stats['log']['first_session']}.")
+
+
+def standing_sentence(stats: dict) -> str:
+    st = stats["standing"]
+    nxt = st["next_rank"]
+    line = f"{st['rank']}, level {st['level']}, {st['xp']:,} XP."
+    if nxt:
+        needs = []
+        if nxt["xp"]:
+            needs.append(f"{nxt['xp']:,} more XP")
+        if nxt["results"]:
+            needs.append(f"{nxt['results']} more outside result(s)")
+        line += f" {nxt['name']} needs {' and '.join(needs)}." if needs else ""
+    return line
+
+
+def evidence_note(stats: dict) -> str:
+    """One sentence on the outside clocks, with counts read from the ledger."""
+    import gym_anchor
+    import gym_commit
+    chain = gym_anchor.read_lines(gym_anchor.LEDGER_DIR / "chain.jsonl")
+    reg = gym_commit.read_register()
+    stamped = sum(1 for b in chain if gym_anchor.token_paths(f"chain_{int(b['index']):06d}"))
+    reg_stamped = sum(1 for b in reg if gym_anchor.token_paths(f"commit_{int(b['index']):06d}"))
+    bookings = sum(1 for b in reg if b["kind"] == "booking")
+    return (f"Each line of the session log carries the hash of the line before it, a public random value from the moment it was started, "
+            f"and timestamps signed by two outside authorities ({stamped} of {len(chain)} lines so far). Pass bars, outside accounts and exam bookings "
+            f"are registered and timestamped before their outcome is known ({reg_stamped} of {len(reg)} register lines stamped, {bookings} exam booking(s)).")
+
+
+def latest_score(c: dict) -> str:
+    if not c["scores"]:
+        return ""
+    return f"{c['scores'][-1]['pct']:.0f}%"
+
+
+def colour_of(stats: dict, c: dict) -> str:
+    return stats["faculties"][c["faculty"]]["colour"]
+
+
+def core_and_electives(stats: dict) -> tuple[list[dict], list[dict]]:
+    return ([c for c in stats["courses"] if c["group"] == "core"], [c for c in stats["courses"] if c["group"] == "advanced"])
+
+
+# ----------------------------------------------------------------------------- images
+
+def study_days(stats: dict) -> list[bool]:
+    """The last 364 days up to the latest log line, oldest first: was a session logged that day?"""
+    end = anchor_date(stats)
+    by_day = stats["hours"]["by_day"]
+    return [by_day.get((end - timedelta(days=363 - i)).strftime("%Y-%m-%d"), 0.0) > 0 for i in range(364)]
+
+
+def living_seal(stats: dict, size: int | None = None, prefix: str = "s") -> str:
+    core, adv = core_and_electives(stats)
+    p = stats["program"]
+    found = [c["passed"] for c in stats["courses"] if c["group"] == "foundation"]
+    return H.seal_svg(p["name"], p["city"], p["founded"], [c["passed"] for c in core], [c["passed"] for c in adv],
+                      study_days(stats), prefix=prefix, size=size, hub_lit=bool(found) and all(found))
+
+
+def scale_sentences(stats: dict) -> list[str]:
+    """The program's real size and its failures, generated so they cannot be typed in flatteringly."""
+    sc = stats["scale"]
+    tiers = ", ".join(f"{pct}% in tier {t}" for t, pct in sc["tier_pct"].items())
+    s, d = sc["sittings"], sc["defences"]
+    return [
+        f"All {len(stats['courses'])} courses come to {sc['planned_hours']:,} planned hours, {sc['degree_pct']}% of {sc['reference']} ({sc['degree_hours']:,} hours on the same scale).",
+        f"By how the result is decided: {tiers}. Only tier A1 is sat in person under an identity check.",
+        f"Failures on record: {s['failed']} of {s['booked']} registered exam sitting(s), and {d['failed']} failed plus {d['abandoned']} abandoned of {d['opened']} recorded defence(s).",
+        f"An outside comparison with university and professional programmes scored the design {sc['score']} out of {sc['score_out_of']} on {sc['score_date']}, before the changes it led to.",
+    ]
+
+
+def ceremonial_seal(stats: dict) -> str:
+    p = stats["program"]
+    return H.seal_svg(p["name"], p["city"], p["founded"])
+
+
+def heat_cells(stats: dict, x0: float, y0: float, cell: int, gap: int) -> str:
+    end = anchor_date(stats)
+    start = end - timedelta(days=111)
+    by_day = stats["hours"]["by_day"]
+    out = []
+    for i in range(112):
+        d = start + timedelta(days=i)
         key = d.strftime("%Y-%m-%d")
-        mins = by_day[key]["minutes"] if key in by_day else 0.0
-        keys = int(by_day[key]["keystrokes"]) if key in by_day else 0
-        if mins == 0:
-            fill = "#EAE2D3"
-        elif mins < 60:
-            fill = "#D9B9A6"
-        elif mins < 180:
-            fill = "#C2826E"
-        elif mins < 360:
-            fill = "#A84A3E"
-        else:
-            fill = "#8A1F21"
-        col = idx // 7
-        row = idx % 7
-        x = col * (cell + gap)
-        y = row * (cell + gap)
-        title = f"{key}: {mins:.0f}m · {keys:,} keys"
-        rects.append(
-            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1" fill="{fill}" stroke="#D5CBB8" stroke-width="0.6">'
-            f"<title>{title}</title></rect>"
-        )
-    w = 16 * (cell + gap)
-    h = 7 * (cell + gap)
-    return f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="112-Day Verified Telemetry Heatmap">{"".join(rects)}</svg>'
+        h = by_day.get(key, 0.0)
+        lvl = 0 if h <= 0 else (1 if h < 2 else (2 if h < 4 else (3 if h < 6 else 4)))
+        x = x0 + (i // 7) * (cell + gap)
+        y = y0 + (i % 7) * (cell + gap)
+        out.append(f'<rect x="{x:g}" y="{y:g}" width="{cell}" height="{cell}" rx="2" fill="{HEAT[lvl]}"><title>{key}: {h:g} h</title></rect>')
+    return "".join(out)
 
 
-def sync_docs_assets() -> None:
-    """Mirror crests and compiled PDFs inside docs/ so GitHub Pages (/docs root) has zero 404s."""
-    sigil_dst = ROOT / "docs" / "sigils"
-    mono_dst = ROOT / "docs" / "monographs"
-    sigil_dst.mkdir(parents=True, exist_ok=True)
-    mono_dst.mkdir(parents=True, exist_ok=True)
-    for img in (ROOT / "assets" / "sigils").glob("*.png"):
-        shutil.copy2(img, sigil_dst / img.name)
-    for pdf in (ROOT / "00_ZITP_ADMIN_LATEX").glob("*.pdf"):
-        shutil.copy2(pdf, mono_dst / pdf.name)
-
-
-def render_readme_masthead_svg(stats: dict) -> str:
-    head_short = stats["head_hash"][:16]
-    flag_color = "#2D5A4C" if stats["paste_flags"] == 0 else "#9E2A2B"
-    flag_text = "0 ANOMALIES · VERIFIED" if stats["paste_flags"] == 0 else f"{stats['paste_flags']} FLAGGED"
-    kpis = [
-        ("DEGREE CREDITS", f"{stats['credits_earned']:.2f} / 108", "68 Core · 40 Frontier"),
-        ("VERIFIED HOURS", f"{stats['total_hours']}h", f"Zone A {stats['zone_a_hours']}h · B {stats['zone_b_hours']}h"),
-        ("EXTERNAL PROOFS", f"{stats['ext_verified']} / {stats['ext_total']}", "Zero Self-Grading"),
-        ("FSRS 3x MASTERY", f"{stats['fsrs_mastered']} / {stats['fsrs_total']}", "146 Books Synthesized"),
-        ("CHAIN INTEGRITY", f"{stats['blocks']} BLK", f"HEAD {head_short}…"),
+def status_svg(stats: dict) -> str:
+    """The standing band: rank and XP on the left, the four numbers that matter on the right."""
+    t = H.Glyphs("t")
+    st, h = stats["standing"], stats["hours"]
+    cal = stats["reviews"]["calibration"]
+    recall = ("not measured yet", "") if cal["n"] == 0 else (f"{cal['measured_pct']:.0f}% measured", f"{cal['predicted_pct']:.0f}% predicted")
+    body = [f'<rect width="960" height="176" rx="12" fill="{NIGHT}"/>', f'<rect x="5" y="5" width="950" height="166" rx="8" fill="none" stroke="{GOLD}" stroke-width="1"/>']
+    body.append(t.text("RANK", 34, 40, "mono", 11, GOLD, tracking=2.2))
+    body.append(t.text(st["rank"], 34, 80, "display", 34, PAPER))
+    body.append(f'<g transform="translate(34 94)">{H.svg_shapes(H.pips_shapes(st["pips"], y=10, step=22, r=8))}</g>')
+    body.append(f'<rect x="34" y="128" width="190" height="5" rx="2.5" fill="{H.DIM}"/>')
+    body.append(f'<rect x="34" y="128" width="{190 * st["level_progress"]:.1f}" height="5" rx="2.5" fill="{GOLD}"/>')
+    body.append(t.text(f"Level {st['level']}  {st['xp']:,} XP", 34, 152, "mono", 11.5, MIST))
+    cols = [
+        ("UNITS EARNED", f"{g(stats['units_earned'])} of {g(stats['units_total'])}", "from outside results only", ""),
+        ("OUTSIDE RESULTS", f"{stats['results_passed']} of {len(stats['courses'])}", "each with a public link", ""),
+        ("HOURS LOGGED", g(h["total"]), f"{g(h['by_evidence']['traced'])} traced, {g(h['by_evidence']['timed'])} timed,", f"{g(h['by_evidence']['self_reported'])} self-reported"),
+        ("CARD RECALL", f"{stats['cards']['reviewed']} of {stats['cards']['total']}", recall[0], recall[1]),
     ]
-    cells = []
-    col_w = 180
-    for i, (k, v, sub) in enumerate(kpis):
-        x = 30 + i * col_w
-        sep = f'<line x1="{x - 10}" y1="102" x2="{x - 10}" y2="158" stroke="#CFC5B4" stroke-width="1"/>' if i > 0 else ""
-        val_fill = "#2D5A4C" if i == 4 else "#171513"
-        cells.append(
-            f'{sep}'
-            f'<text x="{x}" y="114" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2">{k}</text>'
-            f'<text x="{x}" y="138" fill="{val_fill}" font-family="Georgia, Palatino, serif" font-size="20" font-weight="700">{html.escape(v)}</text>'
-            f'<text x="{x}" y="154" fill="#6B6258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">{html.escape(sub)}</text>'
-        )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" width="100%" role="img" aria-label="The Athenaeum Academic Progress Plate">
-  <rect width="960" height="176" rx="3" fill="#FAF9F6"/>
-  <rect x="1" y="1" width="958" height="174" rx="3" fill="none" stroke="#DCDAD3" stroke-width="1"/>
-  <line x1="20" y1="14" x2="940" y2="14" stroke="#1E1E1E" stroke-width="2"/>
-  <line x1="20" y1="18" x2="940" y2="18" stroke="#DCDAD3" stroke-width="1"/>
-  <text x="30" y="40" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2">THE ATHENAEUM · GYM · FRANKFURT AM MAIN</text>
-  <text x="30" y="68" fill="#1E1E1E" font-family="Georgia, Palatino, serif" font-size="25" font-weight="700">Academic Progress &amp; Coursework Verification</text>
-  <text x="30" y="85" fill="#545450" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="12">108-Credit Systems, Algorithms, Cloud, Quantitative Finance &amp; German Curriculum</text>
-  <rect x="742" y="30" width="196" height="48" fill="#F3F2EE" stroke="#DCDAD3" stroke-width="1"/>
-  <text x="754" y="49" fill="{flag_color}" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">{flag_text}</text>
-  <text x="754" y="66" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">11/11 CI · LIVE DASHBOARD →</text>
-  <line x1="20" y1="95" x2="940" y2="95" stroke="#DCDAD3" stroke-width="1"/>
-  {''.join(cells)}
-  <line x1="20" y1="166" x2="940" y2="166" stroke="#1E1E1E" stroke-width="1.5"/>
-</svg>
-"""
+    for i, (label, value, sub1, sub2) in enumerate(cols):
+        x = 286 + i * 168
+        body.append(f'<line x1="{x - 18}" y1="30" x2="{x - 18}" y2="148" stroke="{GOLD}" stroke-opacity="0.35"/>')
+        body.append(t.text(label, x, 40, "mono", 10.5, GOLD, tracking=1.6))
+        body.append(t.text(value, x, 82, "display", 30, PAPER))
+        body.append(t.text(sub1, x, 112, "text", 12.5, MIST))
+        if sub2:
+            body.append(t.text(sub2, x, 130, "text", 12.5, MIST))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" width="100%" role="img" '
+            f'aria-label="Standing: {e(standing_sentence(stats))} {e(state_sentence(stats))}">{t.defs()}{"".join(body)}</svg>\n')
 
 
-def render_readme_heatmap_svg(stats: dict) -> str:
-    by_day = stats["by_day"]
-    head_ts = stats["head_ts"]
-    try:
-        end_dt = datetime.fromisoformat(head_ts.replace("Z", "+00:00")).date()
-    except Exception:
-        end_dt = datetime.now(timezone.utc).date()
-    start_dt = end_dt - timedelta(days=111)
-    palette = ["#EFECE6", "#D2DDE8", "#8BA9C7", "#436B95", "#1B365D"]
-    x0, y0 = 30, 44
-    cell = 20
-    gap = 4
-    rects = []
-    for idx in range(112):
-        d = start_dt + timedelta(days=idx)
-        wk = idx // 7
-        dow = idx % 7
-        mins = by_day.get(d.isoformat(), {}).get("minutes", 0.0)
-        lvl = 0 if mins <= 0 else (1 if mins < 60 else (2 if mins < 180 else (3 if mins < 300 else 4)))
-        x = x0 + wk * (cell + gap)
-        y = y0 + dow * (cell + gap)
-        rects.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{palette[lvl]}" stroke="#D8CEBE" stroke-width="0.7"/>')
-
-    legend = []
-    for i, col in enumerate(palette):
-        lx = 456 + i * 22
-        legend.append(f'<rect x="{lx}" y="190" width="14" height="14" rx="2" fill="{col}" stroke="#D8CEBE" stroke-width="0.7"/>')
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" width="100%" role="img" aria-label="16-Week Verified Study Activity Heatmap">
-  <rect width="960" height="224" rx="3" fill="#FAF9F6" stroke="#DCDAD3" stroke-width="1"/>
-  <text x="30" y="29" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6">I. 16-WEEK VERIFIED STUDY ACTIVITY</text>
-  <text x="456" y="29" fill="#545450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.6">VERIFICATION &amp; INTEGRITY SUMMARY</text>
-  <line x1="436" y1="20" x2="436" y2="206" stroke="#DCDAD3" stroke-width="1"/>
-  {''.join(rects)}
-  <text x="456" y="64" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Active Days</text>
-  <text x="926" y="64" text-anchor="end" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['active_days']} days</text>
-  <line x1="456" y1="73" x2="926" y2="73" stroke="#E5DCCB" stroke-width="1"/>
-  <text x="456" y="93" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Verified Sessions &amp; Merkle Coverage</text>
-  <text x="926" y="93" text-anchor="end" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['merkle_sessions']}/{stats['sessions']} ({stats['merkle_pct']}%)</text>
-  <line x1="456" y1="102" x2="926" y2="102" stroke="#E5DCCB" stroke-width="1"/>
-  <text x="456" y="122" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Proctored Exams &amp; Public TILs</text>
-  <text x="926" y="122" text-anchor="end" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['exam_sessions']} exams · {stats['til_count']} TIL(s)</text>
-  <line x1="456" y1="131" x2="926" y2="131" stroke="#E5DCCB" stroke-width="1"/>
-  <text x="456" y="151" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Paste-Burst Anomaly Flags (&gt;2,500 B / 30s)</text>
-  <text x="926" y="151" text-anchor="end" fill="#2D5A4C" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{stats['paste_flags']} flagged</text>
-  <line x1="456" y1="160" x2="926" y2="160" stroke="#E5DCCB" stroke-width="1"/>
-  <text x="456" y="179" fill="#6B6258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">INTENSITY SCALE (0m → 5h+ / DAY)</text>
-  {''.join(legend)}
-  <text x="580" y="201" fill="#6B6258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">Updated {html.escape(head_ts[:10])}</text>
-</svg>
-"""
+def courses_svg(stats: dict) -> str:
+    t = H.Glyphs("c")
+    rows, y = [], 44
+    bar_x, bar_w = 566, 170
+    for group, heading in (("core", "CORE PROGRAM"), ("foundation", "MATHEMATICS FOUNDATION"), ("advanced", "ADVANCED ELECTIVES")):
+        rows.append(t.text(heading, 28, y, "mono", 11, SOFT, tracking=2))
+        y += 10
+        for c in [c for c in stats["courses"] if c["group"] == group]:
+            y += 38
+            frac = min(1.0, c["logged_h"] / c["hours"]) if c["hours"] else 0.0
+            passed = c["passed"]
+            rows.append(f'<g transform="translate(28 {y - 23}) scale(0.23)">{H.svg_shapes(H.crest(c["code"], colour_of(stats, c), passed))}</g>')
+            rows.append(t.text(c["code"], 68, y, "mono", 12.5, colour_of(stats, c)))
+            rows.append(t.text(c["title"], 144, y, "text", 15, INK))
+            rows.append(f'<rect x="{bar_x}" y="{y - 9}" width="{bar_w}" height="7" rx="3.5" fill="{TRACK}"/>')
+            if frac > 0:
+                rows.append(f'<rect x="{bar_x}" y="{y - 9}" width="{max(7, frac * bar_w):.1f}" height="7" rx="3.5" fill="{PASS if passed else NIGHT}"/>')
+            rows.append(t.text(f"{g(c['logged_h'])} of {c['hours']} h", bar_x + bar_w + 14, y, "mono", 11.5, SOFT))
+            rows.append(t.text("passed" if passed else "no result yet", 932, y, "text", 13, PASS if passed else SOFT, anchor="end"))
+        y += 40
+    height = y - 12
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" width="100%" role="img" '
+            f'aria-label="Logged hours against planned hours for each course, and whether an outside result exists">'
+            f'{t.defs()}<rect width="960" height="{height}" rx="12" fill="{PAPER}"/>{"".join(rows)}</svg>\n')
 
 
-def render_readme_progress_svg(stats: dict) -> str:
-    left_courses = COURSES[:6]
-    right_courses = COURSES[6:]
+def activity_svg(stats: dict) -> str:
+    t = H.Glyphs("a")
+    end = anchor_date(stats)
+    start = end - timedelta(days=111)
+    st = stats["standing"]
+    legend = "".join(f'<rect x="{650 + i * 20}" y="122" width="14" height="14" rx="2" fill="{c}"/>' for i, c in enumerate(HEAT))
+    lines = [
+        f"{stats['hours']['active_days']} day(s) with a logged session",
+        f"{stats['log']['sessions']} session(s), {stats['scores_count']} score(s), {stats['reviews']['count']} card review(s)",
+        f"{st['kept_weeks']} kept week(s); current run {st['kept_run']}, best {st['kept_run_best']}",
+    ]
+    body = [t.text(f"LOGGED HOURS PER DAY, {start.strftime('%d %b %Y')} TO {end.strftime('%d %b %Y')}".upper(), 28, 30, "mono", 11, SOFT, tracking=2)]
+    body.append(heat_cells(stats, 28, 44, 13, 3))
+    for i, ln in enumerate(lines):
+        body.append(t.text(ln, 330, 64 + i * 22, "text", 14, INK))
+    body.append(t.text("Scale: none, under 2 h, 2 to 4 h, 4 to 6 h, over 6 h", 330, 134, "text", 12, SOFT))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 172" width="100%" role="img" '
+            f'aria-label="Logged hours per day over the last 16 weeks">{t.defs()}<rect width="960" height="172" rx="12" fill="{PAPER}"/>'
+            f'{"".join(body)}{legend}</svg>\n')
 
-    def render_col(items: list, x_base: int, heading: str) -> str:
-        out = [
-            f'<text x="{x_base}" y="30" fill="#1B365D" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.5">{heading}</text>'
-        ]
-        bar_w = 420
-        for idx, (code, tier, _cls, title, _link, target_hrs, max_cr) in enumerate(items):
-            y = 56 + idx * 52
-            c = stats["by_course"][code]
-            hrs = c["minutes"] / 60.0
-            pct = min(100.0, (hrs / target_hrs) * 100.0) if target_hrs > 0 else 0.0
-            fill_w = max(0.0, round((pct / 100.0) * bar_w, 1))
-            cr_txt = f"{max_cr} cr" if max_cr > 0 else "Staged"
-            short_title = title[:31] + ("…" if len(title) > 31 else "")
-            out.append(
-                f'<text x="{x_base}" y="{y}" fill="#171513" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">{html.escape(code)}</text>'
-                f'<text x="{x_base + 66}" y="{y}" fill="#171513" font-family="Georgia, Palatino, serif" font-size="12.5">{html.escape(short_title)}</text>'
-                f'<text x="{x_base + bar_w}" y="{y}" text-anchor="end" fill="#4F4941" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="10">{hrs:.1f}/{target_hrs:.0f}h · {cr_txt}</text>'
-                f'<rect x="{x_base}" y="{y + 8}" width="{bar_w}" height="8" rx="1.5" fill="#E9E7E1"/>'
-                f'<rect x="{x_base}" y="{y + 8}" width="{fill_w}" height="8" rx="1.5" fill="#1B365D"/>'
+
+def honours_svg(stats: dict) -> str:
+    """One ribbon bar per honour, in colour once earned."""
+    t = H.Glyphs("h")
+    hs = stats["standing"]["honours"]
+    body = []
+    for i, hn in enumerate(hs):
+        col, row = i % 3, i // 3
+        x, y = 28 + col * 306, 66 + row * 44
+        body.append(H.svg_shapes(H.ribbon_shapes(i, hn["earned"], x, y - 12, 46, 14)))
+        body.append(t.text(hn["name"], x + 58, y - 3, "display", 15, INK if hn["earned"] else SOFT))
+        body.append(t.text(hn["when"] if hn["earned"] else "not yet", x + 58, y + 12, "mono", 9.5, PASS if hn["earned"] else SOFT))
+    height = 66 + ((len(hs) - 1) // 3) * 44 + 34
+    head = t.text(f"HONOURS, {stats['standing']['honours_earned']} OF {len(hs)}", 28, 30, "mono", 11, SOFT, tracking=2)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" width="100%" role="img" '
+            f'aria-label="Honours earned: {stats["standing"]["honours_earned"]} of {len(hs)}">{t.defs()}'
+            f'<rect width="960" height="{height}" rx="12" fill="{PAPER}"/>{head}{"".join(body)}</svg>\n')
+
+
+# ----------------------------------------------------------------------------- README
+
+def result_cell(c: dict) -> str:
+    if c["passed"]:
+        links = ", ".join(f"[link {i}]({u})" for i, u in enumerate(c["result"]["proof_urls"], 1))
+        return f"Passed {c['result'].get('date', '')} ({links})"
+    return "None yet"
+
+
+def render_readme(stats: dict) -> str:
+    p = stats["program"]
+    st = stats["standing"]
+
+    def table(group: str) -> str:
+        rows = []
+        for c in [c for c in stats["courses"] if c["group"] == group]:
+            link = f"{c['dir']}/README.md"
+            rows.append(
+                f"| `{c['code']}` | [{c['title']}]({link}) | {g(c['units'])} | {g(c['logged_h'])} / {c['hours']} | "
+                f"{latest_score(c) or 'none'} | {c['examiner']} ({c['tier']}) | {result_cell(c)} |"
             )
-        return "".join(out)
+        return "\n".join(rows)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="100%" role="img" aria-label="Twelve-Course Curriculum Progress">
-  <rect width="960" height="380" rx="3" fill="#FAF9F6" stroke="#DCDAD3" stroke-width="1"/>
-  {render_col(left_courses, 30, "II-A. CORE INTENSIVE (PRIORITY P0–P1)")}
-  <line x1="480" y1="20" x2="480" y2="360" stroke="#DCDAD3" stroke-width="1"/>
-  {render_col(right_courses, 510, "II-B. SHOWCASE &amp; POST-GRADUATE FRONTIER")}
-</svg>
-"""
+    def crest_wall() -> str:
+        cells = [
+            f'<td align="center" width="14%"><a href="{c["dir"]}/README.md"><img src="assets/identity/crests/{c["code"]}.svg" width="84" alt="Crest of {e(c["title"])}" /></a><br /><sub><code>{c["code"]}</code><br />{e(c["title"])}</sub></td>'
+            for c in stats["courses"]
+        ]
+        rows = ["<tr>" + "".join(cells[i:i + 7]) + "</tr>" for i in range(0, len(cells), 7)]
+        return "<table>\n" + "\n".join(rows) + "\n</table>"
 
+    ladder = "\n".join(
+        f"| {'**' + r['name'] + '**' if r['name'] == st['rank'] else r['name']} | {r['min_xp']:,} | {r['min_results']} |" for r in st["ranks"]
+    )
+    scale_block = "\n".join(f"- {x}" for x in scale_sentences(stats))
+    xp = stats_xp_rules(stats)
 
-def render_readme(chain: list[dict], stats: dict) -> str:
-    head_short = stats["head_hash"][:16]
-    rows = []
-    for code, tier, _cls, title, link, target_hrs, max_cr in COURSES:
-        c = stats["by_course"][code]
-        hrs = c["minutes"] / 60.0
-        cr_earned = round(max_cr * min(1.0, hrs / target_hrs), 2) if max_cr > 0 else 0.0
-        cr_str = f"`{cr_earned:.1f}/{max_cr}`" if max_cr > 0 else "`-`"
-        ext_status = stats["ext_tracks"].get(code, {}).get("status", "-")
-        rows.append(
-            f"| **`{code}`** | `{tier}` | [{title}]({link}) | {cr_str} | `{hrs:.1f}h / {target_hrs:.0f}h` | `{ext_status}` |"
+    recent = [b for b in stats["recent"]]
+    if recent:
+        log_rows = "\n".join(
+            f"| {b['timestamp_utc'][:10]} | `{b['course']}` | {b.get('kind', 'study')} | {b.get('evidence', 'self_reported').replace('_', '-')} | "
+            f"{b['duration_min']:g} min | {b['artifact']} |"
+            for b in recent
         )
-    course_table = "\n".join(rows)
+        log_block = f"| Date | Course | Kind | Recorded as | Length | What |\n| :--- | :--- | :--- | :--- | ---: | :--- |\n{log_rows}"
+    else:
+        log_block = "No sessions logged yet. The first one starts Quarter 1: see [`00_START_HERE.md`](00_START_HERE.md)."
 
-    ext_rows = []
-    for code, spec in stats["ext_tracks"].items():
-        ext_rows.append(f"| **`{code}`** | {spec.get('judge', '')} | {spec.get('requirement', '')} | `{spec.get('status', 'PENDING')}` |")
-    ext_table = "\n".join(ext_rows)
+    handbook = "\n".join(f"- [{title}](handbook/{name}): {desc.lower()}" for name, title, desc in HANDBOOK)
+    tiers = "\n".join(f"| **{k}** | {v} |" for k, v in stats["evidence_tiers"].items())
 
-    recent_blocks = list(reversed(chain[-10:]))
-    crumb_rows = [
-        f"| `#{b['index']}` | `{b['timestamp_utc']}` | **`{b['course']}`** | `{b['zone']}` | `{b['duration_min']}m` | `{b['keystrokes']:,}` | {b['artifact']} | `{b['block_hash'][:12]}…` |"
-        for b in recent_blocks
-    ]
-    crumb_table = "\n".join(crumb_rows)
+    return f"""<p align="center"><img src="assets/identity/arms.svg" width="96" alt="Arms of {p['name']}: a gold eight-point star on a midnight shield" /></p>
 
-    sigil_cells = " | ".join(f'<img src="{img}" width="108" alt="{name}"/><br/><sub><b>{name}</b><br/><code>{code}</code></sub>' for name, code, img, _ in COLLEGIA)
-    sigil_align = " | ".join([":-:"] * len(COLLEGIA))
-    vol_lines = "\n".join(f"- **[{v}: {title}]({path})**" for v, title, path in VOLUMES)
+<h1 align="center">{p['name']}</h1>
 
-    return f"""<div align="center">
-  <img src="assets/sigils/athenaeum_grand_seal.png" width="148" alt="The Athenaeum: Grand Seal" />
-  <br/><br/>
-  <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/masthead.svg" width="100%" alt="The Athenaeum: Academic Progress & Coursework Verification" />
-  </a>
-  <p>
-    <a href="https://zauberstern.github.io/GYM/"><strong>Live Interactive Dashboard</strong></a>
-    &nbsp;·&nbsp; <a href="00_START_TODAY_DAY_1.md"><strong>Day 1 Checklist</strong></a>
-    &nbsp;·&nbsp; <a href="00_DEGREE_CREDIT_AND_PSET_REQUIREMENTS.md"><strong>108-Credit Requirements</strong></a>
-    &nbsp;·&nbsp; <a href="00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md"><strong>Advanced Challenges</strong></a>
-    &nbsp;·&nbsp; <a href="ledger/external_proofs.json"><strong>External Proofs</strong></a>
-    &nbsp;·&nbsp; <a href="00_ACADEMIC_INTEGRITY_AND_THREAT_MODEL.md"><strong>Verification Model</strong></a>
-    &nbsp;·&nbsp; <a href="https://github.com/zauberstern/GYM/actions"><strong>CI Audit</strong></a>
-  </p>
-</div>
+<p align="center"><em>{p['motto']}</em><br /><sub>{p['motto_english']}</sub></p>
 
-> **What this repository is:** A 108-credit self-directed computer science, distributed systems, cloud architecture, quantitative finance, and German (`A2 → C2`) curriculum backed by `146` transformative book digests, `144` FSRS spaced-repetition cards, 30-second Merkle work traces, and an **Indifferent External-Judge Registry** ([`ledger/external_proofs.json`](ledger/external_proofs.json)) so zero credits are granted on self-assessment alone.
+{p['kind']} in computer science, cloud architecture, finance, German and music, run from {p['city']}. {p['disclaimer']}
 
-<br/>
+**Status on {stats['log']['head_ts'][:10]}:** {state_sentence(stats)}
 
-<p align="center">
-  <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/heatmap.svg" width="100%" alt="16-Week Verified Study Activity" />
-  </a>
-</p>
+[Dashboard]({p['site_url']}) · [Start here](00_START_HERE.md) · [Requirements](00_REQUIREMENTS.md) · [Schedule](00_SCHEDULE.md) · [Methods](00_METHODS.md) · [Honor code and verification](00_VERIFICATION.md) · [Identity, ranks and honours](00_IDENTITY.md) · [Study record](00_STUDY_RECORD.md)
 
-<p align="center">
-  <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/progress.svg" width="100%" alt="Twelve-Course Curriculum Progress" />
-  </a>
-</p>
+<img src="assets/status/status.svg" width="100%" alt="Standing: {e(standing_sentence(stats))} {e(state_sentence(stats))}" />
 
-<p align="center">
-  <a href="https://zauberstern.github.io/GYM/">
-    <img src="assets/telemetry/forgetting_curve.svg" width="100%" alt="Ebbinghaus vs. FSRS Power-Law Forgetting Curve and Cognitive Telemetry" />
-  </a>
-</p>
+## The seal
 
----
+<img src="assets/status/seal.svg" width="300" align="right" alt="The seal of {p['name']}, drawn from the study record" />
 
-### Core Specializations & Distinctions
+The seal is drawn from the record every time the ledger changes. Nothing on it can be set by hand.
 
-| {sigil_cells} |
-| {sigil_align} |
+- **Eight points, eight core courses.** A point turns gold when its course has an outside result with a public link. Until then it is an outline.
+- **Four small stars, four electives.** Same rule.
+- **The centre is the mathematics foundation.** It turns gold when that course has its result.
+- **The rim is a year.** It carries 364 marks, one per day, ending on the date of the latest log line. A day with a logged session is drawn in full.
 
----
+Today {stats['results_passed']} of {len(stats['courses'])} lights are lit and {sum(study_days(stats))} of the last 364 days carry a session.
 
-<details open>
-<summary><strong>Course Directory &amp; Syllabi (12 Tracks · 146/146 Compendium Digests)</strong></summary>
-<br/>
+<br clear="right" />
 
-| Code | Priority | Course &amp; Syllabus | Credits | Verified Hours | External Judge |
-| :---: | :---: | :--- | :---: | :---: | :---: |
-{course_table}
+## Courses
 
-</details>
+{crest_wall()}
 
-<details>
-<summary><strong>External Verification Requirements (Zero Self-Grading)</strong></summary>
-<br/>
+Each crest carries the university star above one plain charge. The star in a crest is gold only once that course has its outside result.
 
-| Code | Indifferent External Judge | Graduation Bar | Status |
-| :---: | :--- | :--- | :---: |
-{ext_table}
+<img src="assets/status/courses.svg" width="100%" alt="Logged against planned hours per course" />
 
-</details>
+One unit is {stats['unit_rule']['hours_per_unit']} hours of workload, on the same scale as an ECTS credit. Units count as earned only when the outside result exists and is linked. Hours are logged by the student and are shown as workload.
 
-<details>
-<summary><strong>Curriculum Handbooks &amp; Syllabi (PDF)</strong></summary>
-<br/>
+### Core program ({g(stats['core']['units'])} units, {stats['core']['hours']:,} hours)
 
-{vol_lines}
+| Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+{table('core')}
 
-</details>
+### Mathematics foundation ({g(stats['foundation']['units'])} units, {stats['foundation']['hours']:,} hours)
 
-<details>
-<summary><strong>Recent Verified Session &amp; Exam Entries (Latest 10)</strong></summary>
-<br/>
+| Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+{table('foundation')}
 
-| Blk | UTC Timestamp | Course | Zone | Dur | Keystrokes | Artifact / Milestone | SHA-256 |
-| :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-{crumb_table}
+### Advanced electives ({g(stats['advanced']['units'])} units, {stats['advanced']['hours']:,} hours)
 
-</details>
+Scheduled in quarters 5 to 8, after the foundation. See the [schedule](00_SCHEDULE.md).
 
----
+| Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+{table('advanced')}
 
-### Verify Independently (10 Seconds)
+## How this compares
+
+{scale_block}
+
+The full comparison, with sources, is in [`{stats['scale']['report']}`]({stats['scale']['report']}).
+
+## Rank, XP and honours
+
+**{standing_sentence(stats)}**
+
+Rank and XP are the game layer. They are computed from the ledger by `scripts/gym_telemetry.py` and are not evidence of anything; the evidence is the outside results above. Rank needs both XP and linked outside results, so logging alone cannot carry anyone past Scholar.
+
+| Rank | XP needed | Outside results needed |
+| :--- | ---: | ---: |
+{ladder}
+
+{xp}
+
+<img src="assets/status/honours.svg" width="100%" alt="Honours earned: {st['honours_earned']} of {len(st['honours'])}" />
+
+<img src="assets/status/activity.svg" width="100%" alt="Logged hours per day over 16 weeks" />
+
+## How to read the evidence
+
+| Tier | Meaning |
+| :---: | :--- |
+{tiers}
+
+{evidence_note(stats)} That shows the record was written when it says and was not edited afterwards. It does not show that a logged session was spent studying, or that unsupervised work was unaided, which is why hours earn no units here. What this record can and cannot show: [`00_VERIFICATION.md`](00_VERIFICATION.md).
 
 ```bash
-git clone https://github.com/zauberstern/GYM.git && cd GYM
-make audit   # Runs all 11 CI invariants: SHA-256 chain, Merkle traces, link integrity, hygiene & degree audit
+make verify-external
 ```
 
-<p align="right"><sub>Auto-generated from <code>ledger/chain.jsonl</code> · HEAD <code>{head_short}</code> · <a href="https://zauberstern.github.io/GYM/">Open Full Interactive Dashboard →</a></sub></p>
+That command re-checks the timestamps, the beacon values, the archives and each outside result against servers the student does not control.
+
+## Latest log entries
+
+{log_block}
+
+## Handbook (PDF)
+
+{handbook}
+
+## Check it yourself
+
+```bash
+git clone {p['repo_url']}.git && cd GYM
+make audit
+```
+
+`make audit` needs only Python 3.11 or later and `openssl`. It runs the tools' tests, verifies the session log, the commitment register and their outside timestamps, checks that every number and image on this page matches `program.json` and the ledger, and prints the full report.
+
+<sub>Generated by <code>scripts/build_dashboard.py</code> from <code>program.json</code> and <code>ledger/</code>. Latest log hash <code>{stats['log']['head_hash'][:16]}</code>. Typefaces: Fraunces, Source Serif 4 and JetBrains Mono, under the SIL Open Font License.</sub>
 """
 
 
-def render_html(chain: list[dict], stats: dict, telemetry: dict) -> str:
-    heatmap_svg = build_heatmap_svg(stats["by_day"], stats["head_ts"])
-    flag_color = "#2D5A4C" if stats["paste_flags"] == 0 else "#9E2A2B"
-    flag_label = "0 ANOMALIES · ORGANIC" if stats["paste_flags"] == 0 else f"{stats['paste_flags']} FLAGGED BURST(S)"
-    telemetry_json = json.dumps(telemetry, separators=(",", ":")).replace("</", "<\\/")
+def stats_xp_rules(stats: dict) -> str:
+    from gym_tracker import load_program
+    x = load_program()["standing"]["xp"]
+    ph = x["per_hour"]
+    return (f"XP per logged hour: {ph['traced']} traced, {ph['timed']} timed, {ph['self_reported']} self-reported. "
+            f"{x['per_card_review']} per card review, {x['per_timed_mock']} per timed mock, {x['per_note']} per published note, "
+            f"{x['per_unit_earned']} per unit earned from an outside result. {x['over_cap']}")
 
-    track_pills = ['<button class="pill active" data-t="ALL" onclick="selectRetentionTrack(\'ALL\', this)">All Tracks</button>']
-    telemetry_rows = []
-    for t in telemetry["tracks"]:
-        code = html.escape(t["course"])
-        track_pills.append(f'<button class="pill" data-t="{code}" onclick="selectRetentionTrack(\'{code}\', this)">{code}</button>')
-        risk_cls = "tag-flag" if t["at_risk"] > 0 else "tag-ok"
-        telemetry_rows.append(
-            f'<tr class="ret-row" data-t="{code}" onclick="selectRetentionTrack(\'{code}\')" style="cursor:pointer">'
-            f'<td class="mono"><strong>{code}</strong></td>'
-            f'<td class="mono">{t["total"]}</td>'
-            f'<td class="mono">{t["reviewed"]}/{t["mastered"]}</td>'
-            f'<td class="mono">{t["mean_r_pct"]:.0f}%</td>'
-            f'<td class="mono">{t["median_s_days"]:.1f}d</td>'
-            f'<td><span class="{risk_cls}">{t["at_risk"]}</span></td>'
-            f'</tr>'
+
+# ----------------------------------------------------------------------------- site
+
+CSS = """
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces72pt-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces72pt-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces72pt-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('fonts/SourceSerif4-Regular.otf.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('fonts/SourceSerif4-It.otf.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('fonts/SourceSerif4-Semibold.otf.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+:root { --ink:#14110F; --soft:#5E574E; --rule:#D8CFBE; --track:#E4DCCB; --link:#1F4B8F; --gold:#C9A227; --pass:#1E6B4E; --paper:#FBF8F1; --wash:#F3EDE0; --night:#101B33; --mist:#B9C2D6;
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif; --text: 'Source Serif 4', Georgia, 'Times New Roman', serif; --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#EDE8DC; --soft:#A9A294; --rule:#2B3550; --track:#1C2742; --link:#9DB7EE; --pass:#6FC59F; --paper:#0A1020; --wash:#111A30; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--text); }
+.page { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+h1, h2, h3, .state, .rank { font-family: var(--display); font-weight: 400; }
+th, .label, nav, .chip, button, input, .code, .eyebrow { font-family: var(--mono); }
+.num { font-variant-numeric: tabular-nums; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.mast { background: var(--night); color: #F5F0E6; border-bottom: 3px solid var(--gold); }
+.mast .inner { max-width: 1080px; margin: 0 auto; padding: 44px 24px 36px; display: flex; gap: 28px; align-items: center; }
+.mast svg { flex: none; }
+.mast h1 { font-size: 44px; line-height: 1.08; margin: 0 0 6px; letter-spacing: 0.005em; }
+.motto { font-family: var(--display); font-style: italic; color: var(--gold); font-size: 20px; margin: 0 0 12px; }
+.motto span { font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); margin-left: 10px; }
+.lede { max-width: 70ch; margin: 0; color: var(--mist); font-size: 15.5px; line-height: 1.55; }
+.state { font-size: 28px; line-height: 1.28; max-width: 32ch; margin: 44px 0 10px; }
+.asof { color: var(--soft); font-size: 15px; margin: 0 0 8px; }
+nav { margin: 22px 0 0; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+h2 { font-size: 27px; margin: 68px 0 6px; padding-top: 20px; border-top: 1px solid var(--rule); }
+h2 + p { margin-top: 0; color: var(--soft); max-width: 72ch; font-size: 16px; }
+h3 { font-size: 18px; color: var(--soft); margin: 30px 0 4px; }
+.eyebrow { font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); display: block; }
+.standing { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; gap: 40px; align-items: center; margin-top: 20px; }
+.standing .seal svg { width: 100%; height: auto; display: block; }
+.rank { font-size: 46px; line-height: 1.1; margin: 4px 0 8px; }
+.level { height: 6px; background: var(--track); border-radius: 3px; max-width: 320px; margin: 14px 0 6px; }
+.level i { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
+.keys { list-style: none; padding: 0; margin: 18px 0 0; font-size: 15.5px; max-width: 60ch; }
+.keys li { padding: 7px 0; border-top: 1px solid var(--rule); }
+.honours { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 28px; margin-top: 14px; }
+.honour { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.honour svg { flex: none; }
+.honour b { font-family: var(--display); font-weight: 400; font-size: 16.5px; display: block; line-height: 1.2; }
+.honour.off b { color: var(--soft); }
+.wall { display: grid; grid-template-columns: repeat(7, 1fr); gap: 30px 12px; margin-top: 22px; }
+@media (max-width: 900px) { .wall { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .wall { grid-template-columns: repeat(2, 1fr); } }
+.crest { text-align: center; text-decoration: none; color: inherit; display: block; }
+.crest svg { width: 92px; height: auto; transition: transform .2s ease; }
+.crest:hover svg { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .crest svg { transition: none; } .crest:hover svg { transform: none; } }
+.crest .code { display: block; font-size: 12px; letter-spacing: 0.08em; margin-top: 8px; }
+.crest .title { display: block; font-family: var(--display); font-size: 16px; line-height: 1.25; margin: 2px 0 4px; }
+.crest .bar { margin: 6px auto 4px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th { text-align: left; font-weight: 400; color: var(--soft); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.num, th.num { text-align: right; padding-right: 20px; white-space: nowrap; }
+td.code { font-size: 13.5px; white-space: nowrap; }
+tr.here td { background: var(--wash); }
+.bar { width: 140px; height: 6px; background: var(--track); border-radius: 3px; margin-top: 9px; }
+.bar i { display: block; height: 100%; background: var(--night); border-radius: 3px; }
+@media (prefers-color-scheme: dark) { .bar i { background: var(--mist); } }
+.bar.done i { background: var(--pass); }
+.small { display: block; color: var(--soft); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
+.chip { font-size: 12px; color: var(--soft); white-space: nowrap; }
+.chip.pass { color: var(--pass); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; margin: 12px 0 0; }
+.facts div { border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.facts .label { color: var(--soft); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; display: block; }
+.facts .value { font-family: var(--display); font-size: 28px; display: block; margin: 2px 0; }
+.facts .note { color: var(--soft); font-size: 13.5px; line-height: 1.4; display: block; }
+.empty { background: var(--wash); padding: 18px 20px; max-width: 72ch; font-size: 16px; border-left: 3px solid var(--gold); }
+.heat { display: block; margin-top: 12px; max-width: 100%; height: auto; }
+input[type=search] { font-size: 14px; padding: 7px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); width: min(320px, 100%); margin: 8px 0 12px; }
+pre { background: var(--wash); padding: 14px 16px; overflow-x: auto; font: 14px/1.5 var(--mono); }
+code { font: 0.86em var(--mono); }
+footer { margin-top: 72px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 720px) { body { font-size: 16px; } .mast .inner { flex-direction: column; align-items: flex-start; padding: 32px 20px 28px; } .mast h1 { font-size: 33px; }
+  .state { font-size: 23px; } .standing { grid-template-columns: 1fr; gap: 20px; } .standing .seal { max-width: 300px; } .rank { font-size: 36px; }
+  .scroll table { min-width: 720px; } }
+"""
+
+
+def render_html(stats: dict) -> str:
+    p = stats["program"]
+    blob = p["repo_url"] + "/blob/main/"
+    h = stats["hours"]
+    cal = stats["reviews"]["calibration"]
+    wk = stats["week"]
+    st = stats["standing"]
+
+    def course_rows(group: str) -> str:
+        out = []
+        for c in [c for c in stats["courses"] if c["group"] == group]:
+            frac = min(100.0, 100.0 * c["logged_h"] / c["hours"]) if c["hours"] else 0.0
+            if c["passed"]:
+                links = " ".join(f'<a href="{e(u)}">proof {i}</a>' for i, u in enumerate(c["result"]["proof_urls"], 1))
+                res = f'<span class="chip pass">Passed {e(c["result"].get("date", ""))}</span><span class="small">{links}</span>'
+            else:
+                res = '<span class="chip">No result yet</span>'
+            score = latest_score(c)
+            score_cell = f'{score}<span class="small">{e(c["scores"][-1]["source"])}</span>' if score else '<span class="chip">none</span>'
+            out.append(f"""
+          <tr>
+            <td class="code" style="color:{colour_of(stats, c)}">{e(c['code'])}</td>
+            <td><a href="{blob}{e(c['dir'])}/README.md">{e(c['title'])}</a><span class="small">Pass bar: {e(c['pass_bar'])}.</span></td>
+            <td class="num">{g(c['units'])}</td>
+            <td class="num">{g(c['logged_h'])} of {c['hours']} h<div class="bar{' done' if c['passed'] else ''}"><i style="width:{frac:.1f}%"></i></div></td>
+            <td>{score_cell}</td>
+            <td>{res}<span class="small">{e(c['examiner'])} (tier {e(c['tier'])})</span></td>
+          </tr>""")
+        return "".join(out)
+
+    sc = stats["scale"]
+    tier_note = "Tier A1. The rest: " + ", ".join(f"{pct}% tier {t}" for t, pct in sc["tier_pct"].items() if t != "A1") + "."
+    head_row = '<tr><th>Code</th><th>Course</th><th class="num">Units</th><th class="num">Hours logged</th><th>Latest mock score</th><th>Outside result</th></tr>'
+
+    def wall_card(c: dict) -> str:
+        col = colour_of(stats, c)
+        chip = '<span class="chip pass">passed</span>' if c["passed"] else f'<span class="chip">{g(c["logged_h"])} of {c["hours"]} h</span>'
+        return (f'<a class="crest" href="{blob}{e(c["dir"])}/README.md">{H.crest_svg(c["code"], c["title"], col, c["passed"]).strip()}'
+                f'<span class="code" style="color:{col}">{e(c["code"])}</span><span class="title">{e(c["title"])}</span>{chip}</a>')
+
+    wall = "".join(wall_card(c) for c in stats["courses"])
+
+    def honour_card(i: int, hn: dict) -> str:
+        ribbon = H.svg_doc(H.ribbon_shapes(i, hn["earned"], 1, 1, 46, 14), 48, 16, "", size=48).strip()
+        when = ". Earned " + e(hn["when"]) if hn["earned"] and hn["when"] != "yes" else ""
+        cls = "honour" if hn["earned"] else "honour off"
+        return f'<div class="{cls}">{ribbon}<div><b>{e(hn["name"])}</b><span class="small">{e(hn["for"])}{when}</span></div></div>'
+
+    honours = "".join(honour_card(i, hn) for i, hn in enumerate(st["honours"]))
+
+    def ladder_row(r: dict) -> str:
+        here = r["name"] == st["rank"]
+        pips = H.svg_doc(H.pips_shapes(r["pips"], y=9, step=18, r=7), 92, 18, f"{r['pips']} of 5 rank stars", size=92).strip()
+        return (f'<tr{" class=here" if here else ""}><td>{pips}</td><td>{e(r["name"])}{" (current)" if here else ""}</td>'
+                f'<td class="num">{r["min_xp"]:,}</td><td class="num">{r["min_results"]}</td></tr>')
+
+    ladder = "".join(ladder_row(r) for r in st["ranks"])
+    parts = st["xp_parts"]
+    lit = stats["results_passed"]
+
+    if cal["n"] == 0:
+        recall_value, recall_note = "Not measured", "No spaced reviews yet. Run make review."
+    else:
+        recall_value = f"{cal['measured_pct']:.0f}%"
+        recall_note = f"Scheduler predicted {cal['predicted_pct']:.0f}% over {cal['n']} reviews." + ("" if cal["enough"] else " Too few reviews to judge.")
+
+    if wk["number"] is None:
+        week_block = '<p class="empty">No sessions logged yet. Quarter 1, week 1 begins with the first logged session. The first week is laid out in <a href="' + blob + '00_START_HERE.md">Start here</a>.</p>'
+    else:
+        rows = "".join(
+            f'<tr><td class="code">{e(code)}</td><td class="num">{wk["plan"].get(code, 0):g} h</td><td class="num">{wk["logged"].get(code, 0):g} h</td></tr>'
+            for code in sorted(set(wk["plan"]) | set(wk["logged"]))
         )
+        week_block = (f'<p>Quarter {wk["quarter"]}, week {wk["number"]}. Logged {g(wk["logged_total"])} of {g(wk["plan_total"])} planned hours; '
+                      f'the weekly cap is {stats["caps"]["weekly_hours_cap"]}.</p>'
+                      f'<div class="scroll"><table><tr><th>Course</th><th class="num">Planned</th><th class="num">Logged</th></tr>{rows}</table></div>')
 
-    sigil_cards = []
-    for name, code, img, gate in COLLEGIA:
-        img_name = Path(img).name
-        sigil_cards.append(f"""
-        <figure class="plate" title="{html.escape(gate)}">
-          <div class="plate-frame"><img src="sigils/{html.escape(img_name)}" alt="{html.escape(name)}" /></div>
-          <figcaption>
-            <div class="plate-name">{html.escape(name)}</div>
-            <div class="plate-code mono">{html.escape(code)} · PENDING</div>
-            <div class="plate-gate">{html.escape(gate)}</div>
-          </figcaption>
-        </figure>""")
+    log_rows = "".join(
+        f'<tr data-q="{e((b["course"] + " " + b["artifact"]).lower())}"><td class="num">{e(b["timestamp_utc"][:10])}</td><td class="code">{e(b["course"])}</td>'
+        f'<td>{e(b.get("kind", "study"))}</td><td>{e(b.get("evidence", "self_reported").replace("_", "-"))}</td>'
+        f'<td class="num">{b["duration_min"]:g} min</td><td>{e(b["artifact"])}</td><td><code>{e(b["block_hash"][:12])}</code></td></tr>'
+        for b in stats["all_events"]
+    )
+    if log_rows:
+        log_block = ('<label class="label" for="q">Filter by course or text</label><br><input id="q" type="search" placeholder="CLD-502">'
+                     '<div class="scroll"><table><thead><tr><th class="num">Date</th><th>Course</th><th>Kind</th><th>Recorded as</th><th class="num">Length</th><th>What</th><th>Hash</th></tr></thead>'
+                     f'<tbody id="log">{log_rows}</tbody></table></div>')
+    else:
+        log_block = '<p class="empty">The session log has no entries yet.</p>'
 
-    course_rows = []
-    for code, tier, tier_cls, title, _link, target_hrs, max_cr in COURSES:
-        c = stats["by_course"][code]
-        hrs = c["minutes"] / 60.0
-        pct = min(100.0, (hrs / target_hrs) * 100.0) if target_hrs > 0 else 0.0
-        cr_earned = round(max_cr * min(1.0, hrs / target_hrs), 2) if max_cr > 0 else 0.0
-        m_pct = round((c["merkle"] / c["sessions"]) * 100.0) if c["sessions"] > 0 else 0
-        standing = "COMPLETE" if pct >= 100.0 else ("ACTIVE" if hrs > 0 else "PENDING")
-        course_rows.append(f"""
-        <tr data-tier="{tier_cls}">
-          <td class="mono rubric">{html.escape(code)}</td>
-          <td class="mono muted">{html.escape(tier)}</td>
-          <td class="serif-cell">{html.escape(title)}</td>
-          <td class="mono">{cr_earned:.1f}/{max_cr if max_cr else '-'}</td>
-          <td class="bar-cell">
-            <div class="mini-bar"><div class="mini-fill" style="width:{pct:.1f}%"></div></div>
-            <span class="mono muted">{hrs:.1f}h / {target_hrs:.0f}h</span>
-          </td>
-          <td class="mono">{m_pct}%</td>
-          <td class="mono">{c['keystrokes']:,}</td>
-          <td class="mono">{c['fsrs_mastered']}/{c['fsrs_total']}</td>
-          <td class="mono">{c['xp']:,}</td>
-          <td class="mono muted">{html.escape(c['last_ts'])}</td>
-          <td class="mono status-{standing.lower()}">{standing}</td>
-        </tr>""")
-
-    vol_links = []
-    for v, title, path in VOLUMES:
-        pdf_name = Path(path).name
-        vol_links.append(f"""
-        <a class="vol-row" href="monographs/{html.escape(pdf_name)}" target="_blank">
-          <span class="mono rubric">{html.escape(v)}</span>
-          <span class="vol-name">{html.escape(title)}</span>
-          <span class="mono muted">FOLIO PDF ↗</span>
-        </a>""")
-
-    crumb_items = []
-    for b in reversed(chain):
-        note = b.get("note", "")
-        has_merkle = "merkle=" in note
-        is_flagged = "FLAGGED_BURST" in note
-        audit_tag = '<span class="tag-flag">BURST</span>' if is_flagged else ('<span class="tag-ok">MERKLE</span>' if has_merkle else '<span class="tag-std">SEALED</span>')
-        crumb_items.append(f"""
-        <tr data-course="{html.escape(b['course'])}">
-          <td class="mono muted">№ {b['index']}</td>
-          <td class="mono">{html.escape(b['timestamp_utc'])}</td>
-          <td class="mono rubric">{html.escape(b['course'])}</td>
-          <td class="mono">{html.escape(b['zone'])}</td>
-          <td class="mono">{b['duration_min']}m</td>
-          <td class="mono">{b['keystrokes']:,}</td>
-          <td>{html.escape(b['artifact'])}</td>
-          <td>{audit_tag}</td>
-          <td class="mono hash" onclick="copyHash('{html.escape(b['block_hash'])}', this)" title="Click to copy full SHA-256">{html.escape(b['block_hash'][:16])}…</td>
-        </tr>""")
+    books = "".join(f'<tr><td><a href="handbook/{e(name)}">{e(title)}</a></td><td>{e(desc)}</td></tr>' for name, title, desc in HANDBOOK if (HANDBOOK_DIR / name).exists())
+    tiers = "".join(f"<tr><td class='code'>{e(k)}</td><td>{e(v)}</td></tr>" for k, v in stats["evidence_tiers"].items())
+    end = anchor_date(stats)
+    heat = f'<svg class="heat" viewBox="0 0 256 112" width="512" role="img" aria-label="Logged hours per day over the last 16 weeks">{heat_cells(stats, 0, 0, 13, 3)}</svg>'
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE ATHENAEUM: Academic Progress &amp; Coursework Verification</title>
-  <style>
-    /* =========================================================================
-       ALDINE PRESS & VERMILION LEDGER: Human Printmaking & Tufte Aesthetic
-       Inspired by Aldus Manutius (Venice, 1501), Robert Bringhurst & Ed Tufte.
-       ========================================================================= */
-    :root {{
-      --paper: #FAF9F6; --paper-2: #F3F2EE; --paper-3: #E9E7E1;
-      --ink: #1E1E1E; --ink-soft: #545450; --rule: #DCDAD3; --rule-dark: #2C2C2A;
-      --rubric: #1B365D; --verdigris: #1F5C4A; --brass: #7A5C28;
-    }}
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{
-      background: var(--paper); color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
-      font-size: 15.5px; line-height: 1.65; padding: 2.5rem 2rem 5rem;
-      -webkit-font-smoothing: antialiased;
-    }}
-    .folio {{ max-width: 1220px; margin: 0 auto; }}
-    .mono {{ font-family: "SF Mono", Menlo, Consolas, ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 11.5px; }}
-    .rubric {{ color: var(--rubric); }}
-    .verdigris {{ color: var(--verdigris); }}
-    .muted {{ color: var(--ink-soft); }}
-
-    /* Top Folio Running Bar */
-    .running-bar {{
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--ink-soft); padding-bottom: 0.75rem; margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--rule);
-    }}
-
-    /* Aldine Double-Rule Masthead */
-    header {{
-      display: grid; grid-template-columns: 146px 1fr 270px; gap: 2rem; align-items: center;
-      border-top: 2.5px solid var(--rule-dark); border-bottom: 2.5px solid var(--rule-dark);
-      padding: 1.85rem 0; margin-bottom: 2rem; position: relative;
-    }}
-    header::before, header::after {{
-      content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--rule);
-    }}
-    header::before {{ top: 4px; }}
-    header::after {{ bottom: 4px; }}
-    @media (max-width: 880px) {{ header {{ grid-template-columns: 1fr; gap: 1.25rem; }} }}
-    .seal-frame {{
-      width: 132px; height: 132px; padding: 0; border: none;
-      background: transparent; display: flex; align-items: center; justify-content: center;
-    }}
-    .seal-frame img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
-    .edition {{ font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rubric); font-weight: 600; }}
-    h1 {{ font-family: "Palatino Linotype", Palatino, Georgia, serif; font-size: 32px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.2; margin: 0.25rem 0 0.45rem; }}
-    .motto {{ font-style: italic; color: var(--ink-soft); font-size: 15.5px; }}
-    .marginalia-box {{
-      border-left: 2px solid var(--rubric); padding-left: 1rem; font-size: 12px;
-    }}
-    .stamp {{
-      display: inline-block; border: 1.5px solid var(--verdigris); color: var(--verdigris);
-      padding: 2px 8px; font-size: 10.5px; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 6px;
-    }}
-
-    /* Ledger Summary Band (No Boxes: Pure Hairline Rules) */
-    .ledger-band {{
-      display: grid; grid-template-columns: repeat(6, 1fr);
-      border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark);
-      background: var(--paper-2); margin-bottom: 2.25rem;
-    }}
-    @media (max-width: 960px) {{ .ledger-band {{ grid-template-columns: repeat(3, 1fr); }} }}
-    @media (max-width: 560px) {{ .ledger-band {{ grid-template-columns: repeat(2, 1fr); }} }}
-    .cell {{ padding: 0.95rem 1rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }}
-    .cell:last-child {{ border-right: none; }}
-    .cell-k {{ font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }}
-    .cell-v {{ font-family: "SF Mono", Menlo, monospace; font-size: 20px; font-weight: 600; color: var(--ink); margin: 4px 0 2px; }}
-    .cell-s {{ font-size: 11px; color: var(--ink-soft); }}
-
-    /* Classical Chapter Headings */
-    .chapter {{
-      display: flex; justify-content: space-between; align-items: baseline;
-      border-bottom: 1px solid var(--rule-dark); padding-bottom: 0.35rem; margin: 2.4rem 0 1rem;
-    }}
-    .chapter h2 {{ font-family: "Palatino Linotype", Palatino, Georgia, serif; font-size: 20px; font-weight: 600; letter-spacing: 0.01em; }}
-    .chapter h2 .num {{ color: var(--rubric); margin-right: 0.5rem; font-style: italic; }}
-    .chapter .sub {{ font-size: 10.5px; letter-spacing: 0.1em; color: var(--ink-soft); text-transform: uppercase; }}
-
-    /* Tufte Asymmetric Spread (Heatmap + Sidenotes) */
-    .spread {{ display: grid; grid-template-columns: 1.45fr 1fr; gap: 2rem; align-items: start; }}
-    @media (max-width: 880px) {{ .spread {{ grid-template-columns: 1fr; }} }}
-    .vellum-box {{ background: var(--paper-2); border: 1px solid var(--rule); padding: 1.2rem 1.35rem; }}
-    .kicker-sm {{ font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rubric); margin-bottom: 0.7rem; font-weight: 600; }}
-    .heatmap-wrap {{ overflow-x: auto; padding-bottom: 4px; }}
-    .zone-bar {{ display: flex; height: 7px; background: var(--paper-3); border: 1px solid var(--rule); margin: 0.5rem 0 0.85rem; }}
-    .zone-a {{ background: var(--rubric); }}
-    .zone-b {{ background: var(--verdigris); }}
-    .kv {{ display: flex; justify-content: space-between; border-bottom: 1px dotted var(--rule); padding: 0.35rem 0; font-size: 12px; }}
-
-    /* Hand-Tipped Bookplates (The Six Accademie) */
-    .plates {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }}
-    @media (max-width: 980px) {{ .plates {{ grid-template-columns: repeat(3, 1fr); }} }}
-    @media (max-width: 560px) {{ .plates {{ grid-template-columns: repeat(2, 1fr); }} }}
-    .plate {{ text-align: center; }}
-    .plate-frame {{
-      padding: 6px; border: none; background: transparent; margin-bottom: 0.5rem;
-      display: flex; align-items: center; justify-content: center;
-    }}
-    .plate-frame img {{ width: 100%; aspect-ratio: 1/1; object-fit: contain; display: block; }}
-    .plate-name {{ font-size: 13.5px; font-weight: 600; color: var(--ink); }}
-    .plate-code {{ font-size: 9.5px; color: var(--rubric); margin: 2px 0 3px; }}
-    .plate-gate {{ font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; font-style: italic; }}
-
-    /* Controls & Editorial Ledger Tables */
-    .controls {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; }}
-    .pills {{ display: flex; gap: 0.35rem; flex-wrap: wrap; }}
-    .pill {{
-      background: transparent; border: 1px solid var(--rule); color: var(--ink-soft);
-      padding: 3px 10px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
-    }}
-    .pill.active, .pill:hover {{ border-color: var(--rubric); color: var(--rubric); background: var(--paper-2); }}
-    input.search {{
-      background: var(--paper-2); border: 1px solid var(--rule-dark); color: var(--ink);
-      padding: 5px 10px; width: 290px; font-size: 12px; font-family: "SF Mono", Menlo, monospace;
-    }}
-    .table-wrap {{ overflow-x: auto; border-top: 1.5px solid var(--rule-dark); border-bottom: 1.5px solid var(--rule-dark); }}
-    table {{ width: 100%; border-collapse: collapse; }}
-    th, td {{ padding: 0.62rem 0.7rem; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }}
-    th {{ background: var(--paper-2); color: var(--ink); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }}
-    tr:hover td {{ background: var(--paper-2); }}
-    .serif-cell {{ font-size: 14px; }}
-    .bar-cell {{ display: flex; align-items: center; gap: 8px; }}
-    .mini-bar {{ width: 68px; height: 5px; background: var(--paper-3); border: 1px solid var(--rule); }}
-    .mini-fill {{ height: 100%; background: var(--rubric); }}
-    .status-complete {{ color: var(--verdigris); font-weight: 700; }}
-    .status-active {{ color: var(--rubric); font-weight: 700; }}
-    .status-pending {{ color: var(--ink-soft); }}
-    .tag-ok {{ border: 1px solid var(--verdigris); color: var(--verdigris); padding: 1px 6px; font-size: 10px; font-family: "SF Mono", Menlo, monospace; }}
-    .tag-std {{ border: 1px solid var(--rule); color: var(--ink-soft); padding: 1px 6px; font-size: 10px; font-family: "SF Mono", Menlo, monospace; }}
-    .tag-flag {{ border: 1px solid var(--rubric); color: var(--rubric); font-weight: 700; padding: 1px 6px; font-size: 10px; font-family: "SF Mono", Menlo, monospace; }}
-    .hash {{ color: var(--verdigris); cursor: pointer; }}
-    .hash:hover {{ text-decoration: underline; }}
-
-    /* Monographs & Colophon */
-    .vols {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid var(--rule-dark); border-left: 1px solid var(--rule); }}
-    a.vol-row {{
-      display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink);
-      background: var(--paper-2); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-      padding: 0.9rem 1rem;
-    }}
-    a.vol-row:hover {{ background: var(--paper-3); }}
-    .vol-name {{ font-size: 14px; }}
-    footer.colophon {{
-      margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule-dark);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-      font-size: 12px; color: var(--ink-soft);
-    }}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(p['name'])}: study record</title>
+<meta name="description" content="{e(p['kind'])}. {e(state_sentence(stats))}">
+<link rel="icon" type="image/svg+xml" href="arms.svg">
+<style>{CSS}</style>
 </head>
 <body>
-  <div class="folio">
-    <div class="running-bar mono">
-      <span>FRANKFURT AM MAIN · 2026 · GITHUB.COM/ZAUBERSTERN/GYM</span>
-      <span>108-CREDIT CURRICULUM · PUBLIC VERIFICATION</span>
-    </div>
-
-    <header>
-      <div class="seal-frame"><img src="sigils/athenaeum_grand_seal.png" alt="The Athenaeum: Grand Seal" /></div>
-      <div>
-        <div class="edition mono">The Athenaeum · Schola Polymathica · Gymnasion</div>
-        <h1>Academic Progress &amp; Coursework Verification</h1>
-        <div class="motto">Nulla Verba Sine Codice, Nulla Theoria Sine Invariante.</div>
-      </div>
-      <div class="marginalia-box mono">
-        <div class="stamp">SHA-256 VERIFIED · {stats['blocks']} BLK</div>
-        <div class="muted">HEAD: {html.escape(stats['head_hash'][:20])}…</div>
-        <div class="muted">UTC : {html.escape(stats['head_ts'])}</div>
-        <div style="margin-top:4px;color:{flag_color};font-weight:700">{flag_label}</div>
-      </div>
-    </header>
-
-    <section class="ledger-band">
-      <div class="cell"><div class="cell-k mono">Degree Credits</div><div class="cell-v">{stats['credits_earned']:.2f}<span class="muted" style="font-size:12px">/108</span></div><div class="cell-s">68 Core · 40 Advanced</div></div>
-      <div class="cell"><div class="cell-k mono">Verified Hours</div><div class="cell-v">{stats['total_hours']}h</div><div class="cell-s">Zone A {stats['zone_a_hours']}h · B {stats['zone_b_hours']}h</div></div>
-      <div class="cell"><div class="cell-k mono">Merkle Traces</div><div class="cell-v">{stats['merkle_pct']}%</div><div class="cell-s">{stats['merkle_sessions']}/{stats['sessions']} brick-by-brick</div></div>
-      <div class="cell"><div class="cell-k mono">Keystrokes &amp; LOC</div><div class="cell-v">{stats['total_keys']:,}</div><div class="cell-s">+{stats['total_added']} / -{stats['total_deleted']} lines</div></div>
-      <div class="cell"><div class="cell-k mono">FSRS 3× Mastery</div><div class="cell-v">{stats['fsrs_mastered']}/{stats['fsrs_total']}</div><div class="cell-s">90% DSR · {stats['til_count']} TIL(s)</div></div>
-      <div class="cell"><div class="cell-k mono">Assessment Score</div><div class="cell-v">{stats['total_xp']:,}</div><div class="cell-s">{stats['exam_sessions']} proctored exam(s)</div></div>
-    </section>
-
-    <div class="chapter">
-      <h2><span class="num">I.</span> Study Activity &amp; Session Verification</h2>
-      <span class="sub mono">16-Week Activity Heatmap · 5.5h Daily Deep-Work Target</span>
-    </div>
-    <section class="spread">
-      <div class="vellum-box">
-        <div class="kicker-sm mono">16-Week Daily Activity (Hover Any Day)</div>
-        <div class="heatmap-wrap">{heatmap_svg}</div>
-        <div class="mono muted" style="margin-top:8px">Active Days: {stats['active_days']} · Sealed Sessions: {stats['sessions']} · Proctored Exams: {stats['exam_sessions']}</div>
-      </div>
-      <div class="vellum-box">
-        <div class="kicker-sm mono">Focus Split &amp; Verification Rules</div>
-        <div class="mono muted">Zone A Novel Synthesis ({stats['zone_a_pct']}%) vs. Zone B Execution</div>
-        <div class="zone-bar">
-          <div class="zone-a" style="width:{stats['zone_a_pct']}%"></div>
-          <div class="zone-b" style="width:{max(0.0, 100.0 - stats['zone_a_pct']) if stats['sessions'] > 0 else 0.0}%"></div>
-        </div>
-        <div class="mono">
-          <div class="kv"><span class="muted">Active Macro-Season</span><span class="rubric">SEASON I (Days 1–45)</span></div>
-          <div class="kv"><span class="muted">Priority Stack</span><span>#1 SYS/ALG · #2 AWS · #3 GER · #4 DBMS</span></div>
-          <div class="kv"><span class="muted">Paste-Burst Threshold</span><span>&gt; 2,500 B / 30s tick</span></div>
-          <div class="kv"><span class="muted">Independent Audit</span><span class="verdigris">make audit (13/13 CI)</span></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="chapter">
-      <h2><span class="num">II.</span> Memory Retention &amp; Review Planner</h2>
-      <span class="sub mono">Interactive FSRS Power-Law Simulator · Click Any Track to Inspect Decay</span>
-    </div>
-    <section class="spread">
-      <div class="vellum-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <div class="kicker-sm mono" style="margin:0">Retention Forecast: <span id="ret-track-lbl" style="color:var(--ink)">ALL TRACKS</span></div>
-          <div class="pills mono" id="rep-sim-pills">
-            <button class="pill active" onclick="setSimRep(0, this)">Live Deck</button>
-            <button class="pill" onclick="setSimRep(1, this)">+1 Rep</button>
-            <button class="pill" onclick="setSimRep(2, this)">+2 Reps</button>
-            <button class="pill" onclick="setSimRep(3, this)">Mastered (3x)</button>
-          </div>
-        </div>
-        <div class="pills mono" id="ret-track-pills" style="margin-bottom:10px">{''.join(track_pills)}</div>
-        <svg id="ret-svg" viewBox="0 0 560 205" width="100%" style="display:block;background:var(--paper);border:1px solid var(--rule)"></svg>
-        <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
-          <span class="mono muted" style="white-space:nowrap">INSPECT DAY:</span>
-          <input id="day-scrubber" type="range" min="0" max="30" value="3" style="flex:1;accent-color:var(--rubric);cursor:pointer" oninput="renderRetentionChart()" />
-          <span id="day-val" class="mono" style="font-weight:700;min-width:44px">D+3</span>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)" class="mono">
-          <div><div class="muted" style="font-size:10px">UNREVIEWED (S=0.8d)</div><div id="read-ebb" style="font-size:15px;font-weight:700">-</div></div>
-          <div><div class="muted" style="font-size:10px">ACTIVE FSRS CURVE</div><div id="read-fsrs" style="font-size:15px;font-weight:700;color:var(--rubric)">-</div></div>
-          <div><div class="muted" style="font-size:10px">90% REVIEW DEADLINE</div><div id="read-due" style="font-size:15px;font-weight:700;color:var(--verdigris)">-</div></div>
-        </div>
-      </div>
-
-      <div class="vellum-box">
-        <div class="kicker-sm mono">Per-Track Memory Health &amp; Next Due Concepts</div>
-        <div class="table-wrap" style="margin-bottom:10px">
-          <table>
-            <thead>
-              <tr><th>Track</th><th>Cards</th><th>Rev/3x</th><th>R(t)</th><th>S50</th><th>Risk</th></tr>
-            </thead>
-            <tbody id="ret-rows">{''.join(telemetry_rows)}</tbody>
-          </table>
-        </div>
-        <div class="mono" style="margin-bottom:8px">
-          <div class="kv"><span class="muted">Interleaving Entropy (H)</span><span>{telemetry['interleaving_entropy']:.2f} / 1.00</span></div>
-          <div class="kv"><span class="muted">Zone-A Synthesis Avg</span><span>{telemetry['avg_zone_a_hrs']}h / 5.5h cap</span></div>
-          <div class="kv"><span class="muted">Live Due Queue</span><span id="live-due-count" class="rubric">{telemetry['forecast_30d'][0]} due now</span></div>
-        </div>
-        <div class="kicker-sm mono" style="margin-top:10px;margin-bottom:4px">Priority Concepts to Review (<code style="font-size:10px">make review</code>)</div>
-        <ul id="due-preview-list" style="list-style:none;font-size:12px;color:var(--ink-soft);line-height:1.45"></ul>
-      </div>
-    </section>
-
-    <div class="chapter">
-      <h2><span class="num">III.</span> Coursework &amp; Credit Progress (12 Tracks)</h2>
-      <span class="sub mono">68 Core Credits · 40 Post-Graduate Credits</span>
-    </div>
-    <div class="controls">
-      <div class="pills mono" id="course-pills">
-        <button class="pill active" onclick="filterTier('all', this)">All (12)</button>
-        <button class="pill" onclick="filterTier('p0', this)">P0 Active (5)</button>
-        <button class="pill" onclick="filterTier('p1', this)">P1 Showcase (2)</button>
-        <button class="pill" onclick="filterTier('p2', this)">P2 Staged (1)</button>
-        <button class="pill" onclick="filterTier('p3', this)">P3 Advanced (4)</button>
-      </div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Code</th><th>Tier</th><th>Course</th><th>Credits</th><th>Verified Hours</th><th>Merkle</th><th>Keystrokes</th><th>FSRS</th><th>XP</th><th>Last Active</th><th>Standing</th></tr>
-        </thead>
-        <tbody id="course-rows">{''.join(course_rows)}</tbody>
-      </table>
-    </div>
-
-    <div class="chapter">
-      <h2><span class="num">IV.</span> Core Specializations &amp; Distinctions</h2>
-      <span class="sub mono">Track Distinctions · Earned via Exam &amp; Artifact Proof</span>
-    </div>
-    <section class="plates">{''.join(sigil_cards)}</section>
-
-    <div class="chapter">
-      <h2><span class="num">V.</span> Curriculum Handbooks &amp; Syllabi (PDF)</h2>
-      <span class="sub mono">Course Catalog, Transcript &amp; Examination Guides</span>
-    </div>
-    <section class="vols">{''.join(vol_links)}</section>
-
-    <div class="chapter">
-      <h2><span class="num">VI.</span> Verified Study &amp; Exam History</h2>
-      <span class="sub mono">Click Any Hash to Copy Full SHA-256 Digest</span>
-    </div>
-    <div class="controls">
-      <input class="search" id="filter" type="text" placeholder="Filter by course (e.g. CLD-502, DBS-701)..." />
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Blk</th><th>UTC Timestamp</th><th>Course</th><th>Zone</th><th>Dur</th><th>Keystrokes</th><th>Artifact / Milestone</th><th>Proof</th><th>SHA-256 Digest</th></tr>
-        </thead>
-        <tbody id="crumbs">{''.join(crumb_items)}</tbody>
-      </table>
-    </div>
-
-    <footer class="colophon">
-      <span>Independently verifiable from <code>ledger/chain.jsonl</code> with zero third-party dependencies.</span>
-      <span class="mono rubric">git clone &lt;repo&gt; &amp;&amp; cd GYM &amp;&amp; make audit</span>
-    </footer>
+<div class="mast"><div class="inner">
+  {H.arms_svg(104, p['name']).strip()}
+  <div>
+    <h1>{e(p['name'])}</h1>
+    <p class="motto">{e(p['motto'])}<span>{e(p['motto_english'])}</span></p>
+    <p class="lede">{e(p['kind'])} in computer science, cloud architecture, finance, German and music, run from {e(p['city'])}. {e(p['disclaimer'])}</p>
   </div>
-  <script>
-    const GYM_TELEMETRY = {telemetry_json};
-    let activeRetTrack = 'ALL';
-    let activeSimRep = 0;
+</div></div>
+<div class="page">
+  <p class="state">{e(state_sentence(stats))}</p>
+  <p class="asof">Generated from the ledger as it stood on {end.strftime('%d %B %Y')}.</p>
+  <nav>
+    <a href="#standing">Standing</a><a href="#courses">Courses</a><a href="#record">Record</a><a href="#evidence">Evidence</a><a href="#scale">Scale</a><a href="#week">This week</a><a href="#log">Session log</a><a href="#handbook">Handbook</a><a href="#check">Check it yourself</a>
+    <a href="{e(p['repo_url'])}">Repository</a>
+  </nav>
 
-    function fsrsR(t, s) {{ return s <= 0 ? 0 : Math.pow(1 + t / (9 * s), -1); }}
+  <h2 id="standing">Standing</h2>
+  <p>The seal is drawn from the record. A point of the star turns gold when its core course has an outside result with a public link; the four small stars do the same for the electives and the centre for the mathematics foundation; the rim marks each of the last 364 days that has a logged session.</p>
+  <div class="standing">
+    <div class="seal">{living_seal(stats).strip()}</div>
+    <div>
+      <span class="eyebrow">Rank</span>
+      <div class="rank">{e(st['rank'])}</div>
+      {H.svg_doc(H.pips_shapes(st['pips'], y=11, step=26, r=10), 130, 22, f"{st['pips']} of 5 rank stars", size=130).strip()}
+      <div class="level" role="img" aria-label="Progress to the next level: {st['level_progress'] * 100:.0f} percent"><i style="width:{st['level_progress'] * 100:.1f}%"></i></div>
+      <span class="eyebrow">Level {st['level']} · {st['xp']:,} XP</span>
+      <ul class="keys">
+        <li>{lit} of {len(stats['courses'])} lights lit on the seal; {sum(study_days(stats))} of the last 364 days carry a session.</li>
+        <li>{e(standing_sentence(stats))}</li>
+        <li>XP so far: {parts['hours']:,} from hours, {parts['card_reviews']:,} from card reviews, {parts['timed_mocks']:,} from timed mocks, {parts['notes']:,} from notes, {parts['outside_results']:,} from outside results.</li>
+        <li>Kept weeks (5 or more study days, inside the {stats['caps']['weekly_hours_cap']}-hour cap): {st['kept_weeks']}. Current run {st['kept_run']}, best {st['kept_run_best']}.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Ranks</h3>
+  <p class="small" style="max-width:72ch;font-size:15px">Rank and XP are the game layer. They are computed from the ledger and are not evidence; the outside results are. A rank needs both its XP and its outside results, so logging alone stops at Scholar. {e(stats_xp_rules(stats))}</p>
+  <div class="scroll"><table><thead><tr><th>Insignia</th><th>Rank</th><th class="num">XP needed</th><th class="num">Outside results needed</th></tr></thead><tbody>{ladder}</tbody></table></div>
+  <h3>Honours: {st['honours_earned']} of {len(st['honours'])}</h3>
+  <div class="honours">{honours}</div>
 
-    function selectRetentionTrack(code, btn) {{
-      activeRetTrack = code;
-      document.querySelectorAll('#ret-track-pills .pill').forEach(p => {{
-        p.classList.toggle('active', p.dataset.t === code);
-      }});
-      document.querySelectorAll('#ret-rows tr').forEach(tr => {{
-        tr.style.background = (tr.dataset.t === code) ? 'var(--paper-3)' : '';
-      }});
-      renderRetentionChart();
-    }}
+  <h2 id="courses">Courses</h2>
+  <p>{len(stats['courses'])} courses in four faculties. Each crest carries the university star above one plain charge; the star in a crest turns gold only when that course has its outside result.</p>
+  <div class="wall">{wall}</div>
 
-    function setSimRep(rep, btn) {{
-      activeSimRep = rep;
-      document.querySelectorAll('#rep-sim-pills .pill').forEach(p => p.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderRetentionChart();
-    }}
+  <h2 id="record">Record</h2>
+  <p>One unit is {stats['unit_rule']['hours_per_unit']} hours of workload, the scale of an ECTS credit. A course's units count as earned only when its outside result exists and is linked. Hours are logged by the student and show workload.</p>
+  <h3>Core program: {g(stats['core']['units_earned'])} of {g(stats['core']['units'])} units earned</h3>
+  <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('core')}</tbody></table></div>
+  <h3>Mathematics foundation: {g(stats['foundation']['units_earned'])} of {g(stats['foundation']['units'])} units earned</h3>
+  <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('foundation')}</tbody></table></div>
+  <h3>Advanced electives: {g(stats['advanced']['units_earned'])} of {g(stats['advanced']['units'])} units earned</h3>
+  <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('advanced')}</tbody></table></div>
 
-    function renderRetentionChart() {{
-      const svg = document.getElementById('ret-svg');
-      const day = Number(document.getElementById('day-scrubber').value || 0);
-      document.getElementById('day-val').textContent = 'D+' + day;
+  <h2 id="evidence">Evidence</h2>
+  <p>Listed from most to least trustworthy. Only the first line is meant to persuade anyone.</p>
+  <div class="facts">
+    <div><span class="label">Outside results</span><span class="value num">{stats['results_passed']} of {len(stats['courses'])}</span><span class="note">Exams, rated contests, and public artifacts with a recorded defence. Each has a link.</span></div>
+    <div><span class="label">Mock and practice scores</span><span class="value num">{stats['scores_count']}</span><span class="note">Self-marked unless the source marks automatically.</span></div>
+    <div><span class="label">Measured card recall</span><span class="value num">{e(recall_value)}</span><span class="note">{e(recall_note)} {stats['cards']['reviewed']} of {stats['cards']['total']} cards reviewed, {stats['cards']['retained']} retained.</span></div>
+    <div><span class="label">Hours logged</span><span class="value num">{g(h['total'])}</span><span class="note">Traced {g(h['by_evidence']['traced'])}, timed {g(h['by_evidence']['timed'])}, self-reported {g(h['by_evidence']['self_reported'])}. Hours earn no units.</span></div>
+  </div>
+  <h3>Logged hours per day, 16 weeks to {end.strftime('%d %b %Y')}</h3>
+  {heat}
+  <p class="small">{h['active_days']} day(s) with a session. Average deep work on those days: {g(h['deep_avg_per_day'])} h (cap {stats['caps']['deep_work_hours_per_day_cap']} h, exceeded on {h['days_over_deep_cap']} day(s)). {stats['review_flags']} traced jump(s) marked for review.</p>
+  <h3>What the tiers mean</h3>
+  <div class="scroll"><table><tbody>{tiers}</tbody></table></div>
 
-      const trackObj = activeRetTrack === 'ALL'
-        ? null
-        : GYM_TELEMETRY.tracks.find(t => t.course === activeRetTrack);
-      document.getElementById('ret-track-lbl').textContent = trackObj
-        ? (trackObj.course + ' (' + trackObj.total + ' concepts)')
-        : ('ALL TRACKS (' + GYM_TELEMETRY.total_cards + ' concepts)');
+  <h2 id="scale">How this compares</h2>
+  <p>The size of the program and every failure on its record, computed from <code>program.json</code> and the commitment register.</p>
+  <div class="facts">
+    <div><span class="label">Share of a degree</span><span class="value num">{sc['degree_pct']}%</span><span class="note">{sc['planned_hours']:,} planned hours against {sc['degree_hours']:,} for {e(sc['reference'])}.</span></div>
+    <div><span class="label">Hours proctored in person</span><span class="value num">{sc['tier_pct'].get('A1', 0)}%</span><span class="note">{e(tier_note)}</span></div>
+    <div><span class="label">Exam sittings failed</span><span class="value num">{sc['sittings']['failed']} of {sc['sittings']['booked']}</span><span class="note">Every sitting is registered before its date and stays on the record.</span></div>
+    <div><span class="label">Defences not passed</span><span class="value num">{sc['defences']['failed'] + sc['defences']['abandoned']} of {sc['defences']['opened']}</span><span class="note">Failed or abandoned. Each defence is marked against a pass mark published beforehand.</span></div>
+  </div>
+  <p class="small" style="max-width:76ch;font-size:15px">A comparison with university and professional programmes in Russia, China, the United States and Singapore scored the design {sc['score']} out of {sc['score_out_of']} on {e(sc['score_date'])}, before the changes it led to. The scores are judgements from published evidence, not measurements. <a href="{blob}{e(sc['report'])}">Read the comparison</a>.</p>
 
-      const baseS = trackObj ? trackObj.median_s_days : GYM_TELEMETRY.median_s_days;
-      const simMap = [baseS > 0 ? baseS : 3.0, 3.0, 9.5, 21.0];
-      const activeS = activeSimRep === 0 ? simMap[0] : Math.max(simMap[activeSimRep], baseS);
+  <h2 id="week">This week against the plan</h2>
+  {week_block}
 
-      const x0 = 42, y0 = 16, cw = 496, ch = 152, dMax = 30;
-      const px = d => (x0 + (d / dMax) * cw).toFixed(1);
-      const py = r => (y0 + (1 - Math.max(0, Math.min(1, r))) * ch).toFixed(1);
-      const mkPath = s => {{
-        const pts = [];
-        for (let i = 0; i <= 60; i++) {{
-          const t = (i / 60) * dMax;
-          pts.push((i === 0 ? 'M' : 'L') + px(t) + ',' + py(fsrsR(t, s)));
-        }}
-        return pts.join(' ');
-      }};
+  <h2 id="log">Session log</h2>
+  <p>{e(evidence_note(stats))} It does not prove that a session was spent studying.</p>
+  {log_block}
 
-      const rEbb = fsrsR(day, 0.8);
-      const rAct = fsrsR(day, activeS);
-      const rMas = fsrsR(day, 21.0);
-      const cx = px(day);
+  <h2 id="handbook">Handbook</h2>
+  <div class="scroll"><table><tbody>{books}</tbody></table></div>
 
-      let grid = '';
-      [100, 90, 75, 50, 25, 0].forEach(p => {{
-        const y = py(p / 100);
-        const is90 = p === 90;
-        grid += `<line x1="${{x0}}" y1="${{y}}" x2="${{x0 + cw}}" y2="${{y}}" stroke="${{is90 ? '#1F5C4A' : '#E9E7E1'}}" stroke-width="${{is90 ? 1.1 : 0.8}}" ${{is90 ? 'stroke-dasharray="4,3"' : ''}}/>`;
-        grid += `<text x="${{x0 - 6}}" y="${{Number(y) + 3}}" text-anchor="end" fill="${{is90 ? '#1F5C4A' : '#6E6E6A'}}" font-family="SFMono-Regular,Menlo,monospace" font-size="9">${{p}}%</text>`;
-      }});
-      [0, 5, 10, 15, 20, 25, 30].forEach(d => {{
-        grid += `<text x="${{px(d)}}" y="${{y0 + ch + 14}}" text-anchor="middle" fill="#6E6E6A" font-family="SFMono-Regular,Menlo,monospace" font-size="9">D+${{d}}</text>`;
-      }});
+  <h2 id="check">Check it yourself</h2>
+  <pre>git clone {e(p['repo_url'])}.git &amp;&amp; cd GYM
+make audit</pre>
+  <p>Needs only Python 3.11 or later and <code>openssl</code>. It runs the tools' tests, verifies the log, the commitment register and their outside timestamps, checks every number and image here against <code>program.json</code> and the ledger, and prints the full report. <code>make verify-external</code> then re-checks the timestamps, the archives and each outside result against servers the student does not control.</p>
 
-      svg.innerHTML = `
-        ${{grid}}
-        <line x1="${{x0}}" y1="${{y0}}" x2="${{x0}}" y2="${{y0 + ch}}" stroke="#2C2C2A" stroke-width="1"/>
-        <line x1="${{x0}}" y1="${{y0 + ch}}" x2="${{x0 + cw}}" y2="${{y0 + ch}}" stroke="#2C2C2A" stroke-width="1"/>
-        <path d="${{mkPath(0.8)}}" fill="none" stroke="#9A9890" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <path d="${{mkPath(21.0)}}" fill="none" stroke="#1F5C4A" stroke-width="1.8" opacity="0.75"/>
-        <path d="${{mkPath(activeS)}}" fill="none" stroke="#1B365D" stroke-width="2.4"/>
-        <line x1="${{cx}}" y1="${{y0}}" x2="${{cx}}" y2="${{y0 + ch}}" stroke="#1B365D" stroke-width="1" stroke-dasharray="2,2" opacity="0.6"/>
-        <circle cx="${{cx}}" cy="${{py(rEbb)}}" r="3.5" fill="#9A9890"/>
-        <circle cx="${{cx}}" cy="${{py(rMas)}}" r="3.5" fill="#1F5C4A"/>
-        <circle cx="${{cx}}" cy="${{py(rAct)}}" r="4.5" fill="#1B365D"/>
-        <text x="${{x0 + cw - 4}}" y="${{Number(py(0.90)) - 4}}" text-anchor="end" fill="#1F5C4A" font-family="SFMono-Regular,Menlo,monospace" font-size="8.5">90% RETENTION TARGET</text>
-      `;
-
-      document.getElementById('read-ebb').textContent = (rEbb * 100).toFixed(1) + '%';
-      document.getElementById('read-fsrs').textContent = (rAct * 100).toFixed(1) + '% (S=' + activeS.toFixed(1) + 'd)';
-      document.getElementById('read-due').textContent = 'Day +' + Math.max(1, Math.round(activeS));
-
-      const ul = document.getElementById('due-preview-list');
-      const items = (GYM_TELEMETRY.due_preview || []).filter(c => activeRetTrack === 'ALL' || c.course === activeRetTrack).slice(0, 4);
-      ul.innerHTML = items.length
-        ? items.map(c => `<li style="padding:3px 0;border-bottom:1px dotted var(--rule)"><code style="color:var(--rubric);font-weight:700">${{c.course}}</code> ${{c.front.replace(/</g,'&lt;')}}</li>`).join('')
-        : '<li class="muted">No unmastered concepts queued in this track.</li>';
-    }}
-
-    function filterTier(tier, btn) {{
-      document.querySelectorAll('#course-pills .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('#course-rows tr').forEach(tr => {{
-        tr.style.display = (tier === 'all' || tr.dataset.tier === tier) ? '' : 'none';
-      }});
-    }}
-    function copyHash(fullHash, el) {{
-      navigator.clipboard?.writeText(fullHash);
-      const prev = el.textContent;
-      el.textContent = 'COPIED';
-      setTimeout(() => el.textContent = prev, 1000);
-    }}
-    document.getElementById('filter').addEventListener('input', e => {{
-      const q = e.target.value.trim().toUpperCase();
-      document.querySelectorAll('#crumbs tr').forEach(tr => {{
-        tr.style.display = (!q || tr.dataset.course.includes(q)) ? '' : 'none';
-      }});
-    }});
-    renderRetentionChart();
-  </script>
+  <footer>Built by <code>scripts/build_dashboard.py</code>. Latest log hash <code>{e(stats['log']['head_hash'][:16])}</code>. Typefaces: Fraunces, Source Serif 4 and JetBrains Mono, under the SIL Open Font License.</footer>
+</div>
+<script>
+const q = document.getElementById('q');
+if (q) q.addEventListener('input', () => {{
+  const v = q.value.trim().toLowerCase();
+  document.querySelectorAll('#log tr').forEach(tr => {{ tr.hidden = v && !tr.dataset.q.includes(v); }});
+}});
+</script>
 </body>
 </html>
 """
 
 
+# ----------------------------------------------------------------------------- build
+
+def build_outputs() -> dict[Path, str]:
+    stats = compute_stats()
+    from gym_tracker import read_chain
+    stats["all_events"] = [b for b in reversed(read_chain()) if b.get("course") != "GENESIS"]
+    return {
+        IDENTITY_DIR / "arms.svg": H.arms_svg(name=stats["program"]["name"]),
+        IDENTITY_DIR / "seal.svg": ceremonial_seal(stats),
+        **{IDENTITY_DIR / "crests" / f"{c['code']}.svg": H.crest_svg(c["code"], c["title"], colour_of(stats, c), c["passed"]) for c in stats["courses"]},
+        DOCS_DIR / "arms.svg": H.arms_svg(name=stats["program"]["name"]),
+        STATUS_DIR / "seal.svg": living_seal(stats),
+        STATUS_DIR / "honours.svg": honours_svg(stats),
+        STATUS_DIR / "status.svg": status_svg(stats),
+        STATUS_DIR / "courses.svg": courses_svg(stats),
+        STATUS_DIR / "activity.svg": activity_svg(stats),
+        README_PATH: render_readme(stats),
+        DOCS_HTML_PATH: render_html(stats),
+    }
+
+
+def sync_handbook() -> None:
+    dst = DOCS_DIR / "handbook"
+    dst.mkdir(parents=True, exist_ok=True)
+    for pdf in HANDBOOK_DIR.glob("*.pdf"):
+        shutil.copy2(pdf, dst / pdf.name)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--verify", action="store_true", help="Exit non-zero if README/HTML are out of sync")
+    parser.add_argument("--verify", action="store_true", help="Exit non-zero if the built files do not match the ledger")
     args = parser.parse_args()
 
     ok, msg = verify()
@@ -1043,41 +774,20 @@ def main() -> None:
         print(f"ERROR: {msg}", file=sys.stderr)
         sys.exit(1)
 
-    chain = load_chain()
-    stats = compute_stats(chain)
-    ref_dt = parse_utc(stats["head_ts"]) or datetime.now(timezone.utc)
-    telemetry = compute_telemetry(ref_dt)
-    readme_text = render_readme(chain, stats)
-    html_text = render_html(chain, stats, telemetry)
-    svgs = {
-        TELEMETRY_DIR / "masthead.svg": render_readme_masthead_svg(stats),
-        TELEMETRY_DIR / "heatmap.svg": render_readme_heatmap_svg(stats),
-        TELEMETRY_DIR / "progress.svg": render_readme_progress_svg(stats),
-        TELEMETRY_DIR / "forgetting_curve.svg": render_forgetting_curve_svg(telemetry),
-    }
-
+    outputs = build_outputs()
     if args.verify:
-        if not README_PATH.exists() or README_PATH.read_text(encoding="utf-8") != readme_text:
-            print("ERROR: README.md is out of sync with ledger/chain.jsonl", file=sys.stderr)
+        stale = [p.relative_to(ROOT).as_posix() for p, text in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
+        if stale:
+            print("ERROR: these files do not match the ledger and program.json: " + ", ".join(stale) + ". Run `make dashboard`.", file=sys.stderr)
             sys.exit(1)
-        if not DOCS_HTML_PATH.exists() or DOCS_HTML_PATH.read_text(encoding="utf-8") != html_text:
-            print("ERROR: docs/index.html is out of sync with ledger/chain.jsonl", file=sys.stderr)
-            sys.exit(1)
-        for svg_path, svg_content in svgs.items():
-            if not svg_path.exists() or svg_path.read_text(encoding="utf-8") != svg_content:
-                print(f"ERROR: {svg_path.name} is out of sync with ledger/chain.jsonl", file=sys.stderr)
-                sys.exit(1)
-        print("[GYM DASHBOARD] README.md, docs/index.html, and telemetry SVGs match ledger/chain.jsonl.")
+        print("[dashboard] README.md, docs/index.html, the seal, the crests and the status images match the ledger.")
         return
 
-    DOCS_HTML_PATH.parent.mkdir(parents=True, exist_ok=True)
-    TELEMETRY_DIR.mkdir(parents=True, exist_ok=True)
-    sync_docs_assets()
-    for svg_path, svg_content in svgs.items():
-        svg_path.write_text(svg_content, encoding="utf-8")
-    README_PATH.write_text(readme_text, encoding="utf-8")
-    DOCS_HTML_PATH.write_text(html_text, encoding="utf-8")
-    print(f"[GYM DASHBOARD] Generated {README_PATH.name}, docs/index.html, and 3 Aldine SVGs ({stats['blocks']} blocks).")
+    sync_handbook()
+    for path, text in outputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    print(f"[dashboard] Rebuilt README.md, docs/index.html and {len(outputs) - 2} images.")
 
 
 if __name__ == "__main__":

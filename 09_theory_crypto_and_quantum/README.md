@@ -1,10 +1,8 @@
-<img src="../assets/sigils/accademia_linceorum.png" align="right" width="84" alt="Accademia Linceorum" />
+# THY-801: Theory of Computation & Cryptography
 
-# THY-801: Complexity Theory, Post-Quantum Cryptography, Game Theory & Quantum CS
-
-| Priority | Credits | Target Hours | External Judge |
-| :--- | :---: | :---: | :--- |
-| `P3` (Season III+) | `8` | `160h` | Public LaTeX Proof Portfolio + Property-Tested Rust ZK/LWE Repo + Live Proof Defense |
+| Group | Units | Planned hours | Result decided by | Evidence tier |
+| :--- | :---: | :---: | :--- | :--- |
+| Advanced elective | `6` | `180h` | Public proof portfolio, a tested implementation and a recorded closed-book exam | B (public artifact with a recorded defence) |
 
 ---
 
@@ -16,7 +14,7 @@
 
 ---
 
-## II. Five-Stage Curriculum Map
+## II. Course materials
 
 | Stage | Directory / Artifact | Purpose |
 | :--- | :--- | :--- |
@@ -39,7 +37,13 @@
 
 ---
 
-## IV. Graduation & External Verification
+## IV. Completion and outside assessment
 
-- **External Proof Requirement ([`ledger/external_proofs.json`](../ledger/external_proofs.json)):** Public repository containing 12 typeset proof PSETs + property-tested Rust ZK/LWE implementation + unedited 30-minute chalkboard proof defense.
-- **Advanced Depth Extensions:** [`00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md`](../00_ADVANCED_CHALLENGES_AND_NUANCE_BANK.md#9-thy-801-complexity-cryptography-game-theory--quantum) (Frozen-Heart Fiat-Shamir Forgery Exploit & Patch + Vickrey Bidding-Ring Collusion).
+- **Pass bar:** 12 typeset problem sets published with solutions and a property-tested Rust implementation of a Schnorr proof and a Ring-LWE scheme, plus one past exam from a public theory of computation course, picked by the public beacon from the registered list, sat closed-book in one recorded take and marked at 70% or higher against the published solutions.
+- **Stretch:** One proof formalised in Lean.
+- **Readiness check before the outside assessment:** 8 of the 12 problem sets finished and one practice paper at 70% or higher.
+- **Recorded defences needed:** 1 on beacon-picked course material, 1 closed-book exam paper. Each is registered before it starts and published whether it passes or fails.
+- **Pass mark for a defence:** The picked proof is written closed-book and contains every key step listed in the published solution.
+- **Pass mark for the exam paper:** 70% or higher against the published solutions. The marked script is published with the recording so anyone can re-mark it. The papers the beacon picks from are listed in [`ledger/defence_bank.json`](../ledger/defence_bank.json).
+- **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
+- **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#thy-801).

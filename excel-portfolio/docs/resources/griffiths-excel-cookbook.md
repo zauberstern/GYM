@@ -14,7 +14,7 @@
 
 ## Purpose for this portfolio
 
-Modern Excel **craft layer**: dynamic arrays, statistical/financial analysis, PivotTables, charts, What-If/Solver, Power Query, Power Pivot, **LET/LAMBDA**, VBA. Every flagship workbook should show several recipes from this book.
+Modern Excel **craft layer**: dynamic arrays, statistical/financial analysis, PivotTables, charts, What-If/Solver, Power Query, Power Pivot, **LET/LAMBDA**, VBA. Every main workbook should show several recipes from this book.
 
 ## Chapter-by-chapter map (portfolio-relevant)
 

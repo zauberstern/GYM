@@ -79,4 +79,4 @@ Forecasting, ARIMA, splines, eigenvalues: supporting numerics.
 
 - Published 2001: Excel UI and VBA patterns are dated; prefer modern dynamic arrays / `LAMBDA` (Griffiths) for new builds; keep Jackson for *numerical finance* content.
 - Assumes lognormal returns; smile chapter is introductory vs Rouah’s model-free / Heston treatment.
-- Bond-option section is useful conceptually but secondary to equity/vol flagships.
+- Bond-option section is useful conceptually but secondary to equity and volatility models.

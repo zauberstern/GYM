@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://raw.githubusercontent.com">
+<title>Zauberstern University: edit replay</title>
+<meta name="description" content="Play back how a piece of work was written, edit by edit, and check the recording against the session log.">
+<link rel="icon" type="image/svg+xml" href="arms.svg">
+<style>
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces72pt-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('fonts/SourceSerif4-Regular.otf.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('fonts/SourceSerif4-Semibold.otf.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+:root { --ink:#14110F; --soft:#5E574E; --rule:#D8CFBE; --track:#E4DCCB; --link:#1F4B8F; --gold:#C9A227; --pass:#1E6B4E; --fail:#9B2C1F; --paper:#FBF8F1; --wash:#F3EDE0; --night:#101B33; --mist:#B9C2D6; --fresh:#F6E7A8;
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif; --text: 'Source Serif 4', Georgia, 'Times New Roman', serif; --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#EDE8DC; --soft:#A9A294; --rule:#2B3550; --track:#1C2742; --link:#9DB7EE; --pass:#6FC59F; --fail:#F0907F; --paper:#0A1020; --wash:#111A30; --fresh:#5A4A12; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--text); }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.mast { background: var(--night); color: #F5F0E6; border-bottom: 3px solid var(--gold); }
+.mast .inner { max-width: 1080px; margin: 0 auto; padding: 36px 24px 30px; }
+.mast a { color: var(--mist); }
+.eyebrow { font: 11.5px/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mist); display: block; }
+h1 { font: 400 40px/1.1 var(--display); margin: 6px 0 10px; }
+h2 { font: 400 24px/1.2 var(--display); margin: 48px 0 6px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.lede { max-width: 70ch; margin: 0; color: var(--mist); font-size: 15.5px; line-height: 1.55; }
+.page { max-width: 1080px; margin: 0 auto; padding: 28px 24px 96px; }
+.load { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.load label { font: 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); display: grid; gap: 4px; }
+input[type=text] { font: 15px var(--mono); padding: 8px 10px; width: 30ch; max-width: 100%; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; }
+button, select, .filebtn { font: 500 13px var(--mono); padding: 8px 14px; background: var(--wash); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
+button.primary { background: var(--night); color: #F5F0E6; border-color: var(--night); }
+button:disabled { opacity: 0.5; cursor: default; }
+.load label.filebtn { display: inline-block; font: 500 13px var(--mono); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.filebtn:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+#status { color: var(--soft); min-height: 1.6em; margin: 14px 0 0; }
+#status.bad { color: var(--fail); }
+.recent { list-style: none; padding: 0; margin: 10px 0 0; font: 14px/1.7 var(--mono); }
+.checks { list-style: none; padding: 0; margin: 22px 0 0; font-size: 15.5px; }
+.checks li { padding: 8px 0 8px 28px; border-top: 1px solid var(--rule); position: relative; }
+.checks li::before { position: absolute; left: 2px; top: 8px; font: 500 14px var(--mono); }
+.checks li.ok::before { content: "ok"; color: var(--pass); }
+.checks li.no::before { content: "no"; color: var(--fail); }
+.checks li.na::before { content: ".."; color: var(--soft); }
+.checks code, .facts code { font: 13px var(--mono); overflow-wrap: anywhere; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; margin: 26px 0 0; }
+.facts div { border-top: 2px solid var(--ink); padding-top: 6px; }
+.facts dt { font: 11.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+.facts dd { margin: 2px 0 0; font: 400 26px/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.facts .flag dd { color: var(--fail); }
+.timeline { margin: 30px 0 0; }
+.timeline canvas { width: 100%; height: 84px; display: block; cursor: pointer; background: var(--wash); border: 1px solid var(--rule); border-radius: 4px; }
+.legend { font: 12px/1.5 var(--mono); color: var(--soft); margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 0; }
+.controls input[type=range] { flex: 1 1 260px; accent-color: var(--gold); }
+.controls label { font: 13px var(--mono); color: var(--soft); display: inline-flex; gap: 6px; align-items: center; }
+.clock { font: 500 14px var(--mono); font-variant-numeric: tabular-nums; min-width: 15ch; text-align: right; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; }
+.tabs button { border-radius: 4px 4px 0 0; border-bottom: none; }
+.tabs button[aria-selected=true] { background: var(--night); color: #F5F0E6; border-color: var(--night); }
+.editor { display: grid; grid-template-columns: auto 1fr; height: 62vh; min-height: 320px; overflow: auto; border: 1px solid var(--rule); background: var(--wash); font: 13.5px/1.55 var(--mono); }
+.editor pre { margin: 0; padding: 12px 14px; font: inherit; white-space: pre; tab-size: 4; font-variant-ligatures: none; }
+.editor .gutter { color: var(--soft); text-align: right; user-select: none; border-right: 1px solid var(--rule); position: sticky; left: 0; background: var(--wash); }
+.editor mark { background: var(--fresh); color: inherit; outline: 1px solid var(--gold); }
+.editor .cut { display: inline-block; width: 0; height: 1.2em; outline: 1px solid var(--fail); vertical-align: text-bottom; }
+.what { font: 13px/1.5 var(--mono); color: var(--soft); min-height: 1.5em; margin: 8px 0 0; overflow-wrap: anywhere; }
+.limits { max-width: 72ch; font-size: 16px; }
+.limits li { margin: 6px 0; }
+@media (max-width: 640px) { h1 { font-size: 32px; } .editor { height: 54vh; font-size: 12.5px; } .clock { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="mast"><div class="inner">
+  <span class="eyebrow"><a href="index.html">Zauberstern University</a> · study record</span>
+  <h1>Edit replay</h1>
+  <p class="lede">Some sessions keep a history of every change to the files being worked on. This page plays one back, so you can watch the work being written, and checks the recording against the session log. It shows how the text came to be. It does not show who typed it.</p>
+</div></header>
+<main class="page">
+  <form class="load" id="load-form">
+    <label for="sid">Session id
+      <input type="text" id="sid" name="s" placeholder="20270104T181500Z_DBS-701" autocomplete="off" spellcheck="false">
+    </label>
+    <button class="primary" type="submit">Load from the repository</button>
+    <label class="filebtn">Open a .replay.jsonl file<input type="file" id="file" accept=".jsonl,application/json"></label>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <ul class="recent" id="recent"></ul>
+
+  <section id="viewer" hidden>
+    <ul class="checks" id="checks"></ul>
+    <dl class="facts" id="facts"></dl>
+    <div class="timeline">
+      <canvas id="timeline" height="84" role="img" aria-label="Activity over the session"></canvas>
+      <p class="legend"><span><i style="background:var(--ink)"></i>characters changed</span><span><i style="background:var(--fail)"></i>growth of 1,000 characters or more in one step, marked for review</span><span><i style="background:var(--gold)"></i>checkpoint signed by an outside clock</span></p>
+    </div>
+    <div class="controls">
+      <button id="play" class="primary" type="button">Play</button>
+      <button id="back" type="button" aria-label="One event back">Back</button>
+      <button id="fwd" type="button" aria-label="One event forward">Step</button>
+      <label>Speed <select id="speed"><option value="1">1x</option><option value="5">5x</option><option value="20" selected>20x</option><option value="100">100x</option><option value="500">500x</option></select></label>
+      <label><input type="checkbox" id="skip" checked> skip pauses</label>
+      <label><input type="checkbox" id="follow" checked> follow edits</label>
+      <input type="range" id="seek" min="0" max="0" value="0" aria-label="Position in the recording">
+      <span class="clock" id="clock">0:00:00</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Recorded files"></div>
+    <div class="editor" id="editor" tabindex="0" aria-label="File contents at this point"><pre class="gutter" id="gutter" aria-hidden="true"></pre><pre id="code"></pre></div>
+    <p class="what" id="what"></p>
+  </section>
+
+  <h2>How to read a replay</h2>
+  <ul class="limits">
+    <li><strong>What is checked here.</strong> Each event carries the hash of the one before it, and this page recomputes every hash and rebuilds every state of every file in your browser. If one character of the recording were changed, a check above would fail.</li>
+    <li><strong>What ties it to real time.</strong> The first event holds a public random value that did not exist before the session, the last hash sits in a session log line signed by two timestamp authorities, and checkpoints in between are signed as the session runs. <code>make audit</code> checks those signatures; this page does not.</li>
+    <li><strong>What it cannot show.</strong> Who was at the keyboard, or where the text came from. Text can be retyped from another screen, and a script can type a prepared file at human speed. A replay makes faking slow and tedious. It does not make it impossible, and the program counts it as supporting context, never as a result.</li>
+    <li><strong>What is recorded.</strong> Only the text of files the student named for that session. No keystrokes, no clipboard, no other window.</li>
+  </ul>
+</main>
+<script>
+"use strict";
+/* ---- pure functions: also run under node by scripts/test_gym.py to keep them in step with gym_replay.py ---- */
+const REPO = "zauberstern/GYM", REF = "main";
+const RAW = "https://raw.githubusercontent.com/" + REPO + "/" + REF + "/";
+const SESSION_RE = /^[0-9]{8}T[0-9]{6}Z_[A-Z]{3}-[0-9]{3}$/;
+const LARGE_INSERT = 1000, ZERO = "0".repeat(64);
+
+function canon(v) {
+  if (v === null) return "null";
+  if (typeof v === "boolean") return v ? "true" : "false";
+  if (typeof v === "number") { if (!Number.isSafeInteger(v)) throw new Error("non-integer number"); return String(v); }
+  if (typeof v === "string") return JSON.stringify(v).replace(/[\u007f-\uffff]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+  if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
+  if (typeof v === "object") return "{" + Object.keys(v).sort().map(k => canon(k) + ":" + canon(v[k])).join(",") + "}";
+  throw new Error("unsupported value");
+}
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
+}
+async function eventHash(ev) { const body = {}; for (const k of Object.keys(ev)) if (k !== "hash") body[k] = ev[k]; return sha256(canon(body)); }
+/* positions in the file count Unicode code points; JavaScript strings count UTF-16 units */
+function unit(str, cp) {
+  if (!/[\ud800-\udbff]/.test(str)) return Math.min(cp, str.length);
+  let i = 0, n = 0;
+  while (n < cp && i < str.length) { const c = str.charCodeAt(i); i += (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) ? 2 : 1; n++; }
+  return i;
+}
+function points(str) { let n = str.length; for (let i = 0; i < str.length - 1; i++) { const c = str.charCodeAt(i); if (c >= 0xd800 && c <= 0xdbff) { n--; i++; } } return n; }
+function applyEvent(files, ev) {
+  /* returns {path, at, len} in UTF-16 units for the text this event inserted, or null */
+  if (ev.op === "file") { files.set(ev.path, ev.text); return { path: ev.path, at: 0, len: ev.base ? 0 : ev.text.length, cut: 0 }; }
+  if (ev.op === "opaque") { files.set(ev.path, null); return { path: ev.path, at: 0, len: 0, cut: 0 }; }
+  if (ev.op === "gone") { if (!files.has(ev.path)) throw new Error("event " + ev.seq + ": removed a file never recorded"); files.delete(ev.path); return null; }
+  if (ev.op === "edit") {
+    const old = files.get(ev.path);
+    if (typeof old !== "string") throw new Error("event " + ev.seq + ": edit to a file with no recorded text");
+    if (!Number.isInteger(ev.pos) || !Number.isInteger(ev.del) || ev.pos < 0 || ev.del < 0 || ev.pos + ev.del > points(old)) throw new Error("event " + ev.seq + ": edit reaches outside the text");
+    const a = unit(old, ev.pos), b = unit(old, ev.pos + ev.del);
+    files.set(ev.path, old.slice(0, a) + ev.ins + old.slice(b));
+    return { path: ev.path, at: a, len: ev.ins.length, cut: ev.del };
+  }
+  if (ev.op === "open" || ev.op === "mark" || ev.op === "close") return null;
+  throw new Error("event " + ev.seq + ": unknown operation");
+}
+function summarise(events) {
+  const s = { head: events[events.length - 1].hash, events: events.length, edits: 0, chars_in: 0, chars_out: 0, largest_insert: 0, large_inserts: 0, checkpoints: 0, duration_ms: events[events.length - 1].t };
+  for (const e of events) {
+    let g = null;
+    if (e.op === "edit") { s.edits++; const n = points(e.ins); s.chars_in += n; s.chars_out += e.del; g = n - e.del; }
+    else if (e.op === "file" && !e.base) { const n = points(e.text); s.chars_in += n; g = n; }
+    else if (e.op === "mark") s.checkpoints++;
+    if (g !== null) { if (g > s.largest_insert) s.largest_insert = g; if (g >= LARGE_INSERT) s.large_inserts++; }
+  }
+  return s;
+}
+function parseReplay(text) { return text.split("\n").filter(l => l.trim()).map(l => JSON.parse(l)); }
+async function verifyReplay(events) {
+  /* resolves to {ok, problem, summary}; the same rules as gym_replay.verify_events */
+  try {
+    if (!events.length) return { ok: false, problem: "the replay is empty" };
+    let prev = ZERO, lastT = 0;
+    for (let i = 0; i < events.length; i++) {
+      const ev = events[i];
+      if (ev.seq !== i) return { ok: false, problem: "event " + i + ": numbered " + ev.seq };
+      if (ev.prev !== prev) return { ok: false, problem: "event " + i + ": does not continue from the event before it" };
+      if (ev.hash !== await eventHash(ev)) return { ok: false, problem: "event " + i + ": contents do not match its hash" };
+      if (typeof ev.t !== "number" || !Number.isInteger(ev.t) || ev.t < lastT) return { ok: false, problem: "event " + i + ": time runs backwards" };
+      prev = ev.hash; lastT = ev.t;
+    }
+    if (events[0].op !== "open" || events[0].v !== 1) return { ok: false, problem: "the first event is not an opening event of a known version" };
+    if (events.slice(1).some(e => e.op === "open")) return { ok: false, problem: "more than one opening event" };
+    for (const e of events) if (e.op === "mark" && (e.stamped !== e.seq - 1 || !Array.isArray(e.tokens))) return { ok: false, problem: "event " + e.seq + ": malformed checkpoint" };
+    const closes = events.filter(e => e.op === "close");
+    if (closes.length !== 1 || closes[0].seq !== events.length - 1) return { ok: false, problem: "the replay was not closed, or continues after its closing event" };
+    const files = new Map();
+    for (const ev of events) {
+      applyEvent(files, ev);
+      if ((ev.op === "file" || ev.op === "edit") && await sha256(files.get(ev.path)) !== ev.sha) return { ok: false, problem: "event " + ev.seq + ": " + ev.path + " does not hash to the recorded value" };
+    }
+    return { ok: true, problem: "", summary: summarise(events) };
+  } catch (ex) { return { ok: false, problem: String(ex.message || ex) }; }
+}
+function coverage(events) {
+  /* by the replay's own times only: is every stretch closed by a checkpoint that names a token? */
+  const step = events[0].checkpoint_ms;
+  if (!step || !events[0].beacon) return false;
+  let last = 0;
+  for (const e of events) {
+    if (e.op === "mark") { if (!e.tokens.length || !e.beacon || e.t - last > step + 120000) return false; last = e.t; }
+    if (e.op === "close" && e.t - last > step + 120000) return false;
+  }
+  return true;
+}
+function clockText(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 3600) + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+
+/* ---- page ---- */
+if (typeof document !== "undefined") (function () {
+  const $ = id => document.getElementById(id);
+  const KEY = 200;
+  let shown = "", events = [], idx = 0, files = new Map(), last = null, keys = [], tab = null, clock = 0, playing = false, lastFrame = 0, dirty = true, buckets = null;
+
+  function say(msg, bad) { $("status").textContent = msg; $("status").className = bad ? "bad" : ""; }
+  function check(cls, text, code) {
+    const li = document.createElement("li"); li.className = cls; li.append(text);
+    if (code) { li.append(" "); const c = document.createElement("code"); c.textContent = code; li.append(c); }
+    $("checks").append(li);
+  }
+  function fact(label, value, flag) {
+    const d = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    if (flag) d.className = "flag"; dt.textContent = label; dd.textContent = value; d.append(dt, dd); $("facts").append(d);
+  }
+
+  function seek(n) {
+    n = Math.max(0, Math.min(events.length, n));
+    if (n < idx) { const k = Math.floor(n / KEY); files = new Map(keys[k]); idx = k * KEY; last = null; }
+    while (idx < n) {
+      if (idx % KEY === 0) keys[idx / KEY] = new Map(files);
+      const hit = applyEvent(files, events[idx]); idx++;
+      if (hit) last = hit;
+    }
+    if (last && $("follow").checked && files.has(last.path)) tab = last.path;
+    if (!files.has(tab)) tab = files.size ? Array.from(files.keys()).sort()[0] : null;
+    dirty = true;
+  }
+
+  function render() {
+    dirty = false;
+    $("seek").value = idx;
+    $("clock").textContent = clockText(clock) + " / " + clockText(events[events.length - 1].t);
+    const tabs = $("tabs"), names = Array.from(files.keys()).sort(), sig = names.join("\n") + "\n\n" + tab;
+    if (sig !== shown) { shown = sig; tabs.textContent = "";
+    for (const p of names) {
+      const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = p;
+      b.setAttribute("aria-selected", p === tab ? "true" : "false");
+      b.addEventListener("click", () => { tab = p; $("follow").checked = false; dirty = true; });
+      tabs.append(b);
+    } }
+    const code = $("code"); code.textContent = "";
+    const text = tab === null ? "" : files.get(tab);
+    let mark = null;
+    if (tab === null) code.textContent = "No file exists at this point in the recording.";
+    else if (text === null) code.textContent = "This file is not text, or is larger than 512 KB. Only its hash was recorded.";
+    else if (last && last.path === tab && (last.len || last.cut)) {
+      code.append(text.slice(0, last.at));
+      mark = document.createElement(last.len ? "mark" : "span"); if (!last.len) mark.className = "cut";
+      mark.textContent = text.slice(last.at, last.at + last.len); code.append(mark, text.slice(last.at + last.len));
+    } else code.textContent = text;
+    const lines = typeof text === "string" ? text.split("\n").length : 1;
+    $("gutter").textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n");
+    if (mark) { const ed = $("editor"); const top = mark.offsetTop - ed.clientHeight / 2; if (Math.abs(ed.scrollTop - top) > ed.clientHeight / 3) ed.scrollTop = Math.max(0, top); }
+    const ev = idx ? events[idx - 1] : null;
+    $("what").textContent = !ev ? "Start of the recording." :
+      ev.op === "edit" ? "Event " + ev.seq + " at " + clockText(ev.t) + ": " + ev.path + ", " + points(ev.ins) + " written, " + ev.del + " removed" + (points(ev.ins) - ev.del >= LARGE_INSERT ? " (marked for review)" : "") :
+      ev.op === "mark" ? "Event " + ev.seq + " at " + clockText(ev.t) + ": checkpoint" + (ev.tokens.length ? ", signed by " + ev.tokens.join(", ") : ", no outside signature (offline)") :
+      "Event " + ev.seq + " at " + clockText(ev.t) + ": " + ev.op + (ev.path ? " " + ev.path : "");
+    drawTimeline();
+  }
+
+  function drawTimeline() {
+    const cv = $("timeline"), w = cv.clientWidth, h = 84, r = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); buckets = null; }
+    const g = cv.getContext("2d"), css = getComputedStyle(document.documentElement), col = n => css.getPropertyValue(n).trim();
+    const total = Math.max(events[events.length - 1].t, 1), n = Math.max(1, Math.floor(w / 3));
+    if (!buckets || buckets.length !== n) {
+      buckets = Array.from({ length: n }, () => ({ v: 0, big: false }));
+      for (const e of events) if (e.op === "edit") { const b = buckets[Math.min(n - 1, Math.floor(e.t / total * n))]; const k = points(e.ins); b.v += k + e.del; if (k - e.del >= LARGE_INSERT) b.big = true; }
+    }
+    const peak = Math.max(1, ...buckets.map(b => Math.sqrt(b.v)));
+    g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+    buckets.forEach((b, i) => { if (!b.v) return; const bh = Math.max(2, Math.sqrt(b.v) / peak * (h - 22)); g.fillStyle = b.big ? col("--fail") : col("--ink"); g.fillRect(i * (w / n), h - 8 - bh, Math.max(1, w / n - 1), bh); });
+    g.fillStyle = col("--gold");
+    for (const e of events) if (e.op === "mark") { const x = e.t / total * w; g.beginPath(); g.moveTo(x - 4, 2); g.lineTo(x + 4, 2); g.lineTo(x, 10); g.closePath(); g.fill(); }
+    g.fillStyle = col("--link"); g.fillRect(Math.min(w - 2, clock / total * w), 0, 2, h);
+  }
+
+  function frame(now) {
+    if (playing) {
+      const dt = Math.min(now - lastFrame, 250); lastFrame = now;
+      clock += dt * Number($("speed").value);
+      if ($("skip").checked && idx < events.length && events[idx].t - clock > 3000) clock = events[idx].t - 3000;
+      let n = idx; while (n < events.length && events[n].t <= clock) n++;
+      if (n !== idx) seek(n);
+      if (idx >= events.length) { playing = false; clock = events[events.length - 1].t; $("play").textContent = "Replay"; dirty = true; }
+      if (!dirty && events.length) { $("clock").textContent = clockText(clock) + " / " + clockText(events[events.length - 1].t); drawTimeline(); }
+    }
+    if (dirty && events.length) render();
+    requestAnimationFrame(frame);
+  }
+  function jump(n) { playing = false; $("play").textContent = "Play"; seek(n); clock = idx ? events[idx - 1].t : 0; }
+
+  async function show(text, origin, sessionId) {
+    $("viewer").hidden = true; $("checks").textContent = ""; $("facts").textContent = ""; playing = false; events = [];
+    $("tabs").textContent = ""; $("code").textContent = ""; $("gutter").textContent = ""; $("what").textContent = ""; shown = "";
+    if (!crypto.subtle) { say("This browser will not hash here. Open the page over https or from localhost.", true); return; }
+    let parsed;
+    try { parsed = parseReplay(text); } catch (ex) { say("That file is not a replay: " + ex.message, true); return; }
+    say("Checking " + parsed.length + " events ...");
+    const res = await verifyReplay(parsed);
+    $("viewer").hidden = false;
+    if (!res.ok) { check("no", "The recording does not verify: " + res.problem + ". Nothing in it should be trusted."); say("Loaded from " + origin + ". Verification failed.", true); return; }
+    const s = res.summary, first = parsed[0];
+    check("ok", "Every one of the " + s.events + " events continues from the one before it, and the edits rebuild every recorded state of every file.");
+    check("ok", "Last hash:", s.head);
+    check(first.beacon ? "ok" : "na", first.beacon ? "Opens with public random value round " + first.beacon.round + " (drand quicknet), so it cannot have been started before that round was published." : "Opens without a public random value (recorded offline), so nothing here bounds when it started.");
+    const signed = parsed.filter(e => e.op === "mark" && e.tokens.length).length;
+    check(coverage(parsed) ? "ok" : "na", coverage(parsed)
+      ? signed + " of " + s.checkpoints + " checkpoint(s) name a timestamp token and no stretch is left open, so the pace of the edits can be pinned to outside clocks. The tokens themselves are checked by make audit, not by this page."
+      : signed + " of " + s.checkpoints + " checkpoint(s) name a timestamp token and at least one stretch has none. This replay shows the order of the edits; nothing outside the student's machine confirms their pace.");
+    if (sessionId) {
+      try {
+        const chain = (await (await fetch(RAW + "ledger/chain.jsonl", { cache: "no-store" })).text()).split("\n").filter(l => l.trim()).map(l => JSON.parse(l));
+        const line = chain.find(l => l.replay && typeof l.replay.file === "string" && l.replay.file.endsWith("/" + sessionId + ".replay.jsonl"));
+        if (!line) check("no", "No line of the session log names this recording.");
+        else if (line.replay.head !== s.head) check("no", "Line " + line.index + " of the session log names this recording with a different last hash. One of the two was changed.");
+        else check("ok", "The last hash is the one stored in line " + line.index + " of the session log (" + line.course + ", " + line.timestamp_utc + "). make audit checks that line's outside timestamps.");
+      } catch (ex) { check("na", "Could not read the session log to compare the last hash."); }
+    } else check("na", "Opened from a file. Compare the last hash with the replay.head field of the session's line in ledger/chain.jsonl.");
+    fact("Length", clockText(s.duration_ms)); fact("Edits", s.edits.toLocaleString("en")); fact("Written", s.chars_in.toLocaleString("en")); fact("Removed", s.chars_out.toLocaleString("en"));
+    fact("Revised", Math.round(100 * s.chars_out / Math.max(s.chars_in, 1)) + "%"); fact("For review", String(s.large_inserts), s.large_inserts > 0); fact("Checkpoints", String(s.checkpoints));
+    events = parsed; idx = 0; files = new Map(); keys = []; last = null; tab = null; clock = 0; buckets = null;
+    $("seek").max = events.length; $("play").textContent = "Play";
+    let n = 0; while (n < events.length && events[n].t === 0 && events[n].op !== "edit") n++;
+    seek(n);
+    say("Loaded " + first.session + " (" + first.course + ", started " + first.started_utc + ") from " + origin + ".");
+  }
+
+  async function loadRemote(id) {
+    if (!SESSION_RE.test(id)) { say("A session id looks like 20270104T181500Z_DBS-701.", true); return; }
+    say("Fetching " + id + " ...");
+    try {
+      const r = await fetch(RAW + "ledger/sessions/" + id + ".replay.jsonl", { cache: "no-store" });
+      if (!r.ok) { say("The repository has no replay for " + id + " (HTTP " + r.status + ").", true); return; }
+      await show(await r.text(), "github.com/" + REPO, id);
+    } catch (ex) { say("Could not reach the repository: " + ex.message, true); }
+  }
+  async function listRecent() {
+    try {
+      const lines = (await (await fetch(RAW + "ledger/chain.jsonl", { cache: "no-store" })).text()).split("\n").filter(l => l.trim()).map(l => JSON.parse(l)).filter(l => l.replay && typeof l.replay.file === "string");
+      if (!lines.length) { say("No session with an edit replay has been recorded yet."); return; }
+      say("Sessions with an edit replay, newest first:");
+      for (const l of lines.reverse().slice(0, 40)) {
+        const id = l.replay.file.split("/").pop().replace(".replay.jsonl", ""); if (!SESSION_RE.test(id)) continue;
+        const li = document.createElement("li"), a = document.createElement("a"); a.href = "?s=" + id; a.textContent = id;
+        li.append(a, "  " + l.artifact + ", " + Math.round(l.duration_min) + " min"); $("recent").append(li);
+      }
+    } catch (ex) { say("Enter a session id, or open a replay file from a clone of the repository."); }
+  }
+
+  $("load-form").addEventListener("submit", e => { e.preventDefault(); const id = $("sid").value.trim(); if (SESSION_RE.test(id)) history.replaceState(null, "", "?s=" + id); $("recent").textContent = ""; loadRemote(id); });
+  $("file").addEventListener("change", async e => { const f = e.target.files[0]; if (f) { $("recent").textContent = ""; await show(await f.text(), "the file " + f.name, null); } });
+  $("play").addEventListener("click", () => { if (!events.length) return; if (idx >= events.length) { seek(0); clock = 0; } playing = !playing; lastFrame = performance.now(); $("play").textContent = playing ? "Pause" : "Play"; });
+  $("back").addEventListener("click", () => jump(idx - 1));
+  $("fwd").addEventListener("click", () => jump(idx + 1));
+  $("seek").addEventListener("input", e => jump(Number(e.target.value)));
+  $("follow").addEventListener("change", () => { dirty = true; });
+  $("timeline").addEventListener("click", e => { if (!events.length) return; const box = e.currentTarget.getBoundingClientRect(); const t = (e.clientX - box.left) / box.width * events[events.length - 1].t; let n = 0; while (n < events.length && events[n].t <= t) n++; jump(n); clock = t; });
+  window.addEventListener("resize", () => { dirty = true; });
+  requestAnimationFrame(frame);
+
+  const wanted = new URLSearchParams(location.search).get("s");
+  if (wanted) { $("sid").value = wanted; loadRemote(wanted); } else listRecent();
+})();
+</script>
+</body>
+</html>

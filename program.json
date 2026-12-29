@@ -1,0 +1,500 @@
+{
+  "name": "Zauberstern University",
+  "short_name": "Zauberstern University",
+  "kind": "Independent study program",
+  "disclaimer": "A personal, self-directed study program run by one person with AI tools. It is not an accredited institution and awards no degree. Units measure planned workload; they are counted as earned only when an outside body or a public, timestamped artifact confirms the result.",
+  "student": "Kartik",
+  "city": "Frankfurt am Main",
+  "repo_url": "https://github.com/zauberstern/GYM",
+  "site_url": "https://zauberstern.github.io/GYM/",
+  "unit_rule": {
+    "hours_per_unit": 30,
+    "basis": "1 unit = 30 hours of total workload, the upper end of the 25 to 30 hours per ECTS credit set out in the ECTS Users' Guide (European Commission, 2015). A full-time academic year is 60 ECTS."
+  },
+  "workload_rule": {
+    "weekly_hours_cap": 45,
+    "deep_work_hours_per_day_cap": 4,
+    "sleep_hours_min": 7,
+    "rest_days_per_week": 1,
+    "quarter_weeks": 12
+  },
+  "evidence_tiers": {
+    "A1": "Proctored in person with a government ID check, decided by an outside body. Bound to a person.",
+    "A2": "Decided by an outside platform but bound to an account: a contest rating. It does not show who did the work, so it also needs a recorded defence.",
+    "B": "Public artifact anyone can run, watch or read, plus a recorded defence of it on material picked by a public random beacon, marked against a pass mark published beforehand. It shows the artifact works and that the student could handle unprepared material on camera.",
+    "C": "Self-reported log: hours, notes and practice scores recorded by the student. Workload only, never a result."
+  },
+  "courses": [
+    {
+      "code": "ALG-601",
+      "title": "Algorithms & Problem Solving",
+      "dir": "07_algorithmic_thinker",
+      "group": "core",
+      "priority": 1,
+      "hours": 300,
+      "quarters": {
+        "Q1": 8,
+        "Q2": 7,
+        "Q4": 10
+      },
+      "examiner": "Codeforces rated contests and a recorded closed-book exam",
+      "tier": "A2",
+      "pass_bar": "Public handle with at least 20 rated contests and a rating of 1600 or higher (Expert), plus one past exam from a public algorithms course, picked by the public beacon from the registered list, sat closed-book in one recorded take and marked at 70% or higher against the published solutions",
+      "stretch": "Rating of 1900 or higher (Candidate Master)",
+      "readiness": "8 timed 90-minute problem sets at 2 of 3 solved or better",
+      "faculty": "computing",
+      "binding": "account",
+      "sitting": "unproctored"
+    },
+    {
+      "code": "SYS-601",
+      "title": "Distributed Systems & System Design",
+      "dir": "05_system_design_and_eng",
+      "group": "core",
+      "priority": 1,
+      "hours": 210,
+      "quarters": {
+        "Q1": 8,
+        "Q2": 4.5,
+        "Q4": 5
+      },
+      "examiner": "Public repository, the Maelstrom checker, a 90-day public service and recorded defences",
+      "tier": "B",
+      "pass_bar": "Public repository with 2 failure labs that run from one command, each with a written postmortem, and all six Gossip Glomers challenges passing under the Maelstrom checker in public CI; one small service run in public for 90 days with a status page, a stated availability target, weekly fault injection and a published report with every postmortem; 3 recorded 45-minute design defences on prompts picked by the public beacon; plus one past exam from a public distributed systems course, picked by the public beacon from the registered list, sat closed-book in one recorded take and marked at 70% or higher against the published solutions",
+      "stretch": "A real onsite system design round passed",
+      "readiness": "12 design documents and 24 timed 45-minute whiteboard drills",
+      "faculty": "computing",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
+      "code": "CLD-502",
+      "title": "AWS Solutions Architecture",
+      "dir": "02_aws_solutions_architect",
+      "group": "core",
+      "priority": 2,
+      "hours": 180,
+      "quarters": {
+        "Q1": 15
+      },
+      "examiner": "AWS Certification (Pearson VUE test centre)",
+      "tier": "A1",
+      "pass_bar": "SAA-C03 passed (AWS pass mark 720 of 1000) and SAP-C02 passed (AWS pass mark 750 of 1000), each with a public Credly badge",
+      "stretch": "Terraform repository for the 19 labs with a clean Checkov scan in CI",
+      "readiness": "Two timed practice exams at 80% or higher before booking each exam",
+      "faculty": "computing",
+      "binding": "person",
+      "sitting": "test_centre"
+    },
+    {
+      "code": "GER-402",
+      "title": "German to Full Fluency (A2 to C2)",
+      "dir": "03_deutsch_c2",
+      "group": "core",
+      "priority": 3,
+      "hours": 900,
+      "quarters": {
+        "Q1": 8,
+        "Q2": 9,
+        "Q3": 8,
+        "Q4": 10,
+        "Q5": 10,
+        "Q6": 10,
+        "Q7": 10,
+        "Q8": 10
+      },
+      "examiner": "Keyed C2 model papers and recorded defences on beacon-picked material",
+      "tier": "B",
+      "pass_bar": "Four recorded defences at C2 level, each on material picked by the public beacon when the recording starts. Reading and listening are each sat on a published C2 model paper and scored 60% or higher against its official answer key. Writing and speaking are each scored on the published rubric by two different AI models run separately, and both must place the work at C2. Every recording, prompt and model output is published unedited",
+      "stretch": "The same four defences repeated a year later on new material with no loss of level",
+      "readiness": "Level checks passed at B2 and at C1 (timed, all four skills, 75% or higher) and 100 hours of logged speaking",
+      "faculty": "arts",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
+      "code": "DBS-701",
+      "title": "Database Systems",
+      "dir": "06_dbms_and_oss_creator",
+      "group": "core",
+      "priority": 4,
+      "hours": 300,
+      "quarters": {
+        "Q1": 4,
+        "Q2": 14,
+        "Q3": 7
+      },
+      "examiner": "Public engine repository, the Elle checker and recorded defences",
+      "tier": "B",
+      "pass_bar": "Public storage engine repository whose CI runs crash-recovery and deterministic simulation tests and an Elle history check with zero anomalies at the claimed isolation level, plus 2 recorded 60-minute defences: in each, the public beacon picks a subsystem, which is explained and then changed and tested live; plus one past exam from a public database systems course, picked by the public beacon from the registered list, sat closed-book in one recorded take and marked at 70% or higher against the published solutions",
+      "stretch": "A TLA+ specification checked with TLC, a reproducible benchmark write-up, and merged pull requests in an established open-source database",
+      "readiness": "12 paper critiques and 6 engine subsystems with tests",
+      "faculty": "computing",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
+      "code": "FIN-501",
+      "title": "Financial Modeling in Excel",
+      "dir": "excel-portfolio",
+      "group": "core",
+      "priority": 5,
+      "hours": 60,
+      "quarters": {
+        "Q2": 5
+      },
+      "examiner": "Unedited recordings of timed builds",
+      "tier": "B",
+      "pass_bar": "4 unedited recordings of a timed build from a blank sheet, one per model tier, each ending with every audit check at zero",
+      "stretch": "Performance attribution workbook (Brinson-Fachler with Carino linking), built in a fifth recorded session",
+      "readiness": "20 keyboard-only practice builds. The 8 script-generated workbooks in models/ are reference solutions, not results",
+      "faculty": "finance",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
+      "code": "MUS-101",
+      "title": "Piano for Beginners",
+      "dir": "04_piano_beginner",
+      "group": "core",
+      "priority": 5,
+      "hours": 45,
+      "quarters": {
+        "Q1": 1.25,
+        "Q2": 1.25,
+        "Q3": 1.25
+      },
+      "examiner": "Unedited single-take recording",
+      "tier": "B",
+      "pass_bar": "One unedited single-take recording of the recital programme",
+      "stretch": "ABRSM Grade 1 exam",
+      "readiness": "180 daily 15-minute sessions and 12 weekly recordings",
+      "faculty": "arts",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
+      "code": "FIN-502",
+      "title": "CFA Level I",
+      "dir": "01_cfa_level_1",
+      "group": "core",
+      "priority": 6,
+      "hours": 300,
+      "quarters": {
+        "Q3": 25
+      },
+      "examiner": "CFA Institute (proctored exam, in person)",
+      "tier": "A1",
+      "pass_bar": "CFA Level I exam passed",
+      "stretch": "None",
+      "readiness": "Two full mock exams at 70% or higher",
+      "faculty": "finance",
+      "binding": "person",
+      "sitting": "test_centre"
+    },
+    {
+      "code": "MTH-501",
+      "title": "Probability, Linear Algebra & Discrete Mathematics",
+      "dir": "12_mathematics_foundation",
+      "group": "foundation",
+      "priority": 6,
+      "hours": 300,
+      "quarters": {
+        "Q4": 12.5,
+        "Q5": 12.5
+      },
+      "examiner": "Society of Actuaries (Exam P, test centre) and a recorded closed-book exam",
+      "tier": "A1",
+      "pass_bar": "SOA Exam P passed at a test centre, plus one past exam from a public linear algebra course, picked by the public beacon from the registered list, sat closed-book in one recorded take and marked at 70% or higher against the published solutions",
+      "stretch": "One past discrete mathematics exam sat under the same rule",
+      "readiness": "Three timed Exam P practice papers at 75% or higher before booking",
+      "faculty": "computing",
+      "binding": "person",
+      "sitting": "test_centre"
+    },
+    {
+      "code": "SIL-701",
+      "title": "Operating Systems & Compilers",
+      "dir": "08_os_compilers_and_silicon",
+      "group": "advanced",
+      "priority": 7,
+      "hours": 240,
+      "quarters": {
+        "Q5": 12,
+        "Q6": 8
+      },
+      "examiner": "Published course autograders and a recorded closed-book exam",
+      "tier": "B",
+      "pass_bar": "Public repositories whose CI passes the rCore, minidecaf and CS144 lab test suites, plus one past exam from a public operating systems course, picked by the public beacon from the registered list, sat closed-book in one recorded take and marked at 70% or higher against the published solutions",
+      "stretch": "Lock-free SPSC ring buffer with a clean ThreadSanitizer run and a benchmark write-up",
+      "readiness": "9 kernel labs and 5 compiler stages",
+      "faculty": "computing",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
+      "code": "THY-801",
+      "title": "Theory of Computation & Cryptography",
+      "dir": "09_theory_crypto_and_quantum",
+      "group": "advanced",
+      "priority": 7,
+      "hours": 180,
+      "quarters": {
+        "Q6": 15
+      },
+      "examiner": "Public proof portfolio, a tested implementation and a recorded closed-book exam",
+      "tier": "B",
+      "pass_bar": "12 typeset problem sets published with solutions and a property-tested Rust implementation of a Schnorr proof and a Ring-LWE scheme, plus one past exam from a public theory of computation course, picked by the public beacon from the registered list, sat closed-book in one recorded take and marked at 70% or higher against the published solutions",
+      "stretch": "One proof formalised in Lean",
+      "readiness": "8 of the 12 problem sets finished and one practice paper at 70% or higher",
+      "faculty": "computing",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
+      "code": "QNT-801",
+      "title": "Probability, Machine Learning & Quantitative Methods",
+      "dir": "10_stochastic_ml_rl_and_quant",
+      "group": "advanced",
+      "priority": 7,
+      "hours": 180,
+      "quarters": {
+        "Q7": 15
+      },
+      "examiner": "Reproducible replication repository and a public leaderboard",
+      "tier": "B",
+      "pass_bar": "Public repository that reproduces a published result from fixed seeds with one command, with an ablation table and a data-leakage check, plus one closed competition on a public leaderboard platform finished in the top 20% from an account registered beforehand",
+      "stretch": "A second replication in a different area",
+      "readiness": "10 worked derivations",
+      "faculty": "finance",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
+      "code": "RES-901",
+      "title": "Independent Research Project",
+      "dir": "11_independent_research",
+      "group": "advanced",
+      "priority": 8,
+      "hours": 240,
+      "quarters": {
+        "Q7": 6,
+        "Q8": 14
+      },
+      "examiner": "Public preprint, reproducible artifact and a recorded defence",
+      "tier": "B",
+      "pass_bar": "A paper published as a public preprint with an artifact that reproduces every figure from one command, plus a recorded 90-minute defence in which the public beacon picks a figure to reproduce live and the claims to defend",
+      "stretch": "Paper submitted to a peer-reviewed workshop or conference",
+      "readiness": "10-page proposal, self-reviewed against a published checklist after a critique by an AI model",
+      "faculty": "research",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    }
+  ],
+  "motto": "Stern für Stern",
+  "founded": 2026,
+  "faculties": {
+    "computing": {
+      "name": "Faculty of Computing",
+      "colour": "#1F5FA8"
+    },
+    "finance": {
+      "name": "Faculty of Finance",
+      "colour": "#1E6B4E"
+    },
+    "arts": {
+      "name": "Faculty of Language and Music",
+      "colour": "#6B3F8F"
+    },
+    "research": {
+      "name": "Research",
+      "colour": "#9B2D2A"
+    }
+  },
+  "standing": {
+    "rule": "XP and rank are computed from the ledger by scripts/gym_telemetry.py; nothing is typed in. XP rewards logged work, weighted by how it was recorded. Rank needs XP and linked outside results, so no amount of logging alone can raise rank past Scholar. Neither XP nor rank is evidence of anything: the evidence is the outside results.",
+    "xp": {
+      "per_hour": {
+        "traced": 10,
+        "timed": 6,
+        "self_reported": 3
+      },
+      "per_card_review": 1,
+      "per_timed_mock": 20,
+      "per_note": 5,
+      "per_unit_earned": 300,
+      "over_cap": "Hours beyond the weekly cap earn no XP."
+    },
+    "xp_per_level": 500,
+    "ranks": [
+      {
+        "name": "Candidate",
+        "min_xp": 0,
+        "min_results": 0,
+        "pips": 0
+      },
+      {
+        "name": "Scholar",
+        "min_xp": 1000,
+        "min_results": 0,
+        "pips": 1
+      },
+      {
+        "name": "Fellow",
+        "min_xp": 5000,
+        "min_results": 1,
+        "pips": 2
+      },
+      {
+        "name": "Senior Fellow",
+        "min_xp": 12000,
+        "min_results": 3,
+        "pips": 3
+      },
+      {
+        "name": "Master",
+        "min_xp": 25000,
+        "min_results": 8,
+        "pips": 4
+      },
+      {
+        "name": "Laureate",
+        "min_xp": 40000,
+        "min_results": 13,
+        "pips": 5
+      }
+    ],
+    "honours": [
+      {
+        "id": "first_light",
+        "name": "First Light",
+        "for": "The first logged session"
+      },
+      {
+        "id": "on_the_clock",
+        "name": "On the Clock",
+        "for": "10 hours recorded as timed or traced"
+      },
+      {
+        "id": "kept_week",
+        "name": "Kept Week",
+        "for": "A week with 5 or more study days, inside the weekly cap"
+      },
+      {
+        "id": "four_square",
+        "name": "Four Square",
+        "for": "4 kept weeks in a row"
+      },
+      {
+        "id": "full_quarter",
+        "name": "Full Quarter",
+        "for": "12 kept weeks in a row"
+      },
+      {
+        "id": "under_exam",
+        "name": "Under Exam Conditions",
+        "for": "The first timed, closed-book mock"
+      },
+      {
+        "id": "true_aim",
+        "name": "True Aim",
+        "for": "100 or more card reviews with measured recall within 5 points of the prediction"
+      },
+      {
+        "id": "hundred_hours",
+        "name": "Hundred Hours",
+        "for": "100 logged hours"
+      },
+      {
+        "id": "thousand_hours",
+        "name": "Thousand Hours",
+        "for": "1,000 logged hours"
+      },
+      {
+        "id": "examined",
+        "name": "Examined",
+        "for": "The first outside result with a public link"
+      },
+      {
+        "id": "core_complete",
+        "name": "Core Complete",
+        "for": "Outside results for all eight core courses"
+      },
+      {
+        "id": "all_twelve",
+        "name": "Every Star",
+        "for": "Outside results for every course"
+      }
+    ]
+  },
+  "motto_english": "Star by star",
+  "defence_rule": {
+    "limit_minutes": 120,
+    "abandon_after_hours": 24,
+    "rule": "A course in tier A2 or B counts as passed only with a recorded defence that met its pass mark. The student starts it alone; a public random value that did not exist a minute earlier picks the material; the recording is made in one take with an AI model asking follow-up questions; the file's hash is timestamped by outside authorities within the time limit; the recording is published unedited with its score. Every started defence stays in the register: passed, failed or abandoned.",
+    "exam_pass_pct": 70,
+    "required": {
+      "ALG-601": {
+        "general": 1,
+        "exam": 1
+      },
+      "SYS-601": {
+        "general": 3,
+        "exam": 1
+      },
+      "DBS-701": {
+        "general": 2,
+        "exam": 1
+      },
+      "GER-402": {
+        "reading": 1,
+        "listening": 1,
+        "writing": 1,
+        "speaking": 1
+      },
+      "SIL-701": {
+        "general": 1,
+        "exam": 1
+      },
+      "THY-801": {
+        "general": 1,
+        "exam": 1
+      },
+      "MTH-501": {
+        "exam": 1
+      }
+    },
+    "pass_criteria": {
+      "exam": "70% or higher against the published solutions. The marked script is published with the recording so anyone can re-mark it.",
+      "ALG-601": "The picked problem is solved on camera and its stated check passes inside the time limit: an accepted verdict from the public judge, or the stress test against a brute-force solution.",
+      "SYS-601": "At least 10 of the 14 items on the published design checklist are covered, each with its timestamp in the score sheet.",
+      "DBS-701": "The requested change compiles, and its named tests and the crash-recovery suite pass on camera inside the time limit.",
+      "GER-402": "Reading and listening: 60% or higher against the official answer key. Writing and speaking: two different AI models, run separately on the published rubric, both place the work at C2.",
+      "FIN-501": "Every audit check in the workbook reads zero when the recording ends.",
+      "MUS-101": "The whole recital programme is played in one take with no restart.",
+      "SIL-701": "The change asked for in the picked lab passes that lab's published test suite on camera.",
+      "THY-801": "The picked proof is written closed-book and contains every key step listed in the published solution.",
+      "QNT-801": "The one-command run finishes on camera and its numbers match the registered ones within the stated tolerance.",
+      "RES-901": "The picked figure is regenerated live and matches the published one, and each picked claim is answered with its supporting result on screen."
+    },
+    "limit_minutes_exam": 240
+  },
+  "comprehensive_rule": {
+    "quarters": [
+      "Q4",
+      "Q8"
+    ],
+    "courses": 3,
+    "limit_minutes": 150,
+    "rule": "In the assessment week of quarters 4 and 8, one recorded defence of up to two hours covers work already passed: the public beacon picks three passed courses and one task from each, marked against the same pass marks. A failed part is published and reopens that course's review deck. It does not remove earned units."
+  },
+  "benchmark": {
+    "reference_degree_units": 180,
+    "reference": "a three-year bachelor's degree of 180 credits",
+    "report": "research/curriculum_benchmark.md",
+    "date": "2026-12-29",
+    "score_as_designed": 5,
+    "score_out_of": 10,
+    "note": "A benchmark against university and professional programmes in Russia, China, the United States and Singapore scored the design before these changes. The scores are judgements from published evidence, not measurements."
+  }
+}

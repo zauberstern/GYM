@@ -1,14 +1,14 @@
-# Transformative Digest: Practical Portfolio Performance Measurement and Attribution (3rd Ed.)
+# Reading Guide: Practical Portfolio Performance Measurement and Attribution (3rd Ed.)
 
 - **Author / Source:** Carl R. Bacon: *Practical Portfolio Performance Measurement and Attribution (3rd Ed., Wiley Finance)*
-- **Track / Course:** `FIN-501` (Institutional Financial Modeling) & `FIN-501b` (CFA Level 1 Quantitative/Portfolio Track)
-- **Curricular Role:** Institutional buy-side standard for GIPS-compliant return calculation, risk-adjusted ratios & Brinson-Fachler attribution
+- **Track / Course:** `FIN-501` (Institutional Financial Modeling) & `FIN-502` (CFA Level 1 Quantitative/Portfolio Track)
+- **Why it is on the list:** Institutional buy-side standard for GIPS-compliant return calculation, risk-adjusted ratios & Brinson-Fachler attribution
 - **Format & Scope:** `PDF` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, formulas copied from tables, or publisher copy.
+- **What this file is:** A pre-reading outline written before the book was read. It contains no text from the book and is not evidence that the book has been read. My own notes go in section 6.
 
 ---
 
-## I. Problem Space (What Breaks Without This)
+## 1. The problem the book addresses
 
 1. **Amateur Return Calculation Distortions:** Reporting simple holding-period return on a portfolio with mid-period client cash flows mixes *market skill* with *client timing luck*, failing institutional due diligence and GIPS compliance immediately.
 2. **Unexplained Alpha Claims:** Telling an allocator "our fund beat the benchmark by +240 bps" is meaningless without decomposing *where* the excess return came from: sector allocation, security selection, interaction, currency hedging, or hidden leverage/duration bets.
@@ -16,7 +16,7 @@
 
 ---
 
-## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
+## 2. Main ideas
 
 1. **Time-Weighted (TWRR) vs. Money-Weighted (MWRR / IRR) Returns:** Use **TWRR** (geometric linking of sub-period returns at every external cash flow, or Modified Dietz approximation) to evaluate *portfolio manager skill* independent of client deposits/withdrawals; use **MWRR** to evaluate the *investor's dollar experience*.
 2. **Risk-Adjusted Performance Taxonomy:** Move beyond raw Sharpe Ratio: pair **Information Ratio** (active return / tracking error), **Sortino Ratio** (downside deviation only), **Treynor / Jensen's Alpha** (systematic beta-adjusted), **Calmar / Max Drawdown**, and **Capture Ratios** (Upside vs. Downside capture).
@@ -25,7 +25,7 @@
 
 ---
 
-## III. End-to-End Trade-Off Matrix (Pros, Cons, Failure Modes & Alternatives)
+## 3. Trade-offs
 
 | Dimension / Method | Pros (Where It Shines) | Cons & Blind Spots (Where It Fails) | Alternatives / Complements |
 | :--- | :--- | :--- | :--- |
@@ -36,7 +36,7 @@
 
 ---
 
-## IV. Non-Verbatim Thematic Mastery Map
+## 4. Topics to cover
 
 - [ ] **Unit 01: Return Measurement Physics:** TWRR, MWRR (IRR), Modified Dietz, Gross vs. Net of Fees, and GIPS Composite Construction.
 - [ ] **Unit 02: Risk & Risk-Adjusted Metrics:** Tracking Error, Information Ratio, Sharpe, Sortino, Jensen's Alpha, Downside Deviation & Drawdown Analytics.
@@ -47,7 +47,7 @@
 
 ---
 
-## V. Adversarial Oral Defense & FSRS Active-Recall Cards
+## 5. Recall questions
 
 <!-- Q: Why does GIPS mandate Time-Weighted Rate of Return (TWRR) rather than Money-Weighted Return (IRR) for comparing active fund managers? -->
 <!-- A: Managers do not control the timing or size of client deposits and withdrawals. MWRR/IRR heavily weights periods with larger AUM, so a lucky client inflow right before a market rally inflates IRR; TWRR geometrically links sub-periods around cash flows to isolate pure investment skill. -->

@@ -1,0 +1,83 @@
+{
+ "note": "Material for recorded defences. When a defence is opened, the public beacon value picks one line from each part. The file's hash is stored in the register line, so the bank cannot be changed after the pick. Courses not listed here draw from their registered deliverables and from 00_ADVANCED_PROBLEMS.md.",
+ "GER-402": {
+  "reading": [
+   "Goethe-Zertifikat C2 Pruefungstraining 1 (the Modellsatz, goethe.de), module Lesen: the module is sat in one recorded take under the paper's own time limit and marked against its official answer key; 60% passes",
+   "Goethe-Zertifikat C2 Pruefungstraining 2 (the Uebungssatz, goethe.de), module Lesen: the module is sat in one recorded take under the paper's own time limit and marked against its official answer key; 60% passes",
+   "telc Deutsch C2 Uebungstest 1 (telc.net), module Lesen: the module is sat in one recorded take under the paper's own time limit and marked against its official answer key; 60% passes"
+  ],
+  "listening": [
+   "Goethe-Zertifikat C2 Pruefungstraining 1 (the Modellsatz, goethe.de), module Hoeren: the module is sat in one recorded take under the paper's own time limit and marked against its official answer key; 60% passes",
+   "Goethe-Zertifikat C2 Pruefungstraining 2 (the Uebungssatz, goethe.de), module Hoeren: the module is sat in one recorded take under the paper's own time limit and marked against its official answer key; 60% passes",
+   "telc Deutsch C2 Uebungstest 1 (telc.net), module Hoeren: the module is sat in one recorded take under the paper's own time limit and marked against its official answer key; 60% passes"
+  ],
+  "writing": [
+   "90 minutes, no tools: an 800-word Erörterung on the main headline of today's tagesschau.de",
+   "90 minutes, no tools: a formal Stellungnahme of 700 words to a works council on a proposed four-day week",
+   "90 minutes, no tools: a 700-word Feuilleton review of the last book or film finished",
+   "90 minutes, no tools: a technical incident report of 600 words and a 200-word executive summary in Nominalstil",
+   "90 minutes, no tools: a 700-word Leserbrief opposing today's lead editorial in the FAZ",
+   "90 minutes, no tools: a formal complaint and a conciliatory reply, 400 words each, in clearly different registers"
+  ],
+  "speaking": [
+   "20 minutes unscripted: explain the Byzantine generals problem to a German-speaking engineering team, then take the AI examiner's objections",
+   "20 minutes unscripted: argue for, then against, a debt brake in the German constitution",
+   "20 minutes unscripted: a salary negotiation in formal register, then retell it to a friend in colloquial register",
+   "20 minutes unscripted: explain how a bond's price moves with interest rates to a private client",
+   "20 minutes unscripted: comment on today's top three headlines on tagesschau.de and connect them",
+   "20 minutes unscripted: defend a position on AI regulation in a panel with the AI examiner as hostile moderator",
+   "20 minutes unscripted: tell a personal story with a turning point, then answer follow-up questions",
+   "20 minutes unscripted: mediate a conflict between two colleagues, played by the AI examiner"
+  ]
+ },
+ "ALG-601": {
+  "exam": [
+   "MIT 6.006 Introduction to Algorithms, Spring 2020, final exam (MIT OpenCourseWare): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.006 Introduction to Algorithms, Fall 2011, final exam (MIT OpenCourseWare): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.046J Design and Analysis of Algorithms, Spring 2015, final exam (MIT OpenCourseWare): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions"
+  ]
+ },
+ "SYS-601": {
+  "exam": [
+   "MIT 6.824 Distributed Systems, 2018, exam 2 (pdos.csail.mit.edu/6.824/quizzes.html): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.824 Distributed Systems, 2022, exam 2 (pdos.csail.mit.edu/6.824/quizzes.html): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.824 Distributed Systems, 2023, exam 2 (pdos.csail.mit.edu/6.824/quizzes.html): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.824 Distributed Systems, 2024, exam 2 (pdos.csail.mit.edu/6.824/quizzes.html): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.824 Distributed Systems, 2025, exam 2 (pdos.csail.mit.edu/6.824/quizzes.html): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions"
+  ]
+ },
+ "DBS-701": {
+  "exam": [
+   "MIT 6.830 Database Systems, quiz 1 as posted with the Fall 2010 course (MIT OpenCourseWare): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.830 Database Systems, quiz 2 as posted with the Fall 2010 course (MIT OpenCourseWare): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.5830 Database Systems, 2022, quiz 2 (dsg.csail.mit.edu/6.5830): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.5830 Database Systems, 2023, quiz 2 (dsg.csail.mit.edu/6.5830): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions"
+  ]
+ },
+ "SIL-701": {
+  "exam": [
+   "MIT 6.1810 Operating System Engineering, 2018, final exam (pdos.csail.mit.edu/6.1810): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.1810 Operating System Engineering, 2019, final exam (pdos.csail.mit.edu/6.1810): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.1810 Operating System Engineering, 2024, final exam (pdos.csail.mit.edu/6.1810): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.1810 Operating System Engineering, 2025, final exam (pdos.csail.mit.edu/6.1810): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions"
+  ]
+ },
+ "THY-801": {
+  "exam": [
+   "MIT 18.404J Theory of Computation, sample final exam of Fall 2006 as posted with the Fall 2020 course (MIT OpenCourseWare): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.045 Automata, Computability and Complexity, Spring 2007, sample final exam (courses.csail.mit.edu/6.045/spring07): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 6.045 Automata, Computability and Complexity, Spring 2007, practice quizzes 1 to 3 sat as one paper (courses.csail.mit.edu/6.045/spring07): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions"
+  ]
+ },
+ "MTH-501": {
+  "exam": [
+   "MIT 18.06 Linear Algebra, Spring 2010, final exam (MIT OpenCourseWare): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 18.06 Linear Algebra, Spring 2017, final exam (web.mit.edu/18.06/www/old.shtml): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 18.06 Linear Algebra, Fall 2018, final exam (web.mit.edu/18.06/www/old.shtml): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 18.06 Linear Algebra, Spring 2019, final exam (web.mit.edu/18.06/www/old.shtml): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 18.06 Linear Algebra, Spring 2022, final exam (web.mit.edu/18.06/www/old.shtml): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "MIT 18.06 Linear Algebra, Fall 2022, final exam (web.mit.edu/18.06/www/old.shtml): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions"
+  ]
+ },
+ "checked": "Paper lists checked on 2026-12-29: each page was opened and listed the paper with official solutions or an answer key. Not confirmed and left out: CMU 15-445 (site unreachable, files reported as campus-only) and the OESD C2 model paper (no answer key stated). Known thin spots: the database papers are quizzes, not finals; theory of computation has two sample finals and one set of practice quizzes; the 18.06 archive links were seen but the files after Spring 2010 were not opened. Confirm each file opens before the first exam defence of a course, and register any change to a list in the change log."
+}

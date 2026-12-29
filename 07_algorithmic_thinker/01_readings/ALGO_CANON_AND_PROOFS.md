@@ -1,4 +1,4 @@
-# 📖 Algorithmic Thinker: Core Readings & Proof Canon
+# Algorithmic Thinker: Core Readings & Proof Canon
 
 ## Local Books Already in Your Library (`05_system_design_and_eng/01_readings/`)
 - **Marcello La Rocca**: *Advanced Algorithms and Data Structures* (Probabilistic structures, spatial trees, cache-aware DS)

@@ -1,52 +1,52 @@
-# Transformative Digest: Data Contracts Developing Production-Grade Pipelines at Scale (Chad Sanderson, Mark Freeman, B.E. Schmidt)
+# Reading Guide: Data Contracts Developing Production-Grade Pipelines at Scale (Chad Sanderson, Mark Freeman, B.E. Schmidt)
 
-- **Canonical Work:** *Data Contracts: Developing Production-Grade Pipelines at Scale*: Chad Sanderson, Mark Freeman & Blythe Morrow
+- **Work:** *Data Contracts: Developing Production-Grade Pipelines at Scale*: Chad Sanderson, Mark Freeman & Blythe Morrow
 - **Track / Course:** `SYS-601`
-- **Curricular Role:** Producer-consumer schema governance & upstream data reliability
+- **Why it is on the list:** Producer-consumer schema governance & upstream data reliability
 - **Format & Scope:** `PDF` · `349 pages` (raw file locally gitignored; never tracked)
-- **Public Distribution Notice:** 100% original transformative synthesis & trade-off analysis: zero verbatim excerpts, exercises, or publisher copy.
+- **What this file is:** A pre-reading outline written before the book was read. It contains no text from the book and is not evidence that the book has been read. My own notes go in section 6.
 
 ---
 
-## I. Problem Space (What Breaks Without This)
+## 1. The problem the book addresses
 
 1. Upstream product engineers rename columns, change enum semantics, or alter nullability in OLTP databases without warning: silently breaking downstream ML features, executive dashboards, and financial reports.
 
 ---
 
-## II. Solution Space (Core Mental Models, Mechanisms & Invariants)
+## 2. Main ideas
 
 1. **Explicit Producer-Consumer Contracts:** Define versioned schemas, semantic guarantees, SLAs (freshness, completeness), and ownership metadata as machine-enforced YAML/Protobuf/Avro artifacts in CI.
 2. **Shift-Left Validation:** Gate PRs and streaming ingestion with schema registries and compatibility checks (backward/forward/full) before bad data pollutes the lakehouse.
 
 ---
 
-## III. End-to-End Trade-Off Matrix (Pros, Cons, Failure Modes & Alternatives)
+## 3. Trade-offs
 
-| Dimension / Mechanism | Pros (Where It Shines) | Cons & Blind Spots (Where It Fails) | Alternatives / Complements |
+| Choice | Works well when | Breaks down when | Alternatives |
 | :--- | :--- | :--- | :--- |
-| **Strict Upfront Data Contracts** | Stops silent pipeline breakages and aligns product & data ownership. | Adds coordination friction for fast-moving product teams if applied to experimental tables. | Tiered enforcement: strict contracts on Tier-1 revenue/ML entities, loose bronze ingestion for exploration. |
+| **Strict Upfront Data Contracts** | Stops silent pipeline breakages and aligns product & data ownership. | Adds coordination friction for fast-moving product teams if applied to experimental tables. | Tiered enforcement: strict contracts on established revenue/ML entities, loose bronze ingestion for exploration. |
 
 ---
 
-## IV. Non-Verbatim Thematic Mastery Map
+## 4. Topics to cover
 
-*(Pretest-First: Before starting each unit, write 2 falsifiable questions it must answer. Check off only after closed-book Feynman recall.)*
+*Before each topic, write two questions it should answer. Tick it off only after explaining it from memory with the book closed.*
 
-- [ ] **Unit 01 , ** The Upstream/Downstream Chasm & Silent Data Breakage
-- [ ] **Unit 02 , ** Anatomy of a Data Contract: Schema, Semantics, SLA & Ownership
-- [ ] **Unit 03 , ** Schema Evolution Rules (Backward, Forward, Full Compatibility)
-- [ ] **Unit 04 , ** CI/CD Enforcement, Schema Registries & Breaking-Change Alerts
-- [ ] **Unit 05 , ** Organizational Adoption Without Bureaucratic Gridlock
+- [ ] **01.** The Upstream/Downstream Chasm & Silent Data Breakage
+- [ ] **02.** Anatomy of a Data Contract: Schema, Semantics, SLA & Ownership
+- [ ] **03.** Schema Evolution Rules (Backward, Forward, Full Compatibility)
+- [ ] **04.** CI/CD Enforcement, Schema Registries & Breaking-Change Alerts
+- [ ] **05.** Organizational Adoption Without Bureaucratic Gridlock
 
 ---
 
-## V. Adversarial Oral Defense & FSRS Active-Recall Cards
+## 5. Recall questions
 
 <!-- Q: Why is syntactic schema validation alone insufficient for a production Data Contract? -->
 <!-- A: A column can remain a valid FLOAT while its semantic unit changes from cents to dollars or tax-inclusive to tax-exclusive; real contracts enforce semantic definitions, distribution bounds, and freshness SLAs alongside types. -->
 
 ---
 
-## VI. Personal Feynman Synthesis & Field Notes
-*(Add your own closed-book invariants, production benchmarks, or extra `<!-- Q: ... --><!-- A: ... -->` cards below, then run `make sync`.)*
+## 6. My notes
+*Write notes from memory here after reading. Add `<!-- Q: ... --><!-- A: ... -->` cards and run `make sync` to schedule them.*

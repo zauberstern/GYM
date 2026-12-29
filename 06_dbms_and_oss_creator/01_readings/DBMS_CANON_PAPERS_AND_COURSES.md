@@ -1,4 +1,4 @@
-# 📚 DBMS Canon: Scientifically Curated Papers, Books & Lectures
+# DBMS Canon: Scientifically Curated Papers, Books & Lectures
 
 > **Rule:** Never read a paper passively. Before opening any PDF, write 3 questions it must answer. After reading, close it and write a 1-page Feynman summary in `../02_lectures/`.
 

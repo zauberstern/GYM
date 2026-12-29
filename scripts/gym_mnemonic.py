@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-ATHENAEUM / GYM: Mnemonic Medium Harvester (`scripts/gym_mnemonic.py`).
+Collects recall cards written inline in Markdown notes.
 
-Inspired directly by Andy Matuschak & Michael Nielsen's *Mnemonic Medium* (Orbit / Quantum Country):
-Write inline memory prompts directly inside any Markdown lecture note, reading summary, or TIL:
+Write a question and answer as two HTML comments anywhere in a note:
 
-    <!-- Q: Why does Snapshot Isolation permit Write Skew (G2-item)? -->
-    <!-- A: Two concurrent txns read overlapping predicates, write disjoint rows, and bypass first-committer-wins. -->
+    <!-- Q: Why does Snapshot Isolation permit write skew? -->
+    <!-- A: Two transactions read overlapping data, write disjoint rows, and neither sees a write-write conflict. -->
 
-Running `python3 scripts/gym_mnemonic.py sync` scans the entire repository, extracts every
-Q/A pair idempotently (by SHA-256 fingerprint), and syncs new cards into `ledger/fsrs_cards.jsonl`
-for FSRS DSR scheduling (`scripts/gym_fsrs.py review`).
+`python3 scripts/gym_mnemonic.py sync` scans the repository, adds each new pair to
+`ledger/fsrs_cards.jsonl` once (keyed by a fingerprint of course and question), and leaves
+existing cards untouched. The inline-prompt idea follows Matuschak and Nielsen's
+"mnemonic medium" (Quantum Country, 2019).
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import re
 from pathlib import Path
 
 from gym_fsrs import load_cards, save_cards
-from gym_tracker import utc_now_iso
+from gym_tracker import load_program, utc_now_iso
 
 ROOT = Path(__file__).resolve().parent.parent
 QA_PATTERN = re.compile(
@@ -29,30 +29,24 @@ QA_PATTERN = re.compile(
     re.DOTALL | re.IGNORECASE,
 )
 
-DIR_TO_COURSE = {
-    "01_cfa_level_1": "FIN-501b",
-    "02_aws_solutions_architect": "CLD-502",
-    "03_deutsch_b2_beruf": "GER-402",
-    "04_piano_beginner": "MUS-101",
-    "05_system_design_and_eng": "SYS-601",
-    "06_dbms_and_oss_creator": "DBS-701",
-    "07_algorithmic_thinker": "ALG-601",
-    "08_os_compilers_and_silicon": "SIL-701",
-    "09_theory_crypto_and_quantum": "THY-801",
-    "10_stochastic_ml_rl_and_quant": "QNT-801",
-    "11_phd_research_and_ccf_gauntlet": "PHD-901",
-    "excel-portfolio": "FIN-501",
-}
+def dir_to_course() -> dict[str, str]:
+    return {c["dir"]: c["code"] for c in load_program()["courses"]}
 
 
-def infer_course(md_path: Path) -> str:
+HEADING_CODE = re.compile(r"^#{1,3} .*?`([A-Z]{3}-\d{3})`", re.M)
+
+
+def infer_course(md_path: Path, text: str = "", pos: int = 0) -> str | None:
+    """Course for a card: the course folder it sits in, else the nearest heading above it that names a course."""
     rel = md_path.relative_to(ROOT)
     top = rel.parts[0] if rel.parts else ""
-    if top in DIR_TO_COURSE:
-        return DIR_TO_COURSE[top]
+    mapping = dir_to_course()
+    if top in mapping:
+        return mapping[top]
     if top == "til" and len(rel.parts) >= 2:
         return rel.parts[1]
-    return "SYS-601"
+    codes = [m.group(1) for m in HEADING_CODE.finditer(text[:pos])]
+    return codes[-1] if codes else None
 
 
 def fingerprint(course: str, front: str) -> str:
@@ -62,31 +56,39 @@ def fingerprint(course: str, front: str) -> str:
 FENCE_PATTERN = re.compile(r"```.*?```", re.DOTALL)
 
 
+def _blank_fences(markdown_text: str) -> str:
+    """Replace fenced code blocks with spaces of equal length so positions stay valid."""
+    return FENCE_PATTERN.sub(lambda m: " " * len(m.group(0)), markdown_text)
+
+
 def extract_qa_pairs(markdown_text: str) -> list[tuple[str, str]]:
-    """Strip fenced code blocks before harvesting so doc examples are never imported."""
-    cleaned = FENCE_PATTERN.sub("", markdown_text)
-    return [(" ".join(q.split()), " ".join(a.split())) for q, a in QA_PATTERN.findall(cleaned)]
+    """Question and answer pairs outside fenced code blocks."""
+    return [(q, a) for q, a, _pos in extract_qa_with_pos(markdown_text)]
 
 
-def sync_mnemonic_medium() -> tuple[int, int]:
+def extract_qa_with_pos(markdown_text: str) -> list[tuple[str, str, int]]:
+    cleaned = _blank_fences(markdown_text)
+    return [(" ".join(m.group(1).split()), " ".join(m.group(2).split()), m.start()) for m in QA_PATTERN.finditer(cleaned)]
+
+
+def sync_cards() -> tuple[int, int, int]:
     cards = load_cards()
-    existing_fps = {
-        c.get("fingerprint") or fingerprint(c.get("course", ""), c.get("front", ""))
-        for c in cards
-    }
+    existing_fps = {c.get("fingerprint") or fingerprint(c.get("course", ""), c.get("front", "")) for c in cards}
 
-    scanned = 0
-    added = 0
+    scanned = added = skipped = 0
     for md in sorted(ROOT.rglob("*.md")):
         if any(skip in md.parts for skip in (".git", "node_modules", ".venv", ".research")):
             continue
         text = md.read_text(encoding="utf-8", errors="ignore")
-        matches = extract_qa_pairs(text)
+        matches = extract_qa_with_pos(text)
         if not matches:
             continue
         scanned += 1
-        course = infer_course(md)
-        for q, a in matches:
+        for q, a, pos in matches:
+            course = infer_course(md, text, pos)
+            if course is None:
+                skipped += 1
+                continue
             fp = fingerprint(course, q)
             if fp in existing_fps:
                 continue
@@ -97,7 +99,7 @@ def sync_mnemonic_medium() -> tuple[int, int]:
                 "course": course,
                 "front": q,
                 "back": a,
-                "tag": f"{course.lower()}::mnemonic",
+                "tag": f"{course.lower()}::note",
                 "source": md.relative_to(ROOT).as_posix(),
                 "created_utc": utc_now_iso(),
                 "due_utc": utc_now_iso(),
@@ -112,17 +114,17 @@ def sync_mnemonic_medium() -> tuple[int, int]:
 
     if added > 0:
         save_cards(cards)
-    return scanned, added
+    return scanned, added, skipped
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="ATHENAEUM Mnemonic Medium Harvester")
+    parser = argparse.ArgumentParser(description="Collect inline recall cards from Markdown notes")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("sync", help="Harvest inline <!-- Q: ... --><!-- A: ... --> cards into FSRS")
+    sub.add_parser("sync", help="Add new inline cards to the review deck")
     args = parser.parse_args()
     if args.cmd == "sync":
-        scanned, added = sync_mnemonic_medium()
-        print(f"[MNEMONIC MEDIUM] Scanned {scanned} annotated note(s) | Harvested {added} new FSRS card(s).")
+        scanned, added, skipped = sync_cards()
+        print(f"Scanned {scanned} note(s) with cards, added {added} new card(s), skipped {skipped} with no course.")
 
 
 if __name__ == "__main__":

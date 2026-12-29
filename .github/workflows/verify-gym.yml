@@ -1,4 +1,4 @@
-name: GYM Cryptographic Chain, External-Judge & Nightly Witness CI
+name: Verify study record
 
 on:
   push:
@@ -6,34 +6,90 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    # Nightly UTC cryptographic witness anchor (prevents backdating claims)
     - cron: '0 3 * * *'
 
-jobs:
-  verify-proof-of-work:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout GYM
-        uses: actions/checkout@v4
+permissions:
+  contents: read
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Run All Cryptographic, Hygiene & Link Integrity Tests
+      - name: Test the tools
         run: python3 scripts/test_gym.py
 
-      - name: Verify SHA-256 Cryptographic Breadcrumb Chain & Merkle Traces
-        run: python3 scripts/verify_chain.py
+      - name: Verify the logs, the register and their outside timestamps
+        run: python3 scripts/gym_audit.py
 
-      - name: Run 108-Credit Degree, External-Judge & Standing Audit
-        run: python3 scripts/gym_audit_degree.py
-
-      - name: Verify Dashboard & README Consistency
+      - name: Check README, dashboard, seal and crests match the ledger
         run: python3 scripts/build_dashboard.py --verify
 
-      - name: Immutable UTC Cryptographic Witness Stamp
+      - name: Print dated checksums of the ledger
         run: |
-          echo "WITNESS_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          sha256sum ledger/chain.jsonl ledger/external_proofs.json ledger/fsrs_cards.jsonl
+          echo "CHECKED_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          sha256sum program.json ledger/*.json ledger/*.jsonl
+
+      # A signed statement in a public transparency log that these files, with these
+      # digests, were in this repository at this commit. Unlike the run itself it does not expire.
+      - name: Attest the ledger files
+        if: github.event_name != 'pull_request'
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            ledger/chain.jsonl
+            ledger/commitments.jsonl
+            ledger/external_proofs.json
+            program.json
+
+  outside:
+    # Re-check beacon values, the force-push log, the archive and each result with its issuer.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 scripts/gym_proofs.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  handbook:
+    # The PDFs build from the fonts in assets/fonts, so they build on any machine.
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wtfjoke/setup-tectonic@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the handbook
+        run: make -C handbook clean all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handbook
+          path: handbook/*.pdf
+
+  archive:
+    # Ask two outside archives to keep a dated copy of the repository and its public pages.
+    if: github.event_name == 'schedule' && github.repository == 'zauberstern/GYM'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Software Heritage
+        run: curl -fsS -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/zauberstern/GYM/" || echo "save request not accepted"
+      - name: Wayback Machine
+        run: |
+          for u in https://zauberstern.github.io/GYM/ https://github.com/zauberstern/GYM/blob/main/ledger/chain.jsonl https://github.com/zauberstern/GYM/blob/main/ledger/commitments.jsonl; do
+            curl -fsS -o /dev/null "https://web.archive.org/save/$u" || echo "capture failed: $u"
+            sleep 20
+          done
