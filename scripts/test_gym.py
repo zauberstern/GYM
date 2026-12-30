@@ -170,11 +170,25 @@ Example inside code block (MUST be ignored):
             self.assertEqual(snap["file_count"], 1)
 
     def test_docs_html_has_zero_parent_escapes(self) -> None:
-        docs_html = SCRIPTS_DIR.parent / "docs" / "index.html"
-        if docs_html.exists():
-            txt = docs_html.read_text(encoding="utf-8")
+        for name in ("index.html", "record.html"):
+            txt = (SCRIPTS_DIR.parent / "docs" / name).read_text(encoding="utf-8")
             self.assertNotIn('src="../', txt)
             self.assertNotIn('href="../', txt)
+
+    def test_front_page_dares_and_honest_star(self) -> None:
+        import build_dashboard as bd
+        stats = gym_telemetry.compute_stats()
+        self.assertEqual(set(bd.DARES), {c["code"] for c in stats["courses"]}, "Every course needs exactly one dare")
+        self.assertEqual(bd.star_chart(stats).count('class="piece lit"'), stats["results_passed"], "A light may be gold only with a result")
+        for c in stats["courses"]:
+            c["passed"] = True
+        self.assertEqual(bd.star_chart(stats).count('class="piece lit"'), len(stats["courses"]))
+        for page in ("index.html", "record.html"):
+            txt = (SCRIPTS_DIR.parent / "docs" / page).read_text(encoding="utf-8")
+            self.assertIn("not an accredited institution and awards no degree", txt, f"{page} must carry the disclaimer")
+            ids = set(re.findall(r'id="([^"]+)"', txt))
+            for anchor in re.findall(r'href="#([^"]+)"', txt):
+                self.assertIn(anchor, ids, f"Dead anchor #{anchor} in {page}")
 
     def test_public_distribution_hygiene(self) -> None:
         root = SCRIPTS_DIR.parent
@@ -200,15 +214,12 @@ Example inside code block (MUST be ignored):
 
     def test_docs_html_assets_exist(self) -> None:
         docs_dir = SCRIPTS_DIR.parent / "docs"
-        docs_html = docs_dir / "index.html"
-        if not docs_html.exists():
-            return
-        txt = docs_html.read_text(encoding="utf-8")
+        txt = "".join((docs_dir / name).read_text(encoding="utf-8") for name in ("index.html", "record.html"))
         for attr in re.findall(r'(?:src|href)="([^"]+)"', txt):
             if attr.startswith(("http://", "https://", "mailto:", "#", "data:")):
                 continue
             target = (docs_dir / attr.split("#")[0]).resolve()
-            self.assertTrue(target.exists(), f"Missing GitHub Pages asset in docs/index.html: {attr}")
+            self.assertTrue(target.exists(), f"Missing GitHub Pages asset: {attr}")
 
     def test_zero_broken_relative_markdown_links(self) -> None:
         root = SCRIPTS_DIR.parent

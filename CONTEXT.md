@@ -36,7 +36,7 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 
 1. **Units come only from outside results.** A course is marked `passed` in [`ledger/external_proofs.json`](ledger/external_proofs.json) only with a public https link and a date. Never mark one on the strength of logged hours, a mock score or an AI-run mock interview.
 2. **Never write to the session log by hand.** Use `make log`, `make live`, `make score`, `make review` or `scripts/gym_watch.py`. Never log a session the student did not do.
-3. **Generated files are not edited.** `README.md`, `docs/index.html`, `assets/status/`, `assets/identity/`, `handbook/courses.tex`, `handbook/reading_sets.tex`, `handbook/reading_keys.tex` and everything under `reading/` are built by scripts. To change a reading unit or a problem, edit `literature/CODE.json` and run `make reading-build`. Run `make dashboard` (and `make pdfs` after changing `program.json` or the handbook).
+3. **Generated files are not edited.** `README.md`, `docs/index.html`, `docs/record.html`, `assets/status/`, `assets/identity/`, `handbook/courses.tex`, `handbook/reading_sets.tex`, `handbook/reading_keys.tex` and everything under `reading/` are built by scripts. To change a reading unit or a problem, edit `literature/CODE.json` and run `make reading-build`. Run `make dashboard` (and `make pdfs` after changing `program.json` or the handbook).
 4. **A changed pass bar is registered first.** Run `python3 scripts/gym_commit.py target`, then edit `program.json` and the matching row in `00_REQUIREMENTS.md`, and add a line to the change log in `00_STUDY_RECORD.md`. Every exam is registered with `make booking` before it is sat and closed with `make outcome`, pass or fail.
 5. **Solo by design.** One person and AI tools. Never propose a pass bar that needs another person to say yes (examiners, interviewers, readers, maintainers, reviewers). Tier A1R, A2 and B courses are passed with recorded defences, each closed with a verdict against the pass mark in `program.json` (`defence_rule.pass_criteria`): `python3 scripts/gym_commit.py defence-open --course CODE`, then `defence-close --verdict pass|fail --score "..."`. A failed defence is registered and published like a passed one. Never lower a pass mark or a bar to fit a result. German has no certificate goal; the target is C2 in all four skills.
 5b. **Platform projects live in their own repositories.** `PLT-501`, `LNX-601`, `SEC-701` and `ACC-801` each have a `PROJECT.md` here that states what is built and measured. The code is never nested in this repository; register each repository in the parent workspace's `20_VENTURES_AND_GITHUB/portfolio_registry.yaml`. A project counts only with the raw output of its failure or attack runs published.
@@ -57,7 +57,7 @@ make mixed COURSE=DBS-701          # six problems drawn across the units already
 make reading-build                 # rebuild reading/ and the problem-set volumes from literature/
 make log COURSE=CLD-502 MINUTES=50 ARTIFACT="VPC lab 3"
 make score COURSE=CLD-502 SCORE=47 MAX=65 SOURCE="Practice exam 1"
-make dashboard   # rebuild README.md, docs/index.html and status images
+make dashboard   # rebuild README.md, the two site pages and status images
 make pdfs        # rebuild the handbook PDFs (needs tectonic; fonts are bundled)
 make verify-external   # re-check timestamps, archives and results with outside servers
 make booking COURSE=CLD-502 WHAT="AWS SAA-C03, test centre" DUE=2027-03-14

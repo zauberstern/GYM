@@ -23,9 +23,21 @@ A gold eight-point star on a midnight shield. *Zauberstern* means magic star. Th
 
 Colours: midnight `#101B33`, gold `#C9A227`, paper `#F5F0E6`, ink `#14110F`.
 
-Motto: *Stern für Stern*, star by star.
+Motto: *Stern für Stern*, star by star. On the site and the README it appears in German only, with no translation beside it.
 
 <br clear="right" />
+
+## The voice
+
+One idea carries everything: **the lecture had nine hundred years. Look up.** This is the university someone would invent tonight, and it teaches by dares.
+
+- **The front page makes the reader feel something. The record proves it.** `docs/index.html` holds the belief, the star and the seventeen dares. Every table, rule, percentage and hash belongs on `docs/record.html`.
+- **A course is introduced by its dare**, in the imperative and short enough to remember: *Build a database. Pull the plug. Lose nothing.* The official title comes second. A dare must still agree with the course's pass bar.
+- **Never open with an apology, an inventory or an explanation.** Leave something for the reader to find.
+- **An empty record is the opening scene.** The star is dark because the story is early.
+- **Big claims need a big source.** The case against the lecture rests on Freeman and colleagues (2014), linked where it is made.
+- **The disclaimer is always there, in the footer, in full.** Confidence never becomes a claim to be accredited or to award a degree.
+
 
 ## The seal
 
@@ -33,7 +45,7 @@ Motto: *Stern für Stern*, star by star.
 
 The seal sets the star inside a rim of 364 marks, one for each day of a year, with four small stars for the electives and four square bolts on the inner ring for the platform courses: the bedrock the star is fixed to. The centre of the star stands for the mathematics foundation that the other courses rest on.
 
-It exists in two forms. The **ceremonial seal**, shown here, has every point gold and is used on the handbook. The **living seal** on the README and the dashboard is drawn from the ledger:
+It exists in two forms. The **ceremonial seal**, shown here, has every point gold and is used on the handbook. The **living seal** on the README and the front page is drawn from the ledger:
 
 - a point of the star is gold only when its core course has an outside result with a public link;
 - a small star is gold only when its elective has one;
@@ -92,7 +104,7 @@ Reading earns XP only through tests: 15 for a unit passed closed-book, 25 more w
 | File | What it does |
 | :--- | :--- |
 | [`scripts/heraldry.py`](scripts/heraldry.py) | The geometry of the star, shield, seal, crests, rank stars and ribbons, with one renderer for SVG and one for TikZ |
-| [`scripts/build_dashboard.py`](scripts/build_dashboard.py) | Writes `assets/identity/`, `assets/status/`, `README.md` and `docs/index.html` |
+| [`scripts/build_dashboard.py`](scripts/build_dashboard.py) | Writes `assets/identity/`, `assets/status/`, `README.md`, `docs/index.html` and `docs/record.html` |
 | [`scripts/build_handbook_data.py`](scripts/build_handbook_data.py) | Writes the same drawings into `handbook/courses.tex` for the PDFs |
 | [`scripts/dev_build_glyphs.py`](scripts/dev_build_glyphs.py) | Run once when a typeface changes; it needs the `fonttools` package and writes `assets/fonts/glyphs.json` |
 

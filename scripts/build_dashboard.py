@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds `README.md`, `docs/index.html`, the status images in `assets/status/` and the arms, seal
+Builds `README.md`, `docs/index.html`, `docs/record.html`, the status images in `assets/status/` and the arms, seal
 and course crests in `assets/identity/` from the ledger files and `program.json`. Nothing on those pages is typed by hand.
 
   python3 scripts/build_dashboard.py            # rebuild
@@ -323,13 +323,17 @@ def render_readme(stats: dict) -> str:
 
 <h1 align="center">{p['name']}</h1>
 
-<p align="center"><em>{p['motto']}</em><br /><sub>{p['motto_english']}</sub></p>
+<h3 align="center">The lecture had nine hundred years. Look up.</h3>
 
-{p['kind']} in computing, platform engineering, mathematics, finance, German and music, run from {p['city']}. {p['disclaimer']}
+If the university were invented tonight, nobody would start with a lecture hall. They would start with one curious mind, a machine that never tires of a question, and a list of dares.
+
+This is that list. There are {in_words(len(stats['courses']))}, across computing, platform engineering, mathematics, finance, German and music. Win one and its star turns gold. **[Enter the university]({p['site_url']})**, or stay here and read the workings.
 
 **Status on {stats['log']['head_ts'][:10]}:** {state_sentence(stats)}
 
-[Dashboard]({p['site_url']}) · [Start here](00_START_HERE.md) · [Requirements](00_REQUIREMENTS.md) · [Schedule](00_SCHEDULE.md) · [Methods](00_METHODS.md) · [Honor code and verification](00_VERIFICATION.md) · [Identity, ranks and honours](00_IDENTITY.md) · [Study record](00_STUDY_RECORD.md)
+<sub>{p['disclaimer']}</sub>
+
+[Record]({p['site_url']}record.html) · [Start here](00_START_HERE.md) · [Requirements](00_REQUIREMENTS.md) · [Schedule](00_SCHEDULE.md) · [Methods](00_METHODS.md) · [Honor code and verification](00_VERIFICATION.md) · [Identity, ranks and honours](00_IDENTITY.md) · [Study record](00_STUDY_RECORD.md)
 
 <img src="assets/status/status.svg" width="100%" alt="Standing: {e(standing_sentence(stats))} {e(state_sentence(stats))}" />
 
@@ -483,45 +487,37 @@ def reading_rows(stats: dict) -> list[tuple]:
     return rows
 
 
-# ----------------------------------------------------------------------------- site
+# ----------------------------------------------------------------------------- site: the front page
 
-# The site's own voice. The README stays plain; these lines are for a visitor who has never heard of the place.
-# Every claim here must agree with the course's pass bar in program.json, which the record section prints in full.
-COURSE_LINES = {
-    "ALG-601": "Twenty rated contests, a good many of them against teenagers. The target is Expert.",
-    "SYS-601": "Keep a small service alive in public for ninety days, and break it every week on purpose.",
-    "CLD-502": "Both AWS architect exams, sat at a test centre. Half the art is knowing what to leave out.",
-    "GER-402": "From ordering lunch to enjoying Thomas Mann and arguing with the tax office.",
-    "DBS-701": "Write a storage engine, then keep pulling the plug on it. Whatever it promised to remember, it must.",
-    "FIN-501": "A blank sheet, a running clock and a camera. By the end, everything balances.",
-    "MUS-101": "Forty-five hours at the piano, then a recital in one take. The wrong notes stay in.",
-    "FIN-502": "Three hundred hours of preparation for a few hours in a very quiet room.",
-    "MTH-501": "Probability, linear algebra and proof. The electives wait until this one is done.",
-    "PLT-501": "Raise a cluster across three zones from code alone, sabotage it five times and time the recovery.",
-    "LNX-601": "Down where software meets metal, looking for the slowest request in ten thousand.",
-    "SEC-701": "Eight scripted burglaries against one's own cluster. All must fail, and the alarm must ring.",
-    "ACC-801": "One GPU kernel written by hand, two rented machines and a network told to misbehave.",
-    "SIL-701": "An operating system, a compiler and a network stack, all marked by other people's tests.",
-    "THY-801": "Twelve sets of proofs, and a program that can prove it knows a secret while keeping it.",
-    "QNT-801": "Reproduce a published result, then finish in the top fifth of a public competition.",
-    "RES-901": "One paper, written to be checked, and ninety minutes on camera defending a figure drawn by lot.",
+# The front page is the brand and nothing else: what the university believes, the seventeen dares and the star
+# they light. Every table, rule and hash lives on record.html. A dare may be bold, but it must agree with the
+# course's pass bar in program.json, which the record page prints in full.
+DARES = {
+    "ALG-601": "Walk into twenty contests. Walk out an Expert.",
+    "SYS-601": "Keep a service alive for ninety days. Attack it every week.",
+    "CLD-502": "Pass the AWS architect exam. Then pass the hard one.",
+    "GER-402": "Arrive ordering coffee. Leave arguing with Thomas Mann.",
+    "DBS-701": "Build a database. Pull the plug. Lose nothing.",
+    "FIN-501": "A blank sheet, a running clock. Make it balance.",
+    "MUS-101": "One piano, one take. The wrong notes stay in.",
+    "FIN-502": "Enter a very quiet room. Leave with CFA Level I.",
+    "MTH-501": "Learn to reason about luck without needing any.",
+    "PLT-501": "Raise a platform from code. Wreck it five times. Time the recovery.",
+    "LNX-601": "Hunt down the slowest request in ten thousand.",
+    "SEC-701": "Burgle your own cluster eight ways. Get caught every time.",
+    "ACC-801": "Write a GPU kernel by hand. Push it at the limits of the chip.",
+    "SIL-701": "Open the black box. Write the kernel, the compiler and the network.",
+    "THY-801": "Prove you know a secret without giving it away.",
+    "QNT-801": "Enter a public competition. Beat four strangers in every five.",
+    "RES-901": "Publish a paper. Defend whatever chance picks from it.",
 }
-TIER_LINES = {
-    "A1": "A test centre, a proctor and a government ID. The strongest proof on offer.",
-    "A1R": "An outside proctor watching by webcam, ID held up to the camera. The room is the student's own, so a recorded defence is required as well.",
-    "A2": "A public contest rating. It belongs to an account and cannot show whose hands were on the keyboard, so it needs a recorded defence too.",
-    "B": "Work that anyone can run, watch or read, then defended on camera on material drawn by a public lottery. The pass mark is published first.",
-    "C": "The student's own log of hours, notes and practice scores. Good for planning. As proof it counts for nothing.",
-}
-BOOK_LINES = {
-    "01_program_guide.pdf": "The whole plan: courses, units, calendar and house rules",
-    "02_study_record.pdf": "A record sheet to print, fill in and keep",
-    "03_assessment_guide.pdf": "Assessment weeks, mock exams and how a defence is marked",
-    "04_methods_and_verification.pdf": "How to study, with sources, and what a log can honestly show",
-    "05_advanced_courses.pdf": "The platform track, the mathematics and the four electives",
-    "06_problem_sets.pdf": "Questions for every reading unit, to be met with the book shut",
-    "07_answer_keys.pdf": "The answers. Best opened second",
-}
+HOUSES = (
+    ("core", "The eight points", "The star itself."),
+    ("platform", "The bedrock", "What the star is bolted to."),
+    ("foundation", "The centre", "Every point runs through it."),
+    ("advanced", "The four small stars", "Far out, and last to be reached."),
+)
+LECTURE_STUDY = "https://doi.org/10.1073/pnas.1319030111"  # Freeman et al., PNAS 2014: 225 studies, 1.5 times as likely to fail
 
 
 def in_words(n: int) -> str:
@@ -530,32 +526,288 @@ def in_words(n: int) -> str:
     return words[n] if 0 <= n < len(words) else str(n)
 
 
-def site_lights(stats: dict) -> str:
-    lit, total, days = stats["results_passed"], in_words(len(stats["courses"])), sum(study_days(stats))
-    gold = f"{in_words(lit).capitalize()} of the {total} lights {'is' if lit == 1 else 'are'} gold" if lit else f"None of the {total} lights is gold yet"
-    return gold + (f", and {n_of(days, 'day')} of the last 364 have been put to use." if days else ", and the rim is waiting for its first day.")
+def star_chart(stats: dict) -> str:
+    """The front-page star: seventeen pieces, one per course, each a link to its dare.
+
+    Every piece has a dark outline and a gold layer. The gold stays only where the course has its outside result.
+    """
+    c = 300
+    by = {k: [x for x in stats["courses"] if x["group"] == k] for k, _, _ in HOUSES}
+    out = [f'<g class="chart" aria-hidden="true">{H.svg_shapes([H.circle(c, c, r, stroke=GOLD, sw=w, op=o) for r, w, o in ((292, 1, .7), (268, .8, .45), (129, .6, .3), (60, .6, .3))])}']
+    days = study_days(stats)
+    out.append(H.svg_shapes([H.line([H.polar(c, c, 274 if i % 7 else 270, i * 360 / 364), H.polar(c, c, 286, i * 360 / 364)], GOLD, 1.8 if on else 0.7, op=1 if on else 0.35) for i, on in enumerate(days)]) + "</g>")
+
+    def piece(course: dict, dark: list, gold: list, order: int, hit: str = "") -> str:
+        cls = "piece lit" if course["passed"] else "piece"
+        return (f'<a class="{cls}" href="#{course["code"]}" style="--i:{order}" data-dare="{e(DARES[course["code"]])}" data-title="{e(course["title"])}" '
+                f'aria-label="{e(course["title"])}: {"lit" if course["passed"] else "still dark"}">{hit}{H.svg_shapes(dark)}<g class="gold">{H.svg_shapes(gold)}</g></a>')
+
+    def disc(x: float, y: float) -> str:
+        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="27" fill="transparent"/>'
+
+    for i in range(8):
+        tip, a, b = H.polar(c, c, 250 if i % 2 == 0 else 140, i * 45), H.polar(c, c, 62, i * 45 - 22.5), H.polar(c, c, 62, i * 45 + 22.5)
+        out.append(piece(by["core"][H.POINT_ORDER[i]], [H.poly([(c, c), a, tip, b], fill="#18264A", stroke=GOLD, sw=1.5)],
+                         [H.poly([(c, c), a, tip], fill=H.GOLD_LIGHT), H.poly([(c, c), tip, b], fill=H.GOLD_DARK)], i))
+    for j, course in enumerate(by["advanced"]):
+        x, y = H.polar(c, c, 188, 45 + 90 * j)
+        out.append(piece(course, H.sparkle(x, y, 22, lit=False, sw=1.5), H.sparkle(x, y, 22), 13 + j, disc(x, y)))
+    for j, course in enumerate(by["platform"]):
+        x, y = H.polar(c, c, 243, 45 + 90 * j)
+        out.append(piece(course, H.bolt(x, y, 13, 45 + 90 * j, lit=False), H.bolt(x, y, 13, 45 + 90 * j), 9 + j, disc(x, y)))
+    out.append(piece(by["foundation"][0], H.hub(c, c, 25, lit=False), H.hub(c, c, 25), 8, disc(c, c)))
+    return (f'<svg id="star" viewBox="0 0 600 600" role="group" aria-label="The star of the university: {stats["results_passed"]} of {len(stats["courses"])} lights lit">{"".join(out)}</svg>')
+
+
+def tonight(stats: dict) -> tuple[str, str]:
+    """The seal's caption, true for whatever the ledger says."""
+    lit, total = stats["results_passed"], len(stats["courses"])
+    if lit == 0:
+        return "Tonight it is dark.", "That's how you know you're early."
+    if lit == total:
+        return "All of it, lit.", "Every light was won, and every one can be checked."
+    return f"{in_words(lit).capitalize()} lit. {in_words(total - lit).capitalize()} to go.", "Every gold piece was won, and can be checked."
+
+
+HOME_CSS = """
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces72pt-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('fonts/Fraunces72pt-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('fonts/SourceSerif4-Regular.otf.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { color-scheme: dark; --night:#101B33; --deep:#0B1427; --gold:#C9A227; --light:#E6CB6A; --paper:#F5F0E6; --mist:#B9C2D6; --line:#2A3A60;
+  --display:'Fraunces', Georgia, 'Times New Roman', serif; --text:'Source Serif 4', Georgia, 'Times New Roman', serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--paper); font: 19px/1.55 var(--text); overflow-x: clip; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--light); outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, .dare, .stat { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+.wrap { width: min(1240px, 100% - 64px); margin-inline: auto; }
+.top { display: flex; align-items: center; gap: 14px; padding: 26px 0; font-family: var(--display); font-size: 20px; }
+.top .home { display: flex; align-items: center; gap: 14px; text-decoration: none; margin-right: auto; }
+.top nav { display: flex; gap: 28px; font: 17px var(--text); color: var(--mist); }
+.top nav a { text-decoration: none; }
+.top nav a:hover { color: var(--light); }
+.hero { display: grid; grid-template-columns: 1fr minmax(0, 620px); gap: 24px; align-items: center; min-height: calc(100svh - 92px); padding-bottom: 48px; }
+.hero h1 { font-size: clamp(50px, 6.7vw, 104px); line-height: .98; letter-spacing: -.022em; }
+.hero h1 span { display: block; margin-top: .28em; color: var(--light); }
+#star { width: 100%; height: auto; display: block; overflow: visible; }
+.told { min-height: 5.6em; text-align: center; margin-top: 18px; }
+.told b { display: block; font: 400 25px/1.25 var(--display); text-wrap: balance; }
+.told i { display: block; font-style: normal; color: var(--mist); font-size: 17px; margin-top: 4px; }
+.piece { outline-offset: 0; cursor: pointer; }
+.piece .gold { opacity: 0; transition: opacity .35s ease; }
+.piece.lit .gold, .piece:hover .gold, .piece:focus-visible .gold { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .piece .gold { animation: promise 3.4s calc(.3s + var(--i) * .11s) ease-in-out backwards; }
+  .piece.lit .gold { animation-name: kept; }
+  @keyframes promise { 0% { opacity: 0; } 18%, 62% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes kept { 0% { opacity: 0; } 22%, 100% { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .piece .gold { transition: none; } }
+.creed { padding: 130px 0 150px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: end; }
+.creed h2 { font-size: clamp(38px, 4.9vw, 74px); line-height: 1.04; letter-spacing: -.015em; }
+.creed p { font-size: 22px; line-height: 1.5; color: var(--mist); max-width: 34ch; }
+.creed p + p { margin-top: 1em; color: var(--paper); }
+.old { background: var(--gold); color: var(--night); padding: 84px 0 88px; }
+.old .stat { font-size: clamp(42px, 7.7vw, 118px); line-height: 1; letter-spacing: -.024em; }
+.old p { margin: 40px 0 0 auto; font-size: 19px; max-width: 54ch; }
+.ways { padding: 140px 0 60px; }
+.ways div { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: baseline; padding: 34px 0; border-bottom: 1px solid var(--line); }
+.ways div:last-child { border: 0; }
+.ways h2 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.08; letter-spacing: -.012em; }
+.ways p { color: var(--mist); font-size: 20px; max-width: 36ch; }
+.dares { padding: 90px 0 130px; }
+.dares > h2 { font-size: clamp(50px, 7.6vw, 118px); line-height: 1; letter-spacing: -.022em; }
+.house { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 84px 0 10px; padding-bottom: 14px; border-bottom: 1px solid var(--gold); }
+.house h3 { font-size: 27px; color: var(--light); }
+.house p { color: var(--mist); font-size: 18px; }
+.set { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+.course { display: grid; grid-template-columns: 104px 1fr; gap: 26px; align-items: center; padding: 28px 0; text-decoration: none; scroll-margin-top: 24px; }
+.course svg { width: 104px; height: auto; display: block; transition: transform .25s ease; }
+.course:hover svg { transform: translateY(-4px) rotate(-2deg); }
+.course .dare { display: block; font-size: 27px; line-height: 1.17; text-wrap: balance; }
+.course .name { display: block; color: var(--mist); font-size: 16.5px; line-height: 1.35; margin-top: 8px; }
+.course:hover .name { text-decoration: underline; }
+.course:target .dare { color: var(--light); }
+.climb { background: var(--deep); padding: 130px 0; }
+.climb .grid { display: grid; grid-template-columns: minmax(0, 500px) 1fr; gap: 88px; align-items: center; }
+.climb .seal svg { width: 100%; height: auto; display: block; }
+.climb h2 { font-size: clamp(42px, 5.2vw, 78px); line-height: 1.02; letter-spacing: -.018em; }
+.climb .sub { font-size: 23px; color: var(--mist); margin-top: 12px; }
+.ladder { list-style: none; padding: 0; margin: 46px 0 0; }
+.ladder li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px solid var(--line); font: 24px/1.2 var(--display); color: var(--mist); }
+.ladder li.here { color: var(--light); }
+.ladder svg { flex: none; }
+.climb .hint { color: var(--mist); margin-top: 24px; max-width: 46ch; }
+.ribbons { margin-top: 104px; }
+.ribbons h3 { font-size: 34px; line-height: 1.15; }
+.ribbons ul { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 20px 24px; }
+.ribbons li { display: flex; gap: 14px; align-items: center; font-size: 17px; color: var(--mist); }
+.ribbons li.won { color: var(--paper); }
+.ribbons li:not(.won) svg { opacity: .36; }
+.ribbons svg { flex: none; outline: 1px solid var(--gold); outline-offset: -1px; }
+.end { padding: 160px 0 130px; text-align: center; }
+.end h2 { font-size: clamp(50px, 8vw, 124px); line-height: 1; letter-spacing: -.024em; }
+.end p { font-size: 23px; color: var(--mist); max-width: 40ch; margin: 28px auto 0; text-wrap: balance; }
+.doors { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 44px; }
+.doors a { font: 20px var(--display); text-decoration: none; padding: 13px 26px; border: 1px solid var(--gold); color: var(--light); }
+.doors a:first-child { background: var(--gold); color: var(--night); }
+.doors a:hover { background: var(--light); color: var(--night); }
+.motto { font: italic 27px var(--display); color: var(--gold); text-align: center; padding-bottom: 64px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--mist); font-size: 15.5px; }
+footer p { max-width: 92ch; }
+@media (max-width: 960px) {
+  .wrap { width: min(680px, 100% - 44px); }
+  .hero { grid-template-columns: 1fr; min-height: 0; padding: 26px 0 40px; gap: 34px; }
+  .hero h1 { font-size: clamp(50px, 14.2vw, 96px); }
+  .creed, .ways div, .climb .grid { grid-template-columns: 1fr; gap: 26px; }
+  .creed { padding: 84px 0 92px; } .ways { padding: 78px 0 20px; } .ways div { gap: 10px; padding: 28px 0; }
+  .dares { padding: 70px 0 80px; } .house { margin-top: 58px; } .set { grid-template-columns: 1fr; }
+  .climb { padding: 84px 0; } .climb .grid { gap: 48px; } .ribbons { margin-top: 72px; } .end { padding: 110px 0 90px; }
+}
+@media (max-width: 520px) {
+  .top { font-size: 17px; gap: 10px; } .top .home { gap: 10px; } .top nav { font-size: 16px; } .top nav a:first-child { display: none; }
+  .course { grid-template-columns: 76px 1fr; gap: 18px; padding: 20px 0; } .course svg { width: 76px; } .course .dare { font-size: 23px; }
+  .told b { font-size: 22px; } .ladder li { font-size: 21px; } .ribbons ul { grid-template-columns: 1fr 1fr; gap: 18px 14px; } .ribbons li { font-size: 15.5px; gap: 10px; line-height: 1.25; }
+}
+"""
+
+
+def render_home(stats: dict) -> str:
+    p, st = stats["program"], stats["standing"]
+    blob = p["repo_url"] + "/blob/main/"
+    total = in_words(len(stats["courses"]))
+
+    def course(c: dict) -> str:
+        return (f'<a class="course" id="{e(c["code"])}" href="{blob}{e(c["dir"])}/README.md">{H.crest_svg(c["code"], c["title"], colour_of(stats, c), c["passed"]).strip()}'
+                f'<span><span class="dare">{e(DARES[c["code"]])}</span><span class="name">{e(c["title"])}{", won" if c["passed"] else ""}</span></span></a>')
+
+    houses = "".join(
+        f'<div class="house"><h3>{name}</h3><p>{line}</p></div><div class="set">{"".join(course(c) for c in stats["courses"] if c["group"] == group)}</div>'
+        for group, name, line in HOUSES)
+    ladder = "".join(
+        f'<li{" class=here" if r["name"] == st["rank"] else ""}>{e(r["name"])}{H.svg_doc(H.pips_shapes(r["pips"], y=11, step=24, r=9), 116, 22, f"{r['pips']} of 5 rank stars", size=116).strip()}</li>'
+        for r in reversed(st["ranks"]))
+    ribbons = "".join(
+        f'<li{" class=won" if hn["earned"] else ""}>{H.svg_doc(H.ribbon_shapes(i, True, 1, 1, 46, 14), 48, 16, "Earned" if hn["earned"] else "Not yet earned", size=48).strip()}{e(hn["name"])}</li>'
+        for i, hn in enumerate(st["honours"]))
+    state, wink = tonight(stats)
+    prompt, under = f"{total.capitalize()} lights.", "Touch one."
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(p['name'])}</title>
+<meta name="description" content="The lecture had nine hundred years. Look up.">
+<meta name="theme-color" content="{NIGHT}">
+<meta property="og:title" content="{e(p['name'])}">
+<meta property="og:description" content="The lecture had nine hundred years. Look up.">
+<meta property="og:url" content="{e(p['site_url'])}">
+<link rel="icon" type="image/svg+xml" href="arms.svg">
+<style>{HOME_CSS}</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="home" href="#top" id="top">{H.arms_svg(38, p['name']).strip()}{e(p['name'])}</a>
+  <nav><a href="#dares">The dares</a><a href="record.html">The record</a></nav>
+</header>
+<main>
+<section class="wrap hero">
+  <h1>The lecture had nine hundred years.<span>Look up.</span></h1>
+  <div>
+    {star_chart(stats)}
+    <p class="told" id="told"><b>{prompt}</b><i>{under}</i></p>
+  </div>
+</section>
+<section class="wrap creed">
+  <h2>If the university were invented tonight, nobody would start with a lecture hall.</h2>
+  <div>
+    <p>They would start with one curious mind, and a machine that has read nearly everything and never tires of a question.</p>
+    <p>They would tear up the timetable and write a list of dares.</p>
+  </div>
+</section>
+<section class="old"><div class="wrap">
+  <h2 class="stat">Lectured students were one and a half times as likely to fail.</h2>
+  <p>The others were in rooms where they had to do something. It comes from the largest review of its day: 225 studies of undergraduate science, engineering and mathematics, 67 of which counted the failures. <a href="{LECTURE_STUDY}">Freeman and colleagues, 2014</a>.</p>
+</div></section>
+<section class="wrap ways">
+  <div><h2>Build it, then break it.</h2><p>You find out what you understand at about the moment it catches fire.</p></div>
+  <div><h2>Let chance ask the questions.</h2><p>The camera is running. A public lottery draws the topic. Begin.</p></div>
+  <div><h2>Forget it, then win it back.</h2><p>Every chapter returns a week later with new questions and the book shut.</p></div>
+  <div><h2>Keep the defeats.</h2><p>They stay on the record for good. Gold looks better beside them.</p></div>
+</section>
+<section class="wrap dares" id="dares">
+  <h2>{total.capitalize()} dares.</h2>
+  {houses}
+</section>
+<section class="climb"><div class="wrap">
+  <div class="grid">
+    <div class="seal">{living_seal(stats).strip()}</div>
+    <div>
+      <h2>{e(state)}</h2>
+      <p class="sub">{e(wink)}</p>
+      <ol class="ladder" reversed>{ladder}</ol>
+      <p class="hint">Hard work alone will make you a Scholar. To climb past that, you have to win something.</p>
+    </div>
+  </div>
+  <div class="ribbons"><h3>And ribbons, because glory should be worn.</h3><ul>{ribbons}</ul></div>
+</div></section>
+<section class="wrap end">
+  <h2>Admissions are closed.</h2>
+  <p>There was one seat, and it is taken. The walls are glass, though. Stay and watch.</p>
+  <div class="doors"><a href="record.html">Open the record</a><a href="handbook/01_program_guide.pdf">Read the handbook</a></div>
+</section>
+<p class="motto" lang="de">{e(p['motto'])}</p>
+</main>
+<footer><div class="wrap"><p>{e(p['disclaimer'])}</p></div></footer>
+<script>
+const told = document.getElementById('told'), [dare, name] = told.children, rest = [dare.textContent, name.textContent];
+const say = (a, b) => {{ dare.textContent = a; name.textContent = b; }};
+document.querySelectorAll('.piece').forEach(a => {{
+  const on = () => say(a.dataset.dare, a.dataset.title), off = () => say(...rest);
+  a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off);
+  a.addEventListener('focus', on); a.addEventListener('blur', off);
+}});
+</script>
+</body>
+</html>
+"""
+
+
+# ----------------------------------------------------------------------------- site: the record
+
+TIER_LINES = {
+    "A1": "A test centre, a proctor and a government ID. The strongest proof here.",
+    "A1R": "An outside proctor watching by webcam, ID held up to the camera. The room is the student's own, so a recorded defence is required as well.",
+    "A2": "A public contest rating. It belongs to an account and cannot show whose hands were on the keyboard, so it needs a recorded defence too.",
+    "B": "Work that anyone can run, watch or read, then defended on camera on material drawn by a public lottery. The pass mark is published first.",
+    "C": "The student's own log of hours, notes and practice scores. It measures work and proves no result.",
+}
+BOOK_LINES = {
+    "01_program_guide.pdf": "The whole plan: courses, units, calendar and house rules",
+    "02_study_record.pdf": "A record sheet to print, fill in and keep",
+    "03_assessment_guide.pdf": "Assessment weeks, mock exams and how a defence is marked",
+    "04_methods_and_verification.pdf": "How to study, with sources, and what a log can honestly show",
+    "05_advanced_courses.pdf": "The platform track, the mathematics and the four electives",
+    "06_problem_sets.pdf": "Closed-book questions for every reading unit",
+    "07_answer_keys.pdf": "Marking keys for both forms of every test",
+}
 
 
 def site_kept(stats: dict) -> str:
     st = stats["standing"]
     head = (f"{n_of(st['kept_weeks'], 'kept week')} so far. The present run is {st['kept_run']} and the best is {st['kept_run_best']}." if st["kept_weeks"]
             else "No kept weeks yet.")
-    return f"{head} A kept week has at least five days of study and no more than {stats['caps']['weekly_hours_cap']} hours. Exhaustion earns no ribbon."
+    return f"{head} A kept week has at least five days of study and no more than {stats['caps']['weekly_hours_cap']} hours."
 
 
 def site_state(stats: dict) -> str:
     if stats["log"]["sessions"] == 0:
-        return "The plan is drawn up, the crests are painted, and the first page of the record is still blank."
+        return "Nothing won yet. Nothing hidden either."
     return (f"{g(stats['units_earned'])} of {g(stats['units_total'])} units earned, on the strength of "
-            f"{n_of(stats['results_passed'], 'outside result')} and {g(stats['hours']['total'])} hours at the desk.")
-
-
-def site_next_rank(stats: dict) -> str:
-    nxt = stats["standing"]["next_rank"]
-    if not nxt:
-        return "There is no higher rank. The view is said to be excellent."
-    needs = ([f"{nxt['xp']:,} more XP"] if nxt["xp"] else []) + ([n_of(nxt["results"], "more outside result")] if nxt["results"] else [])
-    return f"Next comes {nxt['name']}" + (f", {' and '.join(needs)} from here." if needs else ".")
+            f"{n_of(stats['results_passed'], 'outside result')} and {g(stats['hours']['total'])} hours logged.")
 
 
 def site_reading(stats: dict) -> str:
@@ -583,20 +835,17 @@ CSS = """
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--text); }
 .page { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
-h1, h2, h3, .state, .rank { font-family: var(--display); font-weight: 400; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; }
 .chip, button, input, .code { font-family: var(--mono); }
 .num { font-variant-numeric: tabular-nums; }
 a { color: var(--link); text-underline-offset: 3px; }
 a:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .mast { background: var(--night); color: #F5F0E6; border-bottom: 3px solid var(--gold); }
-.mast .inner { max-width: 1080px; margin: 0 auto; padding: 44px 24px 36px; display: flex; gap: 28px; align-items: center; }
+.mast .inner { max-width: 1080px; margin: 0 auto; padding: 26px 24px 44px; }
+.mast .home { display: inline-flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; font: 20px var(--display); }
 .mast svg { flex: none; }
-.mast h1 { font-size: 44px; line-height: 1.08; margin: 0 0 6px; letter-spacing: 0.005em; }
-.motto { font-family: var(--display); font-style: italic; color: var(--gold); font-size: 20px; margin: 0 0 12px; }
-.motto span { font-style: normal; font-family: var(--text); font-size: 16px; color: var(--mist); margin-left: 10px; }
-.lede { max-width: 62ch; margin: 0; color: #E6E1D5; font-size: 18px; line-height: 1.55; }
-.lede + .lede { margin-top: 10px; color: var(--mist); font-size: 16px; }
-.state { font-size: 28px; line-height: 1.28; max-width: 36ch; margin: 44px 0 10px; }
+.mast h1 { font-size: clamp(52px, 8vw, 96px); line-height: 1; margin: 52px 0 14px; letter-spacing: -0.02em; }
+.lede { max-width: 62ch; margin: 0; color: var(--mist); font-size: 21px; line-height: 1.5; }
 .asof { color: var(--soft); font-size: 15px; margin: 0 0 8px; }
 nav { margin: 22px 0 0; font-size: 16px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
 h2 { font-size: 27px; margin: 68px 0 6px; padding-top: 20px; border-top: 1px solid var(--rule); }
@@ -608,31 +857,11 @@ summary { cursor: pointer; color: var(--link); }
 summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 details p { margin: 6px 0 0; }
 td details { margin: 3px 0 0; font-size: 14px; line-height: 1.45; }
-.eyebrow { font-size: 15px; color: var(--soft); display: block; }
-.standing { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; gap: 40px; align-items: center; margin-top: 20px; }
-.standing .seal svg { width: 100%; height: auto; display: block; }
-.rank { font-size: 46px; line-height: 1.1; margin: 4px 0 8px; }
-.level { height: 6px; background: var(--track); border-radius: 3px; max-width: 320px; margin: 14px 0 6px; }
-.level i { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
-.keys { list-style: none; padding: 0; margin: 18px 0 0; font-size: 15.5px; max-width: 60ch; }
-.keys li { padding: 7px 0; border-top: 1px solid var(--rule); }
 .honours { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 28px; margin-top: 14px; }
 .honour { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .honour svg { flex: none; }
 .honour b { font-family: var(--display); font-weight: 400; font-size: 16.5px; display: block; line-height: 1.2; }
 .honour.off b { color: var(--soft); }
-.wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 28px; margin-top: 22px; }
-@media (max-width: 900px) { .wall { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 560px) { .wall { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; } }
-.crest { text-align: center; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; }
-.crest .chip { margin-top: auto; }
-.crest svg { width: 92px; height: auto; transition: transform .2s ease; }
-.crest:hover svg { transform: translateY(-3px); }
-@media (prefers-reduced-motion: reduce) { .crest svg { transition: none; } .crest:hover svg { transform: none; } }
-.crest .code { display: block; font-size: 12px; letter-spacing: 0.08em; margin-top: 8px; }
-.crest .line { display: block; color: var(--soft); font-size: 15px; line-height: 1.4; margin: 4px 0 6px; }
-.crest .title { display: block; font-family: var(--display); font-size: 18px; line-height: 1.25; margin: 2px 0 4px; }
-.crest .bar { margin: 6px auto 4px; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
 th { text-align: left; font-weight: 400; color: var(--soft); font-size: 14px; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
@@ -658,13 +887,12 @@ input[type=search] { font-size: 14px; padding: 7px 10px; border: 1px solid var(-
 pre { background: var(--wash); padding: 14px 16px; overflow-x: auto; font: 14px/1.5 var(--mono); }
 code { font: 0.86em var(--mono); }
 footer { margin-top: 72px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 16px; }
-@media (max-width: 720px) { body { font-size: 16px; } .mast .inner { flex-direction: column; align-items: flex-start; padding: 32px 20px 28px; } .mast h1 { font-size: 33px; }
-  .state { font-size: 23px; } .standing { grid-template-columns: 1fr; gap: 20px; } .standing .seal { max-width: 300px; } .rank { font-size: 36px; }
+@media (max-width: 720px) { body { font-size: 16px; } .mast .inner { padding: 22px 20px 32px; }
   .scroll table { min-width: 720px; } }
 """
 
 
-def render_html(stats: dict) -> str:
+def render_record(stats: dict) -> str:
     p = stats["program"]
     blob = p["repo_url"] + "/blob/main/"
     h = stats["hours"]
@@ -698,14 +926,6 @@ def render_html(stats: dict) -> str:
     tier_note = "Share of planned hours settled at a test centre, tier A1. The rest: " + ", ".join(f"{pct}% tier {t}" for t, pct in sc["tier_pct"].items() if t != "A1") + "."
     head_row = '<tr><th>Code</th><th>Course</th><th class="num">Units</th><th class="num">Hours logged</th><th>Latest mock</th><th>Result</th></tr>'
 
-    def wall_card(c: dict) -> str:
-        col = colour_of(stats, c)
-        chip = '<span class="chip pass">passed</span>' if c["passed"] else f'<span class="chip">{g(c["logged_h"])} of {c["hours"]} h</span>'
-        return (f'<a class="crest" href="{blob}{e(c["dir"])}/README.md">{H.crest_svg(c["code"], c["title"], col, c["passed"]).strip()}'
-                f'<span class="code" style="color:{col}">{e(c["code"])}</span><span class="title">{e(c["title"])}</span><span class="line">{e(COURSE_LINES.get(c["code"], ""))}</span>{chip}</a>')
-
-    wall = "".join(wall_card(c) for c in stats["courses"])
-
     def honour_card(i: int, hn: dict) -> str:
         ribbon = H.svg_doc(H.ribbon_shapes(i, hn["earned"], 1, 1, 46, 14), 48, 16, "", size=48).strip()
         when = ". Earned " + e(hn["when"]) if hn["earned"] and hn["when"] != "yes" else ""
@@ -730,7 +950,7 @@ def render_html(stats: dict) -> str:
         recall_note = f"Scheduler predicted {cal['predicted_pct']:.0f}% over {cal['n']} reviews." + ("" if cal["enough"] else " Too few reviews to judge.")
 
     if wk["number"] is None:
-        week_block = '<p class="empty">The calendar is clear, which will not last. Quarter 1 begins with the first logged session, and <a href="' + blob + '00_START_HERE.md">the first week is already planned</a>.</p>'
+        week_block = '<p class="empty">Quarter 1 begins with the first logged session, and <a href="' + blob + '00_START_HERE.md">the first week is already planned</a>.</p>'
     else:
         rows = "".join(
             f'<tr><td class="code">{e(code)}</td><td class="num">{wk["plan"].get(code, 0):g} h</td><td class="num">{wk["logged"].get(code, 0):g} h</td></tr>'
@@ -763,7 +983,7 @@ def render_html(stats: dict) -> str:
     end = anchor_date(stats)
     heat = f'<svg class="heat" viewBox="0 0 256 112" width="512" role="img" aria-label="Logged hours per day over the last 16 weeks">{heat_cells(stats, 0, 0, 13, 3)}</svg>'
 
-    heat_note = ("Each square is a day, and so far they are all pale. They darken with the hours." if not h["active_days"] else
+    heat_note = ("One square per day. They darken with the hours." if not h["active_days"] else
                  f"{n_of(h['active_days'], 'day')} with a session, averaging {g(h['deep_avg_per_day'])} h of deep work. The ceiling is "
                  f"{stats['caps']['deep_work_hours_per_day_cap']} h a day, broken on {n_of(h['days_over_deep_cap'], 'day')}. {n_of(stats['review_flags'], 'odd jump')} in the traces marked for review.")
     judged = datetime.strptime(sc["score_date"], "%Y-%m-%d")
@@ -776,81 +996,51 @@ def render_html(stats: dict) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(p['name'])}: study record</title>
-<meta name="description" content="A university with one student, {len(stats['courses'])} courses and a record anyone can check. {e(state_sentence(stats))}">
+<title>The record: {e(p['name'])}</title>
+<meta name="description" content="Every result, hour and defeat at {e(p['name'])}. {e(state_sentence(stats))}">
 <link rel="icon" type="image/svg+xml" href="arms.svg">
 <style>{CSS}</style>
 </head>
 <body>
 <div class="mast"><div class="inner">
-  {H.arms_svg(104, p['name']).strip()}
-  <div>
-    <h1>{e(p['name'])}</h1>
-    <p class="motto">{e(p['motto'])}<span>{e(p['motto_english'])}</span></p>
-    <p class="lede">A university with one student. It has {in_words(len(stats['courses']))} courses in computing, mathematics, finance, German, music and research, and each of them ends in front of an examiner, a scoreboard or a camera.</p>
-    <p class="lede">It is run from {e(p['city'])} by one person with a set of AI tools. It is not accredited and awards no degree, which it prefers to mention early.</p>
-  </div>
+  <a class="home" href="index.html">{H.arms_svg(38, p['name']).strip()}{e(p['name'])}</a>
+  <h1>The record</h1>
+  <p class="lede">{e(site_state(stats))}</p>
 </div></div>
 <div class="page">
-  <p class="state">{e(site_state(stats))}</p>
-  <p class="asof">The record as it stood on {end.day} {end.strftime('%B %Y')}.</p>
   <nav>
-    <a href="#standing">Standing</a><a href="#courses">Courses</a><a href="#record">Record</a><a href="#reading">Library</a><a href="#evidence">Evidence</a><a href="#scale">Comparison</a><a href="#week">This week</a><a href="#log">Log</a><a href="#handbook">Handbook</a><a href="#check">Check it yourself</a>
+    <a href="#record">Courses</a><a href="#standing">Rank</a><a href="#reading">Library</a><a href="#evidence">Evidence</a><a href="#scale">Comparison</a><a href="#week">This week</a><a href="#log">Log</a><a href="#handbook">Handbook</a><a href="#check">Check it</a>
     <a href="{e(p['repo_url'])}">Source</a>
   </nav>
+  <p class="asof">As it stood on {end.day} {end.strftime('%B %Y')}.</p>
 
-  <h2 id="standing">Standing</h2>
-  <p>The seal keeps score. Its star has eight points for the eight core courses, and a point turns gold only when its course is passed and the proof is public. The four small stars are the electives, the four bolts are the platform courses, and mathematics sits at the centre. Around the rim run the last 364 days, with every day of study inked in.</p>
-  <div class="standing">
-    <div class="seal">{living_seal(stats).strip()}</div>
-    <div>
-      <span class="eyebrow">Present rank</span>
-      <div class="rank">{e(st['rank'])}</div>
-      {H.svg_doc(H.pips_shapes(st['pips'], y=11, step=26, r=10), 130, 22, f"{st['pips']} of 5 rank stars", size=130).strip()}
-      <div class="level" role="img" aria-label="Progress to the next level: {st['level_progress'] * 100:.0f} percent"><i style="width:{st['level_progress'] * 100:.1f}%"></i></div>
-      <span class="eyebrow">Level {st['level']}, {st['xp']:,} XP</span>
-      <ul class="keys">
-        <li>{e(site_next_rank(stats))}</li>
-        <li>{e(site_lights(stats))}</li>
-        <li>{e(site_kept(stats))}</li>
-      </ul>
-    </div>
-  </div>
-  <h3>The ranks</h3>
-  <p class="aside">A long climb is more agreeable with landings, so there are {in_words(len(st['ranks']))}. They are a game and prove nothing. Even so, a diligent student working alone gets no further than Scholar: every rank above it also asks for results decided by somebody else.</p>
-  <div class="scroll"><table><thead><tr><th>Insignia</th><th>Rank</th><th class="num">XP</th><th class="num">Outside results</th></tr></thead><tbody>{ladder}</tbody></table></div>
-  <details><summary>How XP is counted</summary><p>{e(stats_xp_rules(stats))}</p><p>So far: {parts['hours']:,} from hours, {parts['card_reviews']:,} from card reviews, {parts['timed_mocks']:,} from timed mocks, {parts['notes']:,} from notes, {parts['reading']:,} from reading and {parts['outside_results']:,} from outside results.</p></details>
-  <h3>Honours: {st['honours_earned']} of {len(st['honours'])}</h3>
-  <p class="aside">Ribbons, for things worth remembering. One of them takes a single session. Another takes all {in_words(len(stats['courses']))} courses.</p>
-  <div class="honours">{honours}</div>
-
-  <h2 id="courses">Courses</h2>
-  <p>Every course has a crest. The star at its head stays an outline until the course is passed, and is then gilded. No other route to the gold has been provided.</p>
-  <div class="wall">{wall}</div>
-
-  <h2 id="record">Record</h2>
-  <p>What each course demands, who decides, and how far along it is. A unit stands for {stats['unit_rule']['hours_per_unit']} hours of work, as an ECTS credit does, and is earned only when the result exists and can be looked up. Until then the hours are simply hours.</p>
+  <h2 id="record">Courses</h2>
+  <p>A course is won when its result exists and a stranger can look it up. One unit is {stats['unit_rule']['hours_per_unit']} hours of work, the same as an ECTS credit.</p>
   <h3>Core program: {g(stats['core']['units_earned'])} of {g(stats['core']['units'])} units</h3>
-  <p class="aside">Eight courses, from contest algorithms to the piano. German is the long one.</p>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('core')}</tbody></table></div>
   <h3>Platform track: {g(stats['platform']['units_earned'])} of {g(stats['platform']['units'])} units</h3>
-  <p class="aside">Linux, Kubernetes, security and accelerators. Five exams, and four projects built with care and then attacked.</p>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('platform')}</tbody></table></div>
   <h3>Mathematics foundation: {g(stats['foundation']['units_earned'])} of {g(stats['foundation']['units'])} units</h3>
-  <p class="aside">One course, holding up several others.</p>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('foundation')}</tbody></table></div>
   <h3>Advanced electives: {g(stats['advanced']['units_earned'])} of {g(stats['advanced']['units'])} units</h3>
-  <p class="aside">For the later quarters, when the mathematics has settled. The last of them is a research paper.</p>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('advanced')}</tbody></table></div>
 
+  <h2 id="standing">Rank</h2>
+  <p>{e(standing_sentence(stats))}</p>
+  <div class="scroll"><table><thead><tr><th>Insignia</th><th>Rank</th><th class="num">XP</th><th class="num">Outside results</th></tr></thead><tbody>{ladder}</tbody></table></div>
+  <p class="aside" style="margin-top:14px">{e(site_kept(stats))}</p>
+  <details><summary>How XP is counted</summary><p>{e(stats_xp_rules(stats))}</p><p>So far: {parts['hours']:,} from hours, {parts['card_reviews']:,} from card reviews, {parts['timed_mocks']:,} from timed mocks, {parts['notes']:,} from notes, {parts['reading']:,} from reading and {parts['outside_results']:,} from outside results. Rank and XP are a game. The evidence is the linked results.</p></details>
+  <h3>Honours: {st['honours_earned']} of {len(st['honours'])}</h3>
+  <div class="honours">{honours}</div>
+
   <h2 id="reading">Library</h2>
-  <p>Buying a book is easy and opening it is only slightly harder, so neither counts. A book has been read here once every unit of it has been passed twice with the covers shut, the second time on fresh questions and at least {stats['reading']['rule']['retest_gap_days']} days later. {e(site_reading(stats))}</p>
+  <p>A book is read once every unit has been passed twice with the covers shut, the second time on fresh questions at least {stats['reading']['rule']['retest_gap_days']} days later. {e(site_reading(stats))}</p>
   <div class="scroll"><table><thead><tr><th>Course</th><th class="num">Core</th><th class="num">Reference</th><th class="num">Set aside</th><th class="num">Units</th><th class="num">Hours</th><th class="num">Passed</th><th class="num">Retained</th></tr></thead><tbody>{reading_html}</tbody></table></div>
-  <p class="aside">Browse <a href="{blob}reading/README.md">the shelves</a>, follow <a href="{blob}reading/PLAN.md">the reading order</a>, or see <a href="{blob}research/reading_gaps.md">what the library ought to buy next</a>.</p>
+  <p class="aside">Browse <a href="{blob}reading/README.md">the shelves</a>, follow <a href="{blob}reading/PLAN.md">the reading order</a>, or see <a href="{blob}research/reading_gaps.md">what to add next</a>.</p>
   <details><summary>How a sitting works</summary><p>A sitting is timed and marked out of {stats['reading']['sitting_max']}, and {stats['reading']['pass_points']} passes. A public random beacon picks which of two test forms is set; the second sitting uses the other one. {e(reading_sentence(stats).replace('`', ''))} Sittings are marked by the student, so they count as practice and never as an outside result.</p></details>
 
   <h2 id="evidence">Evidence</h2>
-  <p>Anyone can keep a diary. These four figures run from the one that ought to persuade a stranger to the one that should only encourage the student.</p>
+  <p>Four numbers, strongest first.</p>
   <div class="facts">
     <div><span class="label">Decided by others</span><span class="value num">{stats['results_passed']} of {len(stats['courses'])}</span><span class="note">Exams, rated contests and public work defended on camera. Each comes with a link.</span></div>
     <div><span class="label">Practice scores</span><span class="value num">{stats['scores_count']}</span><span class="note">Marked by the student, unless the source marks itself.</span></div>
@@ -861,33 +1051,32 @@ def render_html(stats: dict) -> str:
   {heat}
   <p class="small">{heat_note}</p>
   <h3>Grades of proof</h3>
-  <p class="aside">Some results are harder to argue with than others, so each course says which kind it has.</p>
   <div class="scroll"><table><tbody>{tiers}</tbody></table></div>
 
   <h2 id="scale">Comparison</h2>
-  <p>In the interest of good manners, the less flattering numbers have a section to themselves.</p>
+  <p>The unflattering numbers.</p>
   <div class="facts">
     <div><span class="label">Size, against a bachelor's degree</span><span class="value num">{sc['degree_pct']}%</span><span class="note">{sc['planned_hours']:,} planned hours against {sc['degree_hours']:,} for {e(sc['reference'])}.</span></div>
     <div><span class="label">Examined in person</span><span class="value num">{sc['tier_pct'].get('A1', 0)}%</span><span class="note">{e(tier_note)}</span></div>
     <div><span class="label">Exams failed</span><span class="value num">{sat['failed']} of {sat['booked']}</span><span class="note">{sat_note}</span></div>
     <div><span class="label">Defences lost</span><span class="value num">{dfd['failed'] + dfd['abandoned']} of {dfd['opened']}</span><span class="note">{dfd_note}</span></div>
   </div>
-  <p class="aside" style="margin-top:20px">On {judged.day} {judged.strftime('%B %Y')} the design was set beside university and professional programmes in Russia, China, the United States and Singapore, and given {sc['score']} out of {sc['score_out_of']}. That is a judgement from published evidence, and it came before the changes it provoked. <a href="{blob}{e(sc['report'])}">Read the full verdict</a>.</p>
+  <p class="aside" style="margin-top:20px">On {judged.day} {judged.strftime('%B %Y')} the design was set beside university and professional programmes in Russia, China, the United States and Singapore, and given {sc['score']} out of {sc['score_out_of']}. The score is a judgement from published evidence, made before the changes it led to. <a href="{blob}{e(sc['report'])}">Read the full verdict</a>.</p>
 
   <h2 id="week">This week</h2>
   {week_block}
 
   <h2 id="log">Log</h2>
-  <p>Every session is entered here, chained to the one before it and stamped by two outside clocks, so no entry can be improved afterwards without leaving a mark. The log can show when a thing was written down. Whether the hour was well spent is between the student and the desk.</p>
+  <p>Every session is chained to the one before it and stamped by two outside clocks, so an entry cannot be changed later without leaving a mark. The log proves when something was written down. It cannot prove the hour was well spent.</p>
   {log_block}
   <details><summary>How the log is sealed</summary><p>{e(evidence_note(stats))}</p></details>
 
   <h2 id="handbook">Handbook</h2>
-  <p>{in_words(len(HANDBOOK)).capitalize()} volumes, typeset properly and free to read.</p>
+  <p>{in_words(len(HANDBOOK)).capitalize()} volumes.</p>
   <div class="scroll"><table><tbody>{books}</tbody></table></div>
 
   <h2 id="check">Check it yourself</h2>
-  <p>Doubt is welcome here. With Python 3.11 or later and <code>openssl</code>, two lines will test the tools, verify the log and its timestamps, and check every number and picture on this page against the ledger.</p>
+  <p>Please do. With Python 3.11 or later and <code>openssl</code>, two lines will test the tools, verify the log and its timestamps, and check every number and picture on this page against the ledger.</p>
   <pre>git clone {e(p['repo_url'])}.git &amp;&amp; cd GYM
 make audit</pre>
   <p class="aside">For a second opinion, <code>make verify-external</code> puts the timestamps, the archives and each outside result to servers the student does not control.</p>
@@ -923,7 +1112,8 @@ def build_outputs() -> dict[Path, str]:
         STATUS_DIR / "courses.svg": courses_svg(stats),
         STATUS_DIR / "activity.svg": activity_svg(stats),
         README_PATH: render_readme(stats),
-        DOCS_HTML_PATH: render_html(stats),
+        DOCS_HTML_PATH: render_home(stats),
+        DOCS_DIR / "record.html": render_record(stats),
     }
 
 
@@ -950,14 +1140,14 @@ def main() -> None:
         if stale:
             print("ERROR: these files do not match the ledger and program.json: " + ", ".join(stale) + ". Run `make dashboard`.", file=sys.stderr)
             sys.exit(1)
-        print("[dashboard] README.md, docs/index.html, the seal, the crests and the status images match the ledger.")
+        print("[dashboard] README.md, docs/index.html, docs/record.html, the seal, the crests and the status images match the ledger.")
         return
 
     sync_handbook()
     for path, text in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
-    print(f"[dashboard] Rebuilt README.md, docs/index.html and {len(outputs) - 2} images.")
+    print(f"[dashboard] Rebuilt README.md, docs/index.html, docs/record.html and {len(outputs) - 3} images.")
 
 
 if __name__ == "__main__":

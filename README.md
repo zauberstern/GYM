@@ -2,13 +2,17 @@
 
 <h1 align="center">Zauberstern University</h1>
 
-<p align="center"><em>Stern für Stern</em><br /><sub>Star by star</sub></p>
+<h3 align="center">The lecture had nine hundred years. Look up.</h3>
 
-Independent study program in computing, platform engineering, mathematics, finance, German and music, run from Frankfurt am Main. A personal, self-directed study program run by one person with AI tools. It is not an accredited institution and awards no degree. Units measure planned workload; they are counted as earned only when an outside body or a public, timestamped artifact confirms the result.
+If the university were invented tonight, nobody would start with a lecture hall. They would start with one curious mind, a machine that never tires of a question, and a list of dares.
+
+This is that list. There are seventeen, across computing, platform engineering, mathematics, finance, German and music. Win one and its star turns gold. **[Enter the university](https://zauberstern.github.io/GYM/)**, or stay here and read the workings.
 
 **Status on 2026-12-29:** Not started. No sessions are logged and no results exist yet.
 
-[Dashboard](https://zauberstern.github.io/GYM/) · [Start here](00_START_HERE.md) · [Requirements](00_REQUIREMENTS.md) · [Schedule](00_SCHEDULE.md) · [Methods](00_METHODS.md) · [Honor code and verification](00_VERIFICATION.md) · [Identity, ranks and honours](00_IDENTITY.md) · [Study record](00_STUDY_RECORD.md)
+<sub>A personal, self-directed study program run by one person with AI tools. It is not an accredited institution and awards no degree. Units measure planned workload; they are counted as earned only when an outside body or a public, timestamped artifact confirms the result.</sub>
+
+[Record](https://zauberstern.github.io/GYM/record.html) · [Start here](00_START_HERE.md) · [Requirements](00_REQUIREMENTS.md) · [Schedule](00_SCHEDULE.md) · [Methods](00_METHODS.md) · [Honor code and verification](00_VERIFICATION.md) · [Identity, ranks and honours](00_IDENTITY.md) · [Study record](00_STUDY_RECORD.md)
 
 <img src="assets/status/status.svg" width="100%" alt="Standing: Candidate, level 1, 0 XP. Scholar needs 1,000 more XP. Not started. No sessions are logged and no results exist yet." />
 

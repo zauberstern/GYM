@@ -89,7 +89,7 @@ jobs:
         run: curl -fsS -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/zauberstern/GYM/" || echo "save request not accepted"
       - name: Wayback Machine
         run: |
-          for u in https://zauberstern.github.io/GYM/ https://github.com/zauberstern/GYM/blob/main/ledger/chain.jsonl https://github.com/zauberstern/GYM/blob/main/ledger/commitments.jsonl; do
+          for u in https://zauberstern.github.io/GYM/ https://zauberstern.github.io/GYM/record.html https://github.com/zauberstern/GYM/blob/main/ledger/chain.jsonl https://github.com/zauberstern/GYM/blob/main/ledger/commitments.jsonl; do
             curl -fsS -o /dev/null "https://web.archive.org/save/$u" || echo "capture failed: $u"
             sleep 20
           done
