@@ -453,97 +453,97 @@
     "honours": [
       {
         "id": "first_light",
-        "name": "First Light",
+        "name": "First Muster",
         "for": "The first logged session"
       },
       {
         "id": "on_the_clock",
-        "name": "On the Clock",
+        "name": "The First Watch",
         "for": "10 hours recorded as timed or traced"
       },
       {
         "id": "kept_week",
-        "name": "Kept Week",
+        "name": "Held the Line",
         "for": "A week with 5 or more study days, inside the weekly cap"
       },
       {
         "id": "four_square",
-        "name": "Four Square",
+        "name": "Unbroken Ranks",
         "for": "4 kept weeks in a row"
       },
       {
         "id": "full_quarter",
-        "name": "Full Quarter",
+        "name": "The Long Campaign",
         "for": "12 kept weeks in a row"
       },
       {
         "id": "under_exam",
-        "name": "Under Exam Conditions",
+        "name": "Under Fire",
         "for": "The first timed, closed-book mock"
       },
       {
         "id": "true_aim",
-        "name": "True Aim",
+        "name": "Marksman",
         "for": "100 or more card reviews with measured recall within 5 points of the prediction"
       },
       {
         "id": "hundred_hours",
-        "name": "Hundred Hours",
+        "name": "Veteran",
         "for": "100 logged hours"
       },
       {
         "id": "thousand_hours",
-        "name": "Thousand Hours",
+        "name": "The Old Guard",
         "for": "1,000 logged hours"
       },
       {
         "id": "examined",
-        "name": "Examined",
+        "name": "Captured Colours",
         "for": "The first outside result with a public link"
       },
       {
         "id": "core_complete",
-        "name": "Core Complete",
+        "name": "Order of the Eight Points",
         "for": "Outside results for all eight core courses"
       },
       {
         "id": "platform_complete",
-        "name": "Bedrock",
+        "name": "Order of the Bedrock",
         "for": "Outside results for all four platform courses"
       },
       {
         "id": "all_twelve",
-        "name": "Every Star",
+        "name": "Grand Order of the Zauberstern",
         "for": "Outside results for every course"
       },
       {
         "id": "closed_book",
-        "name": "Closed Book",
+        "name": "First Sortie",
         "for": "The first reading unit passed in a timed, closed-book sitting"
       },
       {
         "id": "came_back",
-        "name": "Came Back",
+        "name": "The Counterattack",
         "for": "The first unit passed again on the other form a week or more later"
       },
       {
         "id": "mixed_bag",
-        "name": "Mixed Bag",
+        "name": "Combined Arms",
         "for": "The first interleaved set across passed units at 80% or higher"
       },
       {
         "id": "well_judged",
-        "name": "Well Judged",
+        "name": "The Scout's Eye",
         "for": "20 or more sittings with predicted scores within 10 points of the marks on average"
       },
       {
         "id": "cover_to_cover",
-        "name": "Cover to Cover",
+        "name": "Citadel Taken",
         "for": "Every unit of one core source retained"
       },
       {
         "id": "full_shelf",
-        "name": "Full Shelf",
+        "name": "The Marshal's Baton",
         "for": "Every unit of every core source of one course retained"
       }
     ]

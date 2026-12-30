@@ -98,7 +98,7 @@ Reading earns XP only through tests: 15 for a unit passed closed-book, 25 more w
 | Master | 25,000 | 8 |
 | Laureate | 40,000 | 17 |
 
-**Honours** mark habits and milestones: the first logged session, a kept week, four kept weeks in a row, the first timed mock, well-calibrated recall, the first outside result, and so on. Six belong to reading: Closed Book (first unit passed), Came Back (first unit retained), Mixed Bag (first mixed set passed), Well Judged (20 predictions within 10 points of the mark on average), Cover to Cover (every unit of one source retained) and Full Shelf (every core source of one course retained). Each is awarded by the same script on the date the ledger first satisfies it, and shown as a ribbon bar. The full list is in `program.json` under `standing.honours`.
+**Honours** mark habits and milestones: the first logged session, a kept week, four kept weeks in a row, the first timed mock, well-calibrated recall, the first outside result, and so on. They carry service titles, from First Muster (the first logged session) to the Grand Order of the Zauberstern (a result in every course). Six belong to reading: First Sortie (first unit passed), The Counterattack (first unit retained), Combined Arms (first mixed set passed), The Scout's Eye (20 predictions within 10 points of the mark on average), Citadel Taken (every unit of one source retained) and The Marshal's Baton (every core source of one course retained). No ribbon borrows the name of a real military decoration. Each is awarded by the same script on the date the ledger first satisfies it, and shown as a ribbon bar. The full list is in `program.json` under `standing.honours`.
 
 ## How it is built
 
