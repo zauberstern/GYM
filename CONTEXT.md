@@ -1,6 +1,6 @@
 # 50_MASTERY_AND_LIFESTYLE: Zauberstern University
 
-Kartik's self-directed study program. Thirteen courses, a session log, a card scheduler and a generated public record. It is not an accredited institution and awards no degree; say so whenever the program is described to anyone.
+Kartik's self-directed study program. Seventeen courses, a session log, a card scheduler and a generated public record. It is not an accredited institution and awards no degree; say so whenever the program is described to anyone.
 
 This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages from `docs/`). Nothing private belongs in it.
 
@@ -18,15 +18,19 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 | :-: | :--- | :--- | :--- |
 | 1 | `ALG-601` | Algorithms & Problem Solving | [`07_algorithmic_thinker/`](07_algorithmic_thinker/README.md) |
 | 1 | `SYS-601` | Distributed Systems & System Design | [`05_system_design_and_eng/`](05_system_design_and_eng/README.md) |
+| 1 | `PLT-501` | Infrastructure as Code & Kubernetes (quarter 1 with `CLD-502`: SAA-C03, Terraform Associate and CKA inside twelve weeks) | [`13_platform_engineering/`](13_platform_engineering/README.md) |
 | 2 | `CLD-502` | AWS Solutions Architecture | [`02_aws_solutions_architect/`](02_aws_solutions_architect/README.md) |
 | 3 | `GER-402` | German to Full Fluency (A2 to C2) | [`03_deutsch_c2/`](03_deutsch_c2/README.md) |
 | 4 | `DBS-701` | Database Systems | [`06_dbms_and_oss_creator/`](06_dbms_and_oss_creator/README.md) |
 | 5 | `FIN-501` | Financial Modeling in Excel | [`excel-portfolio/`](excel-portfolio/README.md) |
 | 5 | `MUS-101` | Piano for Beginners | [`04_piano_beginner/`](04_piano_beginner/README.md) |
 | 6 | `FIN-502` | CFA Level I | [`01_cfa_level_1/`](01_cfa_level_1/README.md) |
-| 6 | `MTH-501` | Probability, Linear Algebra & Discrete Mathematics (quarters 4 and 5) | [`12_mathematics_foundation/`](12_mathematics_foundation/README.md) |
-| 7 | `SIL-701`, `THY-801`, `QNT-801` | Advanced electives, quarters 5 to 7 | [`08_…`](08_os_compilers_and_silicon/README.md), [`09_…`](09_theory_crypto_and_quantum/README.md), [`10_…`](10_stochastic_ml_rl_and_quant/README.md) |
-| 8 | `RES-901` | Independent Research Project, quarters 7 and 8 | [`11_independent_research/`](11_independent_research/README.md) |
+| 4 | `LNX-601` | Linux Systems & the Hardware Boundary (quarters 4 and 5) | [`14_linux_systems/`](14_linux_systems/README.md) |
+| 5 | `SEC-701` | Cluster Security & Networking (quarters 5 and 6) | [`15_cluster_security_and_networking/`](15_cluster_security_and_networking/README.md) |
+| 6 | `MTH-501` | Probability, Linear Algebra & Discrete Mathematics (quarters 5 and 6) | [`12_mathematics_foundation/`](12_mathematics_foundation/README.md) |
+| 7 | `SIL-701`, `THY-801`, `QNT-801` | Advanced electives, quarters 6 to 8 | [`08_…`](08_os_compilers_and_silicon/README.md), [`09_…`](09_theory_crypto_and_quantum/README.md), [`10_…`](10_stochastic_ml_rl_and_quant/README.md) |
+| 7 | `ACC-801` | Parallel Computing & Accelerators (quarters 8 and 9) | [`16_accelerated_computing/`](16_accelerated_computing/README.md) |
+| 8 | `RES-901` | Independent Research Project, quarters 8 and 9 | [`11_independent_research/`](11_independent_research/README.md) |
 
 ## Rules an agent must keep
 
@@ -34,7 +38,8 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 2. **Never write to the session log by hand.** Use `make log`, `make live`, `make score`, `make review` or `scripts/gym_watch.py`. Never log a session the student did not do.
 3. **Generated files are not edited.** `README.md`, `docs/index.html`, `assets/status/`, `assets/identity/`, `handbook/courses.tex`, `handbook/reading_sets.tex`, `handbook/reading_keys.tex` and everything under `reading/` are built by scripts. To change a reading unit or a problem, edit `literature/CODE.json` and run `make reading-build`. Run `make dashboard` (and `make pdfs` after changing `program.json` or the handbook).
 4. **A changed pass bar is registered first.** Run `python3 scripts/gym_commit.py target`, then edit `program.json` and the matching row in `00_REQUIREMENTS.md`, and add a line to the change log in `00_STUDY_RECORD.md`. Every exam is registered with `make booking` before it is sat and closed with `make outcome`, pass or fail.
-5. **Solo by design.** One person and AI tools. Never propose a pass bar that needs another person to say yes (examiners, interviewers, readers, maintainers, reviewers). Tier A2 and B courses are passed with recorded defences, each closed with a verdict against the pass mark in `program.json` (`defence_rule.pass_criteria`): `python3 scripts/gym_commit.py defence-open --course CODE`, then `defence-close --verdict pass|fail --score "..."`. A failed defence is registered and published like a passed one. Never lower a pass mark or a bar to fit a result. German has no certificate goal; the target is C2 in all four skills.
+5. **Solo by design.** One person and AI tools. Never propose a pass bar that needs another person to say yes (examiners, interviewers, readers, maintainers, reviewers). Tier A1R, A2 and B courses are passed with recorded defences, each closed with a verdict against the pass mark in `program.json` (`defence_rule.pass_criteria`): `python3 scripts/gym_commit.py defence-open --course CODE`, then `defence-close --verdict pass|fail --score "..."`. A failed defence is registered and published like a passed one. Never lower a pass mark or a bar to fit a result. German has no certificate goal; the target is C2 in all four skills.
+5b. **Platform projects live in their own repositories.** `PLT-501`, `LNX-601`, `SEC-701` and `ACC-801` each have a `PROJECT.md` here that states what is built and measured. The code is never nested in this repository; register each repository in the parent workspace's `20_VENTURES_AND_GITHUB/portfolio_registry.yaml`. A project counts only with the raw output of its failure or attack runs published.
 5a. **Workload limits are part of the plan.** 45 hours a week, 4 hours of deep work a day. Do not propose schedules that exceed them.
 6. **Ceremony, plainly.** The arms, seal, crests, ranks, XP and honours are wanted features (see `00_IDENTITY.md`). They are computed from the ledger; never award or adjust them by hand, and never present them as evidence. No invented Latin or Greek and no faculty personas. Cite real courses and books by their real names.
 6a. **Reading is mastered, not logged.** A unit counts only after a closed-book sitting at 80% (`make sit UNIT=...`), and as retained only after a second sitting on the other form at least 7 days later. Never record a sitting the student did not sit, never show the answer key before a sitting, and never reproduce a textbook's exercises or solutions in `literature/`: write original problems and point to exercise numbers in the named edition. After changing any problem or key, run `make syllabus` so the new set is on the commitment register before it is sat. Reading hours sit inside each course's existing budget (`literature_rule.reading_hours` in `program.json`).

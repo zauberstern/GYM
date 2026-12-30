@@ -61,7 +61,7 @@ BANK_PATH = ROOT / "ledger" / "defence_bank.json"
 BANK_VERSIONS = ROOT / "ledger" / "bank_versions"
 OPEN_FRESH = timedelta(seconds=180)   # a defence's random value must be this new when the defence is opened
 PROBLEMS_PATH = ROOT / "00_ADVANCED_PROBLEMS.md"
-DEFENCE_TIERS = ("A2", "B")
+DEFENCE_TIERS = ("A1R", "A2", "B")
 RESULTS = ("passed", "failed", "withdrawn", "no_show")
 ALL = "ALL"  # the course field of a comprehensive defence
 GENERAL = "general"  # name in program.json for a defence with no part

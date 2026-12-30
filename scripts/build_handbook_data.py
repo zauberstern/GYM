@@ -40,7 +40,7 @@ def render() -> str:
     def group(name: str) -> list[dict]:
         return [c for c in courses if c["group"] == name]
 
-    for name, label in (("core", "Core"), ("foundation", "Foundation"), ("advanced", "Advanced")):
+    for name, label in (("core", "Core"), ("platform", "Platform"), ("foundation", "Foundation"), ("advanced", "Advanced")):
         rows = group(name)
         hours = sum(c["hours"] for c in rows)
         macro(f"{label}Hours", f"{hours:,}")
@@ -156,6 +156,8 @@ def seal_tikz(p: dict) -> str:
     shapes.append(H.circle(c, c, 192, stroke=H.GOLD, sw=1))
     shapes += H.star(c, c, 162)
     shapes += H.hub(c, c, 17)
+    for deg in (45, 135, 225, 315):
+        shapes += H.bolt(*H.polar(c, c, 176, deg), 8.5, deg)
     for deg in (45, 135, 225, 315):
         shapes += H.sparkle(*H.polar(c, c, 142, deg), 15)
     for deg in (90, 270):

@@ -6,234 +6,276 @@ The second sitting of a unit falls a week or more after the first, so it lands i
 
 ## Quarter 1
 
-38 units, 241 hours of reading and problem sets, about 21.9 hours a week: `ALG-601` 31 h, `SYS-601` 48 h, `CLD-502` 60 h, `GER-402` 68 h, `DBS-701` 30 h, `MUS-101` 4 h.
+33 units, 223 hours of reading and problem sets, about 20.3 hours a week: `ALG-601` 31 h, `SYS-601` 48 h, `PLT-501` 42 h, `CLD-502` 30 h, `GER-402` 68 h, `MUS-101` 4 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | `CLD-502/saa_guide/u01` | SAA-C03 domains, weights and the scoring model | AWS Certified Solutions Architect - Associate (SAA-C03) Exam Guide | 2 |
 | 2 | `SYS-601/xu_vol1/u01` | Estimates, rate limits, consistent hashing and the first building blocks | System Design Interview: An Insider's Guide (volume 1) | 6 |
-| 2 | `CLD-502/bonso_saa/u01` | Secure architectures: policy evaluation and network filters | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 6 |
+| 2 | `PLT-501/tf_docs/u01` | State, the S3 backend and locking | Terraform Documentation: Terraform Language and Terraform CLI | 6 |
 | 2 | `GER-402/grammatik_aktiv_a1b1/u01` | Dative and accusative, two-way prepositions, adjective endings, linking clauses | Grammatik aktiv A1-B1: Verstehen, Üben, Sprechen | 10 |
 | 3 | `ALG-601/cp4_book1/u01` | Sizing a solution, and the three structures written by hand: union-find, Fenwick tree, segment tree | Competitive Programming 4: Book 1 | 6 |
 | 3 | `SYS-601/ddia/u01` | Single-leader replication, failover and replication lag | Designing Data-Intensive Applications | 6 |
-| 3 | `CLD-502/bonso_saa/u02` | VPC routing, endpoints, DNS and load balancing | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 6 |
-| 3 | `DBS-701/petrov/u01` | Storage engine architecture and B-tree basics | Database Internals: A Deep Dive into How Distributed Data Systems Work | 6 |
-| 4 | `CLD-502/bonso_saa/u03` | Resilient architectures: recovery targets, scaling and decoupling | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 6 |
+| 3 | `CLD-502/bonso_saa/u01` | Secure architectures: policy evaluation and network filters | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 6 |
+| 4 | `PLT-501/tf_docs/u02` | Modules, refactoring blocks, checks and ephemeral values | Terraform Documentation: Terraform Language and Terraform CLI | 6 |
 | 4 | `GER-402/grammatik_aktiv_a1b1/u02` | Präteritum, Plusquamperfekt, Konjunktiv II and the passive | Grammatik aktiv A1-B1: Verstehen, Üben, Sprechen | 10 |
 | 5 | `ALG-601/cp4_book1/u02` | Complete search, divide and conquer, and binary search on the answer | Competitive Programming 4: Book 1 | 6 |
 | 5 | `SYS-601/ddia/u02` | Leaderless replication, quorums and concurrent writes | Designing Data-Intensive Applications | 6 |
-| 5 | `CLD-502/bonso_saa/u04` | High-performing architectures: storage, database capacity and the edge | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 5 |
+| 5 | `PLT-501/k8s_docs/u01` | Control plane, kubeadm high availability and etcd quorum | Kubernetes Documentation: Concepts and Tasks | 6 |
 | 5 | `GER-402/grammatik_aktiv_a1b1/u03` | Genitive, n-declension, relative, temporal and purpose clauses | Grammatik aktiv A1-B1: Verstehen, Üben, Sprechen | 10 |
-| 5 | `DBS-701/petrov/u02` | Page layout, slotted pages and B-tree implementation | Database Internals: A Deep Dive into How Distributed Data Systems Work | 6 |
 | 6 | `SYS-601/ddia/u03` | Sharding, hot keys, rebalancing and secondary indexes | Designing Data-Intensive Applications | 5 |
-| 6 | `CLD-502/bonso_saa/u05` | Cost-optimized architectures: purchasing options and storage classes | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 5 |
-| 6 | `CLD-502/sap_guide/u01` | SAP-C02 domains, weights and pacing | AWS Certified Solutions Architect - Professional (SAP-C02) Exam Guide | 2 |
+| 6 | `CLD-502/bonso_saa/u02` | VPC routing, endpoints, DNS and load balancing | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 6 |
 | 6 | `MUS-101/mikrokosmos1/u01` | Reading the staff, counting, and two hands in unison | Mikrokosmos, Volume 1 (numbers 1 to 36) | 2 |
 | 7 | `ALG-601/cp4_book1/u03` | Greedy choices with exchange arguments, and dynamic programming | Competitive Programming 4: Book 1 | 7 |
 | 7 | `SYS-601/ddia/u04` | Weak isolation: read committed, snapshot isolation, lost updates, write skew | Designing Data-Intensive Applications | 6 |
-| 7 | `CLD-502/sard_wadia/u01` | Access control and multi-account structure | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 5 |
-| 7 | `DBS-701/petrov/u03` | Buffer management, the write-ahead rule and recovery policies | Database Internals: A Deep Dive into How Distributed Data Systems Work | 6 |
-| 8 | `CLD-502/sard_wadia/u02` | Networks and cost visibility across accounts | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 5 |
+| 7 | `PLT-501/k8s_docs/u02` | Scheduling, workloads and disruption budgets | Kubernetes Documentation: Concepts and Tasks | 6 |
+| 8 | `PLT-501/k8s_docs/u03` | Services, DNS, network policy and the Gateway API | Kubernetes Documentation: Concepts and Tasks | 6 |
+| 8 | `CLD-502/bonso_saa/u03` | Resilient architectures: recovery targets, scaling and decoupling | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 6 |
 | 8 | `GER-402/pimsleur_german/u01` | Levels I and II: polite everyday exchanges at speaking speed | Pimsleur German I, II, III and German Plus | 18 |
 | 9 | `ALG-601/cp4_book1/u04` | Depth-first search, strongly connected components and minimum spanning trees | Competitive Programming 4: Book 1 | 6 |
 | 9 | `SYS-601/ddia/u05` | Serializability and atomic commit | Designing Data-Intensive Applications | 6 |
-| 9 | `CLD-502/sard_wadia/u03` | New solutions: security controls, reliability and business continuity | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 5 |
 | 10 | `SYS-601/ddia/u06` | Unreliable networks, clocks and process pauses | Designing Data-Intensive Applications | 6 |
-| 10 | `CLD-502/sard_wadia/u04` | New solutions: performance, deployment strategy and cost efficiency | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 4 |
-| 10 | `DBS-701/petrov/u04` | B-tree variants and log-structured storage | Database Internals: A Deep Dive into How Distributed Data Systems Work | 7 |
+| 10 | `PLT-501/k8s_docs/u04` | Storage, RBAC, Pod Security Standards and cluster upgrades | Kubernetes Documentation: Concepts and Tasks | 6 |
+| 10 | `CLD-502/bonso_saa/u04` | High-performing architectures: storage, database capacity and the edge | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 5 |
 | 11 | `ALG-601/cp4_book1/u05` | Shortest paths and graphs with special structure | Competitive Programming 4: Book 1 | 6 |
 | 11 | `SYS-601/ddia/u07` | Linearizability, logical clocks and consensus | Designing Data-Intensive Applications | 7 |
-| 11 | `CLD-502/sard_wadia/u05` | Continuous improvement of existing solutions | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 5 |
-| 11 | `CLD-502/sard_wadia/u06` | Migration and modernization | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 4 |
+| 11 | `PLT-501/kthw/u01` | Certificates, kubeconfigs and bootstrapping by hand | Kubernetes the Hard Way | 6 |
+| 11 | `CLD-502/bonso_saa/u05` | Cost-optimized architectures: purchasing options and storage classes | AWS Certified Solutions Architect Associate SAA-C03: Tutorials Dojo Study Guide and Cheat Sheets | 5 |
 | 11 | `GER-402/pimsleur_german/u02` | Level III and German Plus: longer turns, retelling and shadowing | Pimsleur German I, II, III and German Plus | 20 |
-| 11 | `DBS-701/fdb_simulation/u01` | Deterministic simulation testing | FoundationDB: A Distributed Unbundled Transactional Key Value Store | 5 |
 | 11 | `MUS-101/mikrokosmos1/u02` | Independent hands: imitation, canon and the modes | Mikrokosmos, Volume 1 (numbers 1 to 36) | 2 |
 
 ## Quarter 2
 
-25 units, 140.5 hours of reading and problem sets, about 12.8 hours a week: `ALG-601` 18 h, `SYS-601` 12 h, `GER-402` 48 h, `DBS-701` 44 h, `FIN-501` 15 h, `MUS-101` 3.5 h.
+31 units, 164.5 hours of reading and problem sets, about 15.0 hours a week: `ALG-601` 18 h, `SYS-601` 12 h, `PLT-501` 8 h, `CLD-502` 30 h, `GER-402` 48 h, `DBS-701` 30 h, `FIN-501` 15 h, `MUS-101` 3.5 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
-| 2 | `DBS-701/cmu_15445/u01` | Hash tables, B+tree indexes and index latching | CMU 15-445/645 Introduction to Database Systems | 5 |
+| 1 | `CLD-502/sap_guide/u01` | SAP-C02 domains, weights and pacing | AWS Certified Solutions Architect - Professional (SAP-C02) Exam Guide | 2 |
+| 3 | `CLD-502/sard_wadia/u01` | Access control and multi-account structure | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 5 |
 | 3 | `GER-402/kontext_b1/u01` | Reporting the past, infinitive clauses, modal verbs and their alternatives | Kontext B1+: Kursbuch mit Audios und Videos | 12 |
-| 3 | `DBS-701/cmu_15445/u02` | External sorting and join algorithms | CMU 15-445/645 Introduction to Database Systems | 6 |
+| 3 | `DBS-701/petrov/u01` | Storage engine architecture and B-tree basics | Database Internals: A Deep Dive into How Distributed Data Systems Work | 6 |
 | 3 | `FIN-501/proctor/u01` | From the operating budget to three linked statements | Building Financial Models with Microsoft Excel: A Guide for Business Professionals | 3 |
 | 4 | `ALG-601/cp4_book2/u01` | Number theory and counting: modular inverses, divisor functions, binomial coefficients | Competitive Programming 4: Book 2 | 6 |
-| 4 | `DBS-701/cmu_15445/u03` | Query execution, cost estimation and join ordering | CMU 15-445/645 Introduction to Database Systems | 5 |
 | 5 | `SYS-601/raft/u01` | Leader election, log replication and the safety rules | In Search of an Understandable Consensus Algorithm (Extended Version) | 5 |
+| 5 | `CLD-502/sard_wadia/u02` | Networks and cost visibility across accounts | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 5 |
+| 5 | `DBS-701/petrov/u02` | Page layout, slotted pages and B-tree implementation | Database Internals: A Deep Dive into How Distributed Data Systems Work | 6 |
 | 5 | `FIN-501/proctor/u02` | Free cash flow, discounting and sensitivity | Building Financial Models with Microsoft Excel: A Guide for Business Professionals | 3 |
+| 6 | `PLT-501/etcd_recovery/u01` | Snapshot, restore and measured data loss | etcd Documentation: Disaster recovery | 4 |
 | 6 | `GER-402/kontext_b1/u02` | Adjective endings, genitive, cause, concession, consequence and comparison | Kontext B1+: Kursbuch mit Audios und Videos | 12 |
-| 6 | `DBS-701/cmu_15445/u04` | Serializability, two-phase locking and deadlocks | CMU 15-445/645 Introduction to Database Systems | 6 |
-| 7 | `DBS-701/cmu_15445/u05` | Timestamp ordering, multiversioning and isolation levels | CMU 15-445/645 Introduction to Database Systems | 6 |
+| 7 | `CLD-502/sard_wadia/u03` | New solutions: security controls, reliability and business continuity | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 5 |
+| 7 | `DBS-701/petrov/u03` | Buffer management, the write-ahead rule and recovery policies | Database Internals: A Deep Dive into How Distributed Data Systems Work | 6 |
 | 7 | `FIN-501/holden/u01` | Cost of capital and equivalent valuation methods | Excel Modeling in Corporate Finance | 3 |
 | 7 | `MUS-101/abrsm_scales_g1/u01` | One-octave scales, arpeggios and their key signatures | Piano Scales & Arpeggios, ABRSM Grade 1 | 2 |
 | 8 | `ALG-601/cp4_book2/u02` | String matching: the prefix function, hashing and suffix arrays | Competitive Programming 4: Book 2 | 6 |
 | 8 | `SYS-601/raft/u02` | Membership changes, log compaction and client interaction | In Search of an Understandable Consensus Algorithm (Extended Version) | 3 |
+| 8 | `CLD-502/sard_wadia/u04` | New solutions: performance, deployment strategy and cost efficiency | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 4 |
 | 9 | `GER-402/kontext_b1/u03` | Passive with modal verbs, verbs with prepositions, time clauses and purpose | Kontext B1+: Kursbuch mit Audios und Videos | 12 |
-| 9 | `DBS-701/aries/u01` | Restart recovery: analysis, redo, undo and compensation records | ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging | 8 |
 | 9 | `FIN-501/jackson_staunton/u01` | Portfolio mean and variance, beta and value at risk | Advanced Modelling in Finance using Excel and VBA | 3 |
-| 10 | `DBS-701/lsm_oneil/u01` | Rolling merges and the multi-component cost argument | The Log-Structured Merge-Tree (LSM-Tree) | 4 |
+| 10 | `CLD-502/sard_wadia/u05` | Continuous improvement of existing solutions | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 5 |
+| 10 | `DBS-701/petrov/u04` | B-tree variants and log-structured storage | Database Internals: A Deep Dive into How Distributed Data Systems Work | 7 |
 | 11 | `ALG-601/cp4_book2/u03` | Network flow, minimum cuts and bipartite matching | Competitive Programming 4: Book 2 | 6 |
 | 11 | `SYS-601/spanner/u01` | TrueTime, commit wait and timestamped reads | Spanner: Google's Globally-Distributed Database | 4 |
+| 11 | `PLT-501/kubebuilder_book/u01` | Reconcile loops, finalizers, status conditions and leader election | The Kubebuilder Book | 4 |
+| 11 | `CLD-502/sard_wadia/u06` | Migration and modernization | AWS Certified Solutions Architect - Professional Exam Guide (SAP-C02) | 4 |
 | 11 | `GER-402/kontext_b1/u04` | Konjunktiv II, two-part connectors and relative clauses with was and wo | Kontext B1+: Kursbuch mit Audios und Videos | 12 |
-| 11 | `DBS-701/wisckey/u01` | Key-value separation, the value log and its garbage collection | WiscKey: Separating Keys from Values in SSD-Conscious Storage | 4 |
+| 11 | `DBS-701/fdb_simulation/u01` | Deterministic simulation testing | FoundationDB: A Distributed Unbundled Transactional Key Value Store | 5 |
 | 11 | `FIN-501/jackson_staunton/u02` | Binomial trees, Black-Scholes and put-call parity | Advanced Modelling in Finance using Excel and VBA | 3 |
 | 11 | `MUS-101/petzold_minuet/u01` | The first section of the Minuet, hands together at tempo | Minuet in G major, BWV Anh. 114, from the Notebook for Anna Magdalena Bach (1725) | 1.5 |
 
 ## Quarter 3
 
-27 units, 209.5 hours of reading and problem sets, about 19.0 hours a week: `GER-402` 52 h, `DBS-701` 6 h, `MUS-101` 1.5 h, `FIN-502` 150 h.
+34 units, 247.5 hours of reading and problem sets, about 22.5 hours a week: `GER-402` 52 h, `DBS-701` 44 h, `MUS-101` 1.5 h, `FIN-502` 150 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | `FIN-502/cfa_l1_curriculum/u01` | Rates, returns and the time value of money | CFA Program Level I Curriculum | 6 |
 | 1 | `FIN-502/cfa_l1_curriculum/u02` | Estimation, hypothesis tests and simple regression | CFA Program Level I Curriculum | 5 |
+| 2 | `DBS-701/cmu_15445/u01` | Hash tables, B+tree indexes and index latching | CMU 15-445/645 Introduction to Database Systems | 5 |
 | 2 | `FIN-502/cfa_l1_curriculum/u03` | Firms, market structures, the business cycle and policy | CFA Program Level I Curriculum | 5 |
 | 2 | `FIN-502/cfa_l1_curriculum/u04` | International trade, capital flows and exchange rates | CFA Program Level I Curriculum | 6 |
 | 3 | `GER-402/erkundungen_b2/u01` | Modal verbs in the Perfekt, local expressions and the passive | Erkundungen B2: Integriertes Kurs- und Arbeitsbuch | 13 |
+| 3 | `DBS-701/cmu_15445/u02` | External sorting and join algorithms | CMU 15-445/645 Introduction to Database Systems | 6 |
 | 3 | `FIN-502/cfa_l1_curriculum/u05` | Corporate issuers: governance, working capital, capital allocation and capital structure | CFA Program Level I Curriculum | 11 |
 | 3 | `FIN-502/cfa_l1_curriculum/u06` | Income statements, balance sheets and cash flow statements | CFA Program Level I Curriculum | 6 |
+| 4 | `DBS-701/cmu_15445/u03` | Query execution, cost estimation and join ordering | CMU 15-445/645 Introduction to Database Systems | 5 |
 | 4 | `FIN-502/cfa_l1_curriculum/u07` | Inventories and long-term assets | CFA Program Level I Curriculum | 6 |
 | 4 | `FIN-502/cfa_l1_curriculum/u08` | Long-term liabilities, income taxes, reporting quality and ratio analysis | CFA Program Level I Curriculum | 6 |
 | 5 | `FIN-502/cfa_l1_curriculum/u09` | Market organisation, security market indexes and market efficiency | CFA Program Level I Curriculum | 9 |
 | 6 | `GER-402/erkundungen_b2/u02` | n-declension, cause and consequence in nominal form, Konjunktiv II, order in the middle field | Erkundungen B2: Integriertes Kurs- und Arbeitsbuch | 13 |
+| 6 | `DBS-701/cmu_15445/u04` | Serializability, two-phase locking and deadlocks | CMU 15-445/645 Introduction to Database Systems | 6 |
 | 6 | `FIN-502/cfa_l1_curriculum/u10` | Company analysis and equity valuation | CFA Program Level I Curriculum | 9 |
 | 6 | `FIN-502/cfa_l1_curriculum/u11` | Bond features, valuation, yield measures and the term structure | CFA Program Level I Curriculum | 9 |
+| 7 | `DBS-701/cmu_15445/u05` | Timestamp ordering, multiversioning and isolation levels | CMU 15-445/645 Introduction to Database Systems | 6 |
 | 7 | `FIN-502/cfa_l1_curriculum/u12` | Interest rate risk, credit risk and securitisation | CFA Program Level I Curriculum | 9 |
 | 7 | `FIN-502/cfa_l1_curriculum/u13` | Forward commitments: forwards, futures and swaps | CFA Program Level I Curriculum | 5 |
 | 8 | `FIN-502/cfa_l1_curriculum/u14` | Contingent claims: option values, put-call parity and the binomial model | CFA Program Level I Curriculum | 5 |
 | 8 | `FIN-502/cfa_l1_curriculum/u15` | Alternative investments: structures, fees and performance | CFA Program Level I Curriculum | 6 |
 | 8 | `FIN-502/cfa_l1_curriculum/u16` | Private capital, real assets, hedge funds and digital assets | CFA Program Level I Curriculum | 6 |
 | 9 | `GER-402/erkundungen_b2/u03` | Time expressions and indirect speech with Konjunktiv I | Erkundungen B2: Integriertes Kurs- und Arbeitsbuch | 13 |
+| 9 | `DBS-701/aries/u01` | Restart recovery: analysis, redo, undo and compensation records | ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging | 8 |
 | 9 | `FIN-502/cfa_l1_curriculum/u17` | Portfolio risk and return and the capital asset pricing model | CFA Program Level I Curriculum | 8 |
+| 10 | `DBS-701/lsm_oneil/u01` | Rolling merges and the multi-component cost argument | The Log-Structured Merge-Tree (LSM-Tree) | 4 |
 | 10 | `FIN-502/cfa_l1_curriculum/u18` | Portfolio planning, behavioural biases and risk management | CFA Program Level I Curriculum | 7 |
 | 10 | `FIN-502/cfa_l1_curriculum/u19` | Ethics: the Code and Standards I to III | CFA Program Level I Curriculum | 9 |
 | 11 | `GER-402/erkundungen_b2/u04` | Passive substitutes and ways of expressing concession | Erkundungen B2: Integriertes Kurs- und Arbeitsbuch | 13 |
-| 11 | `DBS-701/cahill_ssi/u01` | Dangerous structures and the serializable snapshot isolation algorithm | Serializable Isolation for Snapshot Databases | 6 |
+| 11 | `DBS-701/wisckey/u01` | Key-value separation, the value log and its garbage collection | WiscKey: Separating Keys from Values in SSD-Conscious Storage | 4 |
 | 11 | `MUS-101/satie_gymnopedie1/u01` | The opening of the Gymnopédie with clean pedal changes | Gymnopédie No. 1 | 1.5 |
 | 11 | `FIN-502/cfa_l1_curriculum/u20` | Ethics: Standards IV to VII | CFA Program Level I Curriculum | 9 |
 | 11 | `FIN-502/cfa_l1_curriculum/u21` | Ethics: the Global Investment Performance Standards and applying the Standards | CFA Program Level I Curriculum | 8 |
 
 ## Quarter 4
 
-18 units, 110 hours of reading and problem sets, about 10.0 hours a week: `ALG-601` 21 h, `SYS-601` 10 h, `GER-402` 16 h, `MTH-501` 63 h.
+13 units, 69 hours of reading and problem sets, about 6.3 hours a week: `ALG-601` 21 h, `SYS-601` 10 h, `GER-402` 16 h, `DBS-701` 6 h, `LNX-601` 16 h.
+
+| Week | Unit | Title | Source | Hours |
+| :-: | :--- | :--- | :--- | :-: |
+| 4 | `ALG-601/mit_6006/u01` | Sorting bounds, hashing, and heaps as priority queues | 6.006 Introduction to Algorithms (lecture notes, recitations, quizzes) | 6 |
+| 5 | `LNX-601/ward/u01` | Block devices, LVM, filesystems and persistent mounts | How Linux Works: What Every Superuser Should Know | 6 |
+| 6 | `ALG-601/mit_6006/u02` | Graph search and the four shortest-path settings | 6.006 Introduction to Algorithms (lecture notes, recitations, quizzes) | 5 |
+| 6 | `SYS-601/release_it/u01` | Stability antipatterns | Release It! Design and Deploy Production-Ready Software | 5 |
+| 6 | `GER-402/schreibtraining_b2/u01` | Text types at work: request, offer, complaint, minutes, notice of termination | Schreibtraining Deutsch für den Beruf B2 | 8 |
+| 8 | `LNX-601/ward/u02` | Boot, systemd units, the journal and local users | How Linux Works: What Every Superuser Should Know | 5 |
+| 9 | `ALG-601/mit_6006/u03` | Dynamic programming by subproblem design, and what hardness means | 6.006 Introduction to Algorithms (lecture notes, recitations, quizzes) | 5 |
+| 10 | `ALG-601/mit_6046j/u01` | Amortised analysis and randomised data structures | 6.046J Design and Analysis of Algorithms (lecture notes and recitations) | 3 |
+| 11 | `ALG-601/mit_6046j/u02` | Reductions and approximation algorithms | 6.046J Design and Analysis of Algorithms (lecture notes and recitations) | 2 |
+| 11 | `SYS-601/release_it/u02` | Stability patterns | Release It! Design and Deploy Production-Ready Software | 5 |
+| 11 | `GER-402/schreibtraining_b2/u02` | Scenarios: one situation carried through several messages and registers | Schreibtraining Deutsch für den Beruf B2 | 8 |
+| 11 | `DBS-701/cahill_ssi/u01` | Dangerous structures and the serializable snapshot isolation algorithm | Serializable Isolation for Snapshot Databases | 6 |
+| 11 | `LNX-601/ward/u03` | Addresses, routes, listening sockets and reachability | How Linux Works: What Every Superuser Should Know | 5 |
+
+## Quarter 5
+
+21 units, 135 hours of reading and problem sets, about 12.3 hours a week: `GER-402` 20 h, `LNX-601` 24 h, `SEC-701` 28 h, `MTH-501` 63 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 2 | `MTH-501/blitzstein_hwang/u01` | Counting and the naive definition of probability | Introduction to Probability | 7 |
+| 3 | `LNX-601/gregg_sysperf/u01` | Methodology, latency percentiles and honest benchmarks | Systems Performance: Enterprise and the Cloud | 5 |
+| 3 | `SEC-701/strong_lancey/u01` | The wire: Ethernet, IP, TCP, TLS and reading a capture | Networking and Kubernetes: A Layered Approach | 6 |
 | 3 | `MTH-501/blitzstein_hwang/u02` | Conditional probability, Bayes' rule and independence | Introduction to Probability | 7 |
-| 4 | `ALG-601/mit_6006/u01` | Sorting bounds, hashing, and heaps as priority queues | 6.006 Introduction to Algorithms (lecture notes, recitations, quizzes) | 6 |
 | 4 | `MTH-501/blitzstein_hwang/u03` | Discrete random variables and the named discrete distributions | Introduction to Probability | 7 |
+| 5 | `LNX-601/gregg_sysperf/u02` | CPUs: run queues, NUMA placement, interrupts and isolated cores | Systems Performance: Enterprise and the Cloud | 5 |
+| 5 | `SEC-701/strong_lancey/u02` | Linux networking: routing, netfilter, iptables, nftables and conntrack | Networking and Kubernetes: A Layered Approach | 6 |
 | 5 | `MTH-501/blitzstein_hwang/u04` | Continuous random variables: densities, the uniform, normal and exponential | Introduction to Probability | 7 |
-| 6 | `ALG-601/mit_6006/u02` | Graph search and the four shortest-path settings | 6.006 Introduction to Algorithms (lecture notes, recitations, quizzes) | 5 |
-| 6 | `SYS-601/release_it/u01` | Stability antipatterns | Release It! Design and Deploy Production-Ready Software | 5 |
-| 6 | `GER-402/schreibtraining_b2/u01` | Text types at work: request, offer, complaint, minutes, notice of termination | Schreibtraining Deutsch für den Beruf B2 | 8 |
+| 6 | `GER-402/grammatik_aktiv_b2c1/u01` | Modal verbs for conclusions and reported claims | Grammatik aktiv B2/C1: Verstehen, Üben, Sprechen | 10 |
+| 7 | `LNX-601/gregg_sysperf/u03` | Memory: page faults, TLB reach, huge pages and reclaim | Systems Performance: Enterprise and the Cloud | 5 |
 | 7 | `MTH-501/blitzstein_hwang/u05` | Moments, variance and moment generating functions | Introduction to Probability | 7 |
+| 8 | `SEC-701/strong_lancey/u03` | Network namespaces, CNI, overlays, MTU and secondary interfaces | Networking and Kubernetes: A Layered Approach | 6 |
 | 8 | `MTH-501/blitzstein_hwang/u06` | Transformations: change of variables and convolution | Introduction to Probability | 7 |
-| 9 | `ALG-601/mit_6006/u03` | Dynamic programming by subproblem design, and what hardness means | 6.006 Introduction to Algorithms (lecture notes, recitations, quizzes) | 5 |
 | 9 | `MTH-501/blitzstein_hwang/u07` | Joint, marginal and conditional distributions | Introduction to Probability | 7 |
-| 10 | `ALG-601/mit_6046j/u01` | Amortised analysis and randomised data structures | 6.046J Design and Analysis of Algorithms (lecture notes and recitations) | 3 |
+| 10 | `LNX-601/gregg_sysperf/u04` | Disks, queue depth, and tracing with perf and Ftrace | Systems Performance: Enterprise and the Cloud | 5 |
+| 10 | `SEC-701/strong_lancey/u04` | Services, cluster DNS, and Gateway API across namespaces | Networking and Kubernetes: A Layered Approach | 5 |
 | 10 | `MTH-501/blitzstein_hwang/u08` | Covariance, correlation and conditional expectation | Introduction to Probability | 7 |
-| 11 | `ALG-601/mit_6046j/u02` | Reductions and approximation algorithms | 6.046J Design and Analysis of Algorithms (lecture notes and recitations) | 2 |
-| 11 | `SYS-601/release_it/u02` | Stability patterns | Release It! Design and Deploy Production-Ready Software | 5 |
-| 11 | `GER-402/schreibtraining_b2/u02` | Scenarios: one situation carried through several messages and registers | Schreibtraining Deutsch für den Beruf B2 | 8 |
+| 11 | `GER-402/grammatik_aktiv_b2c1/u02` | Nominal style, participial attributes, and connectors with their prepositions | Grammatik aktiv B2/C1: Verstehen, Üben, Sprechen | 10 |
+| 11 | `LNX-601/xdp_tutorial/u01` | An XDP packet filter: loading, parsing, maps and verdicts | XDP Hands-On Tutorial | 4 |
+| 11 | `SEC-701/cilium_docs/u01` | Cilium: services without kube-proxy, identity policy and Hubble flows | Cilium documentation | 5 |
 | 11 | `MTH-501/blitzstein_hwang/u09` | Order statistics, the law of large numbers and the central limit theorem | Introduction to Probability | 7 |
 
-## Quarter 5
+## Quarter 6
 
-24 units, 151 hours of reading and problem sets, about 13.7 hours a week: `GER-402` 20 h, `MTH-501` 87 h, `SIL-701` 44 h.
+31 units, 215 hours of reading and problem sets, about 19.5 hours a week: `GER-402` 56 h, `SEC-701` 28 h, `MTH-501` 87 h, `SIL-701` 44 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | `MTH-501/strang_ila/u01` | Elimination, the factorisation A = LU and rank | Introduction to Linear Algebra | 7 |
+| 2 | `SEC-701/rice/u01` | What a container is: capabilities, cgroups and namespaces | Container Security: Fundamental Technology Concepts that Protect Containerized Applications | 5 |
 | 2 | `MTH-501/strang_ila/u02` | Vector spaces, the nullspace and the complete solution of Ax = b | Introduction to Linear Algebra | 7 |
 | 2 | `SIL-701/ostep/u01` | CPU scheduling: FIFO, SJF, STCF, round robin and MLFQ | Operating Systems: Three Easy Pieces | 5 |
+| 3 | `GER-402/erkundungen_c1/u01` | Connectors and word order, adjectives with prepositions | Erkundungen C1: Integriertes Kurs- und Arbeitsbuch | 14 |
 | 3 | `MTH-501/strang_ila/u03` | Independence, basis, dimension and the four fundamental subspaces | Introduction to Linear Algebra | 7 |
 | 3 | `SIL-701/ostep/u02` | Paging, TLBs and multi-level page tables | Operating Systems: Three Easy Pieces | 5 |
 | 4 | `MTH-501/strang_ila/u04` | Orthogonality, projections, least squares and Gram-Schmidt | Introduction to Linear Algebra | 7 |
 | 4 | `SIL-701/ostep/u03` | Locks, condition variables and deadlock | Operating Systems: Three Easy Pieces | 5 |
+| 5 | `SEC-701/rice/u02` | Strengthening isolation: seccomp, AppArmor, sandboxed runtimes and runtime detection | Container Security: Fundamental Technology Concepts that Protect Containerized Applications | 6 |
 | 5 | `MTH-501/strang_ila/u05` | Determinants: properties, cofactors and Cramer's rule | Introduction to Linear Algebra | 7 |
 | 5 | `SIL-701/ostep/u04` | File-system layout and crash consistency | Operating Systems: Three Easy Pieces | 5 |
-| 6 | `GER-402/grammatik_aktiv_b2c1/u01` | Modal verbs for conclusions and reported claims | Grammatik aktiv B2/C1: Verstehen, Üben, Sprechen | 10 |
+| 6 | `GER-402/erkundungen_c1/u02` | Konjunktiv II in the past, genitive prepositions, relative clauses and participial attributes | Erkundungen C1: Integriertes Kurs- und Arbeitsbuch | 14 |
 | 6 | `MTH-501/strang_ila/u06` | Eigenvalues, diagonalisation and symmetric positive definite matrices | Introduction to Linear Algebra | 7 |
+| 7 | `SEC-701/rice/u03` | Images, vulnerabilities, signatures, admission and secrets | Container Security: Fundamental Technology Concepts that Protect Containerized Applications | 6 |
 | 7 | `MTH-501/mcs/u01` | Proof methods: contradiction, the well ordering principle and induction | Mathematics for Computer Science | 6 |
 | 7 | `MTH-501/strang_ila/u07` | The singular value decomposition | Introduction to Linear Algebra | 7 |
 | 7 | `SIL-701/xv6_book/u01` | Sv39 page tables and the xv6 address space | xv6: a simple, Unix-like teaching operating system | 5 |
 | 8 | `MTH-501/mcs/u02` | Number theory: greatest common divisors, modular arithmetic and RSA | Mathematics for Computer Science | 7 |
 | 8 | `SIL-701/xv6_book/u02` | Traps, system calls and page faults | xv6: a simple, Unix-like teaching operating system | 5 |
+| 9 | `GER-402/erkundungen_c1/u03` | Adjectives and participles as nouns, contrast, indirect speech | Erkundungen C1: Integriertes Kurs- und Arbeitsbuch | 14 |
 | 9 | `MTH-501/mcs/u03` | Graphs: degrees, trees and counting arguments | Mathematics for Computer Science | 7 |
 | 9 | `SIL-701/xv6_book/u03` | Spinlocks, scheduling, sleep and wakeup | xv6: a simple, Unix-like teaching operating system | 5 |
+| 10 | `SEC-701/k8s_docs/u01` | Access to the API: authentication, RBAC, admission and the Pod Security Standards | Kubernetes documentation: Security concepts, with the auditing and network policy pages | 6 |
 | 10 | `MTH-501/mcs/u04` | Sums, asymptotics and recurrences | Mathematics for Computer Science | 6 |
 | 10 | `SIL-701/xv6_book/u04` | The xv6 file system and its log | xv6: a simple, Unix-like teaching operating system | 5 |
-| 11 | `GER-402/grammatik_aktiv_b2c1/u02` | Nominal style, participial attributes, and connectors with their prepositions | Grammatik aktiv B2/C1: Verstehen, Üben, Sprechen | 10 |
+| 11 | `GER-402/erkundungen_c1/u04` | Nominalisation, nouns with prepositions, verb prefixes | Erkundungen C1: Integriertes Kurs- und Arbeitsbuch | 14 |
+| 11 | `SEC-701/k8s_docs/u02` | Hardening the cluster: component settings, audit policy and default-deny NetworkPolicy | Kubernetes documentation: Security concepts, with the auditing and network policy pages | 5 |
 | 11 | `MTH-501/soa_exam_p/u01` | Timed mixed practice: general probability and univariate random variables | Exam P (Probability) syllabus and published sample questions | 6 |
 | 11 | `MTH-501/soa_exam_p/u02` | Timed mixed practice: multivariate random variables and full-paper pacing | Exam P (Probability) syllabus and published sample questions | 6 |
 | 11 | `SIL-701/rcore_book/u01` | Trap contexts, task switching, stride scheduling and address spaces in rCore | rCore-Tutorial-Book-v3 | 4 |
 
-## Quarter 6
+## Quarter 7
 
-21 units, 142 hours of reading and problem sets, about 12.9 hours a week: `GER-402` 56 h, `SIL-701` 16 h, `THY-801` 70 h.
+20 units, 110 hours of reading and problem sets, about 10.0 hours a week: `GER-402` 24 h, `SIL-701` 16 h, `THY-801` 70 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | `THY-801/sipser/u01` | Finite automata, regular expressions and the pumping lemma | Introduction to the Theory of Computation | 6 |
 | 2 | `THY-801/sipser/u02` | Context-free grammars, pushdown automata and the pumping lemma for context-free languages | Introduction to the Theory of Computation | 6 |
-| 3 | `GER-402/erkundungen_c1/u01` | Connectors and word order, adjectives with prepositions | Erkundungen C1: Integriertes Kurs- und Arbeitsbuch | 14 |
 | 3 | `SIL-701/eac/u01` | Live variables and iterative data-flow analysis | Engineering a Compiler | 4 |
 | 3 | `THY-801/sipser/u03` | Turing machines, decidable languages and diagonalization | Introduction to the Theory of Computation | 6 |
+| 4 | `GER-402/schopenhauer_aphorismen/u01` | The three-part division: what one is and what one has | Aphorismen zur Lebensweisheit | 8 |
 | 4 | `THY-801/sipser/u04` | Reducibility and undecidable problems | Introduction to the Theory of Computation | 6 |
 | 5 | `THY-801/sipser/u05` | Time complexity, NP and NP-completeness | Introduction to the Theory of Computation | 7 |
-| 6 | `GER-402/erkundungen_c1/u02` | Konjunktiv II in the past, genitive prepositions, relative clauses and participial attributes | Erkundungen C1: Integriertes Kurs- und Arbeitsbuch | 14 |
 | 6 | `SIL-701/eac/u02` | Dominance and construction of SSA form | Engineering a Compiler | 4 |
 | 6 | `THY-801/sipser/u06` | Space complexity: Savitch, PSPACE-completeness, L and NL | Introduction to the Theory of Computation | 7 |
 | 7 | `THY-801/sipser/u07` | Hierarchy theorems, relativization and probabilistic algorithms | Introduction to the Theory of Computation | 5 |
+| 8 | `GER-402/schopenhauer_aphorismen/u02` | Honour, rank and fame: the opinion of others | Aphorismen zur Lebensweisheit | 8 |
 | 8 | `THY-801/arora_barak/u01` | Interactive proofs: definitions, private coins and public coins | Computational Complexity: A Modern Approach | 4 |
-| 9 | `GER-402/erkundungen_c1/u03` | Adjectives and participles as nouns, contrast, indirect speech | Erkundungen C1: Integriertes Kurs- und Arbeitsbuch | 14 |
 | 9 | `SIL-701/eac/u03` | Register allocation by graph colouring | Engineering a Compiler | 4 |
 | 9 | `THY-801/arora_barak/u02` | The sum-check protocol and IP = PSPACE | Computational Complexity: A Modern Approach | 5 |
 | 9 | `THY-801/boneh_shoup/u01` | Security games, advantage and the hybrid argument | A Graduate Course in Applied Cryptography | 5 |
 | 10 | `THY-801/boneh_shoup/u02` | Schnorr identification: completeness, special soundness and honest-verifier zero knowledge | A Graduate Course in Applied Cryptography | 5 |
-| 11 | `GER-402/erkundungen_c1/u04` | Nominalisation, nouns with prepositions, verb prefixes | Erkundungen C1: Integriertes Kurs- und Arbeitsbuch | 14 |
+| 11 | `GER-402/schopenhauer_aphorismen/u03` | Maxims for conduct and the ages of life | Aphorismen zur Lebensweisheit | 8 |
 | 11 | `SIL-701/cs144_labs/u01` | Reassembly, 32-bit sequence numbers, the receive window and the retransmission timer | CS144 Introduction to Computer Networking: lab checkpoint handouts | 4 |
 | 11 | `THY-801/boneh_shoup/u03` | From identification to signatures: the Fiat-Shamir transform | A Graduate Course in Applied Cryptography | 4 |
 | 11 | `THY-801/boneh_shoup/u04` | Learning with errors, Regev encryption and Ring-LWE | A Graduate Course in Applied Cryptography | 4 |
 
-## Quarter 7
+## Quarter 8
 
-19 units, 104 hours of reading and problem sets, about 9.5 hours a week: `GER-402` 24 h, `QNT-801` 60 h, `RES-901` 20 h.
+23 units, 122 hours of reading and problem sets, about 11.1 hours a week: `GER-402` 16 h, `ACC-801` 26 h, `QNT-801` 60 h, `RES-901` 20 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | `QNT-801/uml/u01` | PAC learning and finite hypothesis classes | Understanding Machine Learning: From Theory to Algorithms | 5 |
 | 2 | `QNT-801/uml/u02` | VC dimension and the growth function | Understanding Machine Learning: From Theory to Algorithms | 5 |
 | 2 | `RES-901/keshav/u01` | The three-pass method and the literature survey | How to Read a Paper | 3 |
+| 3 | `ACC-801/pmpp/u01` | Blocks, warps and the SIMT execution model | Programming Massively Parallel Processors: A Hands-on Approach | 5 |
 | 3 | `QNT-801/uml/u03` | Rademacher complexity and PAC-Bayes bounds | Understanding Machine Learning: From Theory to Algorithms | 5 |
-| 4 | `GER-402/schopenhauer_aphorismen/u01` | The three-part division: what one is and what one has | Aphorismen zur Lebensweisheit | 8 |
 | 4 | `QNT-801/hazan_oco/u01` | Gradient descent and online gradient descent | Introduction to Online Convex Optimization | 5 |
+| 5 | `ACC-801/pmpp/u02` | Memory on a GPU: registers, shared memory, global memory and coalescing | Programming Massively Parallel Processors: A Hands-on Approach | 5 |
 | 5 | `QNT-801/hazan_oco/u02` | Experts, regularisation and bandit feedback | Introduction to Online Convex Optimization | 5 |
 | 5 | `RES-901/craft_of_research/u01` | From a topic to a question to a problem | The Craft of Research | 5 |
+| 6 | `GER-402/remarque_im_westen/u01` | Narrator, tense and the language of the front | Im Westen nichts Neues | 8 |
 | 6 | `QNT-801/afml/u01` | Labels that overlap, sample uniqueness and purged k-fold | Advances in Financial Machine Learning | 5 |
+| 7 | `ACC-801/roofline/u01` | The roofline model: operational intensity, the two roofs and the ceilings under them | Roofline: An Insightful Visual Performance Model for Multicore Architectures | 6 |
 | 7 | `QNT-801/afml/u02` | Backtest overfitting, combinatorial purged cross-validation and the deflated Sharpe ratio | Advances in Financial Machine Learning | 5 |
-| 8 | `GER-402/schopenhauer_aphorismen/u02` | Honour, rank and fame: the opinion of others | Aphorismen zur Lebensweisheit | 8 |
 | 8 | `QNT-801/hull/u01` | Itô's lemma, geometric Brownian motion and the Black-Scholes-Merton price | Options, Futures, and Other Derivatives | 5 |
+| 9 | `ACC-801/grama/u01` | Speedup, efficiency and the laws of Amdahl and Gustafson | Introduction to Parallel Computing | 5 |
 | 9 | `QNT-801/hull/u02` | Risk-neutral valuation, change of measure and Monte Carlo | Options, Futures, and Other Derivatives | 5 |
 | 9 | `RES-901/craft_of_research/u02` | Claims, reasons, evidence, responses and warrants | The Craft of Research | 7 |
 | 10 | `QNT-801/sutton_barto/u01` | Bandits: action values, exploration and upper confidence bounds | Reinforcement Learning: An Introduction | 5 |
-| 11 | `GER-402/schopenhauer_aphorismen/u03` | Maxims for conduct and the ages of life | Aphorismen zur Lebensweisheit | 8 |
+| 11 | `GER-402/remarque_im_westen/u02` | Leave, the face of the enemy, and the ending | Im Westen nichts Neues | 8 |
+| 11 | `ACC-801/grama/u02` | Collective communication: broadcast, reduction, all-reduce and their cost models | Introduction to Parallel Computing | 5 |
 | 11 | `QNT-801/sutton_barto/u02` | Markov decision processes, Bellman equations and dynamic programming | Reinforcement Learning: An Introduction | 5 |
 | 11 | `QNT-801/sutton_barto/u03` | Temporal-difference learning: TD(0), Sarsa and Q-learning | Reinforcement Learning: An Introduction | 5 |
 | 11 | `RES-901/sigplan_checklist/u01` | Reviewing a proposal and a paper against the checklist | SIGPLAN Empirical Evaluation Checklist | 5 |
 
-## Quarter 8
+## Quarter 9
 
-6 units, 46 hours of reading and problem sets, about 4.2 hours a week: `GER-402` 16 h, `RES-901` 30 h.
+7 units, 44 hours of reading and problem sets, about 4.0 hours a week: `ACC-801` 14 h, `RES-901` 30 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 2 | `RES-901/heiser_crimes/u01` | Benchmarking faults, overhead arithmetic and means of ratios | Systems Benchmarking Crimes | 5 |
 | 3 | `RES-901/acm_badging/u01` | Artifact badges and the terms repeatable, reproducible, replicable | Artifact Review and Badging | 3 |
-| 6 | `GER-402/remarque_im_westen/u01` | Narrator, tense and the language of the front | Im Westen nichts Neues | 8 |
+| 5 | `ACC-801/rfc7938/u01` | Leaf-spine fabrics, equal-cost paths and EBGP as the only routing protocol | RFC 7938: Use of BGP for Routing in Large-Scale Data Centers | 6 |
 | 7 | `RES-901/jain/u01` | Confidence intervals, paired comparisons and sample size | The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling | 11 |
-| 11 | `GER-402/remarque_im_westen/u02` | Leave, the face of the enemy, and the ending | Im Westen nichts Neues | 8 |
+| 8 | `ACC-801/dcqcn/u01` | RDMA over Ethernet: ECN marking, priority flow control and DCQCN | Congestion Control for Large-Scale RDMA Deployments | 4 |
+| 11 | `ACC-801/dcqcn/u02` | Reading and producing an evaluation: percentiles, tails and timelines | Congestion Control for Large-Scale RDMA Deployments | 4 |
 | 11 | `RES-901/jain/u02` | Factorial designs with two levels: effects, variation and replication | The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling | 11 |

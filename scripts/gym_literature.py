@@ -224,7 +224,7 @@ def check_course(code: str, data: dict | None, program: dict) -> list[str]:
         out.append(f"{code}: source id {dup!r} is used twice")
     quarters = set(course.get("quarters") or {})
     parts = set((program["defence_rule"].get("required") or {}).get(code, {})) | {"outside", "artifact", "readiness"}
-    if course.get("tier") in ("A2", "B"):
+    if course.get("tier") in ("A1R", "A2", "B"):
         parts.add("general")
     hours = 0.0
     seen_q: dict[str, str] = {}

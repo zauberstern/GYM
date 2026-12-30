@@ -26,11 +26,12 @@ Hours, traces, notes and repositories are context. They are published, and they 
 | Tier | What it is | Does it survive "a model or a helper did it"? |
 | :---: | :--- | :--- |
 | **A1** | Proctored in person with a government ID check, decided by an outside body. `CLD-502`, `FIN-502` | Yes, to the limit of that body's security |
+| **A1R** | Proctored remotely by an outside body: a live proctor on webcam and screen share, an ID shown to the camera, a locked browser. `PLT-501`, `LNX-601`, `SEC-701` | Mostly. The body checks the face against the ID and watches the room through one camera, in a room the student controls. The hands-on exams cannot be answered by recall alone, but a remote proctor sees less than a test centre does, so each of these courses also needs a public project and a recorded defence |
 | **A2** | Decided by an outside party but bound to an account: a contest rating. `ALG-601` | No as to who did the work. Yes as to the quality the outside party judged |
 | **B** | A public artifact anyone can run, watch or read. `GER-402` and the rest | No for the artifact alone. The recorded defence shows the student handling unprepared material on camera |
 | **C** | Self-reported log: hours, notes, practice scores | No. It is a diary |
 
-The answer for tiers A2 and B is the recorded defence described below, and the audit requires one before such a course counts as passed.
+The answer for tiers A1R, A2 and B is the recorded defence described below, and the audit requires one before such a course counts as passed.
 
 ## What each record shows
 
@@ -140,7 +141,7 @@ The student applies the mark, so it narrows the gap and does not close it. It is
 
 ### How many defences
 
-A course with no line here needs one general defence if it is in tier A2 or B, and none if it is in tier A1.
+A course with no line here needs one general defence if it is in tier A1R, A2 or B, and none if it is in tier A1.
 
 | Course | Passed defences needed |
 | :--- | :--- |
@@ -214,6 +215,8 @@ These steps need the repository owner and are not done yet. `make verify-externa
 5. Record the first defence once a course has deliverables.
 6. Find the nearest Prometric test centre that offers SOA Exam P before starting `MTH-501`.
 7. Open each listed exam paper once, without reading it, to confirm the file and its solutions are still posted.
+8. Create the four public project repositories for the platform track when each course starts, and list them in the parent workspace's portfolio registry. They are never nested in this repository.
+9. Set an AWS budget alarm before the first `make up` of the `PLT-501` platform, and a spending limit before renting machines for `ACC-801`.
 
 ## Privacy
 

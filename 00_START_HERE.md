@@ -13,7 +13,7 @@ Four sessions, about six hours in total. Log each one as you finish it.
 - [ ] **`CLD-502`, 2 h.** Open [`02_aws_solutions_architect/plan/MASTER_CHECKLIST.md`](02_aws_solutions_architect/plan/MASTER_CHECKLIST.md), do Day 1, and build lab `L01` from [`labs/LAB_CHECKLIST.md`](02_aws_solutions_architect/labs/LAB_CHECKLIST.md).
 - [ ] **`ALG-601`, 90 min.** One timed diagnostic set, no hints for the first 20 minutes of each problem. Write each miss into [`07_algorithmic_thinker/03_recitations/INVARIANT_AND_ERROR_LOG.md`](07_algorithmic_thinker/03_recitations/INVARIANT_AND_ERROR_LOG.md). Register a Codeforces handle if there is none.
 - [ ] **`GER-402`, 1 h.** One closed-book formal email of 150 words: task W1 in [`03_deutsch_c2/04_assignments/WORKPLACE_SIMULATIONS.md`](03_deutsch_c2/04_assignments/WORKPLACE_SIMULATIONS.md). Correct it afterwards and add the errors as cards.
-- [ ] **`DBS-701`, 1 h.** Create the engine repository outside this workspace, write the first failing crash-recovery test for the write-ahead log, and register the engine as a deliverable with `python3 scripts/gym_commit.py deliverable`.
+- [ ] **`PLT-501`, 1 h.** Create the platform repository outside this workspace, set an AWS budget alarm, and write the `bootstrap` module: the state bucket with its native lock file. Read [`13_platform_engineering/PROJECT.md`](13_platform_engineering/PROJECT.md) first, and register the repository as a deliverable with `python3 scripts/gym_commit.py deliverable`.
 - [ ] **`MUS-101`, 15 min.** First session from [`04_piano_beginner/03_recitations/DAILY_5_5_5_DRILLS.md`](04_piano_beginner/03_recitations/DAILY_5_5_5_DRILLS.md).
 
 ## Logging
@@ -52,6 +52,6 @@ make week
 | `ALG-601` | 12 problems, one rated or virtual Codeforces contest |
 | `SYS-601` | Design document 1 and four timed whiteboard drills |
 | `GER-402` | Three written tasks, 60 cards reviewed, one 20-minute speaking recording |
-| `DBS-701` | Write-ahead log appending and replaying, with one crash test |
+| `PLT-501` | The `bootstrap` and `network` modules applying cleanly in an empty account, and `make down` removing everything billable |
 | `MUS-101` | Six sessions |
 | All | The first row of the weekly review in [`00_STUDY_RECORD.md`](00_STUDY_RECORD.md) |

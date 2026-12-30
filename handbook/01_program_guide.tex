@@ -14,7 +14,7 @@
 
 The program has one aim: become demonstrably good at a small set of hard, slow-changing skills, and collect proof of each one that a stranger can check without taking the student's word. The name and the course codes give a long plan a structure that is easy to navigate and easy to audit. They claim nothing more.
 
-There are \CourseCount{} courses in four faculties, \TotalUnits{} units and \TotalHours{} hours, laid out over eight quarters of twelve weeks. Eight form the core: seven fall mainly in the first three quarters and German runs for all eight. One is the mathematics foundation. Four are advanced electives in quarters 5 to 8.
+There are \CourseCount{} courses in four faculties, \TotalUnits{} units and \TotalHours{} hours, laid out over nine quarters of twelve weeks. Eight form the core: seven fall mainly in the first four quarters and German runs for eight. Four form the platform track, which starts in quarter 1. One is the mathematics foundation. Four are advanced electives in quarters 6 to 9.
 
 \section{Units and evidence}
 
@@ -30,7 +30,7 @@ A course's units count as \emph{earned} only when its outside assessment is pass
 \bottomrule
 \end{tabularx}
 
-Tiers A1, A2 and B are shown as results, each with a link. Tier C is shown as workload only. Where a body offers both, the exam is sat at a test centre and not online.
+Tiers A1, A1R, A2 and B are shown as results, each with a link. Tier C is shown as workload only. Where a body offers both, the exam is sat at a test centre and not online.
 
 \section{Core program}
 
@@ -59,9 +59,34 @@ The pass bar is what must exist, with a link, for the course to count. The readi
 \end{tabularx}
 }
 
+\section{Platform track}
+
+\PlatformUnits{} units, \PlatformHours{} hours. Linux, infrastructure as code, Kubernetes, cluster security and networking, and accelerators. \code{PLT-501} runs in quarter 1 beside \code{CLD-502}, so that SAA-C03, Terraform Associate and CKA are all sat inside the first twelve weeks; the others follow in quarters 4 to 9. Each course pairs its exams with a public project that is broken on purpose and measured. The Linux Foundation and HashiCorp exams are proctored remotely (tier A1R), so each of those courses also needs a recorded defence. Handbook 5 describes the track.
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.8cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Units} & \hd{Hours} & \hd{Result decided by} & \hd{Tier} \\
+\midrule
+\PlatformRows
+\bottomrule
+\end{tabularx}
+
+\subsection{Pass bars}
+
+{\small
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} Y L{3.4cm} L{3.1cm} @{}}
+\toprule
+\hd{Code} & \hd{Pass bar} & \hd{Readiness check} & \hd{Stretch} \\
+\midrule
+\endhead
+\PlatformBars
+\bottomrule
+\end{tabularx}
+}
+
 \section{Mathematics foundation}
 
-\FoundationUnits{} units, \FoundationHours{} hours, in quarters 4 and 5. The electives in theory and quantitative methods assume it.
+\FoundationUnits{} units, \FoundationHours{} hours, in quarters 5 and 6. The electives in theory and quantitative methods assume it.
 
 \begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
 \toprule
@@ -73,7 +98,7 @@ The pass bar is what must exist, with a link, for the course to count. The readi
 
 \section{Advanced electives}
 
-\AdvancedUnits{} units, \AdvancedHours{} hours, in quarters 5 to 8. Handbook 5 describes them.
+\AdvancedUnits{} units, \AdvancedHours{} hours, in quarters 6 to 9. Handbook 5 describes them.
 
 \begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
 \toprule
@@ -105,7 +130,7 @@ Rest & One full day a week & Keeps the plan repeatable for years \\
 Each quarter is \QuarterWeeks{} weeks: eleven of study and one assessment week.
 
 {\small
-\begin{tabularx}{\textwidth}{@{} L{1.6cm} *{8}{Z} R{1.3cm} @{}}
+\begin{tabularx}{\textwidth}{@{} L{1.6cm} *{9}{Z} R{1.3cm} @{}}
 \toprule
 \hd{Code} & \QuarterHead & \hd{Hours} \\
 \midrule
@@ -114,7 +139,7 @@ Each quarter is \QuarterWeeks{} weeks: eleven of study and one assessment week.
 \end{tabularx}
 }
 
-The first three quarters are the heavy ones. Quarters 4 to 8 carry German, the mathematics foundation, the electives, the second half of \code{ALG-601} and the 90-day service for \code{SYS-601}. If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first.
+Quarters 1 to 6 run close to the cap: that is the cost of adding the platform track without dropping anything. Inside quarter 1 the hours follow the exams: \code{CLD-502} first for SAA-C03 in week 3, then \code{PLT-501} for Terraform Associate in week 5 and CKA in week 11. If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first.
 
 In a week with job interviews, interview preparation replaces \code{ALG-601} and \code{SYS-601} hours one for one. The cap does not move.
 
@@ -125,14 +150,15 @@ In a week with job interviews, interview preparation replaces \code{ALG-601} and
 \toprule
 \hd{Quarter} & \hd{Outside results due} & \hd{Internal checkpoints} \\
 \midrule
-1 & AWS SAA-C03 (week 6); AWS SAP-C02 (week 12); first 5 rated Codeforces contests & 6 design documents; 1 failure lab; German level check at B1; engine write-ahead log passing its first crash test \\
-2 & 10 rated Codeforces contests; Gossip Glomers passing in CI; 3 recorded design defences; 4 recorded Excel builds & Engine write-ahead log and LSM-tree passing crash tests; first German level check at B2 \\
-3 & Elle check passing in CI; two database engine defences and the databases exam paper; piano recording; CFA Level I at the next exam window & Engine CI with simulation tests; two CFA mocks at 70\%; two German level checks at B2 \\
-4 & Codeforces rating bar after 20 contests; algorithms exam paper; the 90-day service report; distributed systems exam paper; first comprehensive defence & Three Exam P practice papers at 75\%; service live by week 1 \\
-5 & SOA Exam P at a test centre; linear algebra exam paper & rCore labs passing in CI \\
-6 & Operating systems exam paper and lab suites; theory exam paper and proof portfolio & German level checks at C1; 100 hours of logged speaking \\
-7 & Replication repository and leaderboard result & Research proposal; artifact reproducing its first figure \\
-8 & Research preprint and defence; four German defences at C2; second comprehensive defence & Two practice C2 papers at 60\% \\
+1 & AWS SAA-C03 (week 3); Terraform Associate (week 5); CKA (week 11); first 5 rated Codeforces contests & The platform built and game days 1 to 3 run; 6 design documents; 1 failure lab; German level check at B1 \\
+2 & AWS SAP-C02 (week 12); 10 rated Codeforces contests; Gossip Glomers passing in CI; 3 recorded design defences; 4 recorded Excel builds; the five game days published and the platform defence & Engine write-ahead log passing its first crash test; first German level check at B2 \\
+3 & CFA Level I at the next exam window; piano recording & Engine LSM-tree and simulation tests in CI; two CFA mocks at 70\%; two German level checks at B2 \\
+4 & Codeforces rating bar after 20 contests; algorithms exam paper; the 90-day service report; distributed systems exam paper; Elle check passing in CI; two database engine defences and the databases exam paper; LFCS; first comprehensive defence & Service live before the quarter starts; the tuned host building from one command \\
+5 & CKNE; the host benchmark report and its defence & Three Exam P practice papers at 75\%; default-deny policy in every namespace \\
+6 & SOA Exam P at a test centre; linear algebra exam paper; CKS; the attack log and its defence & rCore labs passing in CI; German level checks at C1; 100 hours of logged speaking \\
+7 & Operating systems exam paper and lab suites; theory exam paper and proof portfolio & Two practice C2 papers at 60\% \\
+8 & Replication repository and leaderboard result; four German defences at C2; second comprehensive defence & Research proposal; the GPU kernel passing its reference test; the fabric lab with its six faults \\
+9 & Research preprint and defence; the serving benchmark, its postmortem and the accelerator defence & Artifact reproducing every figure from one command \\
 \bottomrule
 \end{tabularx}
 
@@ -183,7 +209,7 @@ The university keeps a small amount of ceremony on purpose. It makes a long plan
 \begin{minipage}[c]{\dimexpr\textwidth-4.6cm}\setlength{\parskip}{5pt}
 \textbf{The arms} are a gold eight-point star on a midnight shield. The star has one point for each core course.
 
-\smallskip\textbf{The seal} sets the star inside a rim of 364 marks, one for each day of a year. The seal printed here is the ceremonial form with every point gold. The living seal on the website is drawn from the ledger: a point is gold only when its course has an outside result, the four small stars do the same for the electives, the centre does the same for the mathematics foundation, and a day on the rim is drawn in full only if a session was logged on it.
+\smallskip\textbf{The seal} sets the star inside a rim of 364 marks, one for each day of a year. The seal printed here is the ceremonial form with every point gold. The living seal on the website is drawn from the ledger: a point is gold only when its course has an outside result, the four small stars do the same for the electives, the four square bolts on the inner ring for the platform courses, the centre for the mathematics foundation, and a day on the rim is drawn in full only if a session was logged on it.
 
 \smallskip\textbf{The motto} is \emph{\Motto}: \MottoEnglish.
 \end{minipage}
@@ -239,7 +265,7 @@ Honours mark habits and milestones. Each is awarded by the same script that comp
 \needspace{12\baselineskip}
 \section{How this compares}
 
-All \CourseCount{} courses come to \TotalHours{} planned hours. That is \DegreeShare\% of \DegreeReference{} (\DegreeHours{} hours on the same scale). Most of it is not proctored:
+All \CourseCount{} courses come to \TotalHours{} planned hours. That is \DegreeShare\% of \DegreeReference{} (\DegreeHours{} hours on the same scale). Under a fifth of it is proctored in person:
 
 \begin{tabularx}{0.6\textwidth}{@{} C{1cm} R{2cm} Y @{}}
 \toprule
@@ -249,7 +275,7 @@ All \CourseCount{} courses come to \TotalHours{} planned hours. That is \DegreeS
 \bottomrule
 \end{tabularx}
 
-A comparison with university and professional programmes in Russia, China, the United States and Singapore scored the earlier design \BenchmarkScore{} and found that a claim to be the hardest programme anywhere does not hold. The electives were then scheduled, every defence was given a pass mark, published university exams and public checkers were added, and the mathematics foundation was added. The comparison puts the ceiling for any program one person runs alone at about 6 out of 10. It is in \texttt{research/curriculum\_benchmark.md}, and the website counts every failed sitting and defence.
+A comparison with university and professional programmes in Russia, China, the United States and Singapore scored the earlier design \BenchmarkScore{} and found that a claim to be the hardest programme anywhere does not hold. The electives were then scheduled, every defence was given a pass mark, published university exams and public checkers were added, and the mathematics foundation was added. The platform track came afterwards and is not part of that score. The comparison puts the ceiling for any program one person runs alone at about 6 out of 10. It is in \texttt{research/curriculum\_benchmark.md}, and the website counts every failed sitting and defence.
 
 \section{Rules}
 
@@ -259,7 +285,7 @@ A comparison with university and professional programmes in Russia, China, the U
 \item \textbf{A changed bar is registered.} A pass bar changes only through a new, timestamped line in the commitment register, with the reason. The audit fails if the two disagree.
 \item \textbf{No result without a link.} A course is marked passed only with a URL that a stranger can open.
 \item \textbf{Announce first.} Every exam or contest series is registered before its date and closed with its outcome, passed or failed. A pass that was never announced does not count.
-\item \textbf{Defend it on camera, against a pass mark.} A course in tier A2 or B counts as passed only with its recorded defences: a public random value picks the material, the answer is one take on camera, the file is timestamped, and it is marked against a pass mark published beforehand. A failed defence is published and counted.
+\item \textbf{Defend it on camera, against a pass mark.} A course in tier A1R, A2 or B counts as passed only with its recorded defences: a public random value picks the material, the answer is one take on camera, the file is timestamped, and it is marked against a pass mark published beforehand. A failed defence is published and counted.
 \item \textbf{Somebody else's exam and checker.} Six courses include a past exam from a public university course, picked by the beacon, sat closed-book on camera and marked against the published solutions; 70\% passes. Where a public checker or leaderboard exists, it decides.
 \item \textbf{Comprehensive defence.} \ComprehensiveRule
 \item \textbf{Solo.} The program is run by one person with AI tools. No pass bar needs another person to say yes.

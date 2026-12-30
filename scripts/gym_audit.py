@@ -44,7 +44,9 @@ def check_results(program: dict, results: dict) -> list[str]:
     tier = {c["code"]: c.get("tier") for c in program["courses"]}
     for code, r in results.items():
         if r.get("status") == "passed" and tier.get(code) == "A1" and r.get("sitting") != "test_centre":
-            problems.append(f"{code}: tier A1 needs an in-person sitting (sitting: test_centre); an online sitting is tier A2")
+            problems.append(f"{code}: tier A1 needs an in-person sitting (sitting: test_centre); a remotely proctored sitting is tier A1R")
+        if r.get("status") == "passed" and tier.get(code) == "A1R" and r.get("sitting") not in ("remote_proctored", "test_centre"):
+            problems.append(f"{code}: tier A1R needs a proctored sitting (sitting: remote_proctored or test_centre)")
         if r.get("status") not in STATUSES:
             problems.append(f"{code}: unknown status {r.get('status')!r}")
         if r.get("status") == "passed":

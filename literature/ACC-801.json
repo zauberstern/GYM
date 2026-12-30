@@ -1,0 +1,755 @@
+{
+  "course": "ACC-801",
+  "note": "The reading supplies the models that the repository's figures are checked against: SIMT execution and GPU memory, the roofline, the scaling laws, the cost of collectives, and the leaf-spine fabric with its congestion signals. There is no outside exam; the units prepare the kernel, the fabric lab, the serving benchmark and the recorded defence.",
+  "sources": [
+    {
+      "id": "pmpp",
+      "title": "Programming Massively Parallel Processors: A Hands-on Approach",
+      "authors": "Wen-mei W. Hwu, David B. Kirk and Izzat El Hajj",
+      "kind": "book",
+      "tier": "core",
+      "why": "The standard text on how a GPU executes threads and serves memory, which the custom kernel and its profile depend on.",
+      "edition": "Morgan Kaufmann (Elsevier), 2022, fourth edition; chapter numbers as on the publisher's page",
+      "access": "To buy or borrow",
+      "checked": "toc_web",
+      "quarter": "Q8",
+      "feeds": [
+        "artifact",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Blocks, warps and the SIMT execution model",
+          "pointer": "Chapter 4 (Compute Architecture and Scheduling)",
+          "book_exercises": "The end-of-chapter exercises of chapter 4 on warp counts, divergence and resident blocks",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A kernel is launched with blocks of 200 threads on a device whose warps hold 32 threads. How many warps does each block occupy, and how many thread slots of the last warp stay idle?",
+              "a": "$200/32 = 6.25$, so 7 warps (224 slots). The last warp has 8 live threads and 24 idle slots."
+            },
+            {
+              "q": "Why can a data-dependent `if` with an `else` cost a warp more time than the same branch costs a scalar core?",
+              "a": "All threads of a warp share one fetched instruction stream. When they disagree on the branch, the warp runs both sides one after the other with the non-participating threads masked off, so the warp pays for the sum of both sides while each thread does useful work on only one."
+            }
+          ],
+          "worked": {
+            "q": "A warp of 32 threads runs `if (x[i] > 0) A(); else B();` where path A costs 40 cycles and path B costs 10. In each of 4 warps, 8 threads take A and 24 take B. How many cycles does one warp spend on the branch, what share of its thread-cycles does useful work, and how many warp-cycles do the 128 threads need in total before and after the input is regrouped so that every warp is uniform?",
+            "steps": [
+              "A divergent warp executes both paths in turn: $40 + 10 = 50$ cycles.",
+              "It offers $32 * 50 = 1600$ thread-cycles. Useful work is $8 * 40 + 24 * 10 = 560$ thread-cycles, a share of $560/1600 = 0.35$.",
+              "Before regrouping all 4 warps diverge: $4 * 50 = 200$ warp-cycles.",
+              "After regrouping, the 32 threads that take A fill one warp (40 cycles) and the 96 that take B fill three warps (10 cycles each): $40 + 30 = 70$ warp-cycles."
+            ],
+            "answer": "50 cycles per divergent warp with 35% of thread-cycles useful; 200 warp-cycles before regrouping and 70 after, a factor of about 2.9."
+          },
+          "faded": {
+            "q": "Each streaming multiprocessor of a device can hold at most 1536 resident threads, 32 resident blocks and 65536 registers. A kernel uses blocks of 256 threads and 48 registers per thread. How many blocks are resident per multiprocessor, which limit binds, and what is the occupancy as a share of the thread limit?",
+            "given": [
+              "The thread limit alone allows $1536/256 = 6$ blocks, and the block limit of 32 is not reached."
+            ],
+            "todo": [
+              "Compute the registers one block needs and how many whole blocks fit in 65536.",
+              "Take the smallest of the three limits.",
+              "Occupancy is resident threads divided by 1536."
+            ],
+            "answer": "One block needs $256 * 48 = 12288$ registers, so $65536/12288 = 5.33$ gives 5 blocks. Registers bind. Resident threads are $5 * 256 = 1280$, an occupancy of $1280/1536 = 83.3$%."
+          },
+          "form_a": [
+            {
+              "q": "Each multiprocessor allows 2048 resident threads, 16 resident blocks and 65536 registers. A kernel uses blocks of 384 threads and 40 registers per thread. Give the resident blocks per multiprocessor, the limit that binds and the occupancy as a share of the thread limit. Then give the largest whole number of registers per thread at which the thread limit, not the register limit, decides.",
+              "a": "Threads allow $2048/384 = 5.33$, so 5 blocks. Registers: one block needs $384 * 40 = 15360$, and $65536/15360 = 4.27$, so 4 blocks. Registers bind; occupancy is $4 * 384/2048 = 75$%. For 5 blocks, $1920 r \\le 65536$ gives $r \\le 34.1$, so 34 registers per thread ($1920 * 34 = 65280$ fits, $1920 * 35 = 67200$ does not).",
+              "points": 5
+            },
+            {
+              "q": "A warp of 32 threads runs a loop whose trip count depends on the data: 4 threads need 100 iterations and 28 need 10. One iteration costs 6 cycles. How many cycles does the warp take, and what share of its thread-cycles is useful? For 8 such warps (256 threads), give the total warp-cycles before and after the threads are regrouped so that equal trip counts share a warp.",
+              "a": "The warp runs until its longest thread ends: $100 * 6 = 600$ cycles. Thread-cycles $32 * 600 = 19200$; useful $(4 * 100 + 28 * 10) * 6 = 4080$, a share of 21.25%. Before: $8 * 600 = 4800$ warp-cycles. After: 32 long threads fill 1 warp (600) and 224 short threads fill 7 warps of 60 cycles (420), total 1020, a factor of about 4.7.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Each multiprocessor allows 1536 resident threads, 16 resident blocks and 49152 registers. A kernel uses blocks of 512 threads and 36 registers per thread. Give the resident blocks per multiprocessor, the limit that binds and the occupancy as a share of the thread limit. Then give the largest whole number of registers per thread at which the thread limit, not the register limit, decides.",
+              "a": "Threads allow $1536/512 = 3$ blocks. Registers: one block needs $512 * 36 = 18432$, and $49152/18432 = 2.67$, so 2 blocks. Registers bind; occupancy is $1024/1536 = 66.7$%. For 3 blocks, $1536 r \\le 49152$ gives $r \\le 32$, so 32 registers per thread.",
+              "points": 5
+            },
+            {
+              "q": "A warp of 32 threads runs a loop whose trip count depends on the data: 2 threads need 64 iterations and 30 need 8. One iteration costs 5 cycles. How many cycles does the warp take, and what share of its thread-cycles is useful? For 16 such warps (512 threads), give the total warp-cycles before and after the threads are regrouped so that equal trip counts share a warp.",
+              "a": "The warp takes $64 * 5 = 320$ cycles. Thread-cycles $32 * 320 = 10240$; useful $(2 * 64 + 30 * 8) * 5 = 1840$, a share of about 18.0%. Before: $16 * 320 = 5120$ warp-cycles. After: 32 long threads fill 1 warp (320) and 480 short threads fill 15 warps of 40 cycles (600), total 920, a factor of about 5.6.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what single instruction, multiple thread execution means for how a GPU runs a block of threads, and why both control divergence and occupancy affect throughput.",
+            "key_points": [
+              "A block is split into warps of fixed size, and all threads of a warp execute the same instruction at the same time on different data.",
+              "When threads of a warp take different control paths the warp executes each path in turn with the other threads masked, so time is the sum of the paths.",
+              "Divergence depends on the data inside one warp, so regrouping or sorting the input, or turning a branch into arithmetic, can remove it.",
+              "A multiprocessor keeps many more warps resident than it can execute at once and switches to a ready warp while others wait on memory, which hides memory latency.",
+              "The number of resident warps is capped by threads, blocks, registers and shared memory per multiprocessor, so a kernel that uses too many registers or too much shared memory per block lowers occupancy and leaves latency exposed."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Memory on a GPU: registers, shared memory, global memory and coalescing",
+          "pointer": "Chapters 5 and 6 (Memory Architecture and Data Locality; Performance Considerations)",
+          "book_exercises": "The end-of-chapter exercises of chapter 5 on tiled matrix multiplication and of chapter 6 on coalescing",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A kernel reads 4-byte elements. In pattern 1, thread `t` of a warp reads element `base + t`; in pattern 2 it reads element `base + 32 * t`. With `base` aligned and memory served in 128-byte transactions, how many transactions does one warp of 32 threads need in each pattern?",
+              "a": "Pattern 1 touches $32 * 4 = 128$ contiguous bytes: 1 transaction. Pattern 2 has a stride of 128 bytes, so every thread lands in a different transaction: 32 transactions."
+            },
+            {
+              "q": "A matrix multiplication kernel reads both operands of every multiply-add from global memory. Why does it run far below the arithmetic peak of the device, whatever the number of threads?",
+              "a": "It performs 2 floating-point operations for every 8 bytes it loads in single precision, 0.25 operations per byte. Throughput cannot exceed memory bandwidth times that ratio, which is far below the arithmetic peak, and more threads only queue for the same bandwidth."
+            }
+          ],
+          "worked": {
+            "q": "A naive single-precision matrix multiplication kernel loads two 4-byte operands from global memory for each multiply and add (2 floating-point operations). Global memory delivers 400 GB/s and the arithmetic peak is 8000 GFLOP/s. Give the throughput bound of the naive kernel, the bound of a version tiled with tiles of width 16 held in shared memory, and the smallest tile width at which the kernel stops being limited by memory.",
+            "steps": [
+              "Naive: 2 operations per 8 bytes is 0.25 operations per byte, so the bound is $400 * 0.25 = 100$ GFLOP/s.",
+              "With tile width $T$ each element loaded from global memory is used $T$ times from shared memory, so global traffic per operation falls by a factor $T$.",
+              "For $T = 16$ the ratio is $0.25 * 16 = 4$ operations per byte and the bound is $400 * 4 = 1600$ GFLOP/s.",
+              "Memory stops limiting when $400 * 0.25 T \\ge 8000$, that is $T \\ge 80$.",
+              "Two tiles of width 80 need $2 * 80 * 80 * 4 = 51200$ bytes of shared memory per block, which must be checked against the device limit and its effect on occupancy."
+            ],
+            "answer": "Naive bound 100 GFLOP/s (1.25% of peak); tile width 16 gives 1600 GFLOP/s (20% of peak); tile width 80 reaches the arithmetic peak if 51.2 KB of shared memory per block is available."
+          },
+          "faded": {
+            "q": "A particle record holds 6 single-precision fields (24 bytes) and field `x` comes first. A kernel reads only `x` for 32 consecutive particles per warp, starting at an aligned address, and memory is served in 128-byte transactions. For an array of structures and for a structure of arrays, give the number of transactions per warp and the share of the fetched bytes that the kernel uses.",
+            "given": [
+              "In the array of structures the 32 values of `x` sit 24 bytes apart, so the last one starts at byte $31 * 24 = 744$ and ends at byte 748."
+            ],
+            "todo": [
+              "Count how many 128-byte transactions cover bytes 0 to 748.",
+              "Divide the 128 useful bytes by the bytes fetched.",
+              "Repeat for the structure of arrays, where the 32 values are contiguous."
+            ],
+            "answer": "Array of structures: 6 transactions, 768 bytes fetched, $128/768 = 16.7$% used. Structure of arrays: 1 transaction, 100% used."
+          },
+          "form_a": [
+            {
+              "q": "A 1D convolution with a 9-tap filter performs 9 multiplies and 9 adds per output in single precision; the filter sits in constant memory and causes no global traffic. The naive kernel loads 9 input values from global memory and writes 1 output per output element. A tiled kernel loads each input once into shared memory, so global traffic is one 4-byte read and one 4-byte write per output. With 300 GB/s of global bandwidth and a peak of 6000 GFLOP/s, give operations per byte and the throughput bound for each version, and say whether the tiled one is still limited by memory.",
+              "a": "Naive: $18/(36 + 4) = 0.45$ operations per byte, bound $300 * 0.45 = 135$ GFLOP/s. Tiled: $18/8 = 2.25$ operations per byte, bound $675$ GFLOP/s, five times higher. $675 < 6000$, so the tiled kernel is still limited by memory (the change of regime is at $6000/300 = 20$ operations per byte).",
+              "points": 5
+            },
+            {
+              "q": "A matrix of 4-byte elements with 1024 columns is stored row by row. In kernel K1, thread `t` of a warp reads element `(r, t)`; in kernel K2, thread `t` reads element `(t, c)`. With aligned rows and 128-byte transactions, how many transactions does one warp of 32 threads need in each kernel, and how many bytes are fetched per useful byte?",
+              "a": "K1 reads 32 neighbours in one row: 128 contiguous bytes, 1 transaction, 1 byte fetched per useful byte. K2 reads one element from each of 32 rows, $1024 * 4 = 4096$ bytes apart: 32 transactions, $32 * 128 = 4096$ bytes fetched for 128 useful, 32 bytes fetched per useful byte.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A 1D convolution with a 7-tap filter performs 7 multiplies and 7 adds per output in double precision; the filter sits in constant memory and causes no global traffic. The naive kernel loads 7 input values from global memory and writes 1 output per output element. A tiled kernel loads each input once into shared memory, so global traffic is one 8-byte read and one 8-byte write per output. With 500 GB/s of global bandwidth and a peak of 4000 GFLOP/s, give operations per byte and the throughput bound for each version, and say whether the tiled one is still limited by memory.",
+              "a": "Naive: $14/(56 + 8) = 0.21875$ operations per byte, bound $500 * 0.21875 = 109.4$ GFLOP/s. Tiled: $14/16 = 0.875$ operations per byte, bound $437.5$ GFLOP/s, four times higher. $437.5 < 4000$, so the tiled kernel is still limited by memory (the change of regime is at $4000/500 = 8$ operations per byte).",
+              "points": 5
+            },
+            {
+              "q": "A record holds 8 double-precision fields (64 bytes); `x` and `y` are the first two. A kernel reads `x` and `y` for 32 consecutive records per warp from an aligned start, with 128-byte transactions. For an array of structures and for a structure of arrays, how many transactions does the warp need, and what share of the fetched bytes is used?",
+              "a": "Array of structures: the records span $32 * 64 = 2048$ bytes and every 128-byte transaction holds two records, so 16 transactions; used bytes are $32 * 16 = 512$, a share of 25%. Structure of arrays: `x` is 256 contiguous bytes (2 transactions) and `y` likewise, 4 transactions, 512 bytes fetched, 100% used.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why tiling with shared memory speeds up a kernel that is limited by global memory, and what limits the gain.",
+            "key_points": [
+              "A kernel limited by memory can do no more operations per second than bandwidth times its operations per byte of global traffic.",
+              "Tiling loads a block of data from global memory once and reuses each element many times from shared memory, which raises operations per byte without changing the arithmetic.",
+              "The loads into the tile should be coalesced: neighbouring threads read neighbouring addresses, so a warp is served by few transactions.",
+              "The gain ends when the kernel reaches the arithmetic peak, after which a larger tile buys nothing.",
+              "Shared memory per block is limited and counts against the resident blocks per multiprocessor, so a larger tile can lower occupancy and must be measured, not assumed."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "roofline",
+      "title": "Roofline: An Insightful Visual Performance Model for Multicore Architectures",
+      "authors": "Samuel Williams, Andrew Waterman and David Patterson",
+      "kind": "paper",
+      "tier": "core",
+      "why": "Defines the chart the kernel is published on and the bound against which its share of memory bandwidth or arithmetic throughput is stated.",
+      "edition": "Communications of the ACM 52(4), April 2009; section numbers as in the authors' technical report UCB/EECS-2008-134 (October 2008), which has a longer title",
+      "access": "Free online: www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html",
+      "checked": "toc_web",
+      "quarter": "Q8",
+      "feeds": [
+        "artifact",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "The roofline model: operational intensity, the two roofs and the ceilings under them",
+          "pointer": "Sections 3, 4, 5 and 7 as numbered in the technical report (The Roofline Model; Adding Ceilings to the Model; Tying the 3Cs to Operational Intensity; Fallacies about Roofline)",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "A machine has a peak of 2000 GFLOP/s and a memory bandwidth of 100 GB/s. At what operational intensity does its roofline change from the slanted part to the flat part, and what does a kernel to the left of that point need in order to go faster?",
+              "a": "At $2000/100 = 20$ operations per byte. To the left the kernel is limited by memory, so it needs less memory traffic per operation (or more bandwidth), not more arithmetic units."
+            },
+            {
+              "q": "The loop `y[i] = a * x[i] + y[i]` runs over double-precision arrays far larger than any cache. Count the floating-point operations and the bytes of memory traffic per iteration and give the operational intensity.",
+              "a": "2 operations (one multiply, one add). Traffic: read `x[i]` 8 bytes, read `y[i]` 8 bytes, write `y[i]` 8 bytes, 24 bytes. Intensity $2/24 = 0.083$ operations per byte."
+            }
+          ],
+          "worked": {
+            "q": "A GPU has a single-precision peak of 10000 GFLOP/s and a measured memory bandwidth of 800 GB/s. A fused normalisation kernel reads each 4-byte element once, writes it once and performs 3 operations per element. It is measured at 240 GFLOP/s. Give its operational intensity, the roofline bound, the share of the bound reached and the memory bandwidth it achieves.",
+            "steps": [
+              "Traffic is $4 + 4 = 8$ bytes per element, so intensity is $3/8 = 0.375$ operations per byte.",
+              "The roofs meet at $10000/800 = 12.5$ operations per byte; 0.375 is to the left, so the memory roof applies.",
+              "Bound: $800 * 0.375 = 300$ GFLOP/s.",
+              "Share reached: $240/300 = 80$%.",
+              "Achieved bandwidth: $240/0.375 = 640$ GB/s, which is the same 80% of 800 GB/s, as it must be."
+            ],
+            "answer": "Intensity 0.375 operations per byte, bound 300 GFLOP/s, 80% of the bound reached, 640 GB/s achieved. Stated against the arithmetic peak it is 2.4%, which is why the memory figure is the one to publish."
+          },
+          "faded": {
+            "q": "On the same GPU (800 GB/s, peak 10000 GFLOP/s) the baseline does the same normalisation in two passes: the first reads every 4-byte element and accumulates squares (2 operations per element), the second reads every element again, scales it and writes it (1 operation). Give the baseline's operational intensity and bound, and the largest factor by which the fused kernel can beat it in elements per second.",
+            "given": [
+              "The baseline moves $4 + 4 + 4 = 12$ bytes per element for the same 3 operations."
+            ],
+            "todo": [
+              "Divide operations by bytes and multiply by the bandwidth.",
+              "Elements per second at the bound is bandwidth divided by bytes per element; compare 12 bytes with 8."
+            ],
+            "answer": "Intensity $3/12 = 0.25$ operations per byte, bound 200 GFLOP/s. Elements per second are at most $800/12 = 66.7$ billion against $800/8 = 100$ billion, so fusion can gain at most a factor of 1.5."
+          },
+          "form_a": [
+            {
+              "q": "A device has a peak of 6000 GFLOP/s and a memory bandwidth of 480 GB/s. Per element, a kernel reads two 4-byte inputs, writes one 4-byte output and performs 9 operations. It is measured at 306 GFLOP/s. Give the operational intensity, the intensity at which the two roofs meet, the bound, the share of the bound reached and the achieved bandwidth.",
+              "a": "Intensity $9/12 = 0.75$ operations per byte. Roofs meet at $6000/480 = 12.5$. Bound $480 * 0.75 = 360$ GFLOP/s. Share $306/360 = 85$%. Achieved bandwidth $306/0.75 = 408$ GB/s.",
+              "points": 5
+            },
+            {
+              "q": "A report says a kernel with an operational intensity of 0.5 operations per byte reached 700 GFLOP/s on a device with 1000 GB/s of memory bandwidth and a peak of 12000 GFLOP/s. Is the claim consistent with the roofline? Name two things in the measurement that you would check.",
+              "a": "The bound is $1000 * 0.5 = 500$ GFLOP/s, so 700 is above the roof and the numbers cannot all be right. Any two of: the data fitted in cache, so the real memory traffic was lower than counted; operations or bytes per element were miscounted; the bandwidth figure was measured differently or is too low; the timer stopped before the asynchronous kernel had finished, or set-up was left out of the time.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A device has a peak of 9000 GFLOP/s and a memory bandwidth of 600 GB/s. Per element, a kernel reads one 8-byte value, writes one 8-byte value and performs 4 operations. It is measured at 120 GFLOP/s. Give the operational intensity, the intensity at which the two roofs meet, the bound, the share of the bound reached and the achieved bandwidth.",
+              "a": "Intensity $4/16 = 0.25$ operations per byte. Roofs meet at $9000/600 = 15$. Bound $600 * 0.25 = 150$ GFLOP/s. Share $120/150 = 80$%. Achieved bandwidth $120/0.25 = 480$ GB/s.",
+              "points": 5
+            },
+            {
+              "q": "A report says a kernel with an operational intensity of 2 operations per byte reached 700 GFLOP/s on a device with 400 GB/s of memory bandwidth and a peak of 5000 GFLOP/s, and that doubling the threads per block will double the throughput. Is the measured figure consistent with the roofline, and can the prediction hold?",
+              "a": "The bound is $400 * 2 = 800$ GFLOP/s, so 700 is consistent and is 87.5% of the roof (350 GB/s achieved). The prediction cannot hold: at this intensity no change that keeps the same memory traffic can gain more than $800/700 = 1.14$ times. Only fewer bytes per operation would move the bound.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to build a roofline for one device and how to place a measured kernel on it so that a reader can check the figure.",
+            "key_points": [
+              "The flat roof is the peak arithmetic throughput and the slanted roof is memory bandwidth times operational intensity; the bound is the smaller of the two.",
+              "Both roofs should be measured on the device with stated benchmarks, since a datasheet bandwidth is rarely what a kernel can reach.",
+              "Operational intensity is operations per byte of traffic to and from main memory for the kernel as written, counted from the code and confirmed with counters where possible.",
+              "The kernel is a point at its intensity and its measured throughput; the figure to state is the share of the roof above it, and for a kernel left of the meeting point that is a share of memory bandwidth.",
+              "Ceilings below the roofs (for example no vectorisation, poor coalescing or low occupancy) name the optimisation that is missing, and the working set must be larger than the caches or the point is not on this chart at all."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "grama",
+      "title": "Introduction to Parallel Computing",
+      "authors": "Ananth Grama, Anshul Gupta, George Karypis and Vipin Kumar",
+      "kind": "book",
+      "tier": "core",
+      "why": "Gives the speedup and efficiency metrics and the start-up plus per-byte cost model used to predict all-reduce and all-to-all times before they are measured.",
+      "edition": "Addison-Wesley, 2003, second edition; chapter titles as on the authors' contents page",
+      "access": "To buy or borrow",
+      "checked": "toc_web",
+      "quarter": "Q8",
+      "feeds": [
+        "artifact",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Speedup, efficiency and the laws of Amdahl and Gustafson",
+          "pointer": "Chapter 5 (Analytical Modeling of Parallel Programs): performance metrics, the effect of granularity, scalability and minimum execution time",
+          "book_exercises": "The chapter 5 problems on speedup, efficiency and isoefficiency",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A program spends 10% of its single-processor time in code that cannot be parallelised. What speedup does Amdahl's law give on 9 processors, and what is the limit as the processor count grows?",
+              "a": "$S(9) = 1/(0.1 + 0.9/9) = 1/0.2 = 5$. The limit is $1/0.1 = 10$."
+            },
+            {
+              "q": "Define parallel efficiency, and say what it means for a parallel system to be cost-optimal.",
+              "a": "Efficiency is speedup divided by the number of processors. A system is cost-optimal when processors times parallel time grows at the same rate as the best serial time, so efficiency stays bounded away from zero."
+            }
+          ],
+          "worked": {
+            "q": "A training step takes 100 s on one GPU, of which 8 s is serial input handling. Give the Amdahl speedup and efficiency on 8 GPUs. Separately, a scaled run on 8 GPUs is observed to spend 8% of its wall time in serial work; give the Gustafson scaled speedup, and say why the two numbers differ.",
+            "steps": [
+              "Amdahl takes the serial share of the one-GPU time: $f = 0.08$.",
+              "$S = 1/(0.08 + 0.92/8) = 1/0.195 = 5.13$, and efficiency is $5.13/8 = 64$%.",
+              "Gustafson takes the serial share $s$ of the parallel run's wall time: $S = s + p(1 - s) = 0.08 + 8 * 0.92 = 7.44$.",
+              "The second run does more work: its parallel part has grown with the machine, so its serial share measured on one GPU would be far below 8%."
+            ],
+            "answer": "Amdahl: 5.13 times, 64% efficiency, for a fixed problem. Gustafson: 7.44 times for a problem scaled with the machine. The fractions are measured against different baselines."
+          },
+          "faded": {
+            "q": "A job's time on $p$ nodes is modelled as $T_p = 4 + 96/p + 0.5(p - 1)$ seconds, where the last term is communication overhead. Give the speedup at $p = 8$ and at $p = 16$, and the whole number of nodes that minimises the time.",
+            "given": [
+              "$T_1 = 100$ s. At $p = 8$: $4 + 12 + 3.5 = 19.5$ s, a speedup of 5.13."
+            ],
+            "todo": [
+              "Evaluate the model at $p = 16$.",
+              "Set the derivative $-96/p^2 + 0.5$ to zero and compare the whole numbers on either side."
+            ],
+            "answer": "At 16 nodes $T = 4 + 6 + 7.5 = 17.5$ s, speedup 5.71. The derivative vanishes at $p = 13.9$; $T_{13} = 17.38$ s and $T_{14} = 17.36$ s, so 14 nodes, with a speedup of about 5.76."
+          },
+          "form_a": [
+            {
+              "q": "A job takes 240 s on one node, of which 12 s cannot be parallelised. Under Amdahl's law give the speedup and efficiency on 16 nodes, the number of nodes needed for a speedup of 10, and the speedup limit.",
+              "a": "$f = 12/240 = 0.05$. $S(16) = 1/(0.05 + 0.95/16) = 1/0.109375 = 9.14$, efficiency 57%. For $S = 10$: $0.05 + 0.95/p = 0.1$, so $p = 19$. Limit $1/0.05 = 20$.",
+              "points": 5
+            },
+            {
+              "q": "A scaled run on 32 nodes takes 80 s of wall time, of which 4 s is serial. Give the Gustafson scaled speedup, the time the same work would take on one node, and the serial fraction of that one-node time.",
+              "a": "$s = 4/80 = 0.05$, so $S = 0.05 + 32 * 0.95 = 30.45$. One node: $4 + 32 * 76 = 2436$ s (and $2436/80 = 30.45$). Serial fraction of the one-node time: $4/2436 = 0.16$%.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A job takes 500 s on one node, of which 40 s cannot be parallelised. Under Amdahl's law give the speedup and efficiency on 24 nodes, the smallest number of nodes that reaches a speedup of 8, and the speedup limit.",
+              "a": "$f = 40/500 = 0.08$. $S(24) = 1/(0.08 + 0.92/24) = 1/0.11833 = 8.45$, efficiency 35%. For $S = 8$: $0.08 + 0.92/p = 0.125$, so $p = 20.4$ and 21 nodes are needed. Limit $1/0.08 = 12.5$.",
+              "points": 5
+            },
+            {
+              "q": "A scaled run on 64 nodes takes 60 s of wall time, of which 6 s is serial. Give the Gustafson scaled speedup, the time the same work would take on one node, and the serial fraction of that one-node time.",
+              "a": "$s = 6/60 = 0.1$, so $S = 0.1 + 64 * 0.9 = 57.7$. One node: $6 + 64 * 54 = 3462$ s (and $3462/60 = 57.7$). Serial fraction of the one-node time: $6/3462 = 0.17$%.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why Amdahl's law and Gustafson's law give different numbers for the same machine, and why they do not contradict each other.",
+            "key_points": [
+              "Amdahl fixes the problem size and asks how much faster it runs; the serial share is measured on one processor.",
+              "Its speedup is bounded by one over the serial share however many processors are added.",
+              "Gustafson fixes the run time and lets the problem grow with the machine; the serial share is measured in the parallel run.",
+              "Its scaled speedup grows almost linearly because the parallel part of the work grows while the serial part does not.",
+              "Both are the same accounting of serial and parallel time under different assumptions about the workload, and neither includes communication overhead, which a real measurement must add."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Collective communication: broadcast, reduction, all-reduce and their cost models",
+          "pointer": "Chapter 4 (Basic Communication Operations), with the communication cost model of chapter 2 (Parallel Programming Platforms)",
+          "book_exercises": "The chapter 4 problems on broadcast and all-to-all costs for rings and hypercubes",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A message of $m$ bytes costs $t_s + t_w m$ to send. With a start-up time of 20 microseconds, 0.01 microseconds per byte and a 1000-byte message, how long does a one-to-all broadcast among 16 nodes take when the number of informed nodes doubles in every step?",
+              "a": "Doubling reaches 16 nodes in $\\log_2 16 = 4$ steps. Each step costs $20 + 0.01 * 1000 = 30$ microseconds, so 120 microseconds."
+            },
+            {
+              "q": "For a large buffer, why does a ring all-reduce finish sooner than reducing to one root over a tree and broadcasting the result back?",
+              "a": "The ring splits the buffer into one chunk per node and every node sends and receives one chunk per step on its own link, so each node moves about twice the buffer in total. The tree moves the whole buffer in each of its $2 \\log_2 p$ steps, so its per-byte cost is higher by about a factor $\\log_2 p$."
+            }
+          ],
+          "worked": {
+            "q": "Eight GPUs all-reduce a 1 GB gradient buffer. Each link carries 12.5 GB/s (0.08 s per GB) and a message has a start-up time of 50 microseconds. Give the time of a ring all-reduce, which takes $2(p - 1)$ steps of one chunk of size $m/p$ each, and of a tree reduction followed by a tree broadcast, which takes $2 \\log_2 p$ steps of the whole buffer.",
+            "steps": [
+              "Ring: $2 * 7 = 14$ steps, each sending $1/8$ GB.",
+              "One ring step costs $0.00005 + 0.08/8 = 0.01005$ s, so the ring takes $14 * 0.01005 = 0.1407$ s.",
+              "Tree: $2 * 3 = 6$ steps, each sending 1 GB.",
+              "One tree step costs $0.00005 + 0.08 = 0.08005$ s, so the tree takes $6 * 0.08005 = 0.4803$ s."
+            ],
+            "answer": "Ring 0.141 s, tree 0.480 s: the ring is about 3.4 times faster, and each node sends $14/8 = 1.75$ GB in total."
+          },
+          "faded": {
+            "q": "With the same links (80 microseconds per MB) and the same 50-microsecond start-up, 16 GPUs all-reduce a 64 MB buffer. Give the ring time and the tree time under the same two models, and the buffer size at which the two are equal.",
+            "given": [
+              "Ring: $2 * 15 = 30$ steps of a 4 MB chunk, each $50 + 320 = 370$ microseconds."
+            ],
+            "todo": [
+              "Multiply out the ring time.",
+              "Tree: $2 * 4 = 8$ steps of the whole 64 MB buffer.",
+              "Set $30(50 + 80m/16) = 8(50 + 80m)$ and solve for $m$ in MB."
+            ],
+            "answer": "Ring $30 * 370 = 11100$ microseconds (11.1 ms). Tree $8 * (50 + 5120) = 41360$ microseconds (41.4 ms). Equal when $1500 + 150m = 400 + 640m$, that is $m = 2.24$ MB; below that the tree's fewer start-ups win."
+          },
+          "form_a": [
+            {
+              "q": "Four nodes all-reduce a 200 MB buffer over links of 3.125 GB/s (320 microseconds per MB) with a 100-microsecond start-up per message. Give the ring all-reduce time ($2(p - 1)$ steps of $m/p$), the bytes each node sends in total, and the time of a tree reduction plus tree broadcast ($2 \\log_2 p$ steps of $m$).",
+              "a": "Ring: 6 steps of 50 MB, each $100 + 16000 = 16100$ microseconds, total 96.6 ms; each node sends $6 * 50 = 300$ MB. Tree: 4 steps of 200 MB, each $100 + 64000 = 64100$ microseconds, total 256.4 ms.",
+              "points": 5
+            },
+            {
+              "q": "Thirty-two nodes all-reduce a 4096-byte buffer. A message costs 30 microseconds of start-up plus 0.002 microseconds per byte. Give the ring time ($2(p - 1)$ steps of $m/p$ bytes) and the tree time ($2 \\log_2 p$ steps of $m$ bytes), and say which wins and why.",
+              "a": "Ring: 62 steps of 128 bytes, each $30 + 0.256 = 30.256$ microseconds, total 1875.9 microseconds. Tree: 10 steps of 4096 bytes, each $30 + 8.192 = 38.192$ microseconds, total 381.9 microseconds. The tree wins by about 4.9 times because start-up dominates a small message and the tree has far fewer steps.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Eight nodes all-reduce a 400 MB buffer over links of 6.25 GB/s (160 microseconds per MB) with an 80-microsecond start-up per message. Give the ring all-reduce time ($2(p - 1)$ steps of $m/p$), the bytes each node sends in total, and the time of a tree reduction plus tree broadcast ($2 \\log_2 p$ steps of $m$).",
+              "a": "Ring: 14 steps of 50 MB, each $80 + 8000 = 8080$ microseconds, total 113.1 ms; each node sends $14 * 50 = 700$ MB. Tree: 6 steps of 400 MB, each $80 + 64000 = 64080$ microseconds, total 384.5 ms.",
+              "points": 5
+            },
+            {
+              "q": "Sixty-four nodes all-reduce a 16384-byte buffer. A message costs 25 microseconds of start-up plus 0.001 microseconds per byte. Give the ring time ($2(p - 1)$ steps of $m/p$ bytes) and the tree time ($2 \\log_2 p$ steps of $m$ bytes), and say which wins and why.",
+              "a": "Ring: 126 steps of 256 bytes, each $25 + 0.256 = 25.256$ microseconds, total 3182.3 microseconds. Tree: 12 steps of 16384 bytes, each $25 + 16.384 = 41.384$ microseconds, total 496.6 microseconds. The tree wins by about 6.4 times because start-up dominates a small message and the tree has far fewer steps.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the cost model of a ring all-reduce, and when a tree or an all-to-all exchange is the better choice.",
+            "key_points": [
+              "A message of $m$ bytes is modelled as a start-up time plus a per-byte time, so a collective's cost is its number of steps times start-up plus the bytes moved on the busiest link times the per-byte time.",
+              "A ring all-reduce is a reduce-scatter followed by an all-gather: $2(p - 1)$ steps, each moving one chunk of $m/p$ per node.",
+              "Its per-byte cost is about $2m$ per node whatever the node count, which is why it suits large gradient buffers.",
+              "Its start-up cost grows linearly with the node count, so for small messages or many nodes a tree with $2 \\log_2 p$ steps is faster.",
+              "An all-to-all exchange sends a different block from every node to every other node, so its traffic grows with $p$ times the block size per node and it stresses the fabric's bisection, not one ring of links."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rfc7938",
+      "title": "RFC 7938: Use of BGP for Routing in Large-Scale Data Centers",
+      "authors": "Petr Lapukhov, Ariff Premji and Jon Mitchell (editor)",
+      "kind": "paper",
+      "tier": "core",
+      "why": "The design the simulated fabric follows: Clos topology, EBGP on every link, the AS numbering and equal-cost multipath, which the scripted BGP faults break.",
+      "edition": "IETF, Informational, August 2016",
+      "access": "Free online: www.rfc-editor.org/rfc/rfc7938",
+      "checked": "toc_web",
+      "quarter": "Q9",
+      "feeds": [
+        "artifact",
+        "readiness",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Leaf-spine fabrics, equal-cost paths and EBGP as the only routing protocol",
+          "pointer": "Sections 3, 5, 6 and 7 (Data Center Topologies Overview; Routing Protocol Design; ECMP Considerations; Routing Convergence Properties)",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "In a two-tier leaf-spine fabric with 4 spines every leaf has one link to every spine. How many equal-cost paths join servers on two different leaves, and what share of the leaf-to-leaf capacity is lost when one spine fails?",
+              "a": "4 paths, one through each spine. One spine carries a quarter of them, so 25% of the capacity is lost and traffic is rehashed over the other 3."
+            },
+            {
+              "q": "In the EBGP design of RFC 7938 every top-of-rack switch has its own AS number while all spines of the top tier share one. What does each of the two choices achieve?",
+              "a": "A session on every link is EBGP, so AS_PATH length counts hops and loop detection needs no other protocol. Because all top-tier spines share one AS number, a spine rejects any path that already contains it, so a route can never go up, down and up again through a second spine."
+            }
+          ],
+          "worked": {
+            "q": "A leaf has 48 server ports of 25 Gbit/s and 6 uplinks of 100 Gbit/s, one to each of 6 spines. Each spine has 32 ports. Give the leaf's oversubscription ratio, the number of equal-cost paths between two leaves, the ratio after one spine fails, and the largest number of servers the fabric can hold.",
+            "steps": [
+              "Server-facing capacity is $48 * 25 = 1200$ Gbit/s and uplink capacity is $6 * 100 = 600$ Gbit/s, a ratio of 2:1.",
+              "There is one path per spine: 6 equal-cost paths.",
+              "With one spine down the uplink capacity is 500 Gbit/s, so the ratio is $1200/500 = 2.4$:1.",
+              "A 32-port spine can connect 32 leaves, and $32 * 48 = 1536$ servers."
+            ],
+            "answer": "2:1 oversubscription, 6 paths, 2.4:1 with one spine down, at most 32 leaves and 1536 servers."
+          },
+          "faded": {
+            "q": "A router receives three EBGP paths for one prefix, all with local preference 100 and the same origin: P1 with AS_PATH `65001 65201` from the neighbour with router ID 10.0.0.1, P2 with AS_PATH `65002 65201` from 10.0.0.2, and P3 with AS_PATH `65003 65010 65201` from 10.0.0.3. Ties are broken by the lowest neighbour router ID. Which paths are installed with multipath off, with multipath that requires identical AS_PATH contents, and with multipath relaxed to equal AS_PATH length?",
+            "given": [
+              "Local preference is equal, so the shorter AS_PATH wins: P1 and P2 (length 2) beat P3 (length 3)."
+            ],
+            "todo": [
+              "Break the tie between P1 and P2 for the single best path.",
+              "Compare the contents of the two AS_PATHs for the strict rule.",
+              "Compare only their lengths for the relaxed rule."
+            ],
+            "answer": "Multipath off: P1 only. Strict multipath: P1 only, because `65001 65201` and `65002 65201` differ. Relaxed multipath: P1 and P2. P3 is never installed while a shorter path exists."
+          },
+          "form_a": [
+            {
+              "q": "A leaf has 32 server ports of 50 Gbit/s and 8 uplinks of 100 Gbit/s, one to each of 8 spines. Each spine has 64 ports. Give the oversubscription ratio, the number of equal-cost paths between two leaves, the ratio with two spines down, the largest number of servers, and the number of 100 Gbit/s uplinks a leaf would need for a ratio of 1:1.",
+              "a": "Down $32 * 50 = 1600$ Gbit/s, up 800 Gbit/s: 2:1. 8 paths. With two spines down, $1600/600 = 2.67$:1. 64 leaves times 32 servers is 2048 servers. A 1:1 ratio needs 16 uplinks.",
+              "points": 5
+            },
+            {
+              "q": "A leaf receives four EBGP paths for one prefix with the same origin. P1: local preference 100, AS_PATH `64601 64710`. P2: local preference 100, AS_PATH `64602 64710`. P3: local preference 200, AS_PATH `64603 64650 64651 64710`. P4: local preference 100, AS_PATH `64604 64710 64710 64710`. Which path is best? The operator then resets P3 to local preference 100; ties go to the lowest neighbour router ID, which P1's neighbour has. Which path is best now, and which are installed under multipath relaxed to equal AS_PATH length?",
+              "a": "First P3, because local preference is compared before AS_PATH length and 200 is highest. After the reset all have 100; P1 and P2 have length 2 while P3 and P4 have length 4 (prepending counts), so P1 is best by router ID, and relaxed multipath installs P1 and P2.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A leaf has 40 server ports of 10 Gbit/s and 4 uplinks of 40 Gbit/s, one to each of 4 spines. Each spine has 48 ports. Give the oversubscription ratio, the number of equal-cost paths between two leaves, the ratio with one spine down, the largest number of servers, and the number of 40 Gbit/s uplinks a leaf would need for a ratio of 1:1.",
+              "a": "Down $40 * 10 = 400$ Gbit/s, up 160 Gbit/s: 2.5:1. 4 paths. With one spine down, $400/120 = 3.33$:1. 48 leaves times 40 servers is 1920 servers. A 1:1 ratio needs 10 uplinks.",
+              "points": 5
+            },
+            {
+              "q": "All four spines of a fabric share AS 65000 and every leaf has its own AS number. Spine S1 receives prefix 10.9.0.0/24 from leaf L1 with AS_PATH `65109` and from leaf L2 with AS_PATH `65102 65000 65109`. Which does S1 accept, and why? Leaf L3 receives the prefix from all four spines with AS_PATH `65000 65109`: how many next hops does it install under multipath that requires identical AS_PATH contents, and what happens to that set when the link between S1 and L1 fails?",
+              "a": "S1 accepts the path from L1 and rejects the one from L2, because that AS_PATH already contains 65000, its own AS number. L3 installs 4 next hops, since all four AS_PATHs are identical. When the S1 to L1 link fails S1 has no acceptable path left, withdraws the prefix, and L3 keeps 3 next hops and rehashes its flows over them.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a leaf-spine fabric that runs EBGP on every link keeps forwarding without loops, and recovers quickly, when a link between a spine and a leaf fails.",
+            "key_points": [
+              "Every leaf-to-leaf path is leaf, spine, leaf, so all paths have the same length and equal-cost multipath uses every spine at once.",
+              "A failed link removes one next hop from groups that are already installed, so the other paths carry traffic without waiting for a new computation.",
+              "The spines share one AS number and reject paths that contain it, so no spine ever learns a detour through another leaf and there is no hunting through longer paths.",
+              "The withdrawal has to reach only the devices that used that next hop, so the scope of a failure is small and the same on every leaf.",
+              "Detection comes from the link going down or from a fast liveness check, not from waiting for BGP's hold timer."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dcqcn",
+      "title": "Congestion Control for Large-Scale RDMA Deployments",
+      "authors": "Yibo Zhu, Haggai Eran, Daniel Firestone, Chuanxiong Guo, Marina Lipshteyn, Yehonatan Liron, Jitendra Padhye, Shachar Raindel, Mohamad Haj Yahia and Ming Zhang",
+      "kind": "paper",
+      "tier": "core",
+      "why": "Explains why RoCEv2 needs ECN-based rate control on top of priority flow control, and is a model of an evaluation reported with medians and tails.",
+      "edition": "ACM SIGCOMM 2015, pages 523 to 536",
+      "access": "Free online: www.microsoft.com/en-us/research/publication/congestion-control-for-large-scale-rdma-deployments",
+      "checked": "memory",
+      "quarter": "Q9",
+      "feeds": [
+        "artifact",
+        "readiness",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "RDMA over Ethernet: ECN marking, priority flow control and DCQCN",
+          "pointer": "The sections that state why priority flow control alone is not enough, the DCQCN algorithm (congestion point, notification point, reaction point) and the buffer settings; read sections 5 and 6 of RFC 3168 first for the ECN field",
+          "book_exercises": "",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "The two-bit ECN field of an IP packet reads `10` when it leaves the sender and `11` when it arrives. What happened on the path, and what must the receiving end do about it?",
+              "a": "The sender marked the packet ECN-capable, ECT(0), and a congested switch changed it to Congestion Experienced where it might otherwise have dropped it. The receiver must report this to the sender: in TCP by setting ECE on its acknowledgements until it sees CWR, in RoCEv2 with DCQCN by sending a congestion notification packet."
+            },
+            {
+              "q": "Priority flow control makes an Ethernet hop lossless. Name two harms it causes when it is the only answer to congestion.",
+              "a": "Any two of: a pause stops a whole priority class on a port, so flows that are not congested are blocked behind those that are; pauses spread upstream hop by hop; flows are treated unfairly depending on which port they enter by; pause storms or cyclic buffer dependencies can stall a fabric."
+            }
+          ],
+          "worked": {
+            "q": "A switch marks ECN on an egress queue with a lower threshold of 40 KB, an upper threshold of 200 KB and a maximum probability of 0.1: no marking below the lower threshold, a linear rise to the maximum at the upper threshold, and every packet marked above it. Give the marking probability at queue depths of 30, 120, 200 and 250 KB, and the expected number of marked packets per millisecond at 120 KB when 1000-byte packets arrive at 10 Gbit/s.",
+            "steps": [
+              "30 KB is below the lower threshold: probability 0.",
+              "At 120 KB: $(120 - 40)/(200 - 40) * 0.1 = 0.05$.",
+              "At 200 KB the probability is the maximum, 0.1; at 250 KB it is 1.",
+              "10 Gbit/s is 1.25 million bytes per millisecond, or 1250 packets; $1250 * 0.05 = 62.5$ are marked."
+            ],
+            "answer": "0, 0.05, 0.1 and 1; about 62.5 marked packets per millisecond at 120 KB."
+          },
+          "faded": {
+            "q": "A switch port sends a pause frame when its buffer for a priority crosses a threshold. Use headroom = line rate times (two one-way cable delays plus the sender's response time) plus two maximum-size frames. The link runs at 100 Gbit/s over 100 m of cable at 5 ns per metre, the maximum frame is 1500 bytes and the sender reacts within 600 ns. How many bytes of headroom must be reserved above the threshold?",
+            "given": [
+              "100 Gbit/s is 12.5 bytes per nanosecond, and the one-way cable delay is $100 * 5 = 500$ ns."
+            ],
+            "todo": [
+              "Add the two cable delays and the response time.",
+              "Multiply by the line rate.",
+              "Add two frames of 1500 bytes: one the switch may be sending when it wants to pause, one the sender has already started."
+            ],
+            "answer": "$(1000 + 600) * 12.5 = 20000$ bytes, plus 3000 bytes, gives 23000 bytes per port and priority."
+          },
+          "form_a": [
+            {
+              "q": "An egress queue marks ECN with a lower threshold of 100 KB, an upper threshold of 400 KB and a maximum probability of 0.2: no marking below the lower threshold, a linear rise to the maximum at the upper threshold, and every packet marked above it. Give the marking probability at depths of 80, 250, 400 and 450 KB, and the expected number of marked packets in 100 microseconds at 250 KB when 1500-byte packets arrive at 25 Gbit/s.",
+              "a": "80 KB: 0. 250 KB: $(250 - 100)/300 * 0.2 = 0.1$. 400 KB: 0.2. 450 KB: 1. At 25 Gbit/s, 100 microseconds carry 312500 bytes or 208.3 packets, of which about 20.8 are marked.",
+              "points": 5
+            },
+            {
+              "q": "Use headroom = line rate times (two one-way cable delays plus the sender's response time) plus two maximum-size frames. A link runs at 40 Gbit/s over 300 m of cable at 5 ns per metre, the maximum frame is 9000 bytes and the sender reacts within 2000 ns. Give the headroom per port and priority, and the total reserved on a switch with 32 such ports and 2 lossless priorities.",
+              "a": "40 Gbit/s is 5 bytes per nanosecond; the cable delay is 1500 ns. $(3000 + 2000) * 5 = 25000$ bytes, plus $2 * 9000 = 18000$, gives 43000 bytes. For $32 * 2 = 64$ queues that is 2752000 bytes, about 2.75 MB.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "An egress queue marks ECN with a lower threshold of 50 KB, an upper threshold of 150 KB and a maximum probability of 0.05: no marking below the lower threshold, a linear rise to the maximum at the upper threshold, and every packet marked above it. Give the marking probability at depths of 50, 90, 140 and 160 KB, and the expected number of marked packets in 50 microseconds at 90 KB when 1000-byte packets arrive at 40 Gbit/s.",
+              "a": "50 KB: 0. 90 KB: $(90 - 50)/100 * 0.05 = 0.02$. 140 KB: 0.045. 160 KB: 1. At 40 Gbit/s, 50 microseconds carry 250000 bytes or 250 packets, of which 5 are marked.",
+              "points": 5
+            },
+            {
+              "q": "Use headroom = line rate times (two one-way cable delays plus the sender's response time) plus two maximum-size frames. A link runs at 25 Gbit/s over 10 m of cable at 5 ns per metre, the maximum frame is 4200 bytes and the sender reacts within 1000 ns. Give the headroom per port and priority, and the total reserved on a switch with 48 such ports and 1 lossless priority.",
+              "a": "25 Gbit/s is 3.125 bytes per nanosecond; the cable delay is 50 ns. $(100 + 1000) * 3.125 = 3437.5$ bytes, plus $2 * 4200 = 8400$, gives 11837.5 bytes. For 48 queues that is 568200 bytes, about 0.57 MB. The two frames, not the cable, dominate on a short link.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how DCQCN keeps a RoCEv2 network from depending on priority flow control, naming what the switch, the receiver and the sender each do.",
+            "key_points": [
+              "The switch marks packets Congestion Experienced with a probability that rises with egress queue depth between two thresholds.",
+              "The receiving adapter, on seeing a marked packet of a flow, sends a congestion notification packet back to the sender, at most one per flow per short interval.",
+              "The sender cuts that flow's rate multiplicatively by an amount that tracks how often notifications arrive, and raises it again in stages when they stop.",
+              "The ECN thresholds must be reached before the pause threshold, so that senders slow down per flow before a pause blocks a whole priority class.",
+              "Priority flow control stays on as the last resort that guarantees no loss, and its headroom must cover what arrives while a pause takes effect."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Reading and producing an evaluation: percentiles, tails and timelines",
+          "pointer": "The evaluation sections (the microbenchmarks and the benchmark traffic), read for how medians and tail percentiles are reported and what is held fixed between runs",
+          "book_exercises": "",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "A latency histogram holds 1000 samples: 990 are at or below 40 ms and 10 lie somewhere between 40 ms and 900 ms. What can be said about the median and the 99th percentile, and what cannot be said about the mean and the 99.9th percentile?",
+              "a": "The median and the 99th percentile (the 990th sample) are at most 40 ms. The 99.9th percentile is only known to lie between 40 and 900 ms, and the ten tail samples can add anything from 0.4 to 9 ms to the mean, so neither is determined by this histogram."
+            },
+            {
+              "q": "Why is the average of sixty per-second 99th percentiles not the 99th percentile of the minute?",
+              "a": "A percentile is a rank in one population, and ranks do not average. Seconds with few requests count as much as busy ones, and a burst of slow requests inside one second moves only one of the sixty values. The raw samples or the histograms must be merged first."
+            }
+          ],
+          "worked": {
+            "q": "A run records 1000 request latencies in buckets: 0 to 10 ms, 620; 10 to 20 ms, 250; 20 to 50 ms, 90; 50 to 100 ms, 30; 100 to 500 ms, 10. Estimate the 50th, 95th, 99th and 99.9th percentiles by linear interpolation inside a bucket, and say which estimate is least trustworthy.",
+            "steps": [
+              "Cumulative counts at the bucket edges are 620, 870, 960, 990 and 1000.",
+              "The 500th sample is in the first bucket: $500/620 * 10 = 8.1$ ms.",
+              "The 950th is in the 20 to 50 ms bucket: $20 + (950 - 870)/90 * 30 = 46.7$ ms.",
+              "The 990th is exactly at the upper edge of the 50 to 100 ms bucket: 100 ms.",
+              "The 999th is in the last bucket: $100 + (999 - 990)/10 * 400 = 460$ ms, from 10 samples spread over a bucket 400 ms wide."
+            ],
+            "answer": "About 8.1 ms, 46.7 ms, 100 ms and 460 ms. The 99.9th percentile is the weak one: all that the data supports is that it lies between 100 and 500 ms."
+          },
+          "faded": {
+            "q": "A server collects requests for a 40 ms window that opens at time 0, then runs one prefill for the batch that takes 30 ms plus 5 ms per request, emits every request's first token when prefill ends, and afterwards emits one token per request every 20 ms. Four requests arrive at 0, 10, 25 and 38 ms and each generates 50 tokens. Give each request's time to first token, the mean, and the throughput in tokens per second from time 0 to the last token.",
+            "given": [
+              "The window closes at 40 ms and prefill takes $30 + 4 * 5 = 50$ ms, so the first tokens appear at 90 ms."
+            ],
+            "todo": [
+              "Subtract each arrival time from 90 ms and average.",
+              "The other 49 tokens of each request take 49 steps of 20 ms.",
+              "Divide 200 tokens by the total time."
+            ],
+            "answer": "Times to first token: 90, 80, 65 and 52 ms, mean 71.75 ms. The last token appears at $90 + 980 = 1070$ ms, so throughput is $200/1.07 = 187$ tokens per second."
+          },
+          "form_a": [
+            {
+              "q": "A run records 1000 request latencies in buckets: 0 to 5 ms, 400; 5 to 10 ms, 300; 10 to 25 ms, 200; 25 to 100 ms, 80; 100 to 1000 ms, 20. Estimate the 50th, 90th and 99th percentiles by linear interpolation inside a bucket, and say which of the three is poorly determined and why.",
+              "a": "Cumulative counts: 400, 700, 900, 980, 1000. Median: $5 + (500 - 400)/300 * 5 = 6.7$ ms. 90th: the 900th sample is at the edge of the 10 to 25 ms bucket, 25 ms. 99th: $100 + (990 - 980)/20 * 900 = 550$ ms by interpolation, but it rests on 20 samples in a bucket 900 ms wide, so only 100 to 1000 ms is supported.",
+              "points": 5
+            },
+            {
+              "q": "A server runs a batch of $B$ requests that arrive together: prefill takes 20 ms plus 10 ms per request, each request's first token appears when prefill ends, and every later decode step takes 20 ms plus 1 ms per request and yields one token for every request. Each request generates 100 tokens. For $B = 1$ and $B = 8$ give the time to first token, the inter-token latency and the throughput in tokens per second from arrival to last token.",
+              "a": "$B = 1$: first token at 30 ms, 21 ms between tokens, total $30 + 99 * 21 = 2109$ ms, 47.4 tokens per second. $B = 8$: first token at 100 ms, 28 ms between tokens, total $100 + 99 * 28 = 2872$ ms, $800/2.872 = 278.6$ tokens per second. Throughput rises 5.9 times while time to first token rises 3.3 times.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A run records 1000 request latencies in buckets: 0 to 20 ms, 550; 20 to 40 ms, 250; 40 to 80 ms, 150; 80 to 200 ms, 40; 200 to 2000 ms, 10. Estimate the 50th, 90th and 99th percentiles by linear interpolation inside a bucket, and say what can honestly be stated about the 99.9th percentile.",
+              "a": "Cumulative counts: 550, 800, 950, 990, 1000. Median: $500/550 * 20 = 18.2$ ms. 90th: $40 + (900 - 800)/150 * 40 = 66.7$ ms. 99th: the 990th sample is at the edge of the 80 to 200 ms bucket, 200 ms. The 99.9th percentile is the 999th sample, among 10 samples in a bucket 1800 ms wide: only that it lies between 200 and 2000 ms.",
+              "points": 5
+            },
+            {
+              "q": "A server runs a batch of $B$ requests that arrive together: prefill takes 40 ms plus 5 ms per request, each request's first token appears when prefill ends, and every later decode step takes 15 ms plus 2 ms per request and yields one token for every request. Each request generates 200 tokens. For $B = 2$ and $B = 16$ give the time to first token, the inter-token latency and the throughput in tokens per second from arrival to last token.",
+              "a": "$B = 2$: first token at 50 ms, 19 ms between tokens, total $50 + 199 * 19 = 3831$ ms, $400/3.831 = 104.4$ tokens per second. $B = 16$: first token at 120 ms, 47 ms between tokens, total $120 + 199 * 47 = 9473$ ms, $3200/9.473 = 337.8$ tokens per second. Throughput rises 3.2 times while time to first token rises 2.4 times.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what a published latency figure must state before a reader can rebuild it from the raw telemetry.",
+            "key_points": [
+              "The load: arrival pattern and rate or the number of concurrent clients, the request mix, and whether new requests were sent on schedule or only after earlier ones returned.",
+              "Where each timestamp was taken, on which clock, and what the interval covers (for time to first token: from arrival, including queueing, to the first token).",
+              "How percentiles were computed: from raw samples or from histograms with stated bucket edges, merged over the run and never averaged across intervals.",
+              "The run length, the warm-up that was dropped and the sample count, which must be large enough for the tail quoted.",
+              "What was held fixed and recorded: hardware, software versions, the commit, the configuration, and how failed or timed-out requests were counted."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hennessy_patterson",
+      "title": "Computer Architecture: A Quantitative Approach",
+      "authors": "John L. Hennessy and David A. Patterson",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The chapter on data-level parallelism in vector, SIMD and GPU architectures is the second explanation of SIMT and of the roofline when a unit leaves a gap."
+    },
+    {
+      "id": "dutt_bgp",
+      "title": "BGP in the Data Center",
+      "authors": "Dinesh G. Dutt",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A short practical account of the RFC 7938 design with configuration in FRRouting; consulted while building the fabric lab and its BGP faults."
+    },
+    {
+      "id": "rfc3168",
+      "title": "RFC 3168: The Addition of Explicit Congestion Notification (ECN) to IP",
+      "authors": "K. Ramakrishnan, Sally Floyd and David Black",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "The definition of the ECN field and of the TCP response to it; sections 5 and 6 are read before the DCQCN unit."
+    },
+    {
+      "id": "cuda_guide",
+      "title": "CUDA C++ Programming Guide",
+      "authors": "NVIDIA Corporation",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Looked up for the exact limits and semantics of threads, blocks, shared memory and streams while writing the kernel."
+    },
+    {
+      "id": "triton_docs",
+      "title": "Triton language documentation",
+      "authors": "The Triton authors (OpenAI and contributors)",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Looked up for the language's block-level programming model and autotuning if the kernel is written in Triton instead of CUDA C++."
+    },
+    {
+      "id": "gregg",
+      "title": "Systems Performance: Enterprise and the Cloud",
+      "authors": "Brendan Gregg",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The methodology and benchmarking chapters are the checklist for the serving benchmark and the postmortem; no mastery test is set on them here."
+    },
+    {
+      "id": "thakur_collectives",
+      "title": "Optimization of Collective Communication Operations in MPICH",
+      "authors": "Rajeev Thakur, Rolf Rabenseifner and William Gropp",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Shows how a real library switches between collective algorithms by message size and process count, which the cost-model unit only predicts."
+    },
+    {
+      "id": "gustafson",
+      "title": "Reevaluating Amdahl's Law",
+      "authors": "John L. Gustafson",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "The two-page original of the scaled-speedup argument, read beside the chapter on analytical modelling."
+    },
+    {
+      "id": "frr_docs",
+      "title": "FRRouting User Guide",
+      "authors": "The FRRouting project contributors",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Reference for the BGP configuration and show commands used in the Containerlab fabric and in the live diagnosis."
+    }
+  ]
+}

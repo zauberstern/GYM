@@ -1,0 +1,832 @@
+{
+ "course": "PLT-501",
+ "note": "The reading serves two outside exams, Terraform Associate (004) and the hands-on CKA, and the platform project with its five game days. Terraform and Kubernetes administration are read from the official documentation in Q1; operators and etcd recovery follow in Q2, when the operator is written and a game day is rerun live for the recorded defence.",
+ "sources": [
+  {
+   "id": "tf_docs",
+   "title": "Terraform Documentation: Terraform Language and Terraform CLI",
+   "authors": "HashiCorp",
+   "kind": "course",
+   "tier": "core",
+   "why": "The primary text for the Terraform Associate (004) exam and for every Terraform feature the platform repository uses.",
+   "edition": "developer.hashicorp.com/terraform, read for Terraform 1.12, the version the 004 exam tests; pointers use page and section titles",
+   "access": "Free online: https://developer.hashicorp.com/terraform/docs",
+   "checked": "memory",
+   "quarter": "Q1",
+   "feeds": [
+    "outside",
+    "readiness",
+    "artifact"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "State, the S3 backend and locking",
+     "pointer": "Terraform Language: Backend block configuration and the S3 backend page (sections State Storage, State Locking, Permissions Required); the State pages on purpose, locking, sensitive data and workspaces. Terraform CLI: the commands init, plan, apply, state and force-unlock. Objectives 2d, 3 and 6 of the Terraform Associate (004) list",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "An S3 backend block sets `bucket`, `key = \"platform/terraform.tfstate\"`, `region` and `use_lockfile = true`. Which extra object exists in the bucket while `terraform apply` runs, and when does it go away?",
+       "a": "A lock object named after the state key with the suffix `.tflock`, here `platform/terraform.tfstate.tflock`. Terraform creates it before the operation and deletes it when the operation ends."
+      },
+      {
+       "q": "Two engineers start `terraform apply` against the same S3 state at the same moment, with locking enabled and no `-lock-timeout`. What happens to the second run?",
+       "a": "It fails with `Error acquiring the state lock` and prints the lock ID and who holds it. It changes nothing. With `-lock-timeout=5m` it would retry for up to five minutes first."
+      }
+     ],
+     "worked": {
+      "q": "A team's S3 backend sets `dynamodb_table = \"tf-locks\"` and no `use_lockfile`. They want S3 native locking and at no moment a run that holds no lock, although engineers upgrade their checkouts at different times. Give the order of changes.",
+      "steps": [
+       "DynamoDB locking is deprecated, but both mechanisms may be configured together, and Terraform then acquires both locks.",
+       "Step 1: add `use_lockfile = true` and keep `dynamodb_table`. Grant `s3:GetObject`, `s3:PutObject` and `s3:DeleteObject` on the `.tflock` key. Each engineer runs `terraform init -reconfigure`, because the backend configuration changed.",
+       "During this phase an old checkout still takes the DynamoDB lock and a new one takes both, so they exclude each other.",
+       "Step 2: when every checkout and the CI job use step 1, remove `dynamodb_table`, run `terraform init -reconfigure` again, and delete the table."
+      ],
+      "answer": "First run with both locks, then drop the DynamoDB argument and the table. Switching in one step would let an old checkout (DynamoDB only) and a new one (S3 only) apply at the same time."
+     },
+     "faded": {
+      "q": "A CI job was killed in the middle of `terraform apply`. The next `terraform plan` fails with `Error acquiring the state lock` and shows lock ID `6f1c2a9e`. The backend uses `use_lockfile = true`. What do you check, which command clears the lock, and what do you run next?",
+      "given": [
+       "The lock is the `.tflock` object next to the state key; a killed process never deleted it."
+      ],
+      "todo": [
+       "Confirm that no run is still in progress, since unlocking under a live run can corrupt state.",
+       "Clear the lock with the ID from the error.",
+       "Plan again to see whether the killed apply created resources that state does not record."
+      ],
+      "answer": "Check the CI system and the lock info (who, when) to be sure the job is dead. Run `terraform force-unlock 6f1c2a9e`. Then run `terraform plan`: a resource created just before the kill but not written to state shows up as an object to create, and has to be imported or deleted by hand."
+     },
+     "form_a": [
+      {
+       "q": "State holds `aws_instance.cp[0]`, `aws_instance.cp[1]` and `aws_instance.cp[2]`, created with `count = 3`. The configuration is changed to `count = 2` and nothing else. Which summary line does `terraform plan` print, and which address is destroyed?",
+       "a": "`Plan: 0 to add, 0 to change, 1 to destroy.` The instance at the highest index, `aws_instance.cp[2]`, is destroyed.",
+       "points": 5
+      },
+      {
+       "q": "An operator terminates one EC2 instance by hand in the console. The instance is still in the configuration and in state. What does the next `terraform plan` propose, and what does `terraform plan -refresh-only` propose instead?",
+       "a": "The normal plan refreshes, sees the instance is gone and proposes to create it again: 1 to add. The refresh-only plan reports that the object was deleted outside Terraform and proposes only to remove it from state; it never proposes a change to infrastructure.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "State holds `aws_instance.cp[\"a\"]`, `aws_instance.cp[\"b\"]` and `aws_instance.cp[\"c\"]`, created with `for_each = toset([\"a\", \"b\", \"c\"])`. The set is changed to `[\"a\", \"c\", \"d\"]`. Which summary line does `terraform plan` print, and which addresses are touched?",
+       "a": "`Plan: 1 to add, 0 to change, 1 to destroy.` It creates `aws_instance.cp[\"d\"]` and destroys `aws_instance.cp[\"b\"]`. The instances for a and c are untouched because their keys did not change.",
+       "points": 5
+      },
+      {
+       "q": "An operator changes the `Name` tag of a managed instance by hand from `cp-a` to `tmp`. The configuration still says `cp-a`. What does `terraform plan` propose, and what does `terraform apply -refresh-only` do?",
+       "a": "The plan proposes an update in place that sets the tag back to `cp-a`: 0 to add, 1 to change, 0 to destroy. `terraform apply -refresh-only` only writes `tmp` into state and changes no infrastructure, so the next normal plan still proposes the change back to `cp-a`.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain what Terraform state is for and how the S3 backend keeps two runs from corrupting it.",
+      "key_points": [
+       "State maps each resource address in the configuration to a real object ID and caches its attributes and dependencies.",
+       "State can hold secrets in plain text, so the bucket is encrypted and access is restricted, and versioning is on so an older state can be recovered.",
+       "Terraform takes a lock before any operation that may write state and releases it at the end.",
+       "With `use_lockfile = true` the lock is a `.tflock` object next to the state key, which needs get, put and delete permission; DynamoDB locking is deprecated.",
+       "`terraform force-unlock` is only for a lock left by a dead run, never for one held by a live run."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Modules, refactoring blocks, checks and ephemeral values",
+     "pointer": "Terraform Language: Modules (sources, version constraints, input variables and outputs); the moved, removed and import blocks; custom conditions (validation, precondition, postcondition) and check blocks; Manage sensitive data, sections Ephemeral resources and Write-only arguments. Objectives 4g, 4h, 5 and 7a of the Terraform Associate (004) list",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "A module call sets `source = \"terraform-aws-modules/vpc/aws\"` and `version = \"~> 5.1\"`. The registry offers 5.0.0, 5.1.2, 5.8.1 and 6.0.0. Which version does `terraform init` install, and which would `~> 5.1.0` select?",
+       "a": "`~> 5.1` allows 5.1 and later below 6.0, so 5.8.1 is installed. `~> 5.1.0` allows only 5.1.x, so it selects 5.1.2."
+      },
+      {
+       "q": "The assertion in a `check` block fails during `terraform apply`. Does the apply stop?",
+       "a": "No. A failed check is reported as a warning and the apply goes on. A failed `validation`, `precondition` or `postcondition` is an error and stops the run."
+      }
+     ],
+     "worked": {
+      "q": "The root module holds `aws_subnet.private_a`, `aws_subnet.private_b` and `aws_subnet.private_c`. They are to live in a child module called as `module.network`, as one resource `aws_subnet.private` with `for_each` over the keys a, b and c. What do you add so that `terraform plan` destroys nothing, and what does the plan print?",
+      "steps": [
+       "Without help Terraform sees three addresses vanish and three new ones appear: 3 to add, 3 to destroy.",
+       "Add three `moved` blocks in the root module, for example one with `from = aws_subnet.private_a` and `to = module.network.aws_subnet.private[\"a\"]`, and the same for b and c.",
+       "The plan now lists each subnet as moved to its new address and prints `Plan: 0 to add, 0 to change, 0 to destroy.`",
+       "`terraform apply` records the new addresses in state. The blocks can stay as history or be deleted once every state that used the old addresses has been applied."
+      ],
+      "answer": "Three `moved` blocks from the old addresses to `module.network.aws_subnet.private[\"a\"]`, `[\"b\"]` and `[\"c\"]`. The plan shows three moves and no add, change or destroy."
+     },
+     "faded": {
+      "q": "The bucket `aws_s3_bucket.old_logs` should leave Terraform's control but stay in AWS, and the change must go through code review instead of `terraform state rm`. What do you write, and what does `terraform plan` report?",
+      "given": [
+       "Delete the `resource` block and add a `removed` block with `from = aws_s3_bucket.old_logs`."
+      ],
+      "todo": [
+       "Add the nested `lifecycle` setting that keeps the real bucket.",
+       "Read the plan summary and say what state holds after the apply."
+      ],
+      "answer": "Inside the `removed` block set `lifecycle` with `destroy = false`. The plan says the bucket will no longer be managed by Terraform but will not be destroyed, and prints 0 to add, 0 to change, 0 to destroy. After the apply the bucket is gone from state and still exists in AWS."
+     },
+     "form_a": [
+      {
+       "q": "An EBS volume `vol-0abc12345678def90` was created by hand. The configuration now has a matching `aws_ebs_volume.etcd_backup` resource and an `import` block with `to = aws_ebs_volume.etcd_backup` and `id = \"vol-0abc12345678def90\"`. Which summary line does `terraform plan` print if the configuration matches the volume exactly, and which flag makes Terraform write the resource block when none exists yet?",
+       "a": "`Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` The flag is `terraform plan -generate-config-out=generated.tf`, which writes a resource block for each import target that has no configuration.",
+       "points": 5
+      },
+      {
+       "q": "The variable `control_plane_count` has a `validation` block with `condition = var.control_plane_count % 2 == 1 && var.control_plane_count >= 3`. Someone runs `terraform plan -var control_plane_count=4`. What happens, at which stage, and is any resource planned?",
+       "a": "The plan fails with an `Invalid value for variable` error that shows the block's `error_message`. Variable validation runs before any resource is planned, so nothing is planned or changed and the exit status is non-zero.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A security group `sg-0123456789abcdef0` was created by hand. An `import` block targets `aws_security_group.etcd`, but the `description` in the configuration differs from the real one, and for this resource a changed description forces replacement. What does `terraform plan` show, and which CLI command would do the same import without a block?",
+       "a": "The plan imports the group and then replaces it: 1 to import, 1 to add, 0 to change, 1 to destroy. To keep the real group, the configuration's description must match it. The command form is `terraform import aws_security_group.etcd sg-0123456789abcdef0`, which writes state at once and has no plan step.",
+       "points": 5
+      },
+      {
+       "q": "A `check` block named `api_health` reads the API server's `/readyz` through a scoped `http` data source and asserts `status_code == 200`. During an apply the load balancer is not ready yet and the assertion fails. What is the outcome of the apply, and how would it differ if the same condition were a `postcondition` on the load balancer resource?",
+       "a": "As a check, the apply completes with exit status 0 and prints a warning that the check block assertion failed. As a `postcondition`, the failure is an error: the apply stops with a non-zero status, the load balancer stays created and in state, and resources that depend on it are not created.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how ephemeral resources and write-only arguments keep a secret out of Terraform state, and what still has to be protected.",
+      "key_points": [
+       "An ephemeral resource is opened anew in each operation, and its values are never written to state or plan files.",
+       "Ephemeral values may only flow into places that are not persisted: write-only arguments, provider configuration, other ephemeral blocks and locals derived from them.",
+       "A write-only argument (suffix `_wo`) is sent to the provider and then discarded, so Terraform cannot show a diff or detect drift for it.",
+       "The paired `_wo_version` argument is stored; raising it tells Terraform to send the write-only value again, which is how a secret is rotated.",
+       "`sensitive = true` only hides a value in CLI output, the value is still in state, so state encryption and access control remain necessary."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "k8s_docs",
+   "title": "Kubernetes Documentation: Concepts and Tasks",
+   "authors": "The Kubernetes Authors",
+   "kind": "course",
+   "tier": "core",
+   "why": "The only reference allowed during the CKA exam, so it is read in the order of the CKA domains and navigated until every task page is found within seconds.",
+   "edition": "kubernetes.io/docs for the Kubernetes release named in the CNCF CKA curriculum at the time of booking; pointers use page titles",
+   "access": "Free online: https://kubernetes.io/docs/home/",
+   "checked": "memory",
+   "quarter": "Q1",
+   "feeds": [
+    "outside",
+    "readiness",
+    "artifact"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Control plane, kubeadm high availability and etcd quorum",
+     "pointer": "Concepts: Cluster Architecture (Nodes, Communication between Nodes and the Control Plane, Leases). Tasks and setup pages: Creating Highly Available Clusters with kubeadm, Options for Highly Available Topology, Operating etcd clusters for Kubernetes (sections Replacing a failed etcd member, Backing up an etcd cluster, Restoring an etcd cluster). CKA domains Cluster Architecture, Installation and Configuration, and Troubleshooting",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "An etcd cluster has 3 members. How many must be reachable to commit a write, and how many member failures does the cluster survive?",
+       "a": "2 members form the quorum, so it survives the loss of 1."
+      },
+      {
+       "q": "On a kubeadm control-plane node, where do the manifests of the API server, controller manager, scheduler and etcd live, and which component starts them?",
+       "a": "In `/etc/kubernetes/manifests`. The kubelet on that node runs them as static pods."
+      }
+     ],
+     "worked": {
+      "q": "The project spreads control-plane nodes with stacked etcd over three zones. Compare 3 nodes (1, 1, 1), 4 nodes (2, 1, 1) and 5 nodes (2, 2, 1): what is the quorum, and does etcd survive the loss of any one zone?",
+      "steps": [
+       "Quorum is $\\lfloor N/2 \\rfloor + 1$: 2 of 3, 3 of 4, 3 of 5.",
+       "3 nodes: losing any zone leaves 2, which is the quorum. It survives.",
+       "4 nodes: losing the zone with 2 nodes leaves 2, below the quorum of 3. It does not survive.",
+       "5 nodes: losing a zone with 2 nodes leaves 3, which is the quorum. It survives."
+      ],
+      "answer": "3 and 5 nodes survive the loss of any zone; 4 nodes do not, so the fourth node costs money and lowers zone tolerance. 5 nodes also survive any two single node failures."
+     },
+     "faded": {
+      "q": "The first control-plane node was created with `kubeadm init --control-plane-endpoint \"api.platform.internal:6443\" --upload-certs`. Three hours later a second control-plane node is to join. Which commands on the first node produce what the join needs, and what does the join command contain?",
+      "given": [
+       "The uploaded certificates sit encrypted in the Secret `kubeadm-certs` in `kube-system`, and the Secret and its decryption key expire after two hours."
+      ],
+      "todo": [
+       "Upload the certificates again and note the new key.",
+       "Print a join command with a valid token and CA hash.",
+       "Add the two flags that make the join a control-plane join."
+      ],
+      "answer": "On the first node run `kubeadm init phase upload-certs --upload-certs`, which prints a new certificate key, and `kubeadm token create --print-join-command`. On the new node run the printed `kubeadm join api.platform.internal:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>` with `--control-plane --certificate-key <key>` appended."
+     },
+     "form_a": [
+      {
+       "q": "A network partition splits a 5-member etcd cluster into groups of 3 and 2. Which group accepts writes? One member of the group of 3 then crashes. What can the API servers on each side still do?",
+       "a": "The group of 3 has the quorum of 3 and accepts writes; the group of 2 does not. After the crash no group has 3 members, so no writes commit anywhere: every create, update and delete through any API server fails or times out, as do linearizable reads. Pods that are already running keep running.",
+       "points": 5
+      },
+      {
+       "q": "On a kubeadm control-plane node `kubectl get nodes` answers `The connection to the server 10.0.1.10:6443 was refused`. The kubelet service is active. Name the first three things you inspect, in order, with a command or path for each.",
+       "a": "1. `crictl ps -a | grep kube-apiserver` to see whether the container exists and keeps exiting (and the same for etcd). 2. `crictl logs <container-id>` for the reason, such as a bad flag or an unreachable etcd. 3. The manifest `/etc/kubernetes/manifests/kube-apiserver.yaml` for a typing or YAML error, with `journalctl -u kubelet` if no container was created at all.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A 3-member etcd cluster permanently loses the disk of member c. The operator adds a new member d before removing c. What are the member count and quorum in that window, how many further failures are tolerated, and what is the safer order?",
+       "a": "4 members with a quorum of 3, and exactly 3 healthy members (a, b, d), so no further failure is tolerated; if d fails to start, 2 of 4 is below quorum and the cluster stops. Safer: `etcdctl member remove` for c first (2 members, quorum 2), then `etcdctl member add` for d (3 members, quorum 2).",
+       "points": 5
+      },
+      {
+       "q": "On a cluster with one control-plane node, the file `kube-scheduler.yaml` is moved out of `/etc/kubernetes/manifests`. What happens to (a) pods that are already running, (b) a new Deployment with 2 replicas, (c) the DaemonSet pod for a node that joins afterwards? How is the fault undone?",
+       "a": "(a) They keep running. (b) The Deployment, ReplicaSet and 2 pods are created, but the pods stay Pending with no node assigned. (c) It also stays Pending, because DaemonSet pods are placed by the default scheduler. Moving the file back makes the kubelet start the scheduler again within seconds, and the Pending pods are then scheduled.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the project runs an odd number of control-plane nodes over three zones behind one API endpoint.",
+      "key_points": [
+       "etcd commits a write only with a majority of members, $\\lfloor N/2 \\rfloor + 1$.",
+       "An even member count raises the quorum without tolerating one more failure.",
+       "With three zones no single zone holds a majority, so the loss of one zone leaves a quorum.",
+       "`--control-plane-endpoint` names a load-balanced address, so kubelets and kubeconfigs keep working when any one API server is gone.",
+       "The controller manager and the scheduler run on every control-plane node, but only the holder of the Lease is active."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Scheduling, workloads and disruption budgets",
+     "pointer": "Concepts: Scheduling, Preemption and Eviction (Assigning Pods to Nodes, Taints and Tolerations, Pod Topology Spread Constraints); Workloads (Deployments, StatefulSets, DaemonSets, Disruptions); Resource Management for Pods and Containers. Tasks: Safely Drain a Node, Specifying a Disruption Budget for your Application. CKA domain Workloads and Scheduling",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "A node carries the taint `spot=true:NoSchedule`. A pod with no tolerations is created with `nodeName` set to that node. Does it run there?",
+       "a": "Yes. `nodeName` bypasses the scheduler, and `NoSchedule` is only applied by the scheduler. A `NoExecute` taint would evict the pod."
+      },
+      {
+       "q": "A Deployment has 3 replicas and a PodDisruptionBudget with `minAvailable: 3`. What does `kubectl drain` do on a node that hosts one of the pods?",
+       "a": "It cordons the node, but the eviction of that pod is refused because no disruption is allowed. The drain keeps retrying and never finishes unless a timeout is set or the budget changes."
+      }
+     ],
+     "worked": {
+      "q": "Three nodes each have 4 CPU allocatable. n1 has 3.5 CPU requested; n2 has 1 CPU requested and the taint `dedicated=db:NoSchedule`; n3 has 2 CPU requested. A pod requests 1 CPU and has no tolerations, node selector or affinity. Which nodes pass filtering? Which pass if the pod tolerates the taint?",
+      "steps": [
+       "The scheduler filters by requests, not by actual usage. n1 has 0.5 CPU unrequested, less than 1, so it is filtered out.",
+       "n2 has room but is tainted and the pod has no matching toleration, so it is filtered out.",
+       "n3 has 2 CPU unrequested and no taint, so it is the only feasible node.",
+       "With the toleration, n2 and n3 are both feasible and scoring decides; the default resource scoring prefers the node with the lower requested share, which is n2 (1 of 4 against 2 of 4)."
+      ],
+      "answer": "Without the toleration only n3 is feasible, so the pod lands on n3. With it, n2 and n3 are feasible and n2 is the likely choice, but only the filtering result is guaranteed."
+     },
+     "faded": {
+      "q": "A Deployment's pods have a topology spread constraint with `maxSkew: 1`, `topologyKey: topology.kubernetes.io/zone` and `whenUnsatisfiable: DoNotSchedule`. Zones a, b and c have one node each with ample capacity, and the pods are spread 2, 1, 1. The node in zone c is cordoned, then the Deployment is scaled from 4 to 6. Where do the fifth and sixth pods go?",
+      "given": [
+       "With the default `nodeTaintsPolicy`, a cordoned node still counts as a topology domain, so zone c stays in the skew calculation with its 1 pod."
+      ],
+      "todo": [
+       "For the fifth pod, compute the skew after placing it in a, b or c and drop the placements above 1 and the cordoned node.",
+       "Repeat for the sixth pod from the new spread."
+      ],
+      "answer": "Fifth pod: a gives 3, 1, 1 (skew 2, refused); b gives 2, 2, 1 (skew 1, allowed); c is cordoned. It goes to zone b. Sixth pod: a gives 3, 2, 1 and b gives 2, 3, 1, both skew 2; only c would satisfy the constraint and it is cordoned. The sixth pod stays Pending until the node in zone c is uncordoned."
+     },
+     "form_a": [
+      {
+       "q": "A Deployment `api` has 3 replicas with required pod anti-affinity on the hostname, one each on w1, w2 and w3; a fourth worker w4 is empty. Its PodDisruptionBudget sets `maxUnavailable: 1`. An operator runs `kubectl drain w1 --ignore-daemonsets` and at once, in a second terminal, the same for w2. What does each drain do, and where do the pods end up?",
+       "a": "Both nodes are cordoned. The eviction on w1 is allowed and uses up the one allowed disruption; the replacement can only go to w4. The eviction on w2 is refused and retried until the pod on w4 is Ready, then it succeeds and the drain of w2 completes. That second replacement has no node left (w1 and w2 cordoned, w3 and w4 occupied) and stays Pending until a node is uncordoned.",
+       "points": 5
+      },
+      {
+       "q": "A Deployment has 10 replicas with `maxSurge: 25%` and `maxUnavailable: 25%`. During a rolling update, what is the largest total number of pods and the smallest number of available pods?",
+       "a": "Surge rounds up: 25% of 10 is 2.5, so 3 extra and at most 13 pods. Unavailable rounds down: 2, so at least 8 pods are available.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A Deployment `gw` has 4 replicas and no anti-affinity: 2 pods on w1, 1 on w2 and 1 on w3. Its PodDisruptionBudget sets `minAvailable: 3`. An operator runs `kubectl drain w1 --ignore-daemonsets`. How do the evictions proceed? What changes if the pod on w3 is in CrashLoopBackOff when the drain starts?",
+       "a": "With 4 healthy pods one disruption is allowed: one pod on w1 is evicted, the other is refused until the replacement is Ready on w2 or w3, then it is evicted too, so at least 3 pods are Ready throughout. If the pod on w3 is already unhealthy, 3 healthy equals the minimum, no disruption is allowed, and the drain retries without evicting either `gw` pod until the broken pod is fixed.",
+       "points": 5
+      },
+      {
+       "q": "A Deployment has 6 replicas with `maxSurge: 1` and `maxUnavailable: 0`. A new image never passes its readiness probe. How many old and new pods exist once the rollout stalls, what does the Deployment report after the default progress deadline, and which command returns to the previous version?",
+       "a": "6 old pods stay Ready and 1 new pod is not Ready, 7 in total; no old pod is removed because none may be unavailable. After 600 seconds the condition `Progressing` turns False with reason `ProgressDeadlineExceeded`, and `kubectl rollout status` exits with an error. `kubectl rollout undo deployment/<name>` returns to the previous ReplicaSet.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how a PodDisruptionBudget, a node drain and a Spot interruption interact, and what the budget cannot protect against.",
+      "key_points": [
+       "A PodDisruptionBudget limits voluntary disruptions, which go through the Eviction API.",
+       "`kubectl drain` cordons the node and then evicts pod by pod, retrying each eviction that the budget refuses.",
+       "A node crash, a Spot reclaim or a zone loss is involuntary: the budget cannot stop it, though the lost pods count against the budget.",
+       "A Spot interruption handler uses the two-minute notice to cordon and drain, which turns part of the loss into a voluntary disruption.",
+       "The budget only helps if replicas are spread over nodes and zones, and a budget that allows zero disruptions blocks every node upgrade."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Services, DNS, network policy and the Gateway API",
+     "pointer": "Concepts: Services, Load Balancing, and Networking (Service, EndpointSlices, DNS for Services and Pods, Network Policies, Gateway API). Tasks: Declare Network Policy, Debugging DNS Resolution, Debug Services. CKA domain Services and Networking",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "A namespace has a single NetworkPolicy with `podSelector: {}`, `policyTypes: [\"Ingress\"]` and no ingress rules. Which traffic into and out of the namespace's pods is allowed?",
+       "a": "All ingress to every pod in the namespace is denied. Egress is not restricted, because no policy with the Egress type selects the pods."
+      },
+      {
+       "q": "A pod in namespace `app` looks up the name `db`. Its `resolv.conf` has `ndots:5` and the search list `app.svc.cluster.local svc.cluster.local cluster.local`. Which name is queried first?",
+       "a": "`db.app.svc.cluster.local`. The name has fewer than 5 dots, so the search domains are tried in order before the bare name."
+      }
+     ],
+     "worked": {
+      "q": "In namespace `data`, a policy selects pods `app=pg` and allows ingress on TCP 5432 from one `from` element that holds both a `namespaceSelector` for `team=platform` and a `podSelector` for `role=client`. Pods: p1 (namespace `ops`, labelled `team=platform`; pod label `role=client`), p2 (`ops`, `role=admin`), p3 (namespace `web`, no team label, `role=client`), p4 (namespace `data`, no team label, `role=client`). Which pods can connect? Which could if the two selectors were two separate `from` elements?",
+      "steps": [
+       "Two selectors in one element are joined by AND: the pod must have `role=client` and its namespace must have `team=platform`.",
+       "Only p1 meets both. p2 has the wrong pod label; p3 and p4 are in namespaces without the label.",
+       "As two elements they are joined by OR. The `namespaceSelector` alone admits every pod in `ops`: p1 and p2.",
+       "A `podSelector` alone applies to the policy's own namespace, so it admits p4 in `data`. p3 matches neither element."
+      ],
+      "answer": "As written: p1 only. As two separate elements: p1, p2 and p4."
+     },
+     "faded": {
+      "q": "Namespace `app` gets a default-deny policy for both Ingress and Egress. The pod `verifier` can then no longer reach `pg.data.svc.cluster.local:5432`, and `nslookup` times out. Which is the smallest set of allow rules that makes the connection work?",
+      "given": [
+       "Default-deny egress also blocks the pod's DNS queries to CoreDNS in `kube-system`."
+      ],
+      "todo": [
+       "Allow egress from `verifier` to the DNS pods on port 53, for both UDP and TCP.",
+       "Allow egress from `verifier` to the database pods on TCP 5432.",
+       "Check the other end: the ingress policy in `data`."
+      ],
+      "answer": "An egress rule in `app` for the verifier pod to namespace `kube-system`, pods `k8s-app=kube-dns`, UDP and TCP 53; an egress rule to namespace `data`, pods `app=pg`, TCP 5432; and, if `data` also denies by default, an ingress rule there admitting the verifier pod from namespace `app` on TCP 5432. Reply packets need no rule."
+     },
+     "form_a": [
+      {
+       "q": "The pod `api` in namespace `app` is selected by two ingress policies. P1 allows pods with `role=frontend` on TCP 8080. P2 allows the namespace labelled `monitoring=true` on TCP 9090. Neither lists Egress. Which succeed: (a) a frontend pod in `app` to 8080, (b) the same pod to 9090, (c) a Prometheus pod in the monitoring namespace to 9090, (d) Prometheus to 8080, (e) `api` opening a connection to the internet?",
+       "a": "(a) yes, (b) no, (c) yes, (d) no, (e) yes. Policies add up as a union of rules, but each rule ties its sources to its own ports. Egress is open because no policy of type Egress selects the pod.",
+       "points": 5
+      },
+      {
+       "q": "The Service `web` has ClusterIP 10.96.40.7, port 80, targetPort 8080 and selector `app=web`. `kubectl get endpointslices -l kubernetes.io/service-name=web` lists no endpoints, although three pods labelled `app=web-v2` are Running and Ready on port 8080. What is the cause, and which one command fixes it?",
+       "a": "The selector matches no pod, so the Service has no endpoints and connections to 10.96.40.7:80 fail. `kubectl set selector service web app=web-v2` fixes it (or relabelling the pods); the EndpointSlice then lists the three pod IPs on port 8080.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "In namespace `data` a policy selects `app=pg` with `policyTypes: [\"Ingress\", \"Egress\"]`, one ingress rule from `podSelector: {}` on TCP 5432, and no egress rules. Which succeed: (a) a pod in `data` to pg on 5432, (b) a pod in `app` to pg on 5432, (c) pg's replies on the connection from (a), (d) pg opening a connection to S3 to archive WAL, (e) pg resolving a DNS name?",
+       "a": "(a) yes. (b) no, an empty `podSelector` means all pods in the policy's own namespace only. (c) yes, replies on an allowed connection are allowed. (d) no and (e) no: with Egress listed and no egress rule, pg may open no connection at all, not even to DNS.",
+       "points": 5
+      },
+      {
+       "q": "The headless Service `pg` (`clusterIP: None`) in namespace `data` fronts the StatefulSet `pg` with `serviceName: pg` and 3 replicas. What does DNS return for `pg.data.svc.cluster.local`, which name reaches only replica 1, and what changes while `pg-2` is not Ready?",
+       "a": "The Service name returns the A records of the Ready pods, 3 addresses and no virtual IP. Replica 1 alone is `pg-1.pg.data.svc.cluster.local`. While `pg-2` is not Ready the Service name returns 2 addresses and the record for `pg-2` is not served, unless the Service sets `publishNotReadyAddresses: true`.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how a request from outside reaches a pod through the Gateway API in the project, naming each resource and who owns it.",
+      "key_points": [
+       "A GatewayClass is cluster-scoped and names the controller that implements gateways, here the CNI's gateway controller.",
+       "A Gateway, owned by the platform operator, declares listeners (port, protocol, hostname, TLS) and with `allowedRoutes` which namespaces may attach routes.",
+       "An HTTPRoute, owned by the application team, attaches through `parentRefs` and maps hostnames and paths to Services in `backendRefs`, optionally with weights.",
+       "A route may only point at a Service in another namespace if a ReferenceGrant in that namespace permits it.",
+       "Status conditions such as `Accepted`, `ResolvedRefs` and `Programmed` show whether the controller took the configuration into effect."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "Storage, RBAC, Pod Security Standards and cluster upgrades",
+     "pointer": "Concepts: Storage (Persistent Volumes, Storage Classes, Volume Snapshots); Security (Pod Security Standards, Pod Security Admission). Reference: Using RBAC Authorization, Version Skew Policy. Tasks: Upgrading kubeadm clusters, Enforce Pod Security Standards with Namespace Labels. CKA domains Storage, and Cluster Architecture, Installation and Configuration",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "A StorageClass for the EBS CSI driver sets `volumeBindingMode: Immediate`. A PersistentVolumeClaim is created before its pod, in a cluster with nodes in three zones. What can go wrong?",
+       "a": "The volume is created at once in a zone chosen without regard to the pod. The pod must then run in that zone; if its constraints or free capacity point elsewhere, it stays Pending with a volume node affinity conflict. `WaitForFirstConsumer` avoids this."
+      },
+      {
+       "q": "A kubeadm cluster runs v1.33 on every node. Can it be upgraded directly to v1.35?",
+       "a": "No. Skipping a minor version is unsupported; it goes to 1.34 first and then to 1.35."
+      }
+     ],
+     "worked": {
+      "q": "A cluster has control-plane nodes cp1, cp2, cp3 and four workers, all on v1.33.4. The target is v1.34.1 with no API downtime. Give the order of nodes and the commands on each kind of node.",
+      "steps": [
+       "Control plane first, because a kubelet must never be newer than the API servers it talks to.",
+       "cp1: upgrade the kubeadm package, run `kubeadm upgrade plan`, then `kubeadm upgrade apply v1.34.1`. Then `kubectl drain cp1 --ignore-daemonsets`, upgrade the kubelet and kubectl packages, `systemctl daemon-reload`, `systemctl restart kubelet`, and `kubectl uncordon cp1`.",
+       "cp2 and cp3, one at a time: upgrade kubeadm, run `kubeadm upgrade node` (not `apply`), then drain, upgrade kubelet and kubectl, restart the kubelet and uncordon.",
+       "Workers, one at a time: upgrade kubeadm, `kubeadm upgrade node`, drain from a control-plane node, upgrade and restart the kubelet, uncordon. PodDisruptionBudgets pace the drains."
+      ],
+      "answer": "cp1 with `kubeadm upgrade apply v1.34.1`, then cp2 and cp3 with `kubeadm upgrade node`, then each worker with `kubeadm upgrade node`; every node is drained before its kubelet is upgraded and uncordoned after. Two API servers stay behind the endpoint at all times."
+     },
+     "faded": {
+      "q": "In the middle of the upgrade the API server is v1.34 on cp1 and v1.33 on cp2 and cp3, all behind one endpoint. Under the version skew policy, which minor versions are supported for (a) kubelets, (b) kube-controller-manager, (c) kubectl?",
+      "given": [
+       "A kubelet may be up to three minor versions older than the API server and never newer; with mixed API servers both limits are taken against the strictest instance."
+      ],
+      "todo": [
+       "Apply the kubelet rule to the pair 1.34 and 1.33.",
+       "The controller manager may be at most one minor older than the API server and never newer; apply it to both API server versions.",
+       "kubectl is supported within one minor version, older or newer, of every API server it may reach."
+      ],
+      "answer": "(a) kubelets at 1.33, 1.32 or 1.31; 1.34 would be newer than the 1.33 API servers and 1.30 would be four minors older than the 1.34 one. (b) kube-controller-manager at 1.33 only. (c) kubectl at 1.34 or 1.33."
+     },
+     "form_a": [
+      {
+       "q": "In namespace `app` the Role `pod-reader` grants get, list and watch on pods, and a RoleBinding there binds it to the ServiceAccount `verifier` of namespace `tools`. With `--as=system:serviceaccount:tools:verifier`, what does `kubectl auth can-i` answer for: `list pods -n app`, `list pods -n tools`, `get pods/log -n app`, and `delete pods -n app`?",
+       "a": "yes, no, no, no. The binding grants only inside `app`; `pods/log` is a subresource that needs its own rule; delete is not among the verbs.",
+       "points": 5
+      },
+      {
+       "q": "The namespace `app` carries only the label `pod-security.kubernetes.io/enforce=restricted`. A Deployment is applied whose pod template sets `runAsNonRoot: true`, `allowPrivilegeEscalation: false` and drops all capabilities, but sets no `seccompProfile`. What does `kubectl apply` report, what does `kubectl get pods -n app` show, and where is the reason visible?",
+       "a": "The Deployment is created without an error, because enforcement applies to pods and not to workload objects. No pods appear: each pod creation by the ReplicaSet is rejected. `kubectl describe replicaset` shows FailedCreate events saying the pod violates PodSecurity `restricted` because `seccompProfile.type` must be `RuntimeDefault` or `Localhost`.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "The ClusterRole `node-viewer` grants get and list on nodes. A RoleBinding in namespace `ops` binds it to the user `dana`. What does `kubectl auth can-i list nodes --as=dana` answer, why, and which command grants the access?",
+       "a": "no. Nodes are cluster-scoped, and a RoleBinding grants a ClusterRole's rules only for namespaced resources inside its namespace. `kubectl create clusterrolebinding dana-node-viewer --clusterrole=node-viewer --user=dana` grants it.",
+       "points": 5
+      },
+      {
+       "q": "The namespace `ops` carries the labels `pod-security.kubernetes.io/enforce=baseline` and `pod-security.kubernetes.io/warn=restricted`. Two bare pods are applied: one sets `hostNetwork: true`; the other has no `securityContext` at all. What happens to each?",
+       "a": "The first is rejected as Forbidden: host namespaces violate the baseline level. The second is created, because it meets baseline, and kubectl prints a warning listing what would violate restricted: `allowPrivilegeEscalation` not false, capabilities not dropped, `runAsNonRoot` not true, and no `seccompProfile`.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how a pod in the project gets an EBS volume and why the StorageClass uses `WaitForFirstConsumer`.",
+      "key_points": [
+       "The claim names a StorageClass whose provisioner is `ebs.csi.aws.com`, and the CSI driver creates the volume and the PersistentVolume on demand.",
+       "With `WaitForFirstConsumer` the volume is only created once a pod using the claim has been scheduled, in that node's zone.",
+       "An EBS volume is zonal, so the PersistentVolume carries node affinity for its zone; after a zone loss the pod waits Pending instead of moving.",
+       "The access mode `ReadWriteOnce` attaches the volume to one node at a time, so a replacement pod on another node waits for the detach.",
+       "The reclaim policy decides the volume's fate when the claim is deleted: `Delete` removes the EBS volume, `Retain` keeps it."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kthw",
+   "title": "Kubernetes the Hard Way",
+   "authors": "Kelsey Hightower",
+   "kind": "course",
+   "tier": "core",
+   "why": "Builds a cluster by hand, one certificate and one binary at a time, which is what troubleshooting in the CKA exam and in the game days draws on.",
+   "edition": "GitHub repository kelseyhightower/kubernetes-the-hard-way, main branch as read in December 2026 (Kubernetes v1.32.x, etcd v3.6.x, containerd v2.1.x); thirteen labs, cited by title",
+   "access": "Free online: https://github.com/kelseyhightower/kubernetes-the-hard-way",
+   "checked": "toc_web",
+   "quarter": "Q1",
+   "feeds": [
+    "outside",
+    "artifact"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Certificates, kubeconfigs and bootstrapping by hand",
+     "pointer": "Labs Provisioning the CA and Generating TLS Certificates, Generating Kubernetes Configuration Files for Authentication, Generating the Data Encryption Config and Key, Bootstrapping the etcd Cluster, Bootstrapping the Kubernetes Control Plane, Bootstrapping the Kubernetes Worker Nodes, and Smoke Test",
+     "book_exercises": "Work all thirteen labs once on scratch machines, then repeat the four bootstrapping labs with one deliberate fault each (a wrong common name, a missing subject alternative name, a wrong CA file) and find it from the logs",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "The kubelet on node `w1` authenticates to the API server with a client certificate. Which common name and organization must the certificate carry for the Node authorizer to accept it?",
+       "a": "Common name `system:node:w1` and organization `system:nodes`."
+      },
+      {
+       "q": "What does the encryption config generated in the lab protect, and where is that data readable without it?",
+       "a": "It makes the API server encrypt Secrets before writing them to etcd. Without it Secrets are stored unencrypted in etcd, so anyone with the etcd data directory or a snapshot can read them."
+      }
+     ],
+     "worked": {
+      "q": "A kubeadm cluster was created 366 days ago and never upgraded. `kubectl get nodes` now fails with `x509: certificate has expired or is not yet valid`. Which certificates have expired, which have not, and how is the cluster brought back?",
+      "steps": [
+       "kubeadm issues leaf certificates (API server, its clients, etcd, front proxy, the admin kubeconfig) for one year and CA certificates for ten years; an upgrade would have renewed the leaves.",
+       "`kubeadm certs check-expiration` on a control-plane node confirms it: leaves expired, CAs valid.",
+       "On every control-plane node run `kubeadm certs renew all`, then restart the static pods by moving their manifests out of `/etc/kubernetes/manifests`, waiting about 20 seconds and moving them back.",
+       "Copy the renewed `/etc/kubernetes/admin.conf` to the operator's kubeconfig. Kubelet client certificates rotate on their own and are normally still valid."
+      ],
+      "answer": "The one-year leaf certificates expired; the ten-year CAs did not. `kubeadm certs renew all` on each control-plane node, a restart of the control-plane static pods and a fresh admin kubeconfig restore access."
+     },
+     "faded": {
+      "q": "A new administrator `dana` in the group `platform-admins` needs a client certificate signed by the cluster CA without anyone touching the CA key. Which steps produce it?",
+      "given": [
+       "Create a private key and a certificate request with the subject `/CN=dana/O=platform-admins` using `openssl`."
+      ],
+      "todo": [
+       "Submit the request as a CertificateSigningRequest object with the right signer and usage.",
+       "Approve it.",
+       "Read the signed certificate out and put it into a kubeconfig user."
+      ],
+      "answer": "Create a CertificateSigningRequest named `dana` with the base64 request, `signerName: kubernetes.io/kube-apiserver-client` and usage `client auth`. Run `kubectl certificate approve dana`. Extract with `kubectl get csr dana -o jsonpath='{.status.certificate}' | base64 -d > dana.crt`, then `kubectl config set-credentials dana --client-certificate=dana.crt --client-key=dana.key`. Access still needs an RBAC binding for the user or the group."
+     },
+     "form_a": [
+      {
+       "q": "The API server's serving certificate lists the names `kubernetes`, `kubernetes.default`, `10.96.0.1`, `10.0.1.10` and `127.0.0.1`. A load balancer named `api.platform.internal` is then put in front. What does `kubectl` report through that name, and how is it fixed on a kubeadm cluster?",
+       "a": "An x509 error saying the certificate is valid for the listed names and not for `api.platform.internal`. Fix: add the name to `apiServer.certSANs` in the ClusterConfiguration, move the old `apiserver.crt` and `apiserver.key` out of `/etc/kubernetes/pki`, run `kubeadm init phase certs apiserver --config <file>`, and restart the API server; repeat on every control-plane node.",
+       "points": 5
+      },
+      {
+       "q": "In a cluster built by hand, the scheduler logs that the user `system:kube-schedular` is forbidden to get the Lease `kube-scheduler` in `kube-system`, and no pod is ever scheduled. What is wrong, and where is it repaired?",
+       "a": "The common name in the scheduler's client certificate is misspelt. The built-in binding grants the scheduler role to the user `system:kube-scheduler`, so this identity has no rights and cannot take the leader Lease. Issue a new client certificate with the correct common name, rebuild `kube-scheduler.kubeconfig` with it and restart the scheduler.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "By mistake the kubelet on node `w2` is given a client certificate with common name `system:node:w3` and organization `system:nodes`. Which of its requests fail, what does the cluster show for `w2`, and which two mechanisms cause this?",
+       "a": "It authenticates as node w3. The Node authorizer and the NodeRestriction admission plugin let a node identity touch only its own Node, Lease and pods, so its updates to Node `w2`, the Lease of w2 and the pods bound to w2 are forbidden. `w2` never becomes Ready (or turns NotReady), while the kubelet could wrongly overwrite the status of w3.",
+       "points": 5
+      },
+      {
+       "q": "In a cluster built by hand, etcd's server certificate was signed by a separate etcd CA, but the API server is started with `--etcd-cafile` pointing at the Kubernetes CA. What does the API server do, and which flags must name what?",
+       "a": "It cannot verify etcd's certificate, logs `x509: certificate signed by unknown authority` for the etcd endpoint, and fails its health checks or exits, so no API request is served. `--etcd-cafile` must name the etcd CA, and `--etcd-certfile` with `--etcd-keyfile` must name a client certificate signed by a CA that etcd trusts through `--trusted-ca-file`.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain which certificates a Kubernetes cluster needs and which component trusts which.",
+      "key_points": [
+       "The cluster CA signs the API server's serving certificate, whose subject alternative names must cover every name and address that clients use.",
+       "Each client (kubelet, controller manager, scheduler, administrator) presents a client certificate; its common name is the user and its organizations are the groups that RBAC sees.",
+       "The API server is itself a client of each kubelet, for logs and exec, and of etcd.",
+       "etcd has its own server and peer certificates, often under a separate CA, so that a Kubernetes client certificate does not open etcd.",
+       "ServiceAccount tokens are signed with a separate key pair, not with the CA."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "etcd_recovery",
+   "title": "etcd Documentation: Disaster recovery",
+   "authors": "The etcd Authors",
+   "kind": "paper",
+   "tier": "core",
+   "why": "The authoritative procedure for the first and fifth game days: snapshot, restore, and what a restore does to revisions and membership.",
+   "edition": "etcd v3.5 documentation, Operations guide, page Disaster recovery",
+   "access": "Free online: https://etcd.io/docs/v3.5/op-guide/recovery/",
+   "checked": "toc_web",
+   "quarter": "Q2",
+   "feeds": [
+    "artifact",
+    "general"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Snapshot, restore and measured data loss",
+     "pointer": "Sections Snapshotting the keyspace, Status of a snapshot, Restoring a cluster, Restoring with revision bump, Restoring with updated membership, and End-2-End Example",
+     "book_exercises": "Run the End-2-End Example on three local members before the first game day",
+     "hours": 4,
+     "pre": [
+      {
+       "q": "One etcd member is restored with `etcdutl snapshot restore`. Can it rejoin the surviving members of its old cluster?",
+       "a": "No. A restore overwrites the member ID and the cluster ID, so the result is a new logical cluster. Every member must be restored from the same snapshot."
+      },
+      {
+       "q": "etcd is snapshotted every 30 minutes, last at 14:00. All control-plane disks are lost at 14:25. Which API objects are missing after the restore, and what is the worst case for this schedule?",
+       "a": "Every create, update and delete made between 14:00 and 14:25 is lost: 25 minutes here, up to 30 minutes in the worst case."
+      }
+     ],
+     "worked": {
+      "q": "All three stacked etcd members of a kubeadm cluster (cp1 10.0.1.10, cp2 10.0.2.10, cp3 10.0.3.10) have lost their data. The snapshot `/backup/snap.db` is intact. Outline the restore.",
+      "steps": [
+       "Stop the API servers and etcd on all three nodes by moving `kube-apiserver.yaml` and `etcd.yaml` out of `/etc/kubernetes/manifests`, so that nothing writes during the restore.",
+       "On each node run `etcdutl snapshot restore /backup/snap.db --name cp1 --initial-cluster cp1=https://10.0.1.10:2380,cp2=https://10.0.2.10:2380,cp3=https://10.0.3.10:2380 --initial-advertise-peer-urls https://10.0.1.10:2380 --data-dir /var/lib/etcd-restored --bump-revision 1000000000 --mark-compacted`, with that node's own name and peer URL.",
+       "Make the etcd manifest's data volume point at the restored directory (or move the directory to `/var/lib/etcd`), then move the manifests back; the kubelet starts etcd and the API server.",
+       "Verify with `etcdctl member list` and `etcdctl endpoint status --cluster -w table` (three members, one leader), then restart the controller manager, scheduler and kubelets so that no component keeps stale cached state."
+      ],
+      "answer": "Stop the API servers and etcd everywhere, restore the same snapshot on all three nodes with the same `--initial-cluster` and each node's own name, start etcd on the new data directories, check membership and leader, and restart the remaining components."
+     },
+     "faded": {
+      "q": "The 14:00 snapshot reports revision 81250 and 1843 keys under `etcdutl snapshot status snap.db -w table`. The cluster was at revision 84010 when it was lost at 14:25. How many revisions are lost, and why is the restore run with `--bump-revision 1000000000 --mark-compacted`?",
+      "given": [
+       "Each write transaction raises the store's revision by one, and Kubernetes exposes revisions to clients as `resourceVersion`."
+      ],
+      "todo": [
+       "Subtract the two revisions.",
+       "Say what a controller that has already seen revision 84010 would observe if the store restarted at 81250.",
+       "Say what each of the two flags does about it."
+      ],
+      "answer": "2760 revisions are lost. Without the flags revisions would go backwards and new writes would reuse revision numbers that clients have already seen with other content, so watch caches could miss changes or stay stale. `--bump-revision` lifts the revision above anything a client can have seen; `--mark-compacted` marks the older revisions compacted, so open watches end and clients list again."
+     },
+     "form_a": [
+      {
+       "q": "etcd is snapshotted every hour on the hour. The database archives a WAL segment at least every 60 seconds. The control plane and the database's zone are lost at 09:47:30; the last archived segment ends at 09:47:10. The cold rebuild ends when the verifier passes at 10:32:30. Give the data loss for cluster state and for the database, and the recovery time.",
+       "a": "Cluster state goes back to the 09:00 snapshot: 47 minutes 30 seconds of API changes lost. The database loses 20 seconds (09:47:10 to 09:47:30). Recovery time is 45 minutes.",
+       "points": 5
+      },
+      {
+       "q": "etcd is restored from a snapshot that is 20 minutes old. Node w3 still runs the containers of a pod created 5 minutes before the failure, and a Deployment had been scaled from 3 to 5 replicas 10 minutes before it. What does the cluster do about each once the control plane is back?",
+       "a": "The pod no longer exists in the API, so the kubelet on w3 stops its containers. The Deployment is back at 3 replicas and the two newer pod objects are gone, so their containers are stopped as well and 3 replicas remain. The scale-up has to be applied again, for example from Git.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "etcd is snapshotted every 15 minutes and each upload to S3 takes 40 seconds. The control plane is lost at 16:45:20, while the 16:45 snapshot is still uploading. The database's last archived WAL segment ends at 16:44:50 and its last acknowledged write was at 16:45:18. The verifier passes at 17:09:20. Give the data loss for cluster state and for the database, and the recovery time.",
+       "a": "The 16:45 snapshot is incomplete and unusable, so cluster state goes back to 16:30: 15 minutes 20 seconds lost. The database loses the writes between 16:44:50 and 16:45:18, 28 seconds. Recovery time is 24 minutes.",
+       "points": 5
+      },
+      {
+       "q": "etcd is restored from a snapshot that is 20 minutes old. A PersistentVolumeClaim with its EBS volume had been created 10 minutes before the failure, and a Secret had been deleted 5 minutes before it. What is the state of each after the restore, and what must the runbook do?",
+       "a": "The claim and its PersistentVolume are gone from the API, but the EBS volume still exists in AWS as an orphan: it must be found by its tags and either deleted or brought back as a statically defined volume. The Secret exists again, so the deletion must be repeated. The runbook needs a reconciliation step that compares the restored state with Git and with the cloud inventory.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the etcd restore used in the control-plane game day and what makes it safe for Kubernetes clients.",
+      "key_points": [
+       "A snapshot is taken from a live member with `etcdctl snapshot save`, checked with `etcdutl snapshot status`, and stored outside the cluster.",
+       "A restore writes new data directories with a new cluster ID and new member IDs, so all members are restored from the same snapshot.",
+       "The API servers are stopped during the restore and all control-plane components are restarted after it.",
+       "The revision bump and the compaction mark keep revisions from going backwards, so watchers list again instead of trusting stale caches.",
+       "Everything written after the snapshot is lost, so the snapshot interval bounds the data loss, and containers and volumes outside etcd must be reconciled afterwards."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kubebuilder_book",
+   "title": "The Kubebuilder Book",
+   "authors": "The Kubebuilder Authors (Kubernetes SIG API Machinery)",
+   "kind": "book",
+   "tier": "core",
+   "why": "The standard free text on writing a controller with controller-runtime: reconcile loops, finalizers, status and the manager, which the project's operator is built from.",
+   "edition": "Online book at book.kubebuilder.io, current online release; pointers use section titles",
+   "access": "Free online: https://book.kubebuilder.io",
+   "checked": "memory",
+   "quarter": "Q2",
+   "feeds": [
+    "artifact",
+    "general"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Reconcile loops, finalizers, status conditions and leader election",
+     "pointer": "Architecture Concept Diagram; Tutorial: Building CronJob, the sections on implementing a controller and on the main function with its manager options; Reference: Using Finalizers, Good Practices, Watching Resources",
+     "book_exercises": "Build the CronJob tutorial once end to end before starting the project's operator",
+     "hours": 4,
+     "pre": [
+      {
+       "q": "A controller's reconcile function receives only a namespace and a name. Why is it not told whether the object was created, updated or deleted?",
+       "a": "Reconciliation is level-based: it reads the current state and moves it towards the desired state. Events can be merged, missed or replayed after a restart, so the logic must not depend on them and must be safe to repeat."
+      },
+      {
+       "q": "An object that carries a finalizer is deleted with `kubectl delete`. What does the API server do with it?",
+       "a": "It sets `metadata.deletionTimestamp` and keeps the object. The object is removed only when its list of finalizers is empty."
+      }
+     ],
+     "worked": {
+      "q": "The custom resource `PgCluster` named `demo` owns a StatefulSet through an owner reference and keeps backups under an S3 prefix. It carries the finalizer `platform.example/backup-cleanup`. A user runs `kubectl delete pgcluster demo`. Trace what happens until the object is gone, and say what is left behind.",
+      "steps": [
+       "Because a finalizer is present, the API server only sets the deletion timestamp; the object shows as Terminating and a reconcile is triggered.",
+       "The reconcile sees a deletion timestamp and its finalizer: it runs the cleanup for the S3 prefix (delete or mark for retention), written so that a second run does no harm.",
+       "It removes the finalizer with an update. The list is now empty, so the API server deletes the object.",
+       "The garbage collector deletes the StatefulSet and its pods because of the owner reference. Claims made from `volumeClaimTemplates` are kept by default."
+      ],
+      "answer": "Deletion timestamp set, cleanup run by the operator, finalizer removed, object deleted, StatefulSet garbage-collected. The PersistentVolumeClaims remain. If the operator is not running, the object stays Terminating."
+     },
+     "faded": {
+      "q": "The operator runs 2 replicas with Lease-based leader election at the controller-runtime defaults: lease duration 15 s, renew deadline 10 s, retry period 2 s. The leader's node is cut off from the API server at t = 0, right after a renewal. When does the old leader stop working, and when does the standby take over?",
+      "given": [
+       "A leader that cannot renew within the renew deadline gives up leadership, and the manager exits."
+      ],
+      "todo": [
+       "Add the renew deadline to t = 0 for the old leader.",
+       "The standby may take the Lease once it has seen no renewal for the lease duration, and it tries every retry period."
+      ],
+      "answer": "The old leader stops at about t = 10 s. The standby acquires the Lease between t = 15 s and about t = 17 s. The 5 s between the two settings is the margin that keeps two leaders from being active together, as long as the clocks of the two replicas run at nearly the same rate."
+     },
+     "form_a": [
+      {
+       "q": "A `PgCluster` shows `metadata.generation: 7`, `status.observedGeneration: 6` and a condition `Ready` with status True set an hour ago. Is the cluster ready for the current spec? After the controller reconciles generation 7 and finds nothing to change, which status fields change and which do not?",
+       "a": "Not known: the status describes spec generation 6 and the controller has not yet acted on 7. After the reconcile `observedGeneration` becomes 7 (also on the condition), `Ready` stays True, and `lastTransitionTime` stays as it was because the condition's status did not change. The write goes through the status subresource, so the generation stays 7.",
+       "points": 5
+      },
+      {
+       "q": "A reconcile for a `BackupVerification` restores the latest backup into a scratch volume and compares a checksum. The operator pod is killed for lack of memory just after the scratch PersistentVolumeClaim was created, and the reconcile starts again from the top. Name three properties of the code that make the rerun safe.",
+       "a": "1. Child objects have deterministic names and are created only if absent, so the second run finds the claim instead of failing or duplicating it. 2. Children carry an owner reference to the `BackupVerification`, so they are found again and garbage-collected with it. 3. Progress is read from observed objects and status conditions, never from memory, and outside effects such as the restore are repeatable.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A CRD has the status subresource enabled. (a) The controller sets `status.lastBackupTime` and saves it with a plain update of the whole object. (b) After that is corrected, it writes the current time into status on every reconcile and watches its own resource with no predicate. What happens in each case, and what is the fix for (b)?",
+       "a": "(a) The main endpoint ignores changes to status when the subresource is enabled, so the field is silently not saved. (b) Each status write produces a watch event, which triggers a reconcile, which writes again: a hot loop. Fix: write status only when it differs, filter events with a generation-changed predicate, and use a timed requeue for periodic work.",
+       "points": 5
+      },
+      {
+       "q": "The operator's leader is frozen for 40 s by a stalled virtual machine in the middle of a reconcile that is about to delete a PersistentVolumeClaim; the lease duration is 15 s and the standby became leader at 17 s. What can the old leader still do when it wakes, and which mechanisms limit the damage?",
+       "a": "It can still send the request it was about to send, because leader election does not fence a process that has not yet noticed the loss; it then fails to renew and exits. Protection comes from the API: updates carry a `resourceVersion` and fail with a conflict if the object changed, and deletes can carry a precondition on UID or `resourceVersion`. Outside systems such as S3 need their own conditional writes, and every step must be safe to repeat.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how the project's operator restores and verifies a backup with a reconcile loop, and why every step can be repeated after a crash.",
+      "key_points": [
+       "Each reconcile compares the desired spec with the observed state, takes the next step and returns or requeues.",
+       "Steps are repeatable: deterministic names and create-if-absent mean that a rerun after a crash repairs instead of duplicating.",
+       "Owner references tie scratch objects to the custom resource for garbage collection, and a finalizer covers cleanup outside the cluster.",
+       "Status conditions with a reason, a message and the observed generation report progress, and are written through the status subresource.",
+       "Leader election through a Lease keeps one replica active, but correctness rests on repeatable steps and optimistic concurrency, not on the Lease."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tf_004_objectives",
+   "title": "Terraform Associate (004) Exam Content List",
+   "authors": "HashiCorp",
+   "kind": "standard",
+   "tier": "reference",
+   "why": "The eight objectives of the first exam, tested on Terraform 1.12; the two Terraform units cite them by number."
+  },
+  {
+   "id": "cka_curriculum",
+   "title": "Certified Kubernetes Administrator (CKA) Exam Curriculum",
+   "authors": "Cloud Native Computing Foundation",
+   "kind": "standard",
+   "tier": "reference",
+   "why": "The domains and weights of the second exam and the Kubernetes release it runs on; published in the cncf/curriculum repository."
+  },
+  {
+   "id": "killer_sh",
+   "title": "Killer Shell CKA Simulator",
+   "authors": "Killer Shell",
+   "kind": "course",
+   "tier": "reference",
+   "why": "The two simulator sessions included with the CKA booking, which the readiness check counts; results are logged as scores."
+  },
+  {
+   "id": "luksa",
+   "title": "Kubernetes in Action",
+   "authors": "Marko Luksa",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Explains the internals behind the documentation pages (Manning); opened when a CKA topic stays unclear after the task page."
+  },
+  {
+   "id": "brikman",
+   "title": "Terraform: Up & Running",
+   "authors": "Yevgeniy Brikman",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Module layout, state isolation and testing practice for the platform repository (O'Reilly, third edition); it predates the newer language blocks, so the documentation decides."
+  },
+  {
+   "id": "prog_k8s",
+   "title": "Programming Kubernetes",
+   "authors": "Michael Hausenblas and Stefan Schimanski",
+   "kind": "book",
+   "tier": "reference",
+   "why": "API machinery, informers and work queues in depth (O'Reilly, 2019); consulted when the operator's behaviour needs explaining below controller-runtime."
+  },
+  {
+   "id": "kube_rs",
+   "title": "kube-rs Documentation",
+   "authors": "The kube-rs Authors",
+   "kind": "course",
+   "tier": "reference",
+   "why": "The controller guide at kube.rs, needed if the operator is written in Rust instead of with controller-runtime."
+  },
+  {
+   "id": "gateway_api",
+   "title": "Gateway API Documentation",
+   "authors": "Kubernetes SIG Network",
+   "kind": "course",
+   "tier": "reference",
+   "why": "The resource model and the API reference at gateway-api.sigs.k8s.io for the project's ingress path."
+  },
+  {
+   "id": "cilium_docs",
+   "title": "Cilium Documentation",
+   "authors": "The Cilium Authors",
+   "kind": "course",
+   "tier": "reference",
+   "why": "Installation on kubeadm, network policy enforcement and Hubble at docs.cilium.io; used for the default-deny setup and the partition game day."
+  },
+  {
+   "id": "well_architected",
+   "title": "AWS Well-Architected Framework",
+   "authors": "Amazon Web Services",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "The reliability pillar's terms for recovery time and recovery point objectives, used in the game day reports."
+  }
+ ]
+}

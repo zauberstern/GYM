@@ -28,7 +28,7 @@ S. Keshav. ACM SIGCOMM Computer Communication Review, volume 37, number 3, July 
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `RES-901/keshav/u01` | [The three-pass method and the literature survey](keshav.md#u01) | Whole paper: the three passes, and the section on doing a literature survey | 3 | Q7, week 2 |
+| `RES-901/keshav/u01` | [The three-pass method and the literature survey](keshav.md#u01) | Whole paper: the three passes, and the section on doing a literature survey | 3 | Q8, week 2 |
 
 ### The Craft of Research
 
@@ -38,8 +38,8 @@ Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup and William 
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `RES-901/craft_of_research/u01` | [From a topic to a question to a problem](craft_of_research.md#u01) | Part II, chapters 3 and 4: from topics to questions, from questions to a problem | 5 | Q7, week 5 |
-| `RES-901/craft_of_research/u02` | [Claims, reasons, evidence, responses and warrants](craft_of_research.md#u02) | Part III, chapters 7 to 11: making good arguments, claims, reasons and evidence, acknowledgments and responses, warrants | 7 | Q7, week 9 |
+| `RES-901/craft_of_research/u01` | [From a topic to a question to a problem](craft_of_research.md#u01) | Part II, chapters 3 and 4: from topics to questions, from questions to a problem | 5 | Q8, week 5 |
+| `RES-901/craft_of_research/u02` | [Claims, reasons, evidence, responses and warrants](craft_of_research.md#u02) | Part III, chapters 7 to 11: making good arguments, claims, reasons and evidence, acknowledgments and responses, warrants | 7 | Q8, week 9 |
 
 ### SIGPLAN Empirical Evaluation Checklist
 
@@ -49,7 +49,7 @@ Emery D. Berger, Stephen M. Blackburn, Matthias Hauswirth and Michael W. Hicks. 
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `RES-901/sigplan_checklist/u01` | [Reviewing a proposal and a paper against the checklist](sigplan_checklist.md#u01) | The whole checklist: its seven categories, from clearly stated claims to presentation of results, with the examples under each, and the page of frequently asked questions | 5 | Q7, week 11 |
+| `RES-901/sigplan_checklist/u01` | [Reviewing a proposal and a paper against the checklist](sigplan_checklist.md#u01) | The whole checklist: its seven categories, from clearly stated claims to presentation of results, with the examples under each, and the page of frequently asked questions | 5 | Q8, week 11 |
 
 ### Systems Benchmarking Crimes
 
@@ -59,7 +59,7 @@ Gernot Heiser. Author's web page, current version. Free online: https://gernot-h
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `RES-901/heiser_crimes/u01` | [Benchmarking faults, overhead arithmetic and means of ratios](heiser_crimes.md#u01) | The full list: selective benchmarking, improper handling of results, wrong benchmarks, improper comparison, missing information; then the section on benchmarking best practice | 5 | Q8, week 2 |
+| `RES-901/heiser_crimes/u01` | [Benchmarking faults, overhead arithmetic and means of ratios](heiser_crimes.md#u01) | The full list: selective benchmarking, improper handling of results, wrong benchmarks, improper comparison, missing information; then the section on benchmarking best practice | 5 | Q9, week 2 |
 
 ### Artifact Review and Badging
 
@@ -69,7 +69,7 @@ Association for Computing Machinery. ACM policy, version 1.1, 2020. Free online:
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `RES-901/acm_badging/u01` | [Artifact badges and the terms repeatable, reproducible, replicable](acm_badging.md#u01) | The whole policy, version 1.1: terminology, then the badges Artifacts Evaluated (Functional, Reusable), Artifacts Available, Results Reproduced and Results Replicated | 3 | Q8, week 3 |
+| `RES-901/acm_badging/u01` | [Artifact badges and the terms repeatable, reproducible, replicable](acm_badging.md#u01) | The whole policy, version 1.1: terminology, then the badges Artifacts Evaluated (Functional, Reusable), Artifacts Available, Results Reproduced and Results Replicated | 3 | Q9, week 3 |
 
 ### The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling
 
@@ -79,5 +79,5 @@ Raj Jain. Wiley, 1991, first edition. To buy or borrow. Unit pointers: from memo
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `RES-901/jain/u01` | [Confidence intervals, paired comparisons and sample size](jain.md#u01) | Chapter 12 (summarizing measured data) and chapter 13 (comparing systems using sample data), including the section on determining sample size | 11 | Q8, week 7 |
-| `RES-901/jain/u02` | [Factorial designs with two levels: effects, variation and replication](jain.md#u02) | Chapter 16 (introduction to experimental design), chapter 17 (two-level full factorial designs) and chapter 18 (two-level factorial designs with replications) | 11 | Q8, week 11 |
+| `RES-901/jain/u01` | [Confidence intervals, paired comparisons and sample size](jain.md#u01) | Chapter 12 (summarizing measured data) and chapter 13 (comparing systems using sample data), including the section on determining sample size | 11 | Q9, week 7 |
+| `RES-901/jain/u02` | [Factorial designs with two levels: effects, variation and replication](jain.md#u02) | Chapter 16 (introduction to experimental design), chapter 17 (two-level full factorial designs) and chapter 18 (two-level factorial designs with replications) | 11 | Q9, week 11 |

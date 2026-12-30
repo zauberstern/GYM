@@ -4,11 +4,37 @@
 
 \begin{document}
 
-\doctitle{Handbook 5 of 7}{Advanced Courses}{The mathematics foundation and four electives in operating systems, theory, quantitative methods and research. \FoundationUnits{} and \AdvancedUnits{} units, in quarters 4 to 8.}
+\doctitle{Handbook 5 of 7}{Platform Track and Advanced Courses}{Four platform courses, the mathematics foundation and four electives in operating systems, theory, quantitative methods and research. \PlatformUnits{}, \FoundationUnits{} and \AdvancedUnits{} units, in quarters 1 to 9.}
 
 \begin{notebox}{When these run}
-The mathematics foundation runs in quarters 4 and 5 and the electives in quarters 5 to 8, beside German. If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first and the elective moves back.
+The platform track starts in quarter 1 and ends in quarter 9. The mathematics foundation runs in quarters 5 and 6 and the electives in quarters 6 to 9. If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first and the elective moves back.
 \end{notebox}
+
+\section{The platform track}
+
+\PlatformUnits{} units, \PlatformHours{} hours: the layers under every other system. Each course pairs hands-on exams with one project that is broken on purpose and measured, because a demo that only works is no longer evidence. The project code lives in its own public repository; each course folder has a \texttt{PROJECT.md} that states what is built, what is measured and what must be published. The track as a whole is set out in \texttt{00\_PLATFORM\_TRACK.md}.
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.8cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Units} & \hd{Hours} & \hd{Result decided by} & \hd{Tier} \\
+\midrule
+\PlatformRows
+\bottomrule
+\end{tabularx}
+
+\subsection*{\code{PLT-501} Infrastructure as Code \& Kubernetes}
+Quarter 1, with a tail in quarter 2. Terraform Associate (004) and CKA, sat after SAA-C03 from \code{CLD-502}. The project is a self-managed, three-zone Kubernetes cluster on AWS built only from Terraform, with a custom operator and a verifier that checks two invariants under load. Five game days are scripted and published: control-plane loss with an etcd restore, a version upgrade under load, a zone blackhole, a network partition, and a rebuild from nothing. The recorded defence reruns one of them live.
+
+\subsection*{\code{LNX-601} Linux Systems \& the Hardware Boundary}
+Quarters 4 and 5. LFCS, then a tuned host built from one command, an ingestion service on io\_uring behind an XDP filter, and a benchmark of throughput and tail latency before and after each tuning step. The recorded defence repairs a beacon-picked fault on a fresh virtual machine.
+
+\subsection*{\code{SEC-701} Cluster Security \& Networking}
+Quarters 5 and 6. CKNE, then CKS. The project is a cluster for two tenants who do not trust each other, which also installs with the internet unplugged, and a log of eight scripted attacks: each must be refused by a named control and leave a named record. The recorded defence runs one of them live.
+
+\subsection*{\code{ACC-801} Parallel Computing \& Accelerators}
+Quarters 8 and 9. No outside exam. One GPU kernel placed on a roofline chart, a simulated data-centre fabric with six scripted faults, and a model served across two rented nodes with its telemetry published. The recorded defence diagnoses a fabric fault live and rebuilds one published figure from raw data.
+
+\section{Foundation and electives}
 
 \begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
 \toprule

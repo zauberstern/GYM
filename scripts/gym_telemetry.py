@@ -225,6 +225,8 @@ def compute_standing(program: dict, events: list[dict], per: dict[str, dict], re
         "thousand_hours": thousand_date,
         "examined": result_dates[0] if result_dates else "",
         "core_complete": result_dates[-1] if core_codes and all(is_passed(p["result"]) for p in core_codes) else "",
+        "platform_complete": max((p["result"].get("date", "") for p in per.values() if p["group"] == "platform"), default="")
+        if any(p["group"] == "platform" for p in per.values()) and all(is_passed(p["result"]) for p in per.values() if p["group"] == "platform") else "",
         "all_twelve": result_dates[-1] if len(passed) == len(per) else "",
         "closed_book": rd.get("first_pass", ""),
         "came_back": rd.get("first_retained", ""),
@@ -378,7 +380,7 @@ def compute_stats() -> dict:
     for p in per.values():
         p["reading"] = {k: v for k, v in reading["courses"].get(p["code"], {}).items()} or {"sources": [], "core": 0, "reference": 0, "out": 0, "units": 0, "hours": 0, "passed": 0, "retained": 0, "complete": False}
 
-    core, adv, found = group_totals("core"), group_totals("advanced"), group_totals("foundation")
+    core, adv, found, plat = group_totals("core"), group_totals("advanced"), group_totals("foundation"), group_totals("platform")
     total_h = sum(by_evidence.values())
 
     # week of the plan, counted from the first logged session
@@ -412,6 +414,7 @@ def compute_stats() -> dict:
         "core": core,
         "advanced": adv,
         "foundation": found,
+        "platform": plat,
         "scale": scale(program, per),
         "units_total": core["units"] + adv["units"] + found["units"],
         "units_earned": core["units_earned"] + adv["units_earned"] + found["units_earned"],

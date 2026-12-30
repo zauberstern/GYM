@@ -15,8 +15,9 @@ The program has one aim: become demonstrably good at a small set of hard, slow-c
 | Database systems | `DBS-701` | One deep build, defended on camera one subsystem at a time |
 | Finance | `FIN-501`, `FIN-502` | Modeling by hand under time, and CFA Level I |
 | Piano | `MUS-101` | Fifteen minutes a day of something that is not a screen |
+| Platform engineering | `PLT-501`, `LNX-601`, `SEC-701`, `ACC-801` | Linux, Terraform, Kubernetes, cluster security and networking, and accelerators: the layers under every other system, each tested by a hands-on exam and by a project that is broken on purpose. See [`00_PLATFORM_TRACK.md`](00_PLATFORM_TRACK.md) |
 | Mathematics foundation | `MTH-501` | Probability, linear algebra and discrete mathematics, with a proctored actuarial exam. The electives assume it |
-| Advanced electives | `SIL-701`, `THY-801`, `QNT-801`, `RES-901` | Operating systems, theory, quantitative methods and a research project, scheduled in quarters 5 to 8 |
+| Advanced electives | `SIL-701`, `THY-801`, `QNT-801`, `RES-901` | Operating systems, theory, quantitative methods and a research project, scheduled in quarters 6 to 9 |
 
 Full requirements, hours and pass bars: [`00_REQUIREMENTS.md`](00_REQUIREMENTS.md). The single source for every number is [`program.json`](program.json).
 
@@ -37,18 +38,19 @@ Three kinds of evidence are kept apart everywhere in this repository.
 | Tier | What it is | How it is shown |
 | :---: | :--- | :--- |
 | **A1** | A proctored exam sat in person with an identity check | As a result, with a link |
+| **A1R** | An exam proctored remotely by webcam and screen share after an ID check, with a public project and a recorded defence | As a result, with a link, marked remotely proctored |
 | **A2** | A decision by an outside platform that is bound to an account: a rated contest | As a result, with a link, marked account-bound, with a recorded defence |
 | **B** | A public artifact that anyone can run, watch or read, with a recorded defence marked against a published pass mark | As a result, with a link |
 | **C** | Hours, notes and practice scores logged by the student | As workload only |
 
-A course's units count as earned only when its tier A1, A2 or B evidence exists and is linked in [`ledger/external_proofs.json`](ledger/external_proofs.json). Logged hours never earn units. Every exam is registered in [`ledger/commitments.jsonl`](ledger/commitments.jsonl) before it is sat, and every log line is timestamped by outside authorities. The reasoning and the limits are set out in [`00_VERIFICATION.md`](00_VERIFICATION.md).
+A course's units count as earned only when its tier A1, A1R, A2 or B evidence exists and is linked in [`ledger/external_proofs.json`](ledger/external_proofs.json). Logged hours never earn units. Every exam is registered in [`ledger/commitments.jsonl`](ledger/commitments.jsonl) before it is sat, and every log line is timestamped by outside authorities. The reasoning and the limits are set out in [`00_VERIFICATION.md`](00_VERIFICATION.md).
 
 ## How this compares
 
 The program is small next to a degree, and most of it is not proctored. These figures are generated from `program.json`, and `make audit` fails if this section drifts from them.
 
-- All thirteen courses come to 3,435 hours of planned work. That is 64% of a three-year bachelor's degree of 180 credits (5,400 hours on the same scale).
-- An outside body decides the result in person, under an identity check, for 23% of planned hours: AWS, CFA Institute and the Society of Actuaries. A further 9% rests on a contest rating bound to an account. The remaining 69% rests (figures are rounded) on public artifacts, public checkers, exam papers written by university faculties and recorded defences, all of which the student sits alone.
+- All seventeen courses come to 4,305 hours of planned work. That is 80% of a three-year bachelor's degree of 180 credits (5,400 hours on the same scale).
+- An outside body decides the result in person, under an identity check, for 18% of planned hours: AWS, CFA Institute and the Society of Actuaries. A further 16% is decided by HashiCorp and the Linux Foundation under remote proctoring, and 7% rests on a contest rating bound to an account. The remaining 59% rests (figures are rounded) on public artifacts, public checkers, exam papers written by university faculties and recorded defences, all of which the student sits alone.
 - Every exam sitting and every recorded defence is registered before its outcome is known. Failures stay on the record and are counted on the [dashboard](https://zauberstern.github.io/GYM/#scale).
 - A comparison with university and professional programmes in Russia, China, the United States and Singapore, written on 2026-12-29, scored the earlier design 5 out of 10 and found that the claim to be the hardest programme anywhere does not hold. Ten changes followed from it: the electives were scheduled, every defence got a pass mark, published university exams and public checkers were added, the mathematics foundation was added, and the algorithms bar was raised. The comparison estimates a ceiling of about 6 out of 10 for any program one person runs alone. It is in [`research/curriculum_benchmark.md`](research/curriculum_benchmark.md).
 

@@ -31,12 +31,13 @@ Motto: *Stern für Stern*, star by star.
 
 <img src="assets/identity/seal.svg" width="220" align="right" alt="The ceremonial seal with every point lit" />
 
-The seal sets the star inside a rim of 364 marks, one for each day of a year, with four small stars for the electives. The centre of the star stands for the mathematics foundation that the other courses rest on.
+The seal sets the star inside a rim of 364 marks, one for each day of a year, with four small stars for the electives and four square bolts on the inner ring for the platform courses: the bedrock the star is fixed to. The centre of the star stands for the mathematics foundation that the other courses rest on.
 
 It exists in two forms. The **ceremonial seal**, shown here, has every point gold and is used on the handbook. The **living seal** on the README and the dashboard is drawn from the ledger:
 
 - a point of the star is gold only when its core course has an outside result with a public link;
 - a small star is gold only when its elective has one;
+- a bolt is gold only when its platform course has one;
 - the centre is gold only when the mathematics foundation has one;
 - a day on the rim is drawn in full only if a session was logged on it.
 
@@ -82,7 +83,7 @@ Reading earns XP only through tests: 15 for a unit passed closed-book, 25 more w
 | Fellow | 5,000 | 1 |
 | Senior Fellow | 12,000 | 3 |
 | Master | 25,000 | 8 |
-| Laureate | 40,000 | 13 |
+| Laureate | 40,000 | 17 |
 
 **Honours** mark habits and milestones: the first logged session, a kept week, four kept weeks in a row, the first timed mock, well-calibrated recall, the first outside result, and so on. Six belong to reading: Closed Book (first unit passed), Came Back (first unit retained), Mixed Bag (first mixed set passed), Well Judged (20 predictions within 10 points of the mark on average), Cover to Cover (every unit of one source retained) and Full Shelf (every core source of one course retained). Each is awarded by the same script on the date the ledger first satisfies it, and shown as a ribbon bar. The full list is in `program.json` under `standing.honours`.
 

@@ -12,7 +12,7 @@
       "edition": "ACM SIGCOMM Computer Communication Review, volume 37, number 3, July 2007",
       "access": "Free online: the author's page at the University of Waterloo, and the ACM Digital Library",
       "checked": "memory",
-      "quarter": "Q7",
+      "quarter": "Q8",
       "feeds": [
         "readiness"
       ],
@@ -102,7 +102,7 @@
       "edition": "University of Chicago Press, 2016, fourth edition",
       "access": "To buy or borrow",
       "checked": "memory",
-      "quarter": "Q7",
+      "quarter": "Q8",
       "feeds": [
         "readiness",
         "general"
@@ -268,7 +268,7 @@
       "edition": "ACM SIGPLAN, checklist dated 26 October 2018",
       "access": "Free online: https://www.sigplan.org/Resources/EmpiricalEvaluation/",
       "checked": "memory",
-      "quarter": "Q7",
+      "quarter": "Q8",
       "feeds": [
         "readiness",
         "artifact"
@@ -360,7 +360,7 @@
       "edition": "Author's web page, current version",
       "access": "Free online: https://gernot-heiser.org/benchmarking-crimes.html",
       "checked": "toc_web",
-      "quarter": "Q8",
+      "quarter": "Q9",
       "feeds": [
         "artifact",
         "general"
@@ -450,7 +450,7 @@
       "edition": "ACM policy, version 1.1, 2020",
       "access": "Free online: https://www.acm.org/publications/policies/artifact-review-and-badging-current",
       "checked": "memory",
-      "quarter": "Q8",
+      "quarter": "Q9",
       "feeds": [
         "artifact"
       ],
@@ -539,7 +539,7 @@
       "edition": "Wiley, 1991, first edition",
       "access": "To buy or borrow",
       "checked": "memory",
-      "quarter": "Q8",
+      "quarter": "Q9",
       "feeds": [
         "artifact",
         "general"

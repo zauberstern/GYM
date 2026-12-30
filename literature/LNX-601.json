@@ -1,0 +1,727 @@
+{
+  "course": "LNX-601",
+  "note": "The reading prepares the hands-on LFCS exam in Q4 and then supports the tuned-host benchmark and the recorded fault repair in Q5. It is about operating and measuring Linux; operating-system theory is left to SIL-701.",
+  "sources": [
+    {
+      "id": "ward",
+      "title": "How Linux Works: What Every Superuser Should Know",
+      "authors": "Brian Ward",
+      "kind": "book",
+      "tier": "core",
+      "why": "A compact account of devices, storage, boot, systemd, users and networking, which are the LFCS task domains and the ground the live fault repair is fought on.",
+      "edition": "No Starch Press, 2021, third edition (17 chapters)",
+      "access": "To buy or borrow",
+      "checked": "toc_web",
+      "quarter": "Q4",
+      "feeds": [
+        "outside",
+        "readiness",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Block devices, LVM, filesystems and persistent mounts",
+          "pointer": "Chapter 3 (Devices) and chapter 4 (Disks and Filesystems), including the sections on LVM, creating and mounting filesystems, `/etc/fstab` and swap",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "`lsblk` shows an empty 20 GiB disk `vdb`. Name, in order, the three LVM commands that turn it into a 5 GiB logical volume `data` in a new volume group `vg0`, before any filesystem is made.",
+              "a": "`pvcreate /dev/vdb`, then `vgcreate vg0 /dev/vdb`, then `lvcreate -L 5G -n data vg0`. The volume appears as `/dev/vg0/data` and `/dev/mapper/vg0-data`."
+            },
+            {
+              "q": "Why is `UUID=...` preferred to `/dev/vdb1` in the first field of `/etc/fstab`, and which command prints the UUID of a filesystem?",
+              "a": "Kernel device names depend on discovery order and can change when a disk is added or removed; the UUID is stored in the filesystem and does not. `blkid /dev/vdb1` or `lsblk -f` prints it."
+            }
+          ],
+          "worked": {
+            "q": "`vgdisplay vg0` reports PE Size 4.00 MiB, Total PE 5119, Alloc PE 2560, Free PE 2559. The logical volume `data` is 10 GiB, holds ext4 and is mounted at `/srv/data`. Grow it by 6 GiB together with its filesystem, without unmounting, and say how many extents stay free.",
+            "steps": [
+              "6 GiB is 6144 MiB, and at 4 MiB per extent that is 1536 extents.",
+              "1536 is less than the 2559 free extents, so the request fits in the volume group.",
+              "`lvextend -r -L +6G /dev/vg0/data` extends the volume and, because of `-r`, runs the filesystem resize as well; ext4 grows while mounted.",
+              "Free extents afterwards: 2559 minus 1536 is 1023.",
+              "Check with `lvs vg0` (16 GiB) and `df -h /srv/data`."
+            ],
+            "answer": "`lvextend -r -L +6G /dev/vg0/data`; 1023 extents (4092 MiB) stay free."
+          },
+          "faded": {
+            "q": "After that change `vg0` has 1023 free extents of 4 MiB. Create a logical volume `logs` from all of the remaining space, put XFS on it and mount it at `/var/log/app` now and at every boot. Give the commands, the `/etc/fstab` line and the size of the volume.",
+            "given": [
+              "`lvcreate -l 100%FREE -n logs vg0` takes every free extent."
+            ],
+            "todo": [
+              "Compute the size from the extent count.",
+              "Make the filesystem and the mount point.",
+              "Write the fstab line and mount from it, so that the line itself is tested."
+            ],
+            "answer": "Size 1023 times 4 MiB, 4092 MiB. `mkfs.xfs /dev/vg0/logs`, `mkdir -p /var/log/app`, add the line `/dev/vg0/logs /var/log/app xfs defaults 0 0` to `/etc/fstab`, then `mount -a` and check with `findmnt /var/log/app`."
+          },
+          "form_a": [
+            {
+              "q": "`vgdisplay vgdata` reports PE Size 8.00 MiB, Total PE 3839, Alloc PE 1280, Free PE 2559. How many extents does a new 12 GiB logical volume `pg` take, how much space is free afterwards, and can a further 8 GiB volume then be created? Give the command for `pg`.",
+              "a": "12 GiB is 12288 MiB, so 1536 extents. `lvcreate -L 12G -n pg vgdata`. Free afterwards: 1023 extents, 8184 MiB. An 8 GiB volume needs 1024 extents, so it fails by one extent (8 MiB).",
+              "points": 5
+            },
+            {
+              "q": "`free -m` shows `Swap: 0 0 0` on a host whose root filesystem is ext4. Add a 2 GiB swap file at `/swapfile` that is active now and after a reboot. Give the commands and the fstab line, and say what `free -m` shows as the swap total and why it is not 2048.",
+              "a": "`dd if=/dev/zero of=/swapfile bs=1M count=2048`, `chmod 600 /swapfile`, `mkswap /swapfile`, `swapon /swapfile`, and the fstab line `/swapfile none swap sw 0 0`. `free -m` shows 2047: the first page holds the swap header, so the usable size is 4 KiB under 2048 MiB and `free` rounds down. Check with `swapon --show`.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "`vgdisplay vgfast` reports PE Size 16.00 MiB, Total PE 3199, Alloc PE 1600, Free PE 1599. How many extents does a new 20 GiB logical volume `cache` take, how much space is free afterwards, and can a further 5 GiB volume then be created? Give the command for `cache`.",
+              "a": "20 GiB is 20480 MiB, so 1280 extents. `lvcreate -L 20G -n cache vgfast`. Free afterwards: 319 extents, 5104 MiB. A 5 GiB volume needs 320 extents, so it fails by one extent (16 MiB).",
+              "points": 5
+            },
+            {
+              "q": "A host has 2047 MiB of swap from a swap file and a volume group `vg0` with free space. Add 1 GiB of swap on a new logical volume `swap1`, active now and after a reboot. Give the commands and the fstab line, and say what `free -m` then shows as the swap total.",
+              "a": "`lvcreate -L 1G -n swap1 vg0`, `mkswap /dev/vg0/swap1`, `swapon /dev/vg0/swap1`, and the fstab line `/dev/vg0/swap1 none swap sw 0 0`. The two areas hold 2,097,148 KiB and 1,048,572 KiB, 3,145,720 KiB together, which `free -m` rounds down to 3071; `swapon --show` lists both areas.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the layers between a raw disk and a mounted directory when LVM is used, and what each layer lets you change later without reinstalling.",
+            "key_points": [
+              "A physical volume is a disk or partition with an LVM label, divided into fixed-size extents.",
+              "A volume group pools the extents of one or more physical volumes, so a disk can be added later with `vgextend`.",
+              "A logical volume is a set of extents presented as a block device by the device mapper; it can grow while in use as long as the group has free extents.",
+              "The filesystem is a separate layer and must be resized as well: ext4 and XFS grow while mounted, and XFS cannot be shrunk.",
+              "A line in `/etc/fstab`, by UUID or by the stable `/dev/vg/lv` name, makes the mount persistent; systemd turns each line into a mount unit at boot."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Boot, systemd units, the journal and local users",
+          "pointer": "Chapter 5 (How the Linux Kernel Boots), chapter 6 (How User Space Starts) and chapter 7 (System Configuration: Logging, System Time, Batch Jobs, and Users)",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A unit file under `/etc/systemd/system` has just been edited. Which command must run before a restart uses the new file, and what does `systemctl enable` do that `systemctl start` does not?",
+              "a": "`systemctl daemon-reload` makes systemd read the unit files again. `enable` creates the symlinks named by the `[Install]` section, so the unit is pulled in at boot; `start` only runs it now."
+            },
+            {
+              "q": "Which two files hold a local user's password hash and the list of members of each group, and which command adds the existing user `ana` to the group `wheel` without removing her from her other groups?",
+              "a": "`/etc/shadow` holds the hash and `/etc/group` the members. `usermod -aG wheel ana`; without `-a` the supplementary groups are replaced."
+            }
+          ],
+          "worked": {
+            "q": "`systemctl status ingest.service` prints `Loaded: loaded (/etc/systemd/system/ingest.service; disabled; ...)`, `Active: failed (Result: exit-code)` and `Process: 2211 ExecStart=/opt/ingest/bin/ingestd --config /etc/ingest.toml (code=exited, status=203/EXEC)`. `ls -l /opt/ingest/bin/ingestd` prints `-rw-r--r-- 1 root root 4831232 ... ingestd`. Diagnose, repair, and make the service run now and at boot.",
+            "steps": [
+              "Status 203/EXEC is set by systemd itself: the `execve` call for the `ExecStart` binary failed, so the program never ran.",
+              "The usual causes are a wrong path, a missing execute bit or a missing interpreter. The listing shows mode 644: no execute bit.",
+              "`chmod 755 /opt/ingest/bin/ingestd` repairs it.",
+              "The unit is also `disabled`, so it would not start at boot. `systemctl enable --now ingest.service` enables and starts it in one step.",
+              "`systemctl is-active ingest.service` and `systemctl is-enabled ingest.service` confirm both."
+            ],
+            "answer": "The binary was not executable. `chmod 755 /opt/ingest/bin/ingestd`, then `systemctl enable --now ingest.service`; both checks print `active` and `enabled`."
+          },
+          "faded": {
+            "q": "After the repair the same service fails again with `(code=exited, status=217/USER)`. The unit contains `User=ingest`, and `getent passwd ingest` prints nothing. Diagnose, repair with an account that cannot log in, and name the command that shows this unit's log lines since boot.",
+            "given": [
+              "Status 217/USER means systemd could not resolve or switch to the account named in `User=`."
+            ],
+            "todo": [
+              "Create a system account without a home directory and with a no-login shell.",
+              "Restart the unit and check its state.",
+              "Read the unit's journal for the current boot."
+            ],
+            "answer": "The account does not exist. `useradd --system --no-create-home --shell /usr/sbin/nologin ingest`, then `systemctl restart ingest.service` and `systemctl is-active ingest.service`. `journalctl -u ingest.service -b` shows the log. Files the service writes to must also be owned by `ingest`."
+          },
+          "form_a": [
+            {
+              "q": "Write a unit file for `/usr/local/bin/sampler --interval 5` that runs as user `metrics`, is restarted 3 seconds after any failure, starts only after the network is online, and starts at boot in the normal multi-user state. Give the path, the directives by section, and the commands that activate it.",
+              "a": "File `/etc/systemd/system/sampler.service`. `[Unit]`: `After=network-online.target` and `Wants=network-online.target`. `[Service]`: `User=metrics`, `ExecStart=/usr/local/bin/sampler --interval 5`, `Restart=on-failure`, `RestartSec=3`. `[Install]`: `WantedBy=multi-user.target`. Then `systemctl daemon-reload` and `systemctl enable --now sampler.service`.",
+              "points": 5
+            },
+            {
+              "q": "The script `/usr/local/bin/rotate-captures` must run every day at 02:30 from a systemd timer, and a run missed while the host was off must be made up at the next boot. Give the two unit files by section and the command that activates the schedule, and the command that lists the next run.",
+              "a": "`rotate-captures.service`: `[Service]` with `Type=oneshot` and `ExecStart=/usr/local/bin/rotate-captures`. `rotate-captures.timer`: `[Timer]` with `OnCalendar=*-*-* 02:30:00` and `Persistent=true`; `[Install]` with `WantedBy=timers.target`. `systemctl daemon-reload`, then `systemctl enable --now rotate-captures.timer` (the timer, not the service). `systemctl list-timers` shows the next run.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Write a unit file for `/opt/relay/relayd -c /etc/relay.conf` that runs as user `relay`, is always restarted 10 seconds after it exits, may use at most 512 MiB of memory, and starts at boot in the normal multi-user state. Give the path, the directives by section, and the commands that activate it.",
+              "a": "File `/etc/systemd/system/relayd.service`. `[Service]`: `User=relay`, `ExecStart=/opt/relay/relayd -c /etc/relay.conf`, `Restart=always`, `RestartSec=10`, `MemoryMax=512M`. `[Install]`: `WantedBy=multi-user.target`. Then `systemctl daemon-reload` and `systemctl enable --now relayd.service`. `systemctl show relayd.service -p MemoryMax` confirms the limit (536870912).",
+              "points": 5
+            },
+            {
+              "q": "The script `/usr/local/bin/trim-traces` must run every Monday at 04:15 from a systemd timer, with a random delay of up to 10 minutes. Give the timer's directives by section, the command that checks the calendar expression before it is used, and the command that activates the schedule.",
+              "a": "`trim-traces.timer`: `[Timer]` with `OnCalendar=Mon *-*-* 04:15:00` and `RandomizedDelaySec=10min`; `[Install]` with `WantedBy=timers.target`. A matching `trim-traces.service` with `Type=oneshot` and the `ExecStart` line must exist. `systemd-analyze calendar \"Mon *-*-* 04:15:00\"` prints the next elapse time. `systemctl daemon-reload`, then `systemctl enable --now trim-traces.timer`.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what systemd does between the kernel starting process 1 and a login prompt, and how you find out why one service did not come up.",
+            "key_points": [
+              "The kernel mounts the root filesystem and starts systemd as process 1, which reads unit files from `/usr/lib/systemd/system`, `/run/systemd/system` and `/etc/systemd/system`, the last taking precedence.",
+              "It activates the default target; `Wants=` and `Requires=` pull units in and `After=` and `Before=` order them, and units with no ordering between them start in parallel.",
+              "Each service runs in its own control group, so systemd knows every process of the unit and can limit or stop them together.",
+              "`systemctl --failed` lists failed units and `systemctl status UNIT` shows the state, the exit code or signal and the last log lines.",
+              "`journalctl -u UNIT -b` gives the full log of the current boot; exit codes from 200 upwards, such as 203/EXEC and 217/USER, come from systemd's own setup steps, not from the program."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Addresses, routes, listening sockets and reachability",
+          "pointer": "Chapter 9 (Understanding Your Network and Its Configuration) and chapter 10 (Network Applications and Services)",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A host has the address 10.20.6.77/22. Give the network address, the broadcast address and the number of usable host addresses.",
+              "a": "A /22 spans four values of the third octet, here 4 to 7. Network 10.20.4.0, broadcast 10.20.7.255, $2^{10} - 2 = 1022$ usable addresses."
+            },
+            {
+              "q": "Which command lists listening TCP sockets with the owning process, and what does a local address of `127.0.0.1:5432` in that list mean for a client on another host?",
+              "a": "`ss -ltnp` (run as root to see every process). A socket bound to 127.0.0.1 accepts connections only over the loopback interface, so a remote client gets connection refused."
+            }
+          ],
+          "worked": {
+            "q": "From a client, `curl http://10.20.4.9:8080/health` fails at once with `Connection refused`. On the server, `ss -ltnp` prints `LISTEN 0 4096 127.0.0.1:8080 0.0.0.0:* users:((\"ingestd\",pid=912,fd=7))` and `ping 10.20.4.9` from the client works. Diagnose and say how to repair and verify.",
+            "steps": [
+              "An immediate refusal means a TCP reset came back: the host was reached and answered that nothing listens on that address and port. A firewall that drops packets would give a timeout instead.",
+              "The socket list shows the service bound to 127.0.0.1 only, so 10.20.4.9:8080 has no listener.",
+              "Change the service's listen address to 10.20.4.9 or 0.0.0.0 in its configuration and restart it.",
+              "Verify on the server with `ss -ltnp`, which must now show `0.0.0.0:8080` or `10.20.4.9:8080`, then repeat the `curl` from the client.",
+              "If it now times out instead, the next suspect is the packet filter: `nft list ruleset`."
+            ],
+            "answer": "The service listens on loopback only. Bind it to 10.20.4.9 or 0.0.0.0, restart, confirm with `ss -ltnp` and the client's `curl`."
+          },
+          "faded": {
+            "q": "`ip route` prints three lines: `default via 10.20.4.1 dev eth0`, `10.20.4.0/22 dev eth0 proto kernel scope link src 10.20.4.9` and `10.30.0.0/16 via 10.20.7.254 dev eth0`. Give the next hop for packets to 10.30.8.5, to 10.20.7.200 and to 8.8.8.8, and the command that makes the kernel answer the same question.",
+            "given": [
+              "The kernel uses the matching route with the longest prefix."
+            ],
+            "todo": [
+              "Test each destination against the /22, the /16 and the default route.",
+              "A `scope link` route has no gateway: the destination is asked for directly with ARP.",
+              "Name the `ip` subcommand that resolves one destination."
+            ],
+            "answer": "10.30.8.5 goes via 10.20.7.254 (the /16). 10.20.7.200 lies inside 10.20.4.0/22 and is delivered directly on `eth0`. 8.8.8.8 goes via 10.20.4.1 (default). `ip route get 10.30.8.5` prints the chosen route."
+          },
+          "form_a": [
+            {
+              "q": "A host has the address 172.16.45.130/26. Give the network address, the broadcast address and the number of usable host addresses, and say whether 172.16.45.200 is reached directly or through a gateway.",
+              "a": "A /26 has blocks of 64: network 172.16.45.128, broadcast 172.16.45.191, 62 usable addresses. 172.16.45.200 lies in 172.16.45.192/26, a different subnet, so it is reached through a gateway.",
+              "points": 5
+            },
+            {
+              "q": "With `ip` only, give the commands that put 192.168.50.10/24 on `eth1`, bring the interface up and send traffic for 10.99.0.0/16 through 192.168.50.1. Say why these settings are gone after a reboot and name one way to make them permanent.",
+              "a": "`ip addr add 192.168.50.10/24 dev eth1`, `ip link set eth1 up`, `ip route add 10.99.0.0/16 via 192.168.50.1`. They change kernel state only; nothing is written to disk. Persist them in the host's network configuration: a NetworkManager profile with `nmcli connection modify`, a netplan file, or a systemd-networkd `.network` file.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A host has the address 192.168.9.77/27. Give the network address, the broadcast address and the number of usable host addresses, and say whether 192.168.9.100 is reached directly or through a gateway.",
+              "a": "A /27 has blocks of 32: network 192.168.9.64, broadcast 192.168.9.95, 30 usable addresses. 192.168.9.100 lies in 192.168.9.96/27, a different subnet, so it is reached through a gateway.",
+              "points": 5
+            },
+            {
+              "q": "With `ip` only, give the commands that put 10.8.3.20/23 on `ens4`, bring the interface up and set the default route through 10.8.2.1. Say whether that gateway is on the same subnet as the new address, and give the command that verifies which route a packet to 1.1.1.1 takes.",
+              "a": "`ip addr add 10.8.3.20/23 dev ens4`, `ip link set ens4 up`, `ip route add default via 10.8.2.1`. The /23 covers 10.8.2.0 to 10.8.3.255, so 10.8.2.1 is on-link and the route is accepted. `ip route get 1.1.1.1` must print `via 10.8.2.1 dev ens4 src 10.8.3.20`.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how you work out, layer by layer, why a client cannot reach a TCP service on a Linux host.",
+            "key_points": [
+              "Link and address: `ip -br addr` must show the interface up with the expected address and prefix.",
+              "Route: `ip route get DESTINATION` shows the interface and gateway chosen, and the gateway must answer.",
+              "Names: test by IP address first; if that works and the name does not, the fault is resolution (`getent hosts NAME`).",
+              "Listener: `ss -ltnp` on the server must show the process bound to the right address and port, not only to loopback.",
+              "Filter: a refusal means no listener, a timeout suggests a drop; check `nft list ruleset` and watch with `tcpdump` whether the SYN arrives and whether a reply leaves."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gregg_sysperf",
+      "title": "Systems Performance: Enterprise and the Cloud",
+      "authors": "Brendan Gregg",
+      "kind": "book",
+      "tier": "core",
+      "why": "The standard text on measuring Linux: methodology, CPUs, memory, disks and the tracing tools the benchmark report and the defence depend on.",
+      "edition": "Addison-Wesley, 2020, second edition (16 chapters)",
+      "access": "To buy or borrow",
+      "checked": "toc_web",
+      "quarter": "Q5",
+      "feeds": [
+        "artifact",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Methodology, latency percentiles and honest benchmarks",
+          "pointer": "Chapter 2 (Methodologies: the USE method, latency, percentiles and distributions) and chapter 12 (Benchmarking)",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Of 1,000 requests, 985 take 1 ms and 15 take 200 ms. Give the mean, the p99 by the nearest-rank rule, and the chance that a user who sends 100 independent requests meets at least one slow one.",
+              "a": "Mean $(985 + 3000)/1000 = 3.985$ ms. The p99 is the 990th value in sorted order, which is 200 ms. $1 - 0.985^{100} \\approx 0.78$, so about 78%."
+            },
+            {
+              "q": "State the three questions the USE method asks of every resource, and give one Linux command that answers each for the CPUs.",
+              "a": "Utilisation, saturation and errors. Utilisation: `mpstat -P ALL 1`. Saturation: the `r` column of `vmstat 1` compared with the CPU count, or run-queue latency. Errors: machine-check and other hardware messages in `dmesg` or the journal."
+            }
+          ],
+          "worked": {
+            "q": "A run records 10,000 request latencies in buckets by upper bound in microseconds: 100: 6,200; 200: 2,900; 400: 700; 800: 150; 1,600: 40; 3,200: 9; 6,400: 1. Using the nearest-rank rule and reporting the bucket's upper bound, give p50, p99 and p99.99, and say how far the p99.99 can be trusted.",
+            "steps": [
+              "Cumulative counts: 6,200; 9,100; 9,800; 9,950; 9,990; 9,999; 10,000.",
+              "p50 is rank 5,000, inside the first bucket: at most 100 microseconds.",
+              "p99 is rank 9,900, which falls in the fourth bucket (ranks 9,801 to 9,950): at most 800 microseconds.",
+              "p99.99 is rank 9,999, which falls in the sixth bucket (ranks 9,991 to 9,999): at most 3,200 microseconds.",
+              "Only one sample lies above rank 9,999, so one more or one fewer outlier moves the p99.99 by a whole bucket. It needs a run at least ten times longer before it means much."
+            ],
+            "answer": "p50 at most 100, p99 at most 800, p99.99 at most 3,200 microseconds; the p99.99 rests on a single sample."
+          },
+          "faded": {
+            "q": "After tuning, a run of 20,000 requests gives, by upper bound in microseconds: 100: 15,000; 200: 4,400; 400: 560; 800: 36; 1,600: 3; 3,200: 1. Give p50, p99 and p99.99 by the same rule and state the change in p99 and p99.99 against the untuned run (800 and 3,200).",
+            "given": [
+              "Cumulative counts: 15,000; 19,400; 19,960; 19,996; 19,999; 20,000."
+            ],
+            "todo": [
+              "Compute the three ranks for 20,000 samples.",
+              "Find the bucket that holds each rank.",
+              "Express each change as a ratio."
+            ],
+            "answer": "Ranks 10,000, 19,800 and 19,998. p50 at most 100, p99 at most 400, p99.99 at most 1,600 microseconds. Both tail figures are halved."
+          },
+          "form_a": [
+            {
+              "q": "A run records 50,000 latencies in buckets by upper bound in microseconds: 50: 21,000; 100: 24,000; 200: 4,300; 400: 600; 800: 80; 1,600: 15; 3,200: 5. By the nearest-rank rule, reporting bucket upper bounds, give p50, p99 and p99.99.",
+              "a": "Cumulative: 21,000; 45,000; 49,300; 49,900; 49,980; 49,995; 50,000. Ranks 25,000, 49,500 and 49,995. p50 at most 100, p99 at most 400, p99.99 at most 1,600 microseconds.",
+              "points": 5
+            },
+            {
+              "q": "A load generator aims at 1,000 requests per second for 60 s but sends each request only after the previous reply. Every reply takes about 1 ms, except that the server stalls once for 2 s. What p99 does this generator report? If requests had been sent on schedule, one per millisecond, how many would have waited more than 100 ms, and what would the p99 be?",
+              "a": "The closed-loop generator records one sample of 2 s among about 58,000 of 1 ms, so it reports a p99 of about 1 ms. On schedule, 2,000 requests fall in the stall and wait 2,000 ms down to 1 ms; 1,900 of them wait more than 100 ms (3.2% of 60,000). The slowest 1% is 600 requests, and the 600th slowest waited about 1.4 s, so the true p99 is about 1.4 s. This error is coordinated omission.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A run records 40,000 latencies in buckets by upper bound in microseconds: 50: 22,000; 100: 12,000; 200: 5,000; 400: 550; 800: 380; 1,600: 62; 3,200: 8. By the nearest-rank rule, reporting bucket upper bounds, give p50, p99 and p99.99.",
+              "a": "Cumulative: 22,000; 34,000; 39,000; 39,550; 39,930; 39,992; 40,000. Ranks 20,000, 39,600 and 39,996. p50 at most 50, p99 at most 800, p99.99 at most 3,200 microseconds.",
+              "points": 5
+            },
+            {
+              "q": "A load generator aims at 500 requests per second for 120 s but sends each request only after the previous reply. Every reply takes about 0.2 ms, except that the server stalls once for 3 s. What p99 does this generator report? If requests had been sent on schedule, one every 2 ms, how many would have waited more than 100 ms, and what would the p99 be?",
+              "a": "The closed-loop generator records one sample of 3 s among about 58,500 fast ones, so it reports a p99 of about 0.2 ms. On schedule, 1,500 requests fall in the stall and wait 3,000 ms down to 2 ms in steps of 2 ms; 1,450 of them wait more than 100 ms (2.4% of 60,000). The slowest 1% is 600 requests, and the 600th slowest waited about 1.8 s, so the true p99 is about 1.8 s. This error is coordinated omission.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a benchmark report gives latency percentiles and not only a mean, and what the report must contain before another person can trust and repeat it.",
+            "key_points": [
+              "Latency distributions are skewed and often have several modes, so the mean describes no real request and hides the tail.",
+              "A percentile states what share of requests was slower than the figure; a user who sends many requests meets the tail often.",
+              "A high percentile needs many samples: p99.99 of 10,000 requests rests on one or two values.",
+              "Latency must be measured from the intended send time at a fixed rate; a generator that waits for each reply under-reports every stall.",
+              "The report states hardware, kernel version, tunables, load settings, warm-up and run length, shows several runs, and says what was observed on the host during the run to confirm what limited it."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "CPUs: run queues, NUMA placement, interrupts and isolated cores",
+          "pointer": "Chapter 6 (CPUs: architecture, run queues, NUMA, methodology, observability tools and tuning)",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "`vmstat 1` on a host with 8 CPUs shows `r` at 24 with `us` plus `sy` at 100 and `id` at 0. What does `r` count, and how many tasks are waiting?",
+              "a": "`r` counts runnable tasks, both those running and those waiting for a CPU. With 8 running, about 16 wait, two for every one on a CPU: the CPUs are saturated."
+            },
+            {
+              "q": "What does each of the kernel parameters `isolcpus=`, `nohz_full=` and `rcu_nocbs=` take away from the CPUs it names?",
+              "a": "`isolcpus` removes them from the scheduler's load balancing, so only explicitly pinned tasks run there. `nohz_full` stops the periodic scheduler tick while a single task is runnable on the CPU. `rcu_nocbs` moves RCU callback processing to kernel threads that can run on other CPUs."
+            }
+          ],
+          "worked": {
+            "q": "A host has 16 CPUs numbered 0 to 15. A network card has four receive queues with IRQs 120 to 123. CPUs 4 to 7 are to take these interrupts, one queue each. Give the hexadecimal value to write to each `/proc/irq/N/smp_affinity`, the mask that covers CPUs 4 to 7 together, and one thing that would undo the setting.",
+            "steps": [
+              "Bit n of the mask stands for CPU n, and the file takes hexadecimal without a prefix.",
+              "CPU 4 is bit 4, value 16, hexadecimal 10. CPUs 5, 6 and 7 are 20, 40 and 80.",
+              "So `echo 10 > /proc/irq/120/smp_affinity`, then 20 to IRQ 121, 40 to IRQ 122 and 80 to IRQ 123.",
+              "All four bits together: 10 + 20 + 40 + 80 = f0.",
+              "The `irqbalance` service rewrites affinities periodically, so stop it or exclude these IRQs. Check with `cat /proc/irq/120/smp_affinity_list`, which must print 4."
+            ],
+            "answer": "Masks 10, 20, 40, 80; combined f0. `irqbalance` would overwrite them unless stopped or configured to leave them."
+          },
+          "faded": {
+            "q": "On the same host CPUs 8 to 15 are reserved for the application. Give the hexadecimal mask for CPUs 8 to 15, the `taskset` command that starts `./ingestd` on them, the kernel command-line fragment that isolates them, and one consequence of isolation for a process with several threads.",
+            "given": [
+              "Bits 8 to 15 are the second byte of the mask."
+            ],
+            "todo": [
+              "Write the mask.",
+              "Use the CPU-list form of `taskset`.",
+              "Combine the three boot parameters from the reading.",
+              "Recall that the scheduler does not balance tasks across isolated CPUs."
+            ],
+            "answer": "Mask ff00. `taskset -c 8-15 ./ingestd`. Boot with `isolcpus=8-15 nohz_full=8-15 rcu_nocbs=8-15` and confirm with `cat /sys/devices/system/cpu/isolated`. Because isolated CPUs are not load balanced, threads allowed on all eight stay on one of them; each thread must be pinned to its own CPU."
+          },
+          "form_a": [
+            {
+              "q": "`numactl --hardware` prints `node 0 cpus: 0 1 2 3 4 5 6 7 16 17 18 19 20 21 22 23`, `node 1 cpus: 8 9 10 11 12 13 14 15 24 25 26 27 28 29 30 31` and node distances 10 and 21. `cat /sys/class/net/eth2/device/numa_node` prints 1. Give the `numactl` command that runs `./ingestd` with CPUs and memory on the card's node, the hexadecimal mask of that node's CPUs, and the file that names the hyperthread sibling of CPU 8.",
+              "a": "`numactl --cpunodebind=1 --membind=1 ./ingestd`. CPUs 8 to 15 are ff00 and CPUs 24 to 31 are ff000000, so the mask is ff00ff00. `/sys/devices/system/cpu/cpu8/topology/thread_siblings_list` names the sibling (with this numbering it prints `8,24`).",
+              "points": 5
+            },
+            {
+              "q": "On a 4-CPU host, over 10 s of load the count for IRQ 45 (`eth0-rx-0`) in `/proc/interrupts` rises by 1,820,000 on CPU0 and by 0 on CPUs 1 to 3. `mpstat -P ALL 1` shows CPU0 at 96 `%soft` and the others above 80 `%idle`, and throughput no longer rises with offered load. Diagnose, and give two remedies with their commands.",
+              "a": "All receive work, 182,000 interrupts per second and the softirq processing behind them, lands on CPU0, which is saturated while three CPUs idle. Remedy 1, if the card has more queues: `ethtool -L eth0 combined 4` and give each queue's IRQ its own CPU through `smp_affinity`. Remedy 2, software steering: `echo e > /sys/class/net/eth0/queues/rx-0/rps_cpus` spreads protocol processing over CPUs 1 to 3 (mask e is binary 1110).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "`numactl --hardware` prints `node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 24 25 26 27 28 29 30 31 32 33 34 35`, `node 1 cpus: 12 13 14 15 16 17 18 19 20 21 22 23 36 37 38 39 40 41 42 43 44 45 46 47` and node distances 10 and 20. `cat /sys/block/nvme0n1/device/numa_node` prints 0. Give the `numactl` command that runs `./storaged` with CPUs and memory on the drive's node, the hexadecimal mask of that node's CPUs, and the command that shows afterwards on which node the process's memory lies.",
+              "a": "`numactl --cpunodebind=0 --membind=0 ./storaged`. CPUs 0 to 11 are fff and CPUs 24 to 35 are fff000000, so the mask is fff000fff. `numastat -p PID` (or `numastat -p storaged`) lists the process's memory per node; node 1 must be at or near zero.",
+              "points": 5
+            },
+            {
+              "q": "On an 8-CPU host, IRQ 77 (`eth1-TxRx-0`) and IRQ 78 (`eth1-TxRx-1`) increase only in the CPU2 column of `/proc/interrupts`; `cat /proc/irq/77/smp_affinity` prints `04`. The service thread is pinned to CPU 2 as well, `mpstat` shows CPU2 at 99 `%soft` plus `%usr`, and its p99 has tripled. Diagnose, and give the commands that move IRQ 77 to CPU 4 and IRQ 78 to CPU 5 and keep them there.",
+              "a": "Mask 04 is CPU 2: both queue interrupts and their softirq work share the one CPU the service thread is pinned to, so the thread is pre-empted by interrupt work. `echo 10 > /proc/irq/77/smp_affinity` and `echo 20 > /proc/irq/78/smp_affinity`, then `systemctl stop irqbalance` (or exclude the IRQs) so that the masks are not rewritten. Verify that the CPU2 column stops rising in `/proc/interrupts`.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what you change on a host so that one latency-critical thread suffers as little interference as possible, and how you check that each change took effect.",
+            "key_points": [
+              "Pin the thread to one dedicated core with `taskset` or `sched_setaffinity`; check with `taskset -p PID` and the processor column of `ps`.",
+              "Isolate that core at boot with `isolcpus`, `nohz_full` and `rcu_nocbs`; check `/proc/cmdline` and `/sys/devices/system/cpu/isolated`.",
+              "Move device interrupts to other cores through `smp_affinity` and stop `irqbalance`; the core's column in `/proc/interrupts` must stay flat.",
+              "Keep the thread, its memory and its device on one NUMA node; check with `numastat -p PID` and the device's `numa_node` file.",
+              "Leave the hyperthread sibling idle and fix the frequency governor; confirm with involuntary context switches in `/proc/PID/status` and with the measured tail latency."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Memory: page faults, TLB reach, huge pages and reclaim",
+          "pointer": "Chapter 7 (Memory: virtual memory, paging, the TLB, page sizes, methodology, observability tools and tuning)",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A second-level TLB has 1,536 entries. How much memory can it map with 4 KiB pages, and how much with 2 MiB pages?",
+              "a": "1,536 times 4 KiB is 6 MiB. 1,536 times 2 MiB is 3,072 MiB, which is 3 GiB: 512 times more."
+            },
+            {
+              "q": "What separates a minor page fault from a major one, and which of the two can add milliseconds to a request?",
+              "a": "A minor fault is served from memory: a zeroed frame, a page already in the page cache or a copy-on-write copy. A major fault must read the page from storage (a file or swap), so the thread blocks for the length of an I/O."
+            }
+          ],
+          "worked": {
+            "q": "A service needs a 12 GiB heap backed by explicit 2 MiB huge pages, plus 256 MiB of headroom. Compute `vm.nr_hugepages`, give the commands that set it now and at boot, and say how to confirm that the kernel really reserved the pages.",
+            "steps": [
+              "12 GiB is 12,288 MiB, so 6,144 pages of 2 MiB.",
+              "256 MiB is another 128 pages: 6,272 in total, 12,544 MiB.",
+              "`sysctl -w vm.nr_hugepages=6272` reserves them now.",
+              "A file such as `/etc/sysctl.d/90-hugepages.conf` with the line `vm.nr_hugepages = 6272` repeats it at boot.",
+              "`grep Huge /proc/meminfo` must show `HugePages_Total: 6272` and `Hugepagesize: 2048 kB`. On a fragmented system the kernel may reserve fewer than asked, with no error; then reserve on the kernel command line with `hugepages=6272`.",
+              "The reserved memory is taken from general use at once, whether or not the service is running."
+            ],
+            "answer": "6,272 pages (12,544 MiB). `sysctl -w vm.nr_hugepages=6272`, the same line in `/etc/sysctl.d`, and `HugePages_Total` in `/proc/meminfo` equal to 6272."
+          },
+          "faded": {
+            "q": "A two-node host with 64 GiB of memory must give a 24 GiB buffer pool 1 GiB huge pages, half on each node. Give the kernel command-line fragment, the file that shows node 0's share, and the number of TLB entries needed to map the pool with 1 GiB pages and with 2 MiB pages.",
+            "given": [
+              "1 GiB pages are reserved at boot with `hugepagesz=1G` followed by `hugepages=N`."
+            ],
+            "todo": [
+              "Write the fragment for 24 pages and make 1 GiB the default huge page size.",
+              "Find the per-node count under `/sys/devices/system/node`.",
+              "Divide 24 GiB by each page size."
+            ],
+            "answer": "`default_hugepagesz=1G hugepagesz=1G hugepages=24`. `/sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages` must read 12. The pool needs 24 entries with 1 GiB pages and 12,288 with 2 MiB pages."
+          },
+          "form_a": [
+            {
+              "q": "A CPU's second-level data TLB holds 2,048 entries, usable for 4 KiB or 2 MiB pages. A process reads at random across an 8 GiB array. Compute the TLB reach for each page size, the share of the array each reach covers, and the number of 2 MiB pages that back the array.",
+              "a": "4 KiB: 2,048 times 4 KiB is 8 MiB, about 0.1% of 8 GiB. 2 MiB: 2,048 times 2 MiB is 4 GiB, 50%. The array needs 4,096 pages of 2 MiB.",
+              "points": 5
+            },
+            {
+              "q": "`free -m` prints total 32000, used 9000, free 600, buff/cache 22400, available 22100. `vmstat 1` shows `si` and `so` at 0. A colleague says the host is out of memory because only 600 MiB is free. Is that right? Name three observations that would show real memory pressure.",
+              "a": "No. Most memory is page cache that can be reclaimed; `available` estimates 22.1 GiB usable without swapping, and nothing is being swapped. Real pressure shows as non-zero `si` and `so`, rising `some` and `full` figures in `/proc/pressure/memory`, page scanning and major faults in `sar -B`, `kswapd` using CPU, or OOM-killer lines in `dmesg`.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A CPU's second-level data TLB holds 1,024 entries, usable for 4 KiB or 2 MiB pages. A process reads at random across a 3 GiB hash table. Compute the TLB reach for each page size, the share of the table each reach covers, and the number of 2 MiB pages that back the table.",
+              "a": "4 KiB: 1,024 times 4 KiB is 4 MiB, about 0.13% of 3 GiB. 2 MiB: 1,024 times 2 MiB is 2 GiB, about 67%. The table needs 1,536 pages of 2 MiB.",
+              "points": 5
+            },
+            {
+              "q": "A service's p99 rose from 2 ms to 400 ms. `vmstat 1` shows `swpd` 3100000, `free` 51000, `si` 4200, `so` 6900 and `wa` 38; `free -m` shows 180 available. Diagnose, give the command that ranks processes by resident memory, and name two remedies.",
+              "a": "The host is short of memory and is thrashing: about 4 MiB per second is read back from swap and 7 MiB per second written out, so threads block on major faults and `wa` is high. `ps -eo pid,rss,comm --sort=-rss | head` ranks processes. Remedies: remove or cap the process that grew (for a unit, `MemoryMax=`), add memory, or lock the latency-critical process in memory with `mlockall` and lower `vm.swappiness`.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what happens between a process asking the allocator for 1 GiB and that memory being resident, and why huge pages change the cost.",
+            "key_points": [
+              "The allocator calls `mmap`; the kernel records a virtual memory area and returns at once without assigning physical memory.",
+              "The first touch of each page raises a minor fault: the kernel takes a zeroed frame, by default from the NUMA node of the CPU that touched it, and writes the page-table entry.",
+              "With 4 KiB pages 1 GiB costs 262,144 faults; with 2 MiB pages it costs 512.",
+              "The TLB caches translations and a miss costs a walk of up to four table levels; a 2 MiB page covers 512 times more per entry and its walk is one level shorter.",
+              "Transparent huge pages do this without reservation but compaction can stall a thread; explicit huge pages are reserved in advance, and a latency-critical service pre-faults and locks its memory at start."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Disks, queue depth, and tracing with perf and Ftrace",
+          "pointer": "Chapter 9 (Disks), with the tool chapters 13 (perf) and 14 (Ftrace) read for the commands used here",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "`iostat -x 1` shows an NVMe device with `r/s` 40000, `r_await` 0.20, `aqu-sz` 8.0 and `%util` 100. Is the device saturated? Say what `%util` measures and check `aqu-sz` against the other two figures.",
+              "a": "Not necessarily. `%util` is the share of time with at least one request in flight; a device that serves many requests at once reaches 100% long before its limit. 40,000 per second times 0.0002 s gives 8 in flight, which matches `aqu-sz`. Saturation would show as `r_await` rising with load while `r/s` stops rising."
+            },
+            {
+              "q": "Which two `perf` commands sample the stacks of all CPUs at 99 Hz for 30 seconds and then print the samples as text for a flame graph?",
+              "a": "`perf record -F 99 -a -g -- sleep 30`, then `perf script`. The text is folded with `stackcollapse-perf.pl` and drawn with `flamegraph.pl`."
+            }
+          ],
+          "worked": {
+            "q": "A `fio` job does 4 KiB random reads with one thread at I/O depth 32 and reports 160,000 IOPS. Compute the mean latency and the throughput in MiB/s. The same device alone, at depth 1, answers in 80 microseconds; compute IOPS at depth 1 and say what depth 32 bought and cost.",
+            "steps": [
+              "With a full queue, requests in flight equal throughput times mean latency (Little's law).",
+              "Latency is 32 divided by 160,000 per second: 200 microseconds.",
+              "Throughput is 160,000 times 4 KiB, 640,000 KiB/s, which is 625 MiB/s.",
+              "At depth 1 the rate is 1 divided by 80 microseconds: 12,500 IOPS.",
+              "Depth 32 gave 12.8 times the throughput while each request took 2.5 times as long."
+            ],
+            "answer": "200 microseconds and 625 MiB/s at depth 32; 12,500 IOPS at depth 1; 12.8 times the throughput for 2.5 times the latency."
+          },
+          "faded": {
+            "q": "The same job at I/O depth 128 reports 200,000 IOPS. Compute the mean latency and the throughput in MiB/s, compare both with depth 32 (160,000 IOPS, 200 microseconds), and say which depth suits a service with a latency target.",
+            "given": [
+              "Mean latency is depth divided by IOPS."
+            ],
+            "todo": [
+              "Compute 128 divided by 200,000 per second.",
+              "Convert 200,000 times 4 KiB to MiB/s.",
+              "Form the two ratios against depth 32."
+            ],
+            "answer": "640 microseconds and 781.25 MiB/s. Throughput rose by 25% while latency rose 3.2 times: the device is past its knee, and the extra depth is mostly waiting. A service with a latency target stays near depth 32 or lower."
+          },
+          "form_a": [
+            {
+              "q": "Two 960 GB NVMe drives are to form one striped array. Give the `mdadm` command that creates `/dev/md0` from `/dev/nvme1n1` and `/dev/nvme2n1` and the usable capacity. A test of 16 KiB random reads at total I/O depth 64 then reports 96,000 IOPS; compute the mean latency and the throughput in MiB/s.",
+              "a": "`mdadm --create /dev/md0 --level=0 --raid-devices=2 /dev/nvme1n1 /dev/nvme2n1`; 1,920 GB usable, with no redundancy. Latency is 64 divided by 96,000 per second, about 667 microseconds. Throughput is 96,000 times 16 KiB, 1,536,000 KiB/s, which is 1,500 MiB/s.",
+              "points": 5
+            },
+            {
+              "q": "Give the sequence of writes under `/sys/kernel/tracing` that records, for 5 seconds, the kernel functions called beneath `vfs_read` with the `function_graph` tracer, the file that holds the result, and the writes that put the tracer back to its idle state.",
+              "a": "`echo vfs_read > set_graph_function`, `echo function_graph > current_tracer`, `echo 1 > tracing_on`, `sleep 5`, `echo 0 > tracing_on`. Read the file `trace`. Reset with `echo nop > current_tracer` and `echo > set_graph_function`.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Four 480 GB NVMe drives are to form one RAID 10 array. Give the `mdadm` command that creates `/dev/md0` from `/dev/nvme1n1` to `/dev/nvme4n1` and the usable capacity. A test of 8 KiB random writes at total I/O depth 16 then reports 40,000 IOPS; compute the mean latency and the throughput in MiB/s.",
+              "a": "`mdadm --create /dev/md0 --level=10 --raid-devices=4 /dev/nvme1n1 /dev/nvme2n1 /dev/nvme3n1 /dev/nvme4n1`; 960 GB usable, since every block is stored twice. Latency is 16 divided by 40,000 per second, 400 microseconds. Throughput is 40,000 times 8 KiB, 320,000 KiB/s, which is 312.5 MiB/s.",
+              "points": 5
+            },
+            {
+              "q": "Give the sequence of writes under `/sys/kernel/tracing` that records the `sched_switch` tracepoint for process 4321 only, for 5 seconds, the file that holds the result, and the writes that undo the setup.",
+              "a": "`echo 4321 > set_event_pid`, `echo 1 > events/sched/sched_switch/enable`, `echo 1 > tracing_on`, `sleep 5`, `echo 0 > events/sched/sched_switch/enable`. Read the file `trace`; each line shows the task switched out, its state and the task switched in. Undo with `echo > set_event_pid`.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to read a CPU flame graph and what it cannot show.",
+            "key_points": [
+              "Each box is a function in a sampled stack; the vertical axis is stack depth, with the function that was on the CPU at the top of each tower.",
+              "A box's width is the share of samples that contain that frame, so it is proportional to CPU time spent in the function and everything it calls.",
+              "The horizontal axis is sorted by name to merge equal stacks; it is not time.",
+              "Wide boxes at the top edge are where the CPU is spent directly; the frames beneath them say who asked for it.",
+              "It shows only time on a CPU. Time spent blocked on I/O, locks or sleep needs off-CPU analysis from scheduler events, and stacks are only complete when frame pointers or other unwind data exist."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "xdp_tutorial",
+      "title": "XDP Hands-On Tutorial",
+      "authors": "xdp-project contributors",
+      "kind": "course",
+      "tier": "core",
+      "why": "The lessons build an XDP program from an empty pass-through to a header-parsing filter with maps, which is the packet filter of the ingestion service.",
+      "edition": "The `xdp-tutorial` repository of the xdp-project on GitHub, lesson directories as on the main branch in December 2026",
+      "access": "Free online: https://github.com/xdp-project/xdp-tutorial",
+      "checked": "toc_web",
+      "quarter": "Q5",
+      "feeds": [
+        "artifact"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "An XDP packet filter: loading, parsing, maps and verdicts",
+          "pointer": "Lessons `basic01-xdp-pass` to `basic04-pinning-maps` and `packet01-parsing`",
+          "book_exercises": "The assignments at the end of each lesson, done in the tutorial's `testenv` before reading the solutions directory",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "Name the five XDP return codes and say what happens to the packet for each.",
+              "a": "`XDP_PASS` hands it to the normal network stack. `XDP_DROP` discards it. `XDP_TX` sends it back out of the interface it arrived on. `XDP_REDIRECT` sends it to another interface, another CPU or an AF_XDP socket. `XDP_ABORTED` discards it and raises the `xdp_exception` tracepoint; it marks a program error."
+            },
+            {
+              "q": "Why must an XDP program compare a pointer into the packet with `data_end` before it reads through that pointer?",
+              "a": "The verifier checks at load time that every packet access is provably inside the packet. Without the comparison on the path to the read, the program is rejected and never runs; there is no run-time fault to fall back on."
+            }
+          ],
+          "worked": {
+            "q": "Describe, in order, the checks an XDP program makes to drop IPv4 UDP datagrams to destination port 9000 and pass everything else, and give the byte offsets from the start of the frame of the IP protocol field and of the UDP destination port when there is no VLAN tag and no IP option.",
+            "steps": [
+              "Take `data` and `data_end` from the context. Point an Ethernet header at `data`; if `eth + 1 > data_end`, return `XDP_PASS`.",
+              "If `eth->h_proto` is not `bpf_htons(ETH_P_IP)`, return `XDP_PASS`.",
+              "Point an IP header just after the Ethernet header and check `ip + 1 > data_end` in the same way. If `ip->protocol` is not `IPPROTO_UDP`, pass.",
+              "The IP header length is `ip->ihl * 4`; reject values under 20, point a UDP header that many bytes after the IP header and bounds-check it.",
+              "If `udp->dest` equals `bpf_htons(9000)`, return `XDP_DROP`; otherwise `XDP_PASS`.",
+              "Offsets: Ethernet is 14 bytes, the protocol field is byte 9 of the IP header, so offset 23. UDP starts at 14 + 20 = 34 and its destination port is its third and fourth bytes: offsets 36 and 37."
+            ],
+            "answer": "Bounds check, EtherType, bounds check, protocol, header length, bounds check, port, in that order. Protocol field at offset 23, destination port at offsets 36 and 37."
+          },
+          "faded": {
+            "q": "The filter is to count the packets it drops in a map of type `BPF_MAP_TYPE_PERCPU_ARRAY` with one entry named `drop_cnt`. Say what the program must do with the result of the lookup, why no atomic operation is needed, and how user space gets one total on a host with 16 CPUs.",
+            "given": [
+              "`bpf_map_lookup_elem` returns a pointer to the value or null."
+            ],
+            "todo": [
+              "State the check the verifier demands before the pointer is used.",
+              "Say who else can write the slot this CPU sees.",
+              "Say what one lookup from user space returns for a per-CPU map and what must be done with it."
+            ],
+            "answer": "The pointer must be tested for null before the increment or the verifier rejects the program. Each CPU has its own copy of the value and the program cannot be interrupted by itself on that CPU, so a plain increment is safe. A lookup from user space returns one value per possible CPU, 16 here, and the reader sums them; `bpftool map dump name drop_cnt` shows them all."
+          },
+          "form_a": [
+            {
+              "q": "A frame carries one 802.1Q VLAN tag that is present in the packet data, then IPv4 with `ihl` equal to 6, then TCP. Give the byte offsets from the start of the frame of the IP protocol field and of the TCP destination port, and the number of bytes the program must have proved readable before it reads that port.",
+              "a": "Ethernet 14 plus the tag 4 puts the IP header at 18, so the protocol field is at 27. The IP header is 24 bytes, so TCP starts at 42 and its destination port is at offsets 44 and 45. The program must have proved 46 bytes readable.",
+              "points": 5
+            },
+            {
+              "q": "Give the `ip` commands that attach the section `xdp` of the object file `filter.o` to `eth0` in native driver mode, show that a program is attached, and detach it. Say what changes when `xdpgeneric` is used instead.",
+              "a": "`ip link set dev eth0 xdpdrv obj filter.o sec xdp`; `ip link show dev eth0` then prints a `prog/xdp id` line; `ip link set dev eth0 xdpdrv off` detaches. With `xdpgeneric` the program runs later, in the core stack after the socket buffer has been allocated: it works with any driver but loses most of the speed gain.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A frame carries no VLAN tag and holds IPv6 with no extension header, then UDP. Give the EtherType, the byte offsets from the start of the frame of the IPv6 next-header field and of the UDP destination port, and the number of bytes the program must have proved readable before it reads that port.",
+              "a": "EtherType 0x86DD. The IPv6 header starts at 14 and its next-header field is its seventh byte: offset 20. The header is a fixed 40 bytes, so UDP starts at 54 and its destination port is at offsets 56 and 57. The program must have proved 58 bytes readable.",
+              "points": 5
+            },
+            {
+              "q": "Give the `bpftool` commands that list the loaded programs, show which programs are attached to network interfaces and print the contents of the map named `drop_cnt`, and say where the output of `bpf_printk` is read. Say what `xdpoffload` asks for in place of `xdpdrv`.",
+              "a": "`bpftool prog show`, `bpftool net show`, `bpftool map dump name drop_cnt`. `bpf_printk` writes to the trace buffer, read with `cat /sys/kernel/tracing/trace_pipe` or `bpftool prog tracelog`. `xdpoffload` asks the network card itself to run the program, which only a few cards support; `xdpdrv` runs it on the host CPU inside the driver.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why an XDP filter drops unwanted packets at lower cost than a packet-filter rule in the network stack, and what the verifier demands of the program in exchange.",
+            "key_points": [
+              "In native mode the program runs inside the driver's receive routine, before a socket buffer is allocated, so a drop costs little more than reading the headers.",
+              "A netfilter rule runs after allocation and after the packet has entered the stack, so the per-packet work has already been spent.",
+              "The bytecode is compiled to machine code and runs on the CPU that received the packet, with no context switch and no copy.",
+              "The verifier accepts a program only if every memory access is proved in bounds, every map lookup is null-checked, loops are bounded and the stack stays within 512 bytes.",
+              "State lives in maps shared with user space; per-CPU maps let every receive queue count without contending for one cache line."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lfcs_domains",
+      "title": "Linux Foundation Certified System Administrator (LFCS): Domains and Competencies",
+      "authors": "The Linux Foundation",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "The official list of exam domains and their weights; every practice session is ticked off against it."
+    },
+    {
+      "id": "kerrisk",
+      "title": "The Linux Programming Interface",
+      "authors": "Michael Kerrisk",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The reference for system calls the ingestion service uses directly: sockets, memory mapping, memory locking, scheduling policy and CPU affinity."
+    },
+    {
+      "id": "gregg_bpf",
+      "title": "BPF Performance Tools: Linux System and Application Observability",
+      "authors": "Brendan Gregg",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Looked up for ready-made BCC and bpftrace tools when a benchmark run needs a measurement the standard tools do not give."
+    },
+    {
+      "id": "kernel_docs",
+      "title": "The Linux Kernel Documentation (docs.kernel.org)",
+      "authors": "The Linux kernel developers",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "The authority for kernel command-line parameters, sysctl settings, hugetlb pages, IRQ affinity, Ftrace and the BPF verifier."
+    },
+    {
+      "id": "lord_io_uring",
+      "title": "Lord of the io_uring",
+      "authors": "Shuveb Hussain",
+      "kind": "course",
+      "tier": "reference",
+      "why": "A free guide with worked examples for submission and completion queues, used while writing the ingestion service's I/O loop."
+    },
+    {
+      "id": "axboe_io_uring",
+      "title": "Efficient IO with io_uring",
+      "authors": "Jens Axboe",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "The design note by the author of io_uring; read together with the liburing manual pages for the exact semantics of each call."
+    },
+    {
+      "id": "drepper",
+      "title": "What Every Programmer Should Know About Memory",
+      "authors": "Ulrich Drepper",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Background on CPU caches, TLBs and NUMA for explaining the before and after figures in the benchmark report."
+    },
+    {
+      "id": "rice_ebpf",
+      "title": "Learning eBPF",
+      "authors": "Liz Rice",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A short account of the verifier, maps and program types, for when the tutorial's lessons assume more than they explain."
+    },
+    {
+      "id": "nemeth",
+      "title": "UNIX and Linux System Administration Handbook",
+      "authors": "Evi Nemeth, Garth Snyder, Trent R. Hein, Ben Whaley and Dan Mackin",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A second opinion on administration tasks in the LFCS domains that Ward treats briefly, such as storage and account management."
+    }
+  ]
+}

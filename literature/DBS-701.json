@@ -13,7 +13,7 @@
    "edition": "O'Reilly, 2019, first edition. Part I (chapters 1 to 7) is worked through; Part II on distributed systems is consulted only.",
    "access": "Local file, not tracked",
    "checked": "toc_local",
-   "quarter": "Q1",
+   "quarter": "Q2",
    "feeds": [
     "general",
     "artifact",
@@ -326,7 +326,7 @@
    "edition": "Fall 2023 offering: lecture videos, slides and notes. Units are named by lecture topic because lecture numbers differ between terms.",
    "access": "Free online: 15445.courses.cs.cmu.edu",
    "checked": "memory",
-   "quarter": "Q2",
+   "quarter": "Q3",
    "feeds": [
     "exam"
    ],
@@ -710,7 +710,7 @@
    "edition": "ACM Transactions on Database Systems 17(1), 1992",
    "access": "Free online: the author's copy and course reading lists carry the paper; search by title",
    "checked": "memory",
-   "quarter": "Q2",
+   "quarter": "Q3",
    "feeds": [
     "exam",
     "artifact",
@@ -804,7 +804,7 @@
    "edition": "Acta Informatica 33(4), 1996",
    "access": "Free online: the first author's university page carries the paper; search by title",
    "checked": "memory",
-   "quarter": "Q2",
+   "quarter": "Q3",
    "feeds": [
     "artifact",
     "general",
@@ -896,7 +896,7 @@
    "edition": "USENIX FAST 2016",
    "access": "Free online: usenix.org/conference/fast16",
    "checked": "memory",
-   "quarter": "Q2",
+   "quarter": "Q3",
    "feeds": [
     "artifact",
     "readiness"
@@ -987,7 +987,7 @@
    "edition": "ACM SIGMOD 2008",
    "access": "Free online: the authors' university pages carry the paper; search by title",
    "checked": "memory",
-   "quarter": "Q3",
+   "quarter": "Q4",
    "feeds": [
     "artifact",
     "general",
@@ -1079,7 +1079,7 @@
    "edition": "ACM SIGMOD 2021",
    "access": "Free online: foundationdb.org/files/fdb-paper.pdf",
    "checked": "memory",
-   "quarter": "Q1",
+   "quarter": "Q2",
    "feeds": [
     "artifact",
     "general",

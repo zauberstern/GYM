@@ -15,26 +15,32 @@ The earlier version of this plan called for 100-hour weeks. That figure contradi
 
 ## Quarters
 
-Each quarter is 12 weeks: 11 weeks of study and one assessment week. Hours are per week. The program runs for eight quarters, about two years.
+Each quarter is 12 weeks: 11 weeks of study and one assessment week. Hours are per week. The program runs for nine quarters, a little over two years.
 
-| Course | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Total |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `CLD-502` AWS | 15 |  |  |  |  |  |  |  | 180 |
-| `ALG-601` Algorithms | 8 | 7 |  | 10 |  |  |  |  | 300 |
-| `SYS-601` System design | 8 | 4.5 |  | 5 |  |  |  |  | 210 |
-| `GER-402` German | 8 | 9 | 8 | 10 | 10 | 10 | 10 | 10 | 900 |
-| `DBS-701` Databases | 4 | 14 | 7 |  |  |  |  |  | 300 |
-| `MUS-101` Piano | 1.25 | 1.25 | 1.25 |  |  |  |  |  | 45 |
-| `FIN-501` Excel modeling |  | 5 |  |  |  |  |  |  | 60 |
-| `FIN-502` CFA Level I |  |  | 25 |  |  |  |  |  | 300 |
-| `MTH-501` Mathematics |  |  |  | 12.5 | 12.5 |  |  |  | 300 |
-| `SIL-701` Systems and compilers |  |  |  |  | 12 | 8 |  |  | 240 |
-| `THY-801` Theory |  |  |  |  |  | 15 |  |  | 180 |
-| `QNT-801` Quantitative methods |  |  |  |  |  |  | 15 |  | 180 |
-| `RES-901` Research |  |  |  |  |  |  | 6 | 14 | 240 |
-| **Study hours per week** | **44.25** | **40.75** | **41.25** | **37.5** | **34.5** | **33** | **31** | **24** | **3,435** |
+| Course | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `CLD-502` AWS | 5 | 10 |  |  |  |  |  |  |  | 180 |
+| `PLT-501` Terraform and Kubernetes | 16 | 4 |  |  |  |  |  |  |  | 240 |
+| `ALG-601` Algorithms | 7 | 7 |  | 11 |  |  |  |  |  | 300 |
+| `SYS-601` System design | 7 | 4.5 |  | 6 |  |  |  |  |  | 210 |
+| `GER-402` German | 8 | 9 | 8 | 10 | 10 | 10 | 10 | 10 |  | 900 |
+| `DBS-701` Databases |  | 4 | 10 | 11 |  |  |  |  |  | 300 |
+| `MUS-101` Piano | 1.25 | 1.25 | 1.25 |  |  |  |  |  |  | 45 |
+| `FIN-501` Excel modeling |  | 5 |  |  |  |  |  |  |  | 60 |
+| `FIN-502` CFA Level I |  |  | 25 |  |  |  |  |  |  | 300 |
+| `LNX-601` Linux systems |  |  |  | 6.5 | 8.5 |  |  |  |  | 180 |
+| `MTH-501` Mathematics |  |  |  |  | 12.5 | 12.5 |  |  |  | 300 |
+| `SEC-701` Cluster security and networking |  |  |  |  | 12.5 | 10 |  |  |  | 270 |
+| `SIL-701` Systems and compilers |  |  |  |  |  | 12 | 8 |  |  | 240 |
+| `THY-801` Theory |  |  |  |  |  |  | 15 |  |  | 180 |
+| `QNT-801` Quantitative methods |  |  |  |  |  |  |  | 15 |  | 180 |
+| `ACC-801` Accelerators |  |  |  |  |  |  |  | 10 | 5 | 180 |
+| `RES-901` Research |  |  |  |  |  |  |  | 4 | 16 | 240 |
+| **Study hours per week** | **44.25** | **44.75** | **44.25** | **44.5** | **43.5** | **44.5** | **33** | **39** | **21** | **4,305** |
 
-The first three quarters are the heavy ones. Quarters 4 to 8 used to hold German alone at 10 hours a week; they now carry the mathematics foundation, the four electives, the second half of `ALG-601` and the 90-day service for `SYS-601`. Every quarter stays under the cap, and quarter 8 is kept lighter for the German defences and the second comprehensive defence.
+Quarters 1 to 6 run close to the cap. That is the cost of adding the platform track without dropping anything: `PLT-501` takes 16 hours a week in quarter 1, `DBS-701` moves back a quarter to make room, and `CLD-502` is split so that SAA-C03 falls in week 3 and SAP-C02 at the end of quarter 2. Quarters 7 to 9 are lighter, and quarter 9 is kept for the research paper and the rented-hardware sprint of `ACC-801`.
+
+**The first twelve weeks.** The quarter table gives averages; inside quarter 1 the hours are front-loaded by exam. Weeks 1 to 3: `CLD-502` takes about 12 hours a week and SAA-C03 is sat in week 3. Weeks 4 and 5: `PLT-501` takes the freed hours and Terraform Associate is sat in week 5. Weeks 6 to 11: the cluster, the operator and CKA, which is sat in week 11 after both simulator sessions. A fail moves the next exam back; it does not move the cap.
 
 If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first and the elective moves back.
 
@@ -44,14 +50,15 @@ Job applications and interviews run alongside (see `40_CAREER_WARROOM/` in the p
 
 | Quarter | Outside results due | Internal checkpoints |
 | :--- | :--- | :--- |
-| **1** | AWS SAA-C03 (week 6), AWS SAP-C02 (week 12), first 5 rated Codeforces contests | 6 design documents, 1 failure lab, German level check at B1, engine write-ahead log passing its first crash test |
-| **2** | 10 rated Codeforces contests, Gossip Glomers passing in CI, 3 recorded design defences, 4 recorded Excel builds | Engine write-ahead log and LSM-tree passing crash tests, first German level check at B2 |
-| **3** | Elle check passing in CI, two database engine defences and the databases exam paper, piano recording, CFA Level I (next exam window after week 12) | Engine CI with simulation tests, two CFA mocks at 70%, two German level checks at B2 at 75% |
-| **4** | Codeforces rating bar (20 contests), algorithms exam paper, the 90-day service report, distributed systems exam paper, first comprehensive defence | Three Exam P practice papers at 75%, service live by week 1 |
-| **5** | SOA Exam P at a test centre, linear algebra exam paper | rCore labs passing in CI |
-| **6** | Operating systems exam paper and lab suites, theory exam paper and proof portfolio | German level checks at C1, 100 hours of logged speaking |
-| **7** | Replication repository and leaderboard result | Research proposal, artifact skeleton reproducing its first figure |
-| **8** | Research preprint and defence, four German defences at C2, second comprehensive defence | Two practice C2 papers at 60% before the German defences |
+| **1** | AWS SAA-C03 (week 3), Terraform Associate (week 5), CKA (week 11), first 5 rated Codeforces contests | The platform built and game days 1 to 3 run, 6 design documents, 1 failure lab, German level check at B1 |
+| **2** | AWS SAP-C02 (week 12), 10 rated Codeforces contests, Gossip Glomers passing in CI, 3 recorded design defences, 4 recorded Excel builds, the platform's five game days published and its recorded defence | Engine write-ahead log passing its first crash test, first German level check at B2 |
+| **3** | CFA Level I (next exam window after week 12), piano recording | Engine LSM-tree and simulation tests in CI, two CFA mocks at 70%, two German level checks at B2 at 75% |
+| **4** | Codeforces rating bar (20 contests), algorithms exam paper, the 90-day service report, distributed systems exam paper, Elle check passing in CI, two database engine defences and the databases exam paper, LFCS, first comprehensive defence | Service live before the quarter starts, the tuned host building from one command |
+| **5** | CKNE, the host benchmark report and its recorded defence | Three Exam P practice papers at 75%, default-deny policy in every namespace of the cluster |
+| **6** | SOA Exam P at a test centre, linear algebra exam paper, CKS, the attack log and its recorded defence | rCore labs passing in CI, German level checks at C1, 100 hours of logged speaking |
+| **7** | Operating systems exam paper and lab suites, theory exam paper and proof portfolio | Two practice C2 papers at 60% |
+| **8** | Replication repository and leaderboard result, four German defences at C2, second comprehensive defence | Research proposal, the GPU kernel passing its reference test, the fabric lab with its six faults |
+| **9** | Research preprint and defence, the serving benchmark with its postmortem and the accelerator defence | Artifact reproducing every figure from one command |
 
 ## Reading inside the quarters
 

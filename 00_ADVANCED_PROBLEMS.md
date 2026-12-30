@@ -159,3 +159,214 @@ One or two harder problems per course. Coursework covers the standard case; thes
 
 ### RES-ADV-01: Adversarial Failure-Boundary & Threats-to-Validity Audit
 - **Task:** Before submitting any preprint or benchmark report, write an adversarial **Failure-Boundary Section** that explicitly identifies the workload regimes, hardware profiles, and adversarial inputs where your system underperforms baseline systems (SQLite, RocksDB, DuckDB, or reference models), backed by reproducible counter-benchmarks.
+
+---
+
+<a id="plt-501"></a>
+
+## `PLT-501`: Infrastructure as Code & Kubernetes
+
+The five game days of the platform project. The beacon picks one for the recorded defence, and it is rerun live from its one command while the verifier runs.
+
+### PLT-ADV-01: Control-plane loss and etcd restore
+- **Task:** Terminate the leading control-plane node under load, then wipe etcd on a quorum and restore it from the encrypted snapshot in S3.
+- **Done when:** Zero invariant violations; workloads kept serving while the API was down; the time until the API answered is stated.
+
+<!-- Q: Why do running pods keep serving when every API server is down? -->
+<!-- A: The kubelet and the container runtime keep existing containers running and the data path is already programmed on each node. Only changes stop: no scheduling, no scaling, no endpoint updates. -->
+
+### PLT-ADV-02: Minor version upgrade under load
+- **Task:** Upgrade the cluster one minor version, node by node, with drain, upgrade and uncordon, while the verifier writes.
+- **Done when:** Zero failed requests, or each failure explained with its fix; zero invariant violations.
+
+<!-- Q: In what order is a kubeadm cluster upgraded, and why? -->
+<!-- A: The first control-plane node, then the other control-plane nodes, then the workers, each drained first. The API server must never be older than the kubelets that talk to it. -->
+
+### PLT-ADV-03: Zone blackhole and Spot eviction
+- **Task:** Interrupt a Spot worker, then block all traffic to one availability zone at the network layer.
+- **Done when:** The service recovers through replication and spread constraints; the recovery time and data-loss window are measured.
+
+<!-- Q: Why can an EBS volume not follow its pod to another zone? -->
+<!-- A: An EBS volume lives in one availability zone and can attach only to instances there. The pod stays pending elsewhere until a replica with its own volume takes over or the data is restored. -->
+
+### PLT-ADV-04: Partition and DNS sabotage
+- **Task:** Inject asymmetric packet loss and a partition, break one network policy, and sabotage cluster DNS or a route.
+- **Done when:** The service refuses conflicting writes or fails closed; the diagnostic trace runs from symptom to cause.
+
+<!-- Q: What must a replicated service do on the minority side of a partition to stay correct? -->
+<!-- A: Refuse writes. Without a majority it cannot know whether the other side has accepted writes, so accepting its own would let the two histories diverge. -->
+
+### PLT-ADV-05: Cold rebuild from state and archive
+- **Task:** Destroy everything except the state and archive bucket, then rebuild from nothing.
+- **Done when:** Zero acknowledged writes lost; the rebuild time is stated; a refresh-only plan reports no drift.
+
+<!-- Q: What does `terraform plan -refresh-only` show, and what does it not change? -->
+<!-- A: It compares state with the real infrastructure and shows the differences. Applied, it updates the state only; it never changes infrastructure. -->
+
+
+---
+
+<a id="lnx-601"></a>
+
+## `LNX-601`: Linux Systems & the Hardware Boundary
+
+Six faults, each injected by one script on a fresh virtual machine. The beacon picks one for the recorded defence.
+
+### LNX-ADV-01: A filesystem that will not mount at boot
+- **Task:** A wrong entry in the filesystem table drops the machine into emergency mode.
+- **Done when:** The machine boots normally and the volume is mounted by its identifier.
+
+<!-- Q: Why is a UUID safer than a device name in the filesystem table? -->
+<!-- A: Device names depend on detection order and can change between boots. The UUID is stored in the filesystem itself and does not. -->
+
+### LNX-ADV-02: A volume group with no free extents
+- **Task:** A logical volume is full and its volume group has no space; a spare disk is attached but unused.
+- **Done when:** The volume and its filesystem are extended online with no data lost.
+
+<!-- Q: What are the steps to grow a logical volume onto a new disk? -->
+<!-- A: Create a physical volume on the disk, extend the volume group with it, extend the logical volume, then grow the filesystem. -->
+
+### LNX-ADV-03: A service that restarts in a loop
+- **Task:** A systemd unit fails on start because of a wrong user, path or dependency.
+- **Done when:** The unit is active, enabled and survives a reboot; the cause is shown in the journal.
+
+<!-- Q: Where does systemd record why a unit failed? -->
+<!-- A: In the journal for that unit, read with `journalctl -u`, and in the result and exit status shown by `systemctl status`. -->
+
+### LNX-ADV-04: Latency regression from interrupt placement
+- **Task:** Network interrupts are moved onto the isolated cores that run the service.
+- **Done when:** Interrupt affinity is restored and p99 returns to within 10% of the published figure.
+
+<!-- Q: Why does an interrupt on an isolated core hurt tail latency? -->
+<!-- A: It preempts the service thread and evicts its cache lines. The delay is small on average and large at the tail. -->
+
+### LNX-ADV-05: Huge pages silently unavailable
+- **Task:** The huge page pool is set to zero, and the service falls back to small pages.
+- **Done when:** The pool is restored, the service uses it, and p99 recovers.
+
+<!-- Q: How can you see whether a process is actually backed by huge pages? -->
+<!-- A: Read the huge page counters in `/proc/meminfo` and the per-mapping lines in the process's `smaps` file. -->
+
+### LNX-ADV-06: Packets dropped before the socket
+- **Task:** A firewall rule or the XDP program's length check drops valid records.
+- **Done when:** The drop point is located with counters or a capture, and the service receives every record.
+
+<!-- Q: A packet arrives on the wire but never reaches the socket. Name three places it can be dropped. -->
+<!-- A: In the XDP program, in the firewall rules, or at the socket buffer when the receive queue is full. Each has its own counter. -->
+
+
+---
+
+<a id="sec-701"></a>
+
+## `SEC-701`: Cluster Security & Networking
+
+The eight scripted attacks of the project's attack log. The beacon picks one for the recorded defence, and it is run live against the student's own cluster.
+
+### SEC-ADV-01: Cross-tenant connection
+- **Task:** A pod in one tenant's namespace connects to a service in another's.
+- **Done when:** Refused by network policy; a dropped flow is shown.
+
+<!-- Q: What does a default-deny NetworkPolicy contain? -->
+<!-- A: An empty pod selector, so it selects every pod in the namespace, and the policy types listed with no rules, so nothing is allowed until another policy allows it. -->
+
+### SEC-ADV-02: Unsigned image
+- **Task:** An image with no valid signature is deployed.
+- **Done when:** Refused at admission; the denial is in the audit log.
+
+<!-- Q: What does verifying an image signature prove, and what does it not? -->
+<!-- A: That the image digest was signed by the holder of a given key or identity. It says nothing about whether the contents are safe. -->
+
+### SEC-ADV-03: Privileged pod
+- **Task:** A pod asks for privileged mode or a host path mount.
+- **Done when:** Refused by Pod Security admission; the denial is in the audit log.
+
+<!-- Q: Name the three Pod Security Standards from loosest to strictest. -->
+<!-- A: Privileged, baseline, restricted. -->
+
+### SEC-ADV-04: Shell in a container
+- **Task:** An interactive shell is started inside a running container.
+- **Done when:** Allowed, and a runtime alert appears within 10 seconds.
+
+<!-- Q: What is the difference between a preventive and a detective control? -->
+<!-- A: A preventive control stops the action. A detective control lets it happen and records it. A system needs both, because no preventive list is complete. -->
+
+### SEC-ADV-05: System call outside the profile
+- **Task:** A workload makes a system call its seccomp profile does not list.
+- **Done when:** Refused by the kernel; the audit record is shown.
+
+<!-- Q: What does the `RuntimeDefault` seccomp profile do? -->
+<!-- A: It applies the container runtime's default filter, which blocks a set of rarely needed and dangerous system calls and allows the rest. -->
+
+### SEC-ADV-06: Secrets across namespaces
+- **Task:** One tenant's service account lists secrets in another namespace.
+- **Done when:** Forbidden by RBAC; the response is in the audit log.
+
+<!-- Q: Why is a RoleBinding safer than a ClusterRoleBinding for a tenant? -->
+<!-- A: A RoleBinding grants its permissions in one namespace only, even when it refers to a ClusterRole. A ClusterRoleBinding grants them everywhere. -->
+
+### SEC-ADV-07: Egress outside the allowed list
+- **Task:** A pod sends traffic to an address that the egress policy does not allow.
+- **Done when:** Dropped by policy; the dropped flow is shown.
+
+<!-- Q: Why must a default-deny egress policy still allow DNS? -->
+<!-- A: Pods resolve service names through the cluster DNS service. Without an explicit rule for it, every lookup fails and nothing else works. -->
+
+### SEC-ADV-08: Client without a certificate
+- **Task:** A client with no valid certificate calls a service that requires mutual TLS.
+- **Done when:** The connection is rejected; the rejection is in the flow log.
+
+<!-- Q: What does mutual TLS add to ordinary TLS? -->
+<!-- A: The server also verifies a certificate presented by the client, so both ends are authenticated, not only the server. -->
+
+
+---
+
+<a id="acc-801"></a>
+
+## `ACC-801`: Parallel Computing & Accelerators
+
+Six fabric faults in the simulated lab, each paired with one published figure. The beacon picks one pair for the recorded defence: the fault is diagnosed live and the figure is rebuilt from its raw telemetry.
+
+### ACC-ADV-01: Wrong autonomous system number; the roofline chart
+- **Task:** A BGP session between a leaf and a spine stays down.
+- **Done when:** The session is established and the fabric check passes; the roofline point is recomputed from the profiler output.
+
+<!-- Q: What two limits bound a kernel on a roofline chart? -->
+<!-- A: Peak arithmetic throughput and peak memory bandwidth multiplied by the kernel's arithmetic intensity. The lower of the two is the bound. -->
+
+### ACC-ADV-02: A longer advertised path; time to first token
+- **Task:** One spine advertises a longer path and carries no traffic.
+- **Done when:** Traffic is spread over all spines again; the time-to-first-token figure is rebuilt.
+
+<!-- Q: Two routes to the same prefix are learned from neighbours with equal weight and local preference. Which attribute decides between them next? -->
+<!-- A: The length of the AS path: the shorter one wins. -->
+
+### ACC-ADV-03: MTU mismatch; inter-token latency
+- **Task:** Large packets are dropped on one link while small ones pass.
+- **Done when:** All sizes pass; the inter-token latency figure is rebuilt.
+
+<!-- Q: Why does an MTU mismatch often pass a plain ping test? -->
+<!-- A: A default ping is small and fits in any MTU. Only packets larger than the smaller MTU are dropped, so the test must sweep sizes with fragmentation disallowed. -->
+
+### ACC-ADV-04: Equal-cost paths disabled; throughput at saturation
+- **Task:** One leaf forwards everything through a single spine.
+- **Done when:** The forwarding table shows every next hop; the saturation figure is rebuilt.
+
+<!-- Q: In a leaf-spine fabric with four spines, how many equal-cost paths are there between two leaves? -->
+<!-- A: Four: one through each spine. -->
+
+### ACC-ADV-05: A filtered prefix; all-reduce time
+- **Task:** One rack's prefix never reaches the other leaves.
+- **Done when:** The prefix is present on every leaf; the measured all-reduce time is compared again with the cost model.
+
+<!-- Q: Why does the time of a ring all-reduce grow with the number of nodes even when the data size is fixed? -->
+<!-- A: Each node passes its data around the ring, so the number of steps grows with the node count and each step pays the link latency. -->
+
+### ACC-ADV-06: A flapping link; the recovery curve
+- **Task:** One link goes down and up every few seconds.
+- **Done when:** The link is stable and sessions stay up; the recovery curve of the induced bottleneck is rebuilt.
+
+<!-- Q: Why is a flapping link worse for a fabric than a link that is simply down? -->
+<!-- A: Each flap withdraws and readvertises routes, so traffic is repeatedly moved and in-flight packets are lost. A link that stays down is routed around once. -->
+

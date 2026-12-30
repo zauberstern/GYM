@@ -19,6 +19,18 @@
 \code{MUS-101} & One unedited single-take recording of the recital programme & 180 daily 15-minute sessions and 12 weekly recordings & ABRSM Grade 1 exam \\
 \code{FIN-502} & CFA Level I exam passed & Two full mock exams at 70\% or higher & None \\
 }
+\newcommand{\PlatformHours}{870}
+\newcommand{\PlatformUnits}{29}
+\newcommand{\PlatformRows}{\code{PLT-501} & Infrastructure as Code \& Kubernetes & 8 & 240 & HashiCorp and the Linux Foundation (remotely proctored exams), a public platform repository and a recorded defence & A1R \\
+\code{LNX-601} & Linux Systems \& the Hardware Boundary & 6 & 180 & The Linux Foundation (remotely proctored exam), a public repository with a benchmark report and a recorded defence & A1R \\
+\code{SEC-701} & Cluster Security \& Networking & 9 & 270 & The Linux Foundation (remotely proctored exams), a public repository with an attack log and a recorded defence & A1R \\
+\code{ACC-801} & Parallel Computing \& Accelerators & 6 & 180 & Public repository with profiles, a fabric lab and a serving benchmark, and a recorded defence & B \\
+}
+\newcommand{\PlatformBars}{\code{PLT-501} & HashiCorp Terraform Associate (004) passed and CKA passed (Linux Foundation pass mark 66\%), each with a public badge or a certificate ID anyone can check; plus a public repository for a self-managed, three-zone Kubernetes platform on AWS built only from Terraform, with a custom operator, an outside invariant verifier and five published game days, each with its commands, measured recovery time, measured data loss and zero invariant violations; plus one recorded defence in which the public beacon picks one of the five game days and it is rerun live & Two timed Terraform practice exams at 80\% or higher, and both exam simulator sessions for CKA at 80\% or higher, before booking each exam & The platform hosts the SYS-601 public service for its 90 days, and the DBS-701 engine replaces PostgreSQL as the stateful service \\
+\code{LNX-601} & LFCS passed (Linux Foundation pass mark 67\%) with a certificate ID anyone can check; plus a public repository that provisions a tuned host from one command, with an ingestion service built on io\_uring and an XDP packet filter, and a benchmark report of throughput and p50, p99 and p99.99 latency before and after tuning, backed by flame graphs and kernel traces; plus one recorded defence in which the public beacon picks a fault from the registered list and it is diagnosed and repaired live on a fresh virtual machine & Both exam simulator sessions for LFCS at 80\% or higher before booking, and the benchmark harness reproducing its own numbers within 5\% on three runs & The same benchmark repeated on physical hardware with a network or NVMe device passed through to a guest \\
+\code{SEC-701} & CKS passed and CKNE passed (Linux Foundation pass mark 67\% each), each with a certificate ID anyone can check; plus a public repository for a zero-trust, multi-tenant cluster that builds from one command, including from a mirrored registry with no internet, with a published log of eight scripted attacks, each blocked by a named control and recorded by a named alert or flow record; plus one recorded defence in which the public beacon picks one of the eight attacks and it is run live & Both exam simulator sessions at 80\% or higher before booking CKS, and again before booking CKNE; every attack in the log runs from one command & The same eight attacks run against the PLT-501 platform on AWS, with the differences written up \\
+\code{ACC-801} & Public repository with one custom GPU kernel that matches a reference implementation on random inputs and is profiled against a baseline, with a roofline chart stating the share of peak memory bandwidth or arithmetic throughput reached; a simulated leaf-spine fabric lab whose six scripted faults each run from one command; a serving benchmark on two rented multi-GPU nodes with published telemetry for time to first token, inter-token latency and saturation; and a postmortem of one induced bottleneck with its recovery curve; plus one recorded defence in which the public beacon picks a fabric fault that is diagnosed live in the simulated lab and a published figure that is explained from its raw telemetry & The kernel passes its reference test on 1,000 random inputs, and all six fabric faults are diagnosed once from a cold start inside 30 minutes each & NVIDIA AI Networking professional certification passed \\
+}
 \newcommand{\FoundationHours}{300}
 \newcommand{\FoundationUnits}{10}
 \newcommand{\FoundationRows}{\code{MTH-501} & Probability, Linear Algebra \& Discrete Mathematics & 10 & 300 & Society of Actuaries (Exam P, test centre) and a recorded closed-book exam & A1 \\
@@ -37,9 +49,9 @@
 \code{QNT-801} & Public repository that reproduces a published result from fixed seeds with one command, with an ablation table and a data-leakage check, plus one closed competition on a public leaderboard platform finished in the top 20\% from an account registered beforehand & 10 worked derivations & A second replication in a different area \\
 \code{RES-901} & A paper published as a public preprint with an artifact that reproduces every figure from one command, plus a recorded 90-minute defence in which the public beacon picks a figure to reproduce live and the claims to defend & 10-page proposal, self-reviewed against a published checklist after a critique by an AI model & Paper submitted to a peer-reviewed workshop or conference \\
 }
-\newcommand{\TotalHours}{3,435}
-\newcommand{\TotalUnits}{114.5}
-\newcommand{\CourseCount}{13}
+\newcommand{\TotalHours}{4,305}
+\newcommand{\TotalUnits}{143.5}
+\newcommand{\CourseCount}{17}
 \newcommand{\HoursPerUnit}{30}
 \newcommand{\WeeklyCap}{45}
 \newcommand{\DeepCap}{4}
@@ -52,27 +64,32 @@
 \newcommand{\RepoUrl}{https://github.com/zauberstern/GYM}
 \newcommand{\SiteUrl}{https://zauberstern.github.io/GYM/}
 \newcommand{\TierRows}{A1 & Proctored in person with a government ID check, decided by an outside body. Bound to a person. \\
+A1R & Proctored remotely by an outside body: a live proctor on webcam and screen share, with a government ID shown to the camera. Bound to a person, but the room is the student's own, so the course also needs a recorded defence. \\
 A2 & Decided by an outside platform but bound to an account: a contest rating. It does not show who did the work, so it also needs a recorded defence. \\
 B & Public artifact anyone can run, watch or read, plus a recorded defence of it on material picked by a public random beacon, marked against a pass mark published beforehand. It shows the artifact works and that the student could handle unprepared material on camera. \\
 C & Self-reported log: hours, notes and practice scores recorded by the student. Workload only, never a result. \\
 }
-\newcommand{\QuarterCount}{8}
-\newcommand{\QuarterHead}{\hd{Q1} & \hd{Q2} & \hd{Q3} & \hd{Q4} & \hd{Q5} & \hd{Q6} & \hd{Q7} & \hd{Q8}}
-\newcommand{\QuarterRows}{\code{CLD-502} & 15 &  &  &  &  &  &  &  & 180 \\
-\code{ALG-601} & 8 & 7 &  & 10 &  &  &  &  & 300 \\
-\code{SYS-601} & 8 & 4.5 &  & 5 &  &  &  &  & 210 \\
-\code{GER-402} & 8 & 9 & 8 & 10 & 10 & 10 & 10 & 10 & 900 \\
-\code{DBS-701} & 4 & 14 & 7 &  &  &  &  &  & 300 \\
-\code{MUS-101} & 1.25 & 1.25 & 1.25 &  &  &  &  &  & 45 \\
-\code{FIN-501} &  & 5 &  &  &  &  &  &  & 60 \\
-\code{FIN-502} &  &  & 25 &  &  &  &  &  & 300 \\
-\code{MTH-501} &  &  &  & 12.5 & 12.5 &  &  &  & 300 \\
-\code{SIL-701} &  &  &  &  & 12 & 8 &  &  & 240 \\
-\code{THY-801} &  &  &  &  &  & 15 &  &  & 180 \\
-\code{QNT-801} &  &  &  &  &  &  & 15 &  & 180 \\
-\code{RES-901} &  &  &  &  &  &  & 6 & 14 & 240 \\
+\newcommand{\QuarterCount}{9}
+\newcommand{\QuarterHead}{\hd{Q1} & \hd{Q2} & \hd{Q3} & \hd{Q4} & \hd{Q5} & \hd{Q6} & \hd{Q7} & \hd{Q8} & \hd{Q9}}
+\newcommand{\QuarterRows}{\code{PLT-501} & 16 & 4 &  &  &  &  &  &  &  & 240 \\
+\code{GER-402} & 8 & 9 & 8 & 10 & 10 & 10 & 10 & 10 &  & 900 \\
+\code{ALG-601} & 7 & 7 &  & 11 &  &  &  &  &  & 300 \\
+\code{SYS-601} & 7 & 4.5 &  & 6 &  &  &  &  &  & 210 \\
+\code{CLD-502} & 5 & 10 &  &  &  &  &  &  &  & 180 \\
+\code{MUS-101} & 1.25 & 1.25 & 1.25 &  &  &  &  &  &  & 45 \\
+\code{FIN-501} &  & 5 &  &  &  &  &  &  &  & 60 \\
+\code{DBS-701} &  & 4 & 10 & 11 &  &  &  &  &  & 300 \\
+\code{FIN-502} &  &  & 25 &  &  &  &  &  &  & 300 \\
+\code{LNX-601} &  &  &  & 6.5 & 8.5 &  &  &  &  & 180 \\
+\code{MTH-501} &  &  &  &  & 12.5 & 12.5 &  &  &  & 300 \\
+\code{SEC-701} &  &  &  &  & 12.5 & 10 &  &  &  & 270 \\
+\code{SIL-701} &  &  &  &  &  & 12 & 8 &  &  & 240 \\
+\code{THY-801} &  &  &  &  &  &  & 15 &  &  & 180 \\
+\code{QNT-801} &  &  &  &  &  &  &  & 15 &  & 180 \\
+\code{ACC-801} &  &  &  &  &  &  &  & 10 & 5 & 180 \\
+\code{RES-901} &  &  &  &  &  &  &  & 4 & 16 & 240 \\
 \midrule
-Per week & 44.25 & 40.75 & 41.25 & 37.5 & 34.5 & 33 & 31 & 24 & \\
+Per week & 44.25 & 44.75 & 44.25 & 44.5 & 43.5 & 44.5 & 33 & 39 & 21 & \\
 }
 \newcommand{\PassMarkRows}{Any closed-book exam & 70\% or higher against the published solutions. The marked script is published with the recording so anyone can re-mark it. \\
 \code{ALG-601} & The picked problem is solved on camera and its stated check passes inside the time limit: an accepted verdict from the public judge, or the stress test against a brute-force solution. \\
@@ -85,6 +102,10 @@ Per week & 44.25 & 40.75 & 41.25 & 37.5 & 34.5 & 33 & 31 & 24 & \\
 \code{THY-801} & The picked proof is written closed-book and contains every key step listed in the published solution. \\
 \code{QNT-801} & The one-command run finishes on camera and its numbers match the registered ones within the stated tolerance. \\
 \code{RES-901} & The picked figure is regenerated live and matches the published one, and each picked claim is answered with its supporting result on screen. \\
+\code{PLT-501} & The picked game day runs from its one command on camera, and the verifier's summary shows zero invariant violations, every acknowledged write readable after recovery, and a recovery time no worse than twice the published one. \\
+\code{LNX-601} & The picked fault is found and repaired inside the time limit, the named check passes on screen, and the benchmark's p99 returns to within 10\% of the published tuned figure. \\
+\code{SEC-701} & The picked attack is run live and is both blocked and recorded: the admission, network or runtime control refuses it, and the matching alert or flow record is shown on screen. \\
+\code{ACC-801} & The picked fabric fault is named with its evidence inside the time limit and the fabric passes its check after the fix, and the picked figure is rebuilt from the raw telemetry to within 5\% of the published value. \\
 }
 \newcommand{\DefenceCountRows}{\code{ALG-601} & 1 general, 1 exam \\
 \code{SYS-601} & 3 general, 1 exam \\
@@ -98,11 +119,12 @@ Per week & 44.25 & 40.75 & 41.25 & 37.5 & 34.5 & 33 & 31 & 24 & \\
 \newcommand{\ExamLimit}{240}
 \newcommand{\ComprehensiveRule}{In the assessment week of quarters 4 and 8, one recorded defence of up to two hours covers work already passed: the public beacon picks three passed courses and one task from each, marked against the same pass marks. A failed part is published and reopens that course's review deck. It does not remove earned units.}
 \newcommand{\DegreeHours}{5,400}
-\newcommand{\DegreeShare}{64}
+\newcommand{\DegreeShare}{80}
 \newcommand{\DegreeReference}{a three-year bachelor's degree of 180 credits}
-\newcommand{\TierShareRows}{A1 & 780 & 23\% \\
-A2 & 300 & 9\% \\
-B & 2,355 & 69\% \\
+\newcommand{\TierShareRows}{A1 & 780 & 18\% \\
+A1R & 690 & 16\% \\
+A2 & 300 & 7\% \\
+B & 2,535 & 59\% \\
 }
 \newcommand{\BenchmarkScore}{5 out of 10}
 \newcommand{\Motto}{Stern für Stern}
@@ -387,6 +409,126 @@ B & 2,355 & 69\% \\
     \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,22.76) -- (54.94,18.94) -- cycle;
     \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,18.94) -- (58.76,21) -- cycle;
     \path[draw={rgb,255:red,245;green,240;blue,230}, line width=5.500pt, line join=round, line cap=round] (82,72) -- (82,62) -- (40,62) -- (63,84) -- (40,106) -- (82,106) -- (82,96);
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=3.500pt, line join=round, line cap=round] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+  \end{tikzpicture}}
+\expandafter\newcommand\csname hbcrest@PLT-501\endcsname{\begin{tikzpicture}[x=1.0000pt, y=-1.0000pt, baseline=(current bounding box.south)]
+    \path[fill={rgb,255:red,31;green,95;blue,168}] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (10,8) -- (110,8) -- (110,40) -- (10,40) -- cycle;
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=1.600pt, line join=round, line cap=round] (10,40) -- (110,40);
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,21) -- (60,11) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,11) -- (61.24,21) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,21) -- (65.06,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,18.94) -- (63,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,22.76) -- (73,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (73,24) -- (63,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,25.24) -- (65.06,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,29.06) -- (61.24,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,27) -- (60,37) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,37) -- (58.76,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,27) -- (54.94,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,29.06) -- (57,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,25.24) -- (47,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (47,24) -- (57,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,22.76) -- (54.94,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,18.94) -- (58.76,21) -- cycle;
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=4.500pt, line join=round, line cap=round] (60,84) circle[radius=17];
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=3.600pt, line join=round, line cap=round] (60,79) -- (60,57);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=3.600pt, line join=round, line cap=round] (64.33,81.5) -- (83.38,70.5);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=3.600pt, line join=round, line cap=round] (64.33,86.5) -- (83.38,97.5);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=3.600pt, line join=round, line cap=round] (60,89) -- (60,111);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=3.600pt, line join=round, line cap=round] (55.67,86.5) -- (36.62,97.5);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=3.600pt, line join=round, line cap=round] (55.67,81.5) -- (36.62,70.5);
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (60,84) circle[radius=6];
+    \path[fill={rgb,255:red,31;green,95;blue,168}] (60,84) circle[radius=2.4];
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=3.500pt, line join=round, line cap=round] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+  \end{tikzpicture}}
+\expandafter\newcommand\csname hbcrest@LNX-601\endcsname{\begin{tikzpicture}[x=1.0000pt, y=-1.0000pt, baseline=(current bounding box.south)]
+    \path[fill={rgb,255:red,31;green,95;blue,168}] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (10,8) -- (110,8) -- (110,40) -- (10,40) -- cycle;
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=1.600pt, line join=round, line cap=round] (10,40) -- (110,40);
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,21) -- (60,11) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,11) -- (61.24,21) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,21) -- (65.06,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,18.94) -- (63,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,22.76) -- (73,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (73,24) -- (63,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,25.24) -- (65.06,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,29.06) -- (61.24,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,27) -- (60,37) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,37) -- (58.76,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,27) -- (54.94,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,29.06) -- (57,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,25.24) -- (47,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (47,24) -- (57,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,22.76) -- (54.94,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,18.94) -- (58.76,21) -- cycle;
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=4.000pt, line join=round, line cap=round] (32,62) -- (88,62) -- (88,106) -- (32,106) -- cycle;
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=3.000pt, line join=round, line cap=round] (32,72) -- (88,72);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=4.000pt, line join=round, line cap=round] (41,80) -- (50,88) -- (41,96);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=4.000pt, line join=round, line cap=round] (56,96) -- (72,96);
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=3.500pt, line join=round, line cap=round] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+  \end{tikzpicture}}
+\expandafter\newcommand\csname hbcrest@SEC-701\endcsname{\begin{tikzpicture}[x=1.0000pt, y=-1.0000pt, baseline=(current bounding box.south)]
+    \path[fill={rgb,255:red,31;green,95;blue,168}] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (10,8) -- (110,8) -- (110,40) -- (10,40) -- cycle;
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=1.600pt, line join=round, line cap=round] (10,40) -- (110,40);
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,21) -- (60,11) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,11) -- (61.24,21) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,21) -- (65.06,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,18.94) -- (63,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,22.76) -- (73,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (73,24) -- (63,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,25.24) -- (65.06,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,29.06) -- (61.24,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,27) -- (60,37) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,37) -- (58.76,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,27) -- (54.94,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,29.06) -- (57,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,25.24) -- (47,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (47,24) -- (57,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,22.76) -- (54.94,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,18.94) -- (58.76,21) -- cycle;
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=5.000pt, line join=round, line cap=round] (47,76) -- (47.25,73.07) -- (47.99,70.26) -- (49.19,67.67) -- (50.81,65.39) -- (52.78,63.53) -- (55.03,62.14) -- (57.46,61.29) -- (60,61) -- (62.54,61.29) -- (64.97,62.14) -- (67.22,63.53) -- (69.19,65.39) -- (70.81,67.67) -- (72.01,70.26) -- (72.75,73.07) -- (73,76);
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (40,76) -- (80,76) -- (80,106) -- (40,106) -- cycle;
+    \path[fill={rgb,255:red,31;green,95;blue,168}] (60,88) circle[radius=4.5];
+    \path[draw={rgb,255:red,31;green,95;blue,168}, line width=3.400pt, line join=round, line cap=round] (60,88) -- (60,98);
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=3.500pt, line join=round, line cap=round] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+  \end{tikzpicture}}
+\expandafter\newcommand\csname hbcrest@ACC-801\endcsname{\begin{tikzpicture}[x=1.0000pt, y=-1.0000pt, baseline=(current bounding box.south)]
+    \path[fill={rgb,255:red,31;green,95;blue,168}] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (10,8) -- (110,8) -- (110,40) -- (10,40) -- cycle;
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=1.600pt, line join=round, line cap=round] (10,40) -- (110,40);
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,21) -- (60,11) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,11) -- (61.24,21) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,21) -- (65.06,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,18.94) -- (63,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,22.76) -- (73,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (73,24) -- (63,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,25.24) -- (65.06,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,29.06) -- (61.24,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,27) -- (60,37) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,37) -- (58.76,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,27) -- (54.94,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,29.06) -- (57,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,25.24) -- (47,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (47,24) -- (57,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,22.76) -- (54.94,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,18.94) -- (58.76,21) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (36,60) -- (49,60) -- (49,73) -- (36,73) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (53.5,60) -- (66.5,60) -- (66.5,73) -- (53.5,73) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (71,60) -- (84,60) -- (84,73) -- (71,73) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (36,77.5) -- (49,77.5) -- (49,90.5) -- (36,90.5) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (53.5,77.5) -- (66.5,77.5) -- (66.5,90.5) -- (53.5,90.5) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (71,77.5) -- (84,77.5) -- (84,90.5) -- (71,90.5) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (36,95) -- (49,95) -- (49,108) -- (36,108) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (53.5,95) -- (66.5,95) -- (66.5,108) -- (53.5,108) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (71,95) -- (84,95) -- (84,108) -- (71,108) -- cycle;
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=2.600pt, line join=round, line cap=round] (30,66.5) -- (36,66.5);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=2.600pt, line join=round, line cap=round] (30,84) -- (36,84);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=2.600pt, line join=round, line cap=round] (30,101.5) -- (36,101.5);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=2.600pt, line join=round, line cap=round] (84,66.5) -- (90,66.5);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=2.600pt, line join=round, line cap=round] (84,84) -- (90,84);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=2.600pt, line join=round, line cap=round] (84,101.5) -- (90,101.5);
     \path[draw={rgb,255:red,201;green,162;blue,39}, line width=3.500pt, line join=round, line cap=round] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
   \end{tikzpicture}}
 \expandafter\newcommand\csname hbcrest@SIL-701\endcsname{\begin{tikzpicture}[x=1.0000pt, y=-1.0000pt, baseline=(current bounding box.south)]
@@ -964,6 +1106,14 @@ B & 2,355 & 69\% \\
     \path[fill={rgb,255:red,156;green,122;blue,18}] (300,300) -- (237,237) -- (284.5,262.58) -- cycle;
     \path[fill={rgb,255:red,230;green,203;blue,106}, draw={rgb,255:red,16;green,27;blue,51}, line width=0.544pt, line join=round, line cap=round] (300,300) circle[radius=17];
     \path[fill={rgb,255:red,16;green,27;blue,51}] (300,300) circle[radius=6.12];
+    \path[fill={rgb,255:red,230;green,203;blue,106}, draw={rgb,255:red,16;green,27;blue,51}, line width=0.238pt, line join=round, line cap=round] (432.95,175.55) -- (424.45,184.05) -- (415.95,175.55) -- (424.45,167.05) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (424.45,175.55) circle[radius=2.38];
+    \path[fill={rgb,255:red,230;green,203;blue,106}, draw={rgb,255:red,16;green,27;blue,51}, line width=0.238pt, line join=round, line cap=round] (424.45,432.95) -- (415.95,424.45) -- (424.45,415.95) -- (432.95,424.45) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (424.45,424.45) circle[radius=2.38];
+    \path[fill={rgb,255:red,230;green,203;blue,106}, draw={rgb,255:red,16;green,27;blue,51}, line width=0.238pt, line join=round, line cap=round] (167.05,424.45) -- (175.55,415.95) -- (184.05,424.45) -- (175.55,432.95) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (175.55,424.45) circle[radius=2.38];
+    \path[fill={rgb,255:red,230;green,203;blue,106}, draw={rgb,255:red,16;green,27;blue,51}, line width=0.238pt, line join=round, line cap=round] (175.55,167.05) -- (184.05,175.55) -- (175.55,184.05) -- (167.05,175.55) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (175.55,175.55) circle[radius=2.38];
     \path[fill={rgb,255:red,201;green,162;blue,39}] (400.41,184.59) -- (403.59,196.41) -- (415.41,199.59) -- (403.59,202.77) -- (400.41,214.59) -- (397.23,202.77) -- (385.41,199.59) -- (397.23,196.41) -- cycle;
     \path[fill={rgb,255:red,201;green,162;blue,39}] (400.41,385.41) -- (403.59,397.23) -- (415.41,400.41) -- (403.59,403.59) -- (400.41,415.41) -- (397.23,403.59) -- (385.41,400.41) -- (397.23,397.23) -- cycle;
     \path[fill={rgb,255:red,201;green,162;blue,39}] (199.59,385.41) -- (202.77,397.23) -- (214.59,400.41) -- (202.77,403.59) -- (199.59,415.41) -- (196.41,403.59) -- (184.59,400.41) -- (196.41,397.23) -- cycle;
@@ -974,7 +1124,8 @@ B & 2,355 & 69\% \\
     \path[decorate, decoration={text along path, text align=center, text={|\hbsealfont{4.6}{14}\color{rgb,255:red,201;green,162;blue,39}|FRANKFURT AM MAIN 2026}}] (66.96,384.82) -- (70.60,394.24) -- (74.63,403.50) -- (79.03,412.59) -- (83.80,421.49) -- (88.92,430.19) -- (94.40,438.68) -- (100.22,446.94) -- (106.36,454.95) -- (112.83,462.70) -- (119.61,470.19) -- (126.69,477.39) -- (134.06,484.30) -- (141.70,490.90) -- (149.60,497.19) -- (157.75,503.15) -- (166.14,508.77) -- (174.75,514.05) -- (183.57,518.97) -- (192.58,523.53) -- (201.77,527.72) -- (211.12,531.53) -- (220.62,534.95) -- (230.26,537.99) -- (240.00,540.63) -- (249.85,542.88) -- (259.78,544.72) -- (269.78,546.15) -- (279.82,547.18) -- (289.90,547.79) -- (300.00,548.00) -- (310.10,547.79) -- (320.18,547.18) -- (330.22,546.15) -- (340.22,544.72) -- (350.15,542.88) -- (360.00,540.63) -- (369.74,537.99) -- (379.38,534.95) -- (388.88,531.53) -- (398.23,527.72) -- (407.42,523.53) -- (416.43,518.97) -- (425.25,514.05) -- (433.86,508.77) -- (442.25,503.15) -- (450.40,497.19) -- (458.30,490.90) -- (465.94,484.30) -- (473.31,477.39) -- (480.39,470.19) -- (487.17,462.70) -- (493.64,454.95) -- (499.78,446.94) -- (505.60,438.68) -- (511.08,430.19) -- (516.20,421.49) -- (520.97,412.59) -- (525.37,403.50) -- (529.40,394.24) -- (533.04,384.82);
   \end{tikzpicture}}
 \newcommand{\CrestGrid}{\hbcrest{ALG-601}{1.55cm}\newline\code{ALG-601}\newline{\footnotesize Algorithms \& Problem Solving} & \hbcrest{SYS-601}{1.55cm}\newline\code{SYS-601}\newline{\footnotesize Distributed Systems \& System Design} & \hbcrest{CLD-502}{1.55cm}\newline\code{CLD-502}\newline{\footnotesize AWS Solutions Architecture} & \hbcrest{GER-402}{1.55cm}\newline\code{GER-402}\newline{\footnotesize German to Full Fluency (A2 to C2)} & \hbcrest{DBS-701}{1.55cm}\newline\code{DBS-701}\newline{\footnotesize Database Systems} & \hbcrest{FIN-501}{1.55cm}\newline\code{FIN-501}\newline{\footnotesize Financial Modeling in Excel} & \hbcrest{MUS-101}{1.55cm}\newline\code{MUS-101}\newline{\footnotesize Piano for Beginners} \\[10pt]
-\hbcrest{FIN-502}{1.55cm}\newline\code{FIN-502}\newline{\footnotesize CFA Level I} & \hbcrest{MTH-501}{1.55cm}\newline\code{MTH-501}\newline{\footnotesize Probability, Linear Algebra \& Discrete Mathematics} & \hbcrest{SIL-701}{1.55cm}\newline\code{SIL-701}\newline{\footnotesize Operating Systems \& Compilers} & \hbcrest{THY-801}{1.55cm}\newline\code{THY-801}\newline{\footnotesize Theory of Computation \& Cryptography} & \hbcrest{QNT-801}{1.55cm}\newline\code{QNT-801}\newline{\footnotesize Probability, Machine Learning \& Quantitative Methods} & \hbcrest{RES-901}{1.55cm}\newline\code{RES-901}\newline{\footnotesize Independent Research Project} \\[10pt]
+\hbcrest{FIN-502}{1.55cm}\newline\code{FIN-502}\newline{\footnotesize CFA Level I} & \hbcrest{MTH-501}{1.55cm}\newline\code{MTH-501}\newline{\footnotesize Probability, Linear Algebra \& Discrete Mathematics} & \hbcrest{PLT-501}{1.55cm}\newline\code{PLT-501}\newline{\footnotesize Infrastructure as Code \& Kubernetes} & \hbcrest{LNX-601}{1.55cm}\newline\code{LNX-601}\newline{\footnotesize Linux Systems \& the Hardware Boundary} & \hbcrest{SEC-701}{1.55cm}\newline\code{SEC-701}\newline{\footnotesize Cluster Security \& Networking} & \hbcrest{ACC-801}{1.55cm}\newline\code{ACC-801}\newline{\footnotesize Parallel Computing \& Accelerators} & \hbcrest{SIL-701}{1.55cm}\newline\code{SIL-701}\newline{\footnotesize Operating Systems \& Compilers} \\[10pt]
+\hbcrest{THY-801}{1.55cm}\newline\code{THY-801}\newline{\footnotesize Theory of Computation \& Cryptography} & \hbcrest{QNT-801}{1.55cm}\newline\code{QNT-801}\newline{\footnotesize Probability, Machine Learning \& Quantitative Methods} & \hbcrest{RES-901}{1.55cm}\newline\code{RES-901}\newline{\footnotesize Independent Research Project} \\[10pt]
 }
 \newcommand{\StandingRule}{XP and rank are computed from the ledger by scripts/gym\_telemetry.py; nothing is typed in. XP rewards logged work, weighted by how it was recorded, and reading only when a unit is passed closed-book in a sitting the tool timed; pages and chapters read earn nothing. Rank needs XP and linked outside results, so no amount of logging alone can raise rank past Scholar. Neither XP nor rank is evidence of anything: the evidence is the outside results.}
 \newcommand{\RankRows}{none & Candidate & 0 & 0 \\
@@ -982,7 +1133,7 @@ B & 2,355 & 69\% \\
 {\color{hbGold}$\bigstar$$\bigstar$} & Fellow & 5,000 & 1 \\
 {\color{hbGold}$\bigstar$$\bigstar$$\bigstar$} & Senior Fellow & 12,000 & 3 \\
 {\color{hbGold}$\bigstar$$\bigstar$$\bigstar$$\bigstar$} & Master & 25,000 & 8 \\
-{\color{hbGold}$\bigstar$$\bigstar$$\bigstar$$\bigstar$$\bigstar$} & Laureate & 40,000 & 13 \\
+{\color{hbGold}$\bigstar$$\bigstar$$\bigstar$$\bigstar$$\bigstar$} & Laureate & 40,000 & 17 \\
 }
 \newcommand{\HonourRows}{First Light & The first logged session \\
 On the Clock & 10 hours recorded as timed or traced \\
@@ -995,6 +1146,7 @@ Hundred Hours & 100 logged hours \\
 Thousand Hours & 1,000 logged hours \\
 Examined & The first outside result with a public link \\
 Core Complete & Outside results for all eight core courses \\
+Bedrock & Outside results for all four platform courses \\
 Every Star & Outside results for every course \\
 Closed Book & The first reading unit passed in a timed, closed-book sitting \\
 Came Back & The first unit passed again on the other form a week or more later \\
@@ -1011,10 +1163,10 @@ One timed, closed-book mock & 20 \\
 One published note & 5 \\
 One unit earned from an outside result & 300 \\
 }
-\newcommand{\ReadingUnits}{178}
-\newcommand{\ReadingCore}{60}
-\newcommand{\ReadingSources}{300}
-\newcommand{\ReadingHours}{1144}
+\newcommand{\ReadingUnits}{213}
+\newcommand{\ReadingCore}{77}
+\newcommand{\ReadingSources}{355}
+\newcommand{\ReadingHours}{1330}
 \newcommand{\SittingMax}{15}
 \newcommand{\SittingPass}{12}
 \newcommand{\RetestGap}{7}
@@ -1029,6 +1181,10 @@ One unit earned from an outside result & 300 \\
 \code{MUS-101} & Piano for Beginners & 4 & 4 & 1 & 5 & 9 of 45 \\
 \code{FIN-502} & CFA Level I & 1 & 3 & 0 & 21 & 150 of 300 \\
 \code{MTH-501} & Probability, Linear Algebra \& Discrete Mathematics & 4 & 1 & 0 & 22 & 150 of 300 \\
+\code{PLT-501} & Infrastructure as Code \& Kubernetes & 5 & 10 & 0 & 9 & 50 of 240 \\
+\code{LNX-601} & Linux Systems \& the Hardware Boundary & 3 & 9 & 0 & 8 & 40 of 180 \\
+\code{SEC-701} & Cluster Security \& Networking & 4 & 10 & 0 & 10 & 56 of 270 \\
+\code{ACC-801} & Parallel Computing \& Accelerators & 5 & 9 & 0 & 8 & 40 of 180 \\
 \code{SIL-701} & Operating Systems \& Compilers & 5 & 10 & 6 & 13 & 60 of 240 \\
 \code{THY-801} & Theory of Computation \& Cryptography & 3 & 10 & 5 & 13 & 70 of 180 \\
 \code{QNT-801} & Probability, Machine Learning \& Quantitative Methods & 5 & 27 & 3 & 12 & 60 of 180 \\

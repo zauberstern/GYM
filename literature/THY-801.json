@@ -12,7 +12,7 @@
    "edition": "Cengage Learning, 2013, third edition",
    "access": "To buy or borrow",
    "checked": "memory",
-   "quarter": "Q6",
+   "quarter": "Q7",
    "feeds": [
     "exam",
     "readiness"
@@ -540,7 +540,7 @@
    "edition": "Cambridge University Press, 2009, first edition (the authors' draft on the book's site has the same chapter 8)",
    "access": "Free online: https://theory.cs.princeton.edu/complexity/",
    "checked": "memory",
-   "quarter": "Q6",
+   "quarter": "Q7",
    "feeds": [
     "general",
     "artifact"
@@ -704,7 +704,7 @@
    "edition": "Version 0.6, January 2023",
    "access": "Free online: https://toc.cryptobook.us/",
    "checked": "toc_web",
-   "quarter": "Q6",
+   "quarter": "Q7",
    "feeds": [
     "artifact",
     "general"

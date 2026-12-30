@@ -48,10 +48,10 @@ Alex Petrov. O'Reilly, 2019, first edition. Part I (chapters 1 to 7) is worked t
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `DBS-701/petrov/u01` | [Storage engine architecture and B-tree basics](petrov.md#u01) | Chapters 1 and 2 | 6 | Q1, week 3 |
-| `DBS-701/petrov/u02` | [Page layout, slotted pages and B-tree implementation](petrov.md#u02) | Chapters 3 and 4 | 6 | Q1, week 5 |
-| `DBS-701/petrov/u03` | [Buffer management, the write-ahead rule and recovery policies](petrov.md#u03) | Chapter 5 | 6 | Q1, week 7 |
-| `DBS-701/petrov/u04` | [B-tree variants and log-structured storage](petrov.md#u04) | Chapters 6 and 7 | 7 | Q1, week 10 |
+| `DBS-701/petrov/u01` | [Storage engine architecture and B-tree basics](petrov.md#u01) | Chapters 1 and 2 | 6 | Q2, week 3 |
+| `DBS-701/petrov/u02` | [Page layout, slotted pages and B-tree implementation](petrov.md#u02) | Chapters 3 and 4 | 6 | Q2, week 5 |
+| `DBS-701/petrov/u03` | [Buffer management, the write-ahead rule and recovery policies](petrov.md#u03) | Chapter 5 | 6 | Q2, week 7 |
+| `DBS-701/petrov/u04` | [B-tree variants and log-structured storage](petrov.md#u04) | Chapters 6 and 7 | 7 | Q2, week 10 |
 
 ### CMU 15-445/645 Introduction to Database Systems
 
@@ -61,11 +61,11 @@ Andy Pavlo and the Carnegie Mellon Database Group. Fall 2023 offering: lecture v
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `DBS-701/cmu_15445/u01` | [Hash tables, B+tree indexes and index latching](cmu_15445.md#u01) | Lectures on hash tables, B+tree indexes and index concurrency control | 5 | Q2, week 2 |
-| `DBS-701/cmu_15445/u02` | [External sorting and join algorithms](cmu_15445.md#u02) | Lectures on sorting and aggregation and on join algorithms | 6 | Q2, week 3 |
-| `DBS-701/cmu_15445/u03` | [Query execution, cost estimation and join ordering](cmu_15445.md#u03) | Lectures on query execution and on query planning and optimization | 5 | Q2, week 4 |
-| `DBS-701/cmu_15445/u04` | [Serializability, two-phase locking and deadlocks](cmu_15445.md#u04) | Lectures on concurrency control theory and on two-phase locking | 6 | Q2, week 6 |
-| `DBS-701/cmu_15445/u05` | [Timestamp ordering, multiversioning and isolation levels](cmu_15445.md#u05) | Lectures on timestamp ordering and optimistic concurrency control and on multi-version concurrency control | 6 | Q2, week 7 |
+| `DBS-701/cmu_15445/u01` | [Hash tables, B+tree indexes and index latching](cmu_15445.md#u01) | Lectures on hash tables, B+tree indexes and index concurrency control | 5 | Q3, week 2 |
+| `DBS-701/cmu_15445/u02` | [External sorting and join algorithms](cmu_15445.md#u02) | Lectures on sorting and aggregation and on join algorithms | 6 | Q3, week 3 |
+| `DBS-701/cmu_15445/u03` | [Query execution, cost estimation and join ordering](cmu_15445.md#u03) | Lectures on query execution and on query planning and optimization | 5 | Q3, week 4 |
+| `DBS-701/cmu_15445/u04` | [Serializability, two-phase locking and deadlocks](cmu_15445.md#u04) | Lectures on concurrency control theory and on two-phase locking | 6 | Q3, week 6 |
+| `DBS-701/cmu_15445/u05` | [Timestamp ordering, multiversioning and isolation levels](cmu_15445.md#u05) | Lectures on timestamp ordering and optimistic concurrency control and on multi-version concurrency control | 6 | Q3, week 7 |
 
 ### ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging
 
@@ -75,7 +75,7 @@ C. Mohan, Don Haderle, Bruce Lindsay, Hamid Pirahesh, Peter Schwarz. ACM Transac
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `DBS-701/aries/u01` | [Restart recovery: analysis, redo, undo and compensation records](aries.md#u01) | Sections on the overview of ARIES, data structures, normal processing and restart processing (sections 3 to 6 in the journal version) | 8 | Q2, week 9 |
+| `DBS-701/aries/u01` | [Restart recovery: analysis, redo, undo and compensation records](aries.md#u01) | Sections on the overview of ARIES, data structures, normal processing and restart processing (sections 3 to 6 in the journal version) | 8 | Q3, week 9 |
 
 ### The Log-Structured Merge-Tree (LSM-Tree)
 
@@ -85,7 +85,7 @@ Patrick O'Neil, Edward Cheng, Dieter Gawlick, Elizabeth O'Neil. Acta Informatica
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `DBS-701/lsm_oneil/u01` | [Rolling merges and the multi-component cost argument](lsm_oneil.md#u01) | Sections on the two-component LSM-tree algorithm and on cost-performance and the multi-component LSM-tree (sections 2 and 3) | 4 | Q2, week 10 |
+| `DBS-701/lsm_oneil/u01` | [Rolling merges and the multi-component cost argument](lsm_oneil.md#u01) | Sections on the two-component LSM-tree algorithm and on cost-performance and the multi-component LSM-tree (sections 2 and 3) | 4 | Q3, week 10 |
 
 ### WiscKey: Separating Keys from Values in SSD-Conscious Storage
 
@@ -95,7 +95,7 @@ Lanyu Lu, Thanumalai Sankaranarayana Pillai, Andrea Arpaci-Dusseau, Remzi Arpaci
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `DBS-701/wisckey/u01` | [Key-value separation, the value log and its garbage collection](wisckey.md#u01) | Sections on background and motivation (write and read amplification) and on the WiscKey design (sections 2 and 3) | 4 | Q2, week 11 |
+| `DBS-701/wisckey/u01` | [Key-value separation, the value log and its garbage collection](wisckey.md#u01) | Sections on background and motivation (write and read amplification) and on the WiscKey design (sections 2 and 3) | 4 | Q3, week 11 |
 
 ### Serializable Isolation for Snapshot Databases
 
@@ -105,7 +105,7 @@ Michael Cahill, Uwe Röhm, Alan Fekete. ACM SIGMOD 2008. Free online: the author
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `DBS-701/cahill_ssi/u01` | [Dangerous structures and the serializable snapshot isolation algorithm](cahill_ssi.md#u01) | Sections on background (snapshot isolation, write skew, the serialization graph) and on the Serializable SI algorithm (sections 2 and 3) | 6 | Q3, week 11 |
+| `DBS-701/cahill_ssi/u01` | [Dangerous structures and the serializable snapshot isolation algorithm](cahill_ssi.md#u01) | Sections on background (snapshot isolation, write skew, the serialization graph) and on the Serializable SI algorithm (sections 2 and 3) | 6 | Q4, week 11 |
 
 ### FoundationDB: A Distributed Unbundled Transactional Key Value Store
 
@@ -115,4 +115,4 @@ Jingyu Zhou, Meng Xu, Alexander Shraer and others. ACM SIGMOD 2021. Free online:
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `DBS-701/fdb_simulation/u01` | [Deterministic simulation testing](fdb_simulation.md#u01) | Section on simulation testing (section 4), with the parts of the design section that describe the single-threaded actor model it rests on | 5 | Q1, week 11 |
+| `DBS-701/fdb_simulation/u01` | [Deterministic simulation testing](fdb_simulation.md#u01) | Section on simulation testing (section 4), with the parts of the design section that describe the single-threaded actor model it rests on | 5 | Q2, week 11 |

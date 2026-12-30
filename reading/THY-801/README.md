@@ -39,13 +39,13 @@ Michael Sipser. Cengage Learning, 2013, third edition. To buy or borrow. Unit po
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `THY-801/sipser/u01` | [Finite automata, regular expressions and the pumping lemma](sipser.md#u01) | Chapter 1 (finite automata, nondeterminism, regular expressions, nonregular languages) | 6 | Q6, week 1 |
-| `THY-801/sipser/u02` | [Context-free grammars, pushdown automata and the pumping lemma for context-free languages](sipser.md#u02) | Chapter 2 (context-free grammars, pushdown automata, non-context-free languages) | 6 | Q6, week 2 |
-| `THY-801/sipser/u03` | [Turing machines, decidable languages and diagonalization](sipser.md#u03) | Chapter 3 (Turing machines and their variants) and Chapter 4 (decidable languages, undecidability of the acceptance problem) | 6 | Q6, week 3 |
-| `THY-801/sipser/u04` | [Reducibility and undecidable problems](sipser.md#u04) | Chapter 5 (undecidable problems from language theory, mapping reducibility) and Section 6.1 (the recursion theorem), read lightly | 6 | Q6, week 4 |
-| `THY-801/sipser/u05` | [Time complexity, NP and NP-completeness](sipser.md#u05) | Chapter 7 (measuring complexity, P, NP, NP-completeness, the Cook-Levin theorem, further NP-complete problems) | 7 | Q6, week 5 |
-| `THY-801/sipser/u06` | [Space complexity: Savitch, PSPACE-completeness, L and NL](sipser.md#u06) | Chapter 8 (Savitch's theorem, PSPACE, PSPACE-completeness of TQBF, L and NL, NL-completeness, NL equals coNL) | 7 | Q6, week 6 |
-| `THY-801/sipser/u07` | [Hierarchy theorems, relativization and probabilistic algorithms](sipser.md#u07) | Chapter 9, the sections on the hierarchy theorems and on relativization; Chapter 10, the section on probabilistic algorithms (BPP) | 5 | Q6, week 7 |
+| `THY-801/sipser/u01` | [Finite automata, regular expressions and the pumping lemma](sipser.md#u01) | Chapter 1 (finite automata, nondeterminism, regular expressions, nonregular languages) | 6 | Q7, week 1 |
+| `THY-801/sipser/u02` | [Context-free grammars, pushdown automata and the pumping lemma for context-free languages](sipser.md#u02) | Chapter 2 (context-free grammars, pushdown automata, non-context-free languages) | 6 | Q7, week 2 |
+| `THY-801/sipser/u03` | [Turing machines, decidable languages and diagonalization](sipser.md#u03) | Chapter 3 (Turing machines and their variants) and Chapter 4 (decidable languages, undecidability of the acceptance problem) | 6 | Q7, week 3 |
+| `THY-801/sipser/u04` | [Reducibility and undecidable problems](sipser.md#u04) | Chapter 5 (undecidable problems from language theory, mapping reducibility) and Section 6.1 (the recursion theorem), read lightly | 6 | Q7, week 4 |
+| `THY-801/sipser/u05` | [Time complexity, NP and NP-completeness](sipser.md#u05) | Chapter 7 (measuring complexity, P, NP, NP-completeness, the Cook-Levin theorem, further NP-complete problems) | 7 | Q7, week 5 |
+| `THY-801/sipser/u06` | [Space complexity: Savitch, PSPACE-completeness, L and NL](sipser.md#u06) | Chapter 8 (Savitch's theorem, PSPACE, PSPACE-completeness of TQBF, L and NL, NL-completeness, NL equals coNL) | 7 | Q7, week 6 |
+| `THY-801/sipser/u07` | [Hierarchy theorems, relativization and probabilistic algorithms](sipser.md#u07) | Chapter 9, the sections on the hierarchy theorems and on relativization; Chapter 10, the section on probabilistic algorithms (BPP) | 5 | Q7, week 7 |
 
 ### Computational Complexity: A Modern Approach
 
@@ -55,8 +55,8 @@ Sanjeev Arora and Boaz Barak. Cambridge University Press, 2009, first edition (t
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `THY-801/arora_barak/u01` | [Interactive proofs: definitions, private coins and public coins](arora_barak.md#u01) | Chapter 8, the opening sections: interactive proofs with a deterministic verifier, the class IP, the protocol for graph nonisomorphism, public coins and AM, the set lower bound protocol | 4 | Q6, week 8 |
-| `THY-801/arora_barak/u02` | [The sum-check protocol and IP = PSPACE](arora_barak.md#u02) | Chapter 8, the section proving IP = PSPACE: arithmetization, the sum-check protocol, and the protocol for TQBF | 5 | Q6, week 9 |
+| `THY-801/arora_barak/u01` | [Interactive proofs: definitions, private coins and public coins](arora_barak.md#u01) | Chapter 8, the opening sections: interactive proofs with a deterministic verifier, the class IP, the protocol for graph nonisomorphism, public coins and AM, the set lower bound protocol | 4 | Q7, week 8 |
+| `THY-801/arora_barak/u02` | [The sum-check protocol and IP = PSPACE](arora_barak.md#u02) | Chapter 8, the section proving IP = PSPACE: arithmetization, the sum-check protocol, and the protocol for TQBF | 5 | Q7, week 9 |
 
 ### A Graduate Course in Applied Cryptography
 
@@ -66,7 +66,7 @@ Dan Boneh and Victor Shoup. Version 0.6, January 2023. Free online: https://toc.
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `THY-801/boneh_shoup/u01` | [Security games, advantage and the hybrid argument](boneh_shoup.md#u01) | Chapter 2 (semantic security and attack games), Chapter 3 (the sections on pseudo-random generators and on composing them with a hybrid argument), Chapter 5 (the definition of security against chosen plaintext attack) | 5 | Q6, week 9 |
-| `THY-801/boneh_shoup/u02` | [Schnorr identification: completeness, special soundness and honest-verifier zero knowledge](boneh_shoup.md#u02) | Chapter 10 (the sections on cyclic groups and the discrete logarithm assumption) and Chapter 19 (the sections on Schnorr's identification protocol and the basic definitions of Sigma protocols) | 5 | Q6, week 10 |
-| `THY-801/boneh_shoup/u03` | [From identification to signatures: the Fiat-Shamir transform](boneh_shoup.md#u03) | Chapter 19 (the section that turns Schnorr identification into Schnorr signatures) and Chapter 20 (the section on non-interactive proofs through the Fiat-Shamir transform) | 4 | Q6, week 11 |
-| `THY-801/boneh_shoup/u04` | [Learning with errors, Regev encryption and Ring-LWE](boneh_shoup.md#u04) | Chapter 17 (post-quantum cryptography from lattices): learning with errors, public-key encryption from it, and the ring variant. If the chapter in the posted version does not yet cover these, read Regev's survey The Learning with Errors Problem (2010) for the same material | 4 | Q6, week 11 |
+| `THY-801/boneh_shoup/u01` | [Security games, advantage and the hybrid argument](boneh_shoup.md#u01) | Chapter 2 (semantic security and attack games), Chapter 3 (the sections on pseudo-random generators and on composing them with a hybrid argument), Chapter 5 (the definition of security against chosen plaintext attack) | 5 | Q7, week 9 |
+| `THY-801/boneh_shoup/u02` | [Schnorr identification: completeness, special soundness and honest-verifier zero knowledge](boneh_shoup.md#u02) | Chapter 10 (the sections on cyclic groups and the discrete logarithm assumption) and Chapter 19 (the sections on Schnorr's identification protocol and the basic definitions of Sigma protocols) | 5 | Q7, week 10 |
+| `THY-801/boneh_shoup/u03` | [From identification to signatures: the Fiat-Shamir transform](boneh_shoup.md#u03) | Chapter 19 (the section that turns Schnorr identification into Schnorr signatures) and Chapter 20 (the section on non-interactive proofs through the Fiat-Shamir transform) | 4 | Q7, week 11 |
+| `THY-801/boneh_shoup/u04` | [Learning with errors, Regev encryption and Ring-LWE](boneh_shoup.md#u04) | Chapter 17 (post-quantum cryptography from lattices): learning with errors, public-key encryption from it, and the ring variant. If the chapter in the posted version does not yet cover these, read Regev's survey The Learning with Errors Problem (2010) for the same material | 4 | Q7, week 11 |

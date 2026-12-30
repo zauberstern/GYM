@@ -1,5 +1,5 @@
 {
-  "rule": "A course is marked passed only with at least one public link in proof_urls and a date. Units are earned from this file alone; logged hours never earn units. A course in tier A1 also needs sitting set to test_centre. A course that needs recorded defences also needs each one registered with a passing score in ledger/commitments.jsonl. Every sitting, passed or failed, is listed in attempts and must have been registered in ledger/commitments.jsonl before its date. checks holds machine-checkable proofs (see scripts/gym_proofs.py). The pass bar for each course is defined in program.json.",
+  "rule": "A course is marked passed only with at least one public link in proof_urls and a date. Units are earned from this file alone; logged hours never earn units. A course in tier A1 also needs sitting set to test_centre, and a course in tier A1R needs remote_proctored or test_centre. A course that needs recorded defences also needs each one registered with a passing score in ledger/commitments.jsonl. Every sitting, passed or failed, is listed in attempts and must have been registered in ledger/commitments.jsonl before its date. checks holds machine-checkable proofs (see scripts/gym_proofs.py). The pass bar for each course is defined in program.json.",
   "courses": {
     "ALG-601": {
       "status": "pending",
@@ -74,6 +74,42 @@
       "checks": []
     },
     "MTH-501": {
+      "status": "pending",
+      "date": "",
+      "proof_urls": [],
+      "note": "",
+      "sitting": "",
+      "attempts": [],
+      "checks": []
+    },
+    "PLT-501": {
+      "status": "pending",
+      "date": "",
+      "proof_urls": [],
+      "note": "",
+      "sitting": "",
+      "attempts": [],
+      "checks": []
+    },
+    "LNX-601": {
+      "status": "pending",
+      "date": "",
+      "proof_urls": [],
+      "note": "",
+      "sitting": "",
+      "attempts": [],
+      "checks": []
+    },
+    "SEC-701": {
+      "status": "pending",
+      "date": "",
+      "proof_urls": [],
+      "note": "",
+      "sitting": "",
+      "attempts": [],
+      "checks": []
+    },
+    "ACC-801": {
       "status": "pending",
       "date": "",
       "proof_urls": [],

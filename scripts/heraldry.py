@@ -17,6 +17,7 @@ it looks the same on every machine and on GitHub, where images cannot load fonts
 
 from __future__ import annotations
 
+import html
 import json
 import math
 from pathlib import Path
@@ -183,6 +184,28 @@ def _charge(code: str, col: str):
             s.append(rect(33 + 10.8 * k - 3.6, 62, 7.2, 25, fill=col))
     elif code == "MTH-501":  # a summation sign
         s.append(line([(82, 72), (82, 62), (40, 62), (63, 84), (40, 106), (82, 106), (82, 96)], P, 5.5))
+    elif code == "PLT-501":  # a ship's wheel: the helm that steers the cluster
+        s.append(circle(60, 84, 17, stroke=P, sw=4.5))
+        for k in range(6):
+            s.append(line([polar(60, 84, 5, k * 60), polar(60, 84, 27, k * 60)], P, 3.6))
+        s.append(circle(60, 84, 6, fill=P))
+        s.append(circle(60, 84, 2.4, fill=col))
+    elif code == "LNX-601":  # a terminal window with a prompt
+        s.append(rect(32, 62, 56, 44, stroke=P, sw=4))
+        s.append(line([(32, 72), (88, 72)], P, 3))
+        s.append(line([(41, 80), (50, 88), (41, 96)], P, 4))
+        s.append(line([(56, 96), (72, 96)], P, 4))
+    elif code == "SEC-701":  # a padlock
+        s.append(line(arc_pts(60, 76, 13, 15, 180, 360, 16), P, 5))
+        s.append(rect(40, 76, 40, 30, fill=P))
+        s.append(circle(60, 88, 4.5, fill=col))
+        s.append(line([(60, 88), (60, 98)], col, 3.4))
+    elif code == "ACC-801":  # a grid of cores working side by side
+        for r in range(3):
+            for k in range(3):
+                s.append(rect(36 + 17.5 * k, 60 + 17.5 * r, 13, 13, fill=P))
+        s += [line([(30, 66.5 + 17.5 * r), (36, 66.5 + 17.5 * r)], P, 2.6) for r in range(3)]
+        s += [line([(84, 66.5 + 17.5 * r), (90, 66.5 + 17.5 * r)], P, 2.6) for r in range(3)]
     elif code == "RES-901":  # a pair of dividers
         s += [line([(60, 62), (43, 108)], P, 4.5), line([(60, 62), (77, 108)], P, 4.5)]
         s.append(line(arc_pts(60, 62, 30, 30, 70, 110, 12), P, 3))
@@ -295,7 +318,7 @@ def svg_shapes(shapes) -> str:
 
 def svg_doc(shapes, w: float, h: float, label: str, size: int | None = None, extra: str = "") -> str:
     dim = f' width="{size}" height="{size * h / w:g}"' if size else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}"{dim} role="img" aria-label="{label}">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}"{dim} role="img" aria-label="{html.escape(label)}">'
             f'{extra}{svg_shapes(shapes)}</svg>\n')
 
 
@@ -315,11 +338,20 @@ def hub(cx, cy, r, lit=True):
     return [circle(cx, cy, r, fill=MIDNIGHT, stroke=GOLD, sw=r * 0.09, op=0.75)]
 
 
+def bolt(cx, cy, r, deg, lit=True):
+    """A square bolt on the inner ring: one platform course, the bedrock the star is fixed to."""
+    pts = [polar(cx, cy, r, deg + 45 + 90 * k) for k in range(4)]
+    if lit:
+        return [poly(pts, fill=GOLD_LIGHT, stroke=MIDNIGHT, sw=r * 0.14), circle(cx, cy, r * 0.28, fill=MIDNIGHT)]
+    return [poly(pts, fill=MIDNIGHT, stroke=GOLD, sw=r * 0.16, op=0.75)]
+
+
 def seal_svg(name: str, place: str, year: int, core_lit=None, elective_lit=None, days=None, prefix: str = "s", size: int | None = None,
-             hub_lit=None) -> str:
+             hub_lit=None, platform_lit=None) -> str:
     """The round seal. With no record passed in, every point is lit (the ceremonial form).
 
     core_lit: eight booleans in course order. elective_lit: four booleans. hub_lit: the foundation course.
+    platform_lit: four booleans, one per platform course, drawn as bolts on the inner ring.
     days: 364 booleans, oldest first; a True day is drawn as a full tick on the rim.
     """
     c = 300
@@ -340,6 +372,10 @@ def seal_svg(name: str, place: str, year: int, core_lit=None, elective_lit=None,
     for j, deg in enumerate((45, 135, 225, 315)):
         on = True if elective_lit is None else bool(elective_lit[j])
         s += sparkle(*polar(c, c, 142, deg), 15, lit=on, sw=1.2)
+    for j, deg in enumerate((45, 135, 225, 315)):
+        on = True if core_lit is None else bool(platform_lit[j]) if platform_lit else False
+        x, y = polar(c, c, 176, deg)
+        s += bolt(x, y, 8.5, deg, lit=on)
     legend = g.on_circle(name.upper(), c, c, 228, "display_bold", 31, GOLD, tracking=5.5)
     legend += g.on_circle(f"{place} · {year}".upper(), c, c, 249, "display", 21, GOLD, tracking=4.5, bottom=True)
     for deg in (90, 270):
@@ -347,7 +383,7 @@ def seal_svg(name: str, place: str, year: int, core_lit=None, elective_lit=None,
     lit_n = 8 if core_lit is None else sum(1 for x in core_lit if x)
     label = f"Seal of {name}" + ("" if core_lit is None else f": {lit_n} of 8 core points lit")
     dim = f' width="{size}" height="{size}"' if size else ""
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"{dim} role="img" aria-label="{label}">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"{dim} role="img" aria-label="{html.escape(label)}">'
             f'{g.defs()}{svg_shapes(s)}{legend}</svg>\n')
 
 

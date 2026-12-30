@@ -56,9 +56,9 @@ Shai Shalev-Shwartz and Shai Ben-David. Cambridge University Press, 2014. Free o
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `QNT-801/uml/u01` | [PAC learning and finite hypothesis classes](uml.md#u01) | Chapters 2 to 4: empirical risk minimisation, the PAC and agnostic PAC models, uniform convergence for finite classes | 5 | Q7, week 1 |
-| `QNT-801/uml/u02` | [VC dimension and the growth function](uml.md#u02) | Chapter 5 (no free lunch, in brief) and Chapter 6: shattering, VC dimension, Sauer's lemma, the fundamental theorem | 5 | Q7, week 2 |
-| `QNT-801/uml/u03` | [Rademacher complexity and PAC-Bayes bounds](uml.md#u03) | Chapter 26 (Rademacher complexity, Massart's lemma, linear classes) and Chapter 31 (PAC-Bayes) | 5 | Q7, week 3 |
+| `QNT-801/uml/u01` | [PAC learning and finite hypothesis classes](uml.md#u01) | Chapters 2 to 4: empirical risk minimisation, the PAC and agnostic PAC models, uniform convergence for finite classes | 5 | Q8, week 1 |
+| `QNT-801/uml/u02` | [VC dimension and the growth function](uml.md#u02) | Chapter 5 (no free lunch, in brief) and Chapter 6: shattering, VC dimension, Sauer's lemma, the fundamental theorem | 5 | Q8, week 2 |
+| `QNT-801/uml/u03` | [Rademacher complexity and PAC-Bayes bounds](uml.md#u03) | Chapter 26 (Rademacher complexity, Massart's lemma, linear classes) and Chapter 31 (PAC-Bayes) | 5 | Q8, week 3 |
 
 ### Introduction to Online Convex Optimization
 
@@ -68,8 +68,8 @@ Elad Hazan. MIT Press, 2022, second edition. Free online: https://arxiv.org/abs/
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `QNT-801/hazan_oco/u01` | [Gradient descent and online gradient descent](hazan_oco.md#u01) | Chapter 2 (basic concepts in convex optimisation, gradient descent) and Chapter 3 (first-order algorithms for online convex optimisation) | 5 | Q7, week 4 |
-| `QNT-801/hazan_oco/u02` | [Experts, regularisation and bandit feedback](hazan_oco.md#u02) | Chapter 1 (the experts problem and Hedge), Chapter 5 (regularisation, follow the regularised leader, multiplicative updates) and Chapter 6 (bandit convex optimisation and EXP3) | 5 | Q7, week 5 |
+| `QNT-801/hazan_oco/u01` | [Gradient descent and online gradient descent](hazan_oco.md#u01) | Chapter 2 (basic concepts in convex optimisation, gradient descent) and Chapter 3 (first-order algorithms for online convex optimisation) | 5 | Q8, week 4 |
+| `QNT-801/hazan_oco/u02` | [Experts, regularisation and bandit feedback](hazan_oco.md#u02) | Chapter 1 (the experts problem and Hedge), Chapter 5 (regularisation, follow the regularised leader, multiplicative updates) and Chapter 6 (bandit convex optimisation and EXP3) | 5 | Q8, week 5 |
 
 ### Advances in Financial Machine Learning
 
@@ -79,8 +79,8 @@ Marcos López de Prado. Wiley, 2018. To buy or borrow. Unit pointers: from memor
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `QNT-801/afml/u01` | [Labels that overlap, sample uniqueness and purged k-fold](afml.md#u01) | Chapter 3 (labelling, the triple-barrier method), Chapter 4 (sample weights, concurrency and uniqueness) and Chapter 7 (cross-validation in finance: purging and embargo) | 5 | Q7, week 6 |
-| `QNT-801/afml/u02` | [Backtest overfitting, combinatorial purged cross-validation and the deflated Sharpe ratio](afml.md#u02) | Chapter 11 (the dangers of backtesting), Chapter 12 (backtesting through cross-validation, combinatorial purged cross-validation) and Chapter 14 (backtest statistics: probabilistic and deflated Sharpe ratio) | 5 | Q7, week 7 |
+| `QNT-801/afml/u01` | [Labels that overlap, sample uniqueness and purged k-fold](afml.md#u01) | Chapter 3 (labelling, the triple-barrier method), Chapter 4 (sample weights, concurrency and uniqueness) and Chapter 7 (cross-validation in finance: purging and embargo) | 5 | Q8, week 6 |
+| `QNT-801/afml/u02` | [Backtest overfitting, combinatorial purged cross-validation and the deflated Sharpe ratio](afml.md#u02) | Chapter 11 (the dangers of backtesting), Chapter 12 (backtesting through cross-validation, combinatorial purged cross-validation) and Chapter 14 (backtest statistics: probabilistic and deflated Sharpe ratio) | 5 | Q8, week 7 |
 
 ### Options, Futures, and Other Derivatives
 
@@ -90,8 +90,8 @@ John C. Hull. Pearson, 2018, tenth edition. To buy or borrow. Unit pointers: fro
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `QNT-801/hull/u01` | [Itô's lemma, geometric Brownian motion and the Black-Scholes-Merton price](hull.md#u01) | Chapter 14 (Wiener processes and Itô's lemma) and Chapter 15 (the Black-Scholes-Merton model) | 5 | Q7, week 8 |
-| `QNT-801/hull/u02` | [Risk-neutral valuation, change of measure and Monte Carlo](hull.md#u02) | Chapter 28 (martingales and measures: market price of risk, change of numeraire) with the Monte Carlo sections of Chapter 21 (basic numerical procedures) | 5 | Q7, week 9 |
+| `QNT-801/hull/u01` | [Itô's lemma, geometric Brownian motion and the Black-Scholes-Merton price](hull.md#u01) | Chapter 14 (Wiener processes and Itô's lemma) and Chapter 15 (the Black-Scholes-Merton model) | 5 | Q8, week 8 |
+| `QNT-801/hull/u02` | [Risk-neutral valuation, change of measure and Monte Carlo](hull.md#u02) | Chapter 28 (martingales and measures: market price of risk, change of numeraire) with the Monte Carlo sections of Chapter 21 (basic numerical procedures) | 5 | Q8, week 9 |
 
 ### Reinforcement Learning: An Introduction
 
@@ -101,6 +101,6 @@ Richard S. Sutton and Andrew G. Barto. MIT Press, 2018, second edition. Free onl
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `QNT-801/sutton_barto/u01` | [Bandits: action values, exploration and upper confidence bounds](sutton_barto.md#u01) | Chapter 2 (multi-armed bandits): action-value methods, incremental updates, nonstationary problems, upper-confidence-bound action selection | 5 | Q7, week 10 |
-| `QNT-801/sutton_barto/u02` | [Markov decision processes, Bellman equations and dynamic programming](sutton_barto.md#u02) | Chapter 3 (finite Markov decision processes) and Chapter 4 (dynamic programming: policy evaluation, policy improvement, value iteration) | 5 | Q7, week 11 |
-| `QNT-801/sutton_barto/u03` | [Temporal-difference learning: TD(0), Sarsa and Q-learning](sutton_barto.md#u03) | Chapter 6 (temporal-difference learning): TD prediction, Sarsa, Q-learning, Expected Sarsa | 5 | Q7, week 11 |
+| `QNT-801/sutton_barto/u01` | [Bandits: action values, exploration and upper confidence bounds](sutton_barto.md#u01) | Chapter 2 (multi-armed bandits): action-value methods, incremental updates, nonstationary problems, upper-confidence-bound action selection | 5 | Q8, week 10 |
+| `QNT-801/sutton_barto/u02` | [Markov decision processes, Bellman equations and dynamic programming](sutton_barto.md#u02) | Chapter 3 (finite Markov decision processes) and Chapter 4 (dynamic programming: policy evaluation, policy improvement, value iteration) | 5 | Q8, week 11 |
+| `QNT-801/sutton_barto/u03` | [Temporal-difference learning: TD(0), Sarsa and Q-learning](sutton_barto.md#u03) | Chapter 6 (temporal-difference learning): TD prediction, Sarsa, Q-learning, Expected Sarsa | 5 | Q8, week 11 |

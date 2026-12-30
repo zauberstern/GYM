@@ -1,0 +1,891 @@
+{
+  "course": "SEC-701",
+  "note": "The reading prepares the two hands-on Linux Foundation exams and the recorded defence, and supplies the packet-level and policy-level reasoning behind the zero-trust cluster and its attack log. Networking is read in Q5 and security in Q6; four sources are worked through and the rest are consulted.",
+  "sources": [
+    {
+      "id": "strong_lancey",
+      "title": "Networking and Kubernetes: A Layered Approach",
+      "authors": "James Strong and Vallery Lancey",
+      "kind": "book",
+      "tier": "core",
+      "why": "Builds cluster networking from the wire upwards: TCP/IP, Linux routing and netfilter, namespaces and CNI, then Services, DNS and ingress, which is the order the project is debugged in.",
+      "edition": "O'Reilly, 2021, first edition; six chapters",
+      "access": "To buy or borrow",
+      "checked": "memory",
+      "quarter": "Q5",
+      "feeds": [
+        "outside",
+        "artifact"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "The wire: Ethernet, IP, TCP, TLS and reading a capture",
+          "pointer": "Chapter 1, Networking Introduction: the layered models, Ethernet, IP, TCP and UDP, TLS, and the `tcpdump` examples",
+          "book_exercises": "Repeat the chapter's capture of a small web request on your own machine and label every segment.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "An Ethernet link has an MTU of 1500 bytes. What is the largest TCP payload in one IPv4 packet with no IP or TCP options?",
+              "a": "1460 bytes: 1500 minus 20 bytes of IPv4 header and 20 bytes of TCP header."
+            },
+            {
+              "q": "Which flags do the three segments of a TCP handshake carry, in order, and how does `tcpdump` print them?",
+              "a": "SYN, then SYN with ACK, then ACK. `tcpdump` prints `[S]`, `[S.]` and `[.]`."
+            }
+          ],
+          "worked": {
+            "q": "A capture with absolute sequence numbers shows: `10.0.1.5.41000 > 10.0.2.9.443: Flags [S], seq 1000`, then `10.0.2.9.443 > 10.0.1.5.41000: Flags [S.], seq 5000, ack 1001`, then `Flags [.], ack 5001` from the client, then the client sends 517 bytes of TLS ClientHello. What sequence range does the ClientHello segment carry and what acknowledgement number does the server send for it?",
+            "steps": [
+              "A SYN uses up one sequence number, so the client's first data byte is 1001.",
+              "517 bytes starting at 1001 occupy 1001 to 1517; `tcpdump` prints the range as `seq 1001:1518`, where the second number is the next byte expected.",
+              "The server acknowledges the next byte it expects, which is 1518."
+            ],
+            "answer": "The segment is `seq 1001:1518`, length 517, and the server replies with `ack 1518`."
+          },
+          "faded": {
+            "q": "A cluster uses the pod range 10.244.0.0/16 and gives each node a /24 out of it. How many nodes can be given a range, how many addresses does each node range hold, and which node range holds the pod 10.244.37.200?",
+            "given": [
+              "A /24 carved from a /16 uses 8 more prefix bits, so there are $2^8$ node ranges.",
+              "Each /24 leaves 8 host bits."
+            ],
+            "todo": [
+              "Compute the number of addresses in a /24.",
+              "Read the third octet of the pod address to name its node range."
+            ],
+            "answer": "256 node ranges of 256 addresses each (254 once the network and broadcast addresses are left out). The pod is in 10.244.37.0/24."
+          },
+          "form_a": [
+            {
+              "q": "Two captures are taken on a client pod. In capture 1 the client sends `[S]` to 10.244.2.7 port 5432 at 0 s, 1 s, 3 s and 7 s and nothing comes back. In capture 2 the client sends `[S]` to 10.244.2.8 port 5432 and receives `[R.]` within a millisecond. For each capture say what happened to the SYN and name one likely cause.",
+              "a": "Capture 1: the SYN or its reply is being discarded silently; the sender retransmits with doubling gaps. Likely causes are a policy or firewall rule with a drop action, or no route back. Capture 2: the SYN reached a host whose TCP stack answered with a reset, so the path works and nothing listens on that port (or a rule rejects with a TCP reset). A drop points at the network or policy; a reset points at the destination host.",
+              "points": 5
+            },
+            {
+              "q": "A client verifies a server chain on 2026-05-10. The leaf is valid from 2026-03-01 to 2026-05-30 and has the subject alternative name `DNS:api.shop.svc`. The intermediate is valid from 2025-05-01 to 2026-05-01. The root is valid until 2035. The client connects to the name `api.shop.svc`. Does verification succeed? Name every check that fails.",
+              "a": "It fails. The name matches and the leaf is inside its validity period, but the intermediate expired on 2026-05-01, nine days earlier, so the chain is not valid. Every certificate in the chain must be valid at the time of the check. The fix is a renewed intermediate and a leaf served with the new chain.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Two captures are taken on a client pod. In capture 1 the client sends `[S]` to 10.244.4.9 port 6379 and receives an ICMP message `10.244.4.9 tcp port 6379 unreachable`. In capture 2 the client completes `[S]`, `[S.]`, `[.]` with 10.244.4.10 port 6379 and the server then sends `[F.]` before any data. For each capture say at which layer the connection failed and name one likely cause.",
+              "a": "Capture 1: a closed TCP port answers with a reset, not with ICMP, so the ICMP port unreachable comes from a packet filter rule with a reject action (the default reject type of iptables) on the host or on the path. The failure is at the network layer, by policy. Capture 2: the handshake completed, so routing, policy and the listener are fine; the application accepted and closed the connection. The failure is in the application, for example a connection limit or an access list in the server itself.",
+              "points": 5
+            },
+            {
+              "q": "A mesh issues workload certificates valid for 24 hours. A server presents a leaf valid from 2026-06-01 00:00 UTC to 2026-06-02 00:00 UTC with the name `URI:spiffe://cluster.local/ns/pay/sa/api`; the intermediate and root are valid for years. The client's clock reads 2026-05-31 23:50 UTC, and the client's policy only allows the peer identity `spiffe://cluster.local/ns/pay/sa/web`. Name the two independent reasons the connection is refused.",
+              "a": "First, by the client's clock the leaf is not yet valid (its start is 10 minutes in the future), so chain verification fails; the fix is clock synchronisation, or issuing with a start time set slightly in the past. Second, even with a valid chain the peer identity is `.../sa/api`, not `.../sa/web`, so authorisation refuses it. Authentication (is the chain valid) and authorisation (is this identity allowed) are separate checks.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how you decide from a packet capture at which layer a failing connection breaks, and what you check next at each layer.",
+            "key_points": [
+              "No ARP or neighbour reply for the next hop means the fault is on the local link or in the address plan, before IP routing matters.",
+              "A SYN that is retransmitted with no answer means a silent drop or a missing return route; capture at the destination to see whether the SYN arrived.",
+              "A reset or an ICMP unreachable is an active refusal: a reset comes from a host with no listener, an ICMP reject usually from a filter rule.",
+              "A completed handshake followed by a TLS alert points at certificates: validity dates, trust chain, name or client certificate.",
+              "A completed handshake and TLS session with an error status or an early close is an application fault, and the network is cleared."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Linux networking: routing, netfilter, iptables, nftables and conntrack",
+          "pointer": "Chapter 2, Linux Networking: network interfaces, bridges, the routing table, netfilter hooks, conntrack, iptables tables and chains, IPVS and eBPF",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "In iptables, which table and chain rewrite the destination of a packet that arrives from another host, and which chain does the same for a packet generated by a local process?",
+              "a": "The `nat` table: `PREROUTING` for packets arriving on an interface, `OUTPUT` for locally generated packets."
+            },
+            {
+              "q": "After the first packet of a connection has had its destination rewritten, how are the later packets and the replies translated?",
+              "a": "By conntrack. Only the first packet of a connection traverses the `nat` table; the connection entry then rewrites later packets the same way and reverses the change on replies."
+            }
+          ],
+          "worked": {
+            "q": "A Service chain written by kube-proxy holds three rules in order: `-m statistic --mode random --probability 0.33333 -j KUBE-SEP-A`, then `-m statistic --mode random --probability 0.50000 -j KUBE-SEP-B`, then `-j KUBE-SEP-C`. What share of new connections does each endpoint get?",
+            "steps": [
+              "Rules are tried in order and a rule only sees the connections the earlier rules did not take.",
+              "A takes 1/3 of all new connections, leaving 2/3.",
+              "B takes half of the remaining 2/3, which is 1/3 of the total, leaving 1/3.",
+              "C has no match condition and takes everything left, 1/3."
+            ],
+            "answer": "One third each. The rising probabilities are what make the split even."
+          },
+          "faded": {
+            "q": "A node has the routes `default via 192.168.1.1 dev eth0`, `10.244.0.0/24 dev cni0 scope link`, `10.244.1.0/24 via 192.168.1.12 dev eth0`, `10.244.2.0/24 via 192.168.1.13 dev eth0` and `192.168.1.0/24 dev eth0 scope link`. Give the next hop and device for packets to 10.244.0.5, 10.244.1.9, 10.244.3.4 and 192.168.1.13, and say which result shows a fault.",
+            "given": [
+              "The kernel picks the matching route with the longest prefix.",
+              "10.244.0.5 matches 10.244.0.0/24, so it is delivered directly on `cni0`."
+            ],
+            "todo": [
+              "Match 10.244.1.9 and 192.168.1.13 against the /24 routes.",
+              "Find which route is left for 10.244.3.4 and say where the packet goes."
+            ],
+            "answer": "10.244.0.5: direct on `cni0`. 10.244.1.9: via 192.168.1.12 on `eth0`. 192.168.1.13: direct on `eth0`. 10.244.3.4: only the default route matches, so it goes to 192.168.1.1, the outside gateway. That is the fault: the route for the pod range of a fourth node is missing."
+          },
+          "form_a": [
+            {
+              "q": "A node's `filter` table has `-P FORWARD DROP` and these rules in order: (1) `-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT`, (2) `-A FORWARD -s 10.244.0.0/16 -d 10.244.0.0/16 -p tcp --dport 8080 -j ACCEPT`, (3) `-A FORWARD -s 10.244.1.0/24 -j REJECT`, (4) `-A FORWARD -d 10.244.2.0/24 -p tcp --dport 5432 -j ACCEPT`. Give the verdict and the deciding rule for these new connections: (a) 10.244.1.4 to 10.244.2.7 TCP 8080, (b) 10.244.1.4 to 10.244.2.7 TCP 5432, (c) 10.244.3.9 to 10.244.2.7 TCP 5432, (d) 10.244.3.9 to 10.244.2.7 UDP 53.",
+              "a": "(a) Accepted by rule 2. (b) Rejected by rule 3, which comes before rule 4; the sender gets an ICMP port unreachable. (c) Accepted by rule 4. (d) No rule matches, so the chain policy drops it silently. Replies to (a) and (c) are accepted by rule 1.",
+              "points": 5
+            },
+            {
+              "q": "Pod 10.244.1.4 on node 1 connects to the ClusterIP 10.96.0.50 port 80. kube-proxy in iptables mode picks the endpoint 10.244.2.8 port 8080 on node 2. Give the source and destination address and the destination port of the request as seen by `tcpdump` (a) inside the client pod and (b) inside the server pod, and of the reply as seen (c) inside the client pod.",
+              "a": "(a) 10.244.1.4 to 10.96.0.50 port 80: the rewrite happens on node 1 after the packet leaves the pod. (b) 10.244.1.4 to 10.244.2.8 port 8080: the destination was rewritten and the source kept. (c) The reply appears to come from 10.96.0.50 port 80: conntrack on node 1 reverses the translation before the packet enters the client pod. The ClusterIP never appears on the wire between the nodes.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A node runs this nftables chain: `chain forward { type filter hook forward priority 0; policy drop; ct state established,related accept; ip saddr 10.20.0.0/16 tcp dport 443 accept; ip daddr 10.20.5.0/24 drop; ip saddr 10.20.5.0/24 udp dport 53 accept; }`. Give the verdict and the deciding statement for these new flows: (a) 10.20.1.3 to 10.20.5.8 TCP 443, (b) 10.20.1.3 to 10.20.5.8 TCP 22, (c) 10.20.5.8 to 10.20.9.2 UDP 53, (d) 10.20.5.8 to 10.20.9.2 TCP 53.",
+              "a": "(a) Accepted by the `tcp dport 443` rule, which comes before the drop for the 10.20.5.0/24 destination. (b) Dropped by `ip daddr 10.20.5.0/24 drop`. (c) Accepted by the last rule. (d) No rule matches, so the chain policy drops it. Replies to (a) and (c) are accepted by the `ct state` rule.",
+              "points": 5
+            },
+            {
+              "q": "A NodePort Service on port 30080 has `externalTrafficPolicy: Cluster` and one endpoint, 10.244.2.8 port 8080, on node 2. A client at 203.0.113.7 connects to node 1 at 192.168.1.11 port 30080. With kube-proxy in iptables mode, which source address does the server pod see, why, and what changes if the policy is set to `Local`?",
+              "a": "The pod sees an address of node 1, not 203.0.113.7. Node 1 rewrites the destination to the pod and also masquerades the source, so that the reply returns through node 1 where conntrack can reverse both changes. With `Local` the node does not masquerade and the client address is kept, but a node only serves endpoints of its own: node 1 has none, so connections to node 1 are dropped and the client or load balancer must use node 2.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the path of the first packet and of the later packets of a connection from a pod to a ClusterIP when kube-proxy runs in iptables mode.",
+            "key_points": [
+              "The ClusterIP is not assigned to any interface; it exists only as a match in the `nat` table rules on every node.",
+              "The first packet passes `PREROUTING` (or `OUTPUT` for host processes), jumps to the Service chain and one endpoint chain is picked at random.",
+              "The endpoint chain rewrites the destination to a pod address and port, and conntrack records the mapping.",
+              "Later packets and replies never traverse the `nat` rules again; conntrack applies and reverses the recorded translation.",
+              "Rules are walked in sequence, so the cost of the first packet and of every rule update grows with the number of Services, which is what IPVS and eBPF maps avoid."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Network namespaces, CNI, overlays, MTU and secondary interfaces",
+          "pointer": "Chapter 3, Container Networking Basics, and chapter 4, Kubernetes Networking Introduction: namespaces and veth pairs, bridge and overlay modes, the CNI specification and plugins, NetworkPolicy",
+          "book_exercises": "Build the chapter's namespace, veth pair and bridge by hand with `ip` before reading the CNI part.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "What does a veth pair connect in the usual pod set-up, and where does each end sit?",
+              "a": "It connects the pod's network namespace to the host's. One end is `eth0` inside the pod; the other end sits in the host namespace, attached to a bridge or routed directly."
+            },
+            {
+              "q": "How many bytes does VXLAN add to a packet on an IPv4 underlay, and what are they?",
+              "a": "50 bytes: the inner Ethernet header (14), the VXLAN header (8), the outer UDP header (8) and the outer IPv4 header (20)."
+            }
+          ],
+          "worked": {
+            "q": "Nodes have an MTU of 1500 and the CNI plugin uses VXLAN over IPv4. What MTU must the pod interfaces have, what TCP MSS follows for IPv4 traffic between pods, and what does a user see if pod interfaces are left at 1500 and the network discards ICMP fragmentation-needed messages?",
+            "steps": [
+              "VXLAN over IPv4 adds 50 bytes, so the pod MTU is $1500 - 50 = 1450$.",
+              "The MSS is the MTU minus 20 bytes of IPv4 and 20 bytes of TCP header: $1450 - 40 = 1410$.",
+              "With a pod MTU of 1500 the pods agree an MSS of 1460. A full segment becomes a 1550-byte outer packet, which does not fit the underlay.",
+              "Small packets still fit, so handshakes and short requests work; the sender never learns the smaller path MTU, so full-size segments vanish and large transfers hang."
+            ],
+            "answer": "Pod MTU 1450 and MSS 1410. With the wrong MTU and ICMP filtered, connections open and small requests succeed but large responses stall."
+          },
+          "faded": {
+            "q": "The same cluster moves to an IPv6 underlay with MTU 1500, still using VXLAN, and pods still talk IPv4 to each other. What is the encapsulation overhead, the pod MTU and the TCP MSS between pods?",
+            "given": [
+              "Only the outer IP header changes: an IPv6 header is 40 bytes, not 20.",
+              "The inner packet is still IPv4, so the MSS is the pod MTU minus 40."
+            ],
+            "todo": [
+              "Add up the inner Ethernet, VXLAN, UDP and outer IPv6 headers.",
+              "Subtract the overhead from 1500, then subtract the inner IPv4 and TCP headers."
+            ],
+            "answer": "Overhead $14 + 8 + 8 + 40 = 70$ bytes, pod MTU 1430, MSS 1390."
+          },
+          "form_a": [
+            {
+              "q": "A node's CNI configuration has the fragment `\"type\": \"bridge\", \"bridge\": \"cni0\", \"isGateway\": true, \"ipMasq\": true, \"ipam\": {\"type\": \"host-local\", \"subnet\": \"10.244.3.0/24\"}`. Which address does `cni0` get, which address does the first pod get, how many pods can receive an address, and with which source address does a pod's packet to 8.8.8.8 leave the node?",
+              "a": "`host-local` takes the first address of the subnet, 10.244.3.1, as the gateway, and `isGateway` assigns it to `cni0`. The first pod gets 10.244.3.2. Pods can use 10.244.3.2 to 10.244.3.254, which is 253 addresses. `ipMasq` makes the node masquerade traffic from this network to destinations outside it, so the packet leaves with the node's own address.",
+              "points": 5
+            },
+            {
+              "q": "A pod carries the annotation `k8s.v1.cni.cncf.io/networks: storage-net`, and `storage-net` is a NetworkAttachmentDefinition in the pod's namespace that uses macvlan on the node's `eth1` with the range 192.168.50.0/24. Which interfaces does the pod have, which one carries its default route, and does a default-deny NetworkPolicy in the namespace filter traffic on the second interface?",
+              "a": "The pod has `lo`, `eth0` from the cluster's default network and `net1` from the attachment. The default route and the pod IP reported in the pod status stay on `eth0`. A standard NetworkPolicy is enforced by the plugin of the default network and covers `eth0` only; traffic on `net1` bypasses it. The secondary network needs its own control, for example a separate multi-network policy implementation or isolation in the underlying network.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A node's `host-local` IPAM configuration reads `\"subnet\": \"10.244.8.0/25\", \"rangeStart\": \"10.244.8.10\", \"rangeEnd\": \"10.244.8.100\", \"gateway\": \"10.244.8.1\"`. How many pods on this node can receive an address, which is the highest address the /25 itself could hold for a host, and what happens to the next pod scheduled once the range is used up?",
+              "a": "10 to 100 inclusive is 91 addresses, so 91 pods. A /25 starting at 10.244.8.0 ends at 10.244.8.127 (broadcast), so the highest host address is 10.244.8.126. For the 92nd pod the plugin's ADD call fails because no address is free; the sandbox cannot be created, the pod stays in `ContainerCreating` and its events show the failed sandbox creation with the IPAM error.",
+              "points": 5
+            },
+            {
+              "q": "A pod in namespace `tenant-b` carries the annotation `k8s.v1.cni.cncf.io/networks: tenant-a/backup-net@bk0`. What is the pod asking Multus for, what will the extra interface be called, and which Multus setting makes a multi-tenant cluster refuse this request?",
+              "a": "It asks for an extra interface from the NetworkAttachmentDefinition `backup-net` that lives in namespace `tenant-a`, and the part after `@` names the interface `bk0` (without it the name would be `net1`). By default Multus accepts a reference into another namespace, so tenant B could join tenant A's network. Setting `namespaceIsolation` to true in the Multus configuration makes it refuse attachments from other namespaces, and the pod then fails to start with a sandbox error.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what happens between the kubelet deciding to start a pod and the pod having a working address, and who does each step.",
+            "key_points": [
+              "The container runtime creates the pod sandbox with a new network namespace that all containers of the pod share.",
+              "The runtime, not the kubelet, calls the CNI plugins listed in the node's configuration with the ADD command and the path of the namespace.",
+              "The main plugin creates the interface, typically a veth pair with one end moved into the namespace, and wires the host end to a bridge, a route or an eBPF program.",
+              "The IPAM plugin allocates an address from the node's range, and the plugin sets the address and routes inside the namespace.",
+              "The result goes back to the runtime and into the pod status; on deletion the runtime calls DEL so the address is released."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Services, cluster DNS, and Gateway API across namespaces",
+          "pointer": "Chapter 5, Kubernetes Networking Abstractions: Services and endpoints, headless Services, DNS, ingress and service mesh; read with the Gateway API documentation listed as a reference",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A pod's resolver has `options ndots:5` and three search domains. Why does a lookup of `example.com` send several queries before the right one?",
+              "a": "The name has fewer than 5 dots, so the resolver first tries it with each search domain appended, getting a negative answer each time, and only then asks for `example.com` itself."
+            },
+            {
+              "q": "What does cluster DNS return for the name of a headless Service, compared with a normal ClusterIP Service?",
+              "a": "For a headless Service, one address record per ready pod behind it. For a ClusterIP Service, the single virtual address of the Service."
+            }
+          ],
+          "worked": {
+            "q": "A pod in namespace `shop` has `search shop.svc.cluster.local svc.cluster.local cluster.local` and `options ndots:5`. It looks up `db.data`, where `db` is a Service in namespace `data`. Which names are queried, in order, and which one answers?",
+            "steps": [
+              "`db.data` has one dot, fewer than 5, so the search list is used first.",
+              "First try: `db.data.shop.svc.cluster.local`. No such Service exists, so the answer is NXDOMAIN.",
+              "Second try: `db.data.svc.cluster.local`. This is the Service `db` in namespace `data`, so it answers and the resolver stops."
+            ],
+            "answer": "Two names are queried: `db.data.shop.svc.cluster.local` fails and `db.data.svc.cluster.local` returns the ClusterIP."
+          },
+          "faded": {
+            "q": "The same pod looks up `payments.internal.example.com`. How many names are queried before an answer with `ndots:5`, how many with `ndots:2`, and how can the application avoid the extra queries without changing the pod's resolver options?",
+            "given": [
+              "The name has 3 dots.",
+              "With 3 dots and `ndots:5` the search list is tried first, one query name per search domain."
+            ],
+            "todo": [
+              "Count the names tried with `ndots:5`, including the final absolute one.",
+              "Compare 3 dots with `ndots:2` and say which name is tried first.",
+              "State what a trailing dot does."
+            ],
+            "answer": "With `ndots:5`: four names, three failing search attempts and then the name itself. With `ndots:2`: the name is tried as written first, so one. Writing the name with a trailing dot, `payments.internal.example.com.`, makes it absolute and skips the search list."
+          },
+          "form_a": [
+            {
+              "q": "A Gateway `shared-gw` in namespace `infra` has a listener with `allowedRoutes: namespaces: from: Selector` and the selector `matchLabels: gateway-access: \"true\"`. Namespace `tenant-a` carries that label and `tenant-b` does not. Each tenant creates an HTTPRoute with a `parentRefs` entry naming `shared-gw` in `infra`. Which route serves traffic, how does the other tenant see the refusal, and what would happen with `allowedRoutes` left out?",
+              "a": "Only the route in `tenant-a` attaches. The route in `tenant-b` is not attached; its status for that parent shows the condition `Accepted` as false with the reason `NotAllowedByListeners`. With `allowedRoutes` left out the default is `from: Same`, so only routes in `infra` itself could attach and both tenant routes would be refused.",
+              "points": 5
+            },
+            {
+              "q": "Namespace `web` has a policy that denies all egress, plus one that lets pods labelled `app: front` send TCP to pods labelled `app: api` on port 8080. From a `front` pod, a request to `http://api.web.svc:8080` fails with a name resolution timeout, while a request to the pod IP of `api` succeeds. What is missing, and what exactly must the extra rule allow?",
+              "a": "The DNS query is blocked by the default deny. Add an egress rule to the cluster DNS pods: a `to` entry combining a `namespaceSelector` for `kubernetes.io/metadata.name: kube-system` with a `podSelector` for `k8s-app: kube-dns`, on port 53 for both UDP and TCP. Connections to the Service address then work as well, because policy is applied to the pod the connection is translated to.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "An HTTPRoute in namespace `tenant-b` is attached to a Gateway and lists a `backendRefs` entry for the Service `billing` in namespace `tenant-a`, port 8080. No other objects exist. What happens to requests on this route, which status condition shows it, and which object, in which namespace, would allow the reference?",
+              "a": "A reference across namespaces is not honoured without consent from the target namespace. The route's `ResolvedRefs` condition is false with the reason `RefNotPermitted`, and requests that match the rule get a 500 response. A ReferenceGrant in `tenant-a`, the namespace of the Service, allows it: `from` lists group `gateway.networking.k8s.io`, kind `HTTPRoute`, namespace `tenant-b`, and `to` lists the core group and kind `Service`. For a zero-trust cluster the absence of the grant is the control.",
+              "points": 5
+            },
+            {
+              "q": "A namespace denies all egress except UDP port 53 to the cluster DNS pods. Most lookups work, but one name with many address records fails. A capture shows the UDP query, a UDP response with the `TC` flag set, then `[S]` segments to 10.96.0.10 port 53 retransmitted with no answer. Explain the capture and give the fix.",
+              "a": "The answer did not fit in the UDP response, so the server set the truncation flag and the resolver retried over TCP. The policy only allows UDP 53, so the TCP SYN is dropped and the lookup times out. Allow TCP port 53 to the DNS pods as well as UDP.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how Gateway API splits the work of exposing `https://shop.example.com/cart` between the platform owner and a tenant, and where each can see why a route does not work.",
+            "key_points": [
+              "A GatewayClass names the controller that implements gateways; it is installed with the infrastructure.",
+              "A Gateway, owned by the platform operator, defines listeners: port, protocol, hostname, TLS certificate and which namespaces may attach routes.",
+              "An HTTPRoute, owned by the tenant, attaches with `parentRefs` and matches hostnames, paths and headers to backends.",
+              "A backend or certificate in another namespace needs a ReferenceGrant created in that namespace, so the owner of the target consents.",
+              "Status conditions report each step: `Accepted` and `Programmed` on the Gateway, `Accepted` and `ResolvedRefs` per parent on the route."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cilium_docs",
+      "title": "Cilium documentation",
+      "authors": "The Cilium Authors",
+      "kind": "course",
+      "tier": "core",
+      "why": "The project's datapath: service handling without kube-proxy, identity-based policy up to layer 7, and the Hubble flow records that serve as the detection evidence in the attack log.",
+      "edition": "Stable version online, sections Networking (Kubernetes Networking, eBPF Datapath), Security (Overview of Network Policy) and Observability (Network Observability with Hubble)",
+      "access": "Free online: docs.cilium.io",
+      "checked": "toc_web",
+      "quarter": "Q5",
+      "feeds": [
+        "artifact",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Cilium: services without kube-proxy, identity policy and Hubble flows",
+          "pointer": "Networking: Kubernetes Networking, the page Kubernetes Without kube-proxy, and eBPF Datapath; Security: Overview of Network Policy (layer 3, layer 4, layer 7 and DNS-based rules); Observability: Network Observability with Hubble",
+          "book_exercises": "Work through the documentation's kube-proxy-free installation on a local kubeadm cluster and keep the validation output.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Cilium does not key its policy on pod IP addresses. What does it key on, and where does that value come from?",
+              "a": "On a numeric security identity. Each distinct set of security-relevant labels gets one identity, and all pods with the same labels share it."
+            },
+            {
+              "q": "What does a Hubble flow with verdict `DROPPED` and reason `Policy denied` tell you that a capture of an unanswered SYN does not?",
+              "a": "That the datapath itself discarded the packet because of policy, at which endpoint, and the identities, namespaces and pod names of source and destination."
+            }
+          ],
+          "worked": {
+            "q": "A CiliumNetworkPolicy selects `app: api` and has one ingress rule: `fromEndpoints` with `app: web`, and `toPorts` with port 8080 TCP and the HTTP rule `method: GET`, `path: /v1/.*`. What happens to (a) `GET /v1/items` from a `web` pod, (b) `POST /v1/items` from a `web` pod, (c) `GET /v1/items` from a `batch` pod, and (d) a connection opened by the `api` pod to a database?",
+            "steps": [
+              "The policy has an ingress rule, so `api` pods are in default deny for ingress; it has no egress rule, so egress stays open.",
+              "(a) matches identity, port, method and path, so the proxy forwards it.",
+              "(b) passes layer 3 and 4 but fails the HTTP rule; the proxy answers with status 403 and the connection stays up.",
+              "(c) fails at layer 3: the identity of `batch` is not allowed, so the SYN is dropped and the client times out.",
+              "(d) is egress from `api`, which this policy does not restrict."
+            ],
+            "answer": "(a) forwarded, (b) refused with HTTP 403, (c) dropped at the packet level, (d) allowed."
+          },
+          "faded": {
+            "q": "A kubeadm cluster was initialised with `--skip-phases=addon/kube-proxy` and Cilium was installed with `kubeProxyReplacement=true` and nothing else. The Cilium agents cannot reach the API server at 10.96.0.1 port 443 and never become ready. Why, what is the fix, and how do you confirm afterwards that Cilium is handling Services?",
+            "given": [
+              "10.96.0.1 is the ClusterIP of the `kubernetes` Service; a ClusterIP only works once something on the node translates it.",
+              "With no kube-proxy, the only component that could translate it is the Cilium agent itself, which has not started yet."
+            ],
+            "todo": [
+              "Name the two installation values that give the agent a direct address for the API server.",
+              "Name one check on the Cilium side and one on the iptables side that shows Services are served from eBPF maps."
+            ],
+            "answer": "The agent needs the API server to start but is itself the component that would make the ClusterIP reachable. Set `k8sServiceHost` and `k8sServicePort` to the real address and port of the API server (for example the control plane endpoint and 6443). Afterwards the agent's status output reports the kube-proxy replacement as enabled and its service list shows the ClusterIPs with their backends, while `iptables-save` on a node contains no `KUBE-SVC` chains."
+          },
+          "form_a": [
+            {
+              "q": "In namespace `tenant-a` one CiliumNetworkPolicy selects `app: db` and has a single ingress rule: `fromEndpoints` with `app: api`, `toPorts` with port 5432 TCP. No other policy exists. Say whether each flow is forwarded or dropped: (a) `api` to `db` on 5432, (b) `web` to `db` on 5432, (c) `api` to `db` on 9187, (d) `db` to an address on the internet, (e) `web` to `api` on 8080.",
+              "a": "(a) Forwarded. (b) Dropped: `db` is in default deny for ingress and `web` is not allowed. (c) Dropped: the rule only opens port 5432. (d) Forwarded: the policy has no egress section, so `db` is not in default deny for egress. (e) Forwarded: no policy selects `api`, so it has no default deny at all.",
+              "points": 5
+            },
+            {
+              "q": "During a scripted attack Hubble prints `tenant-b/scan-7d (ID:48213) -> tenant-a/db-0:5432 (ID:31007) Policy denied DROPPED (TCP Flags: SYN)`. State what this line proves for the attack log, give a `hubble observe` command that lists only such flows between the two tenants, and name the Prometheus metric family in which Hubble counts them.",
+              "a": "It proves the attempt reached the datapath and was discarded there by network policy: a new connection (SYN) from a pod of tenant B, with identity 48213, to the database pod of tenant A on port 5432 was dropped, so the block was a control and not an accident of routing. The command is `hubble observe --verdict DROPPED --from-namespace tenant-b --to-namespace tenant-a`. Drops are counted in `hubble_drop_total`, labelled with the reason, once the drop metric is enabled.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A CiliumNetworkPolicy selects `app: pay` and has one egress rule: `toFQDNs` with `matchName: api.bank.example`, and `toPorts` with port 443 TCP. Nothing else is allowed. The `pay` pod cannot connect to `api.bank.example`. Explain why, and state the two things the extra egress rule must contain for the name-based rule to work.",
+              "a": "The policy puts `pay` in default deny for egress, so its DNS queries are dropped and the name never resolves. Cilium also learns which addresses belong to a name only by seeing the DNS answers in its DNS proxy. The extra rule must (1) allow egress to the cluster DNS pods on port 53, and (2) carry a DNS rule on that port, for example `rules: dns:` with `matchPattern: \"*\"`, so the queries pass through the proxy. Allowing port 53 without the DNS rule lets names resolve but leaves the name-to-address mapping unknown, so the connection to port 443 is still dropped.",
+              "points": 5
+            },
+            {
+              "q": "During a scripted attack Hubble prints `tenant-a/web-5c (ID:22110) -> tenant-a/api-9f:8080 (ID:22544) http-request DROPPED (HTTP/1.1 DELETE http://api:8080/v1/items/7)`. At which layer was this refused, what did the client receive, why did a plain layer 4 rule not produce such a record, and which `hubble observe` command lists only such flows in the namespace?",
+              "a": "At layer 7: the connection was allowed, and the proxy refused this one request because no HTTP rule allows `DELETE` on that path. The client received an HTTP 403 response. Methods and paths are only visible when a layer 7 rule sends the port through the proxy; with a layer 4 rule the request would have been forwarded and recorded only as TCP. The command is `hubble observe --namespace tenant-a --protocol http --verdict DROPPED`.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how Cilium serves a ClusterIP without kube-proxy, and why policy keyed on identity keeps working when pods are replaced.",
+            "key_points": [
+              "eBPF programs attached at the socket layer and at the network devices look the Service address up in a hash map of backends; there is no chain of rules to walk.",
+              "For connections opened by pods and host processes the translation happens once, at connect time, so no per-packet address rewriting is needed.",
+              "The agent needs a direct address for the API server, because the `kubernetes` ClusterIP does not work until the agent runs.",
+              "An identity belongs to a set of labels, and each endpoint's policy map lists allowed identities and ports; a replacement pod with the same labels only adds an address-to-identity entry.",
+              "Hubble reads the events of the same datapath, so every forwarded or dropped flow is recorded with identities, verdict and reason."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rice",
+      "title": "Container Security: Fundamental Technology Concepts that Protect Containerized Applications",
+      "authors": "Liz Rice",
+      "kind": "book",
+      "tier": "core",
+      "why": "Explains from the kernel upwards what isolates a container and how each layer fails, which is what the system hardening, supply chain and runtime security domains of CKS test and what the attack log has to argue.",
+      "edition": "O'Reilly, 2020, first edition; 14 chapters",
+      "access": "To buy or borrow",
+      "checked": "memory",
+      "quarter": "Q6",
+      "feeds": [
+        "outside",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "What a container is: capabilities, cgroups and namespaces",
+          "pointer": "Chapters 1 to 4: Container Security Threats; Linux System Calls, Permissions, and Capabilities; Control Groups; Container Isolation",
+          "book_exercises": "Follow chapter 4 and build an isolated process by hand with `unshare` and a new root filesystem.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Which Linux capability does `chown` on a file owned by another user need, and which one does `mount` need?",
+              "a": "`CAP_CHOWN` for changing ownership and `CAP_SYS_ADMIN` for mounting."
+            },
+            {
+              "q": "Which namespace must a process be given so that `ps` shows only its own process tree, and what else must be done for `ps` to reflect it?",
+              "a": "A new PID namespace, and a fresh `/proc` mounted inside it (in its own mount namespace), because `ps` reads `/proc`."
+            }
+          ],
+          "worked": {
+            "q": "A container has the limits `memory: 256Mi` and `cpu: 500m` on a node with cgroup v2. What do `memory.max` and `cpu.max` contain, what happens when the process holds 300 MiB of memory, and what happens when it tries to use a whole core?",
+            "steps": [
+              "256 MiB is $256 \\times 1024 \\times 1024 = 268435456$ bytes, written to `memory.max`.",
+              "500m is half a core: 50000 microseconds of CPU time per 100000 microsecond period, so `cpu.max` holds `50000 100000`.",
+              "Memory cannot be throttled. When usage would pass `memory.max` and nothing can be reclaimed, the kernel kills a process in the cgroup; the container shows the reason `OOMKilled` and exit code 137.",
+              "CPU can be throttled. After 50 ms of CPU time in a period the cgroup is paused until the next period; nothing is killed."
+            ],
+            "answer": "`memory.max` is 268435456 and `cpu.max` is `50000 100000`. At 300 MiB the container is killed and restarted; at full CPU demand it is throttled to half a core."
+          },
+          "faded": {
+            "q": "A container runs as user 0 with `capabilities: drop: [ALL]` and no added capabilities. Which of these succeed: (a) listening on TCP port 8080, (b) `chown` of a file to user 1000, (c) reading a file owned by user 1000 with mode 0600, (d) `mount -t tmpfs`?",
+            "given": [
+              "User 0 without capabilities is treated like any other user by the kernel's permission checks.",
+              "(a) succeeds: a port above 1023 needs no capability."
+            ],
+            "todo": [
+              "Name the capability each of (b), (c) and (d) would need.",
+              "Conclude for each whether it succeeds with an empty capability set."
+            ],
+            "answer": "(a) succeeds. (b) fails: it needs `CAP_CHOWN`. (c) fails: bypassing file permissions needs `CAP_DAC_OVERRIDE`, and user 0 is neither the owner nor granted access by the mode bits. (d) fails: it needs `CAP_SYS_ADMIN`."
+          },
+          "form_a": [
+            {
+              "q": "A container has the limits `memory: 512Mi` and `cpu: 250m` on a cgroup v2 node. Give the contents of `memory.max` and `cpu.max`. The container runs one thread in a busy loop for 10 seconds of wall time: how much CPU time does it receive and in how many periods is it throttled?",
+              "a": "`memory.max` is $512 \\times 1048576 = 536870912$. `cpu.max` is `25000 100000`. The thread gets 25 ms in every 100 ms period, so 2.5 seconds of CPU time over 10 seconds, and it is throttled in all 100 periods.",
+              "points": 5
+            },
+            {
+              "q": "A container runs as user 0 with `capabilities: drop: [ALL]`, `add: [NET_ADMIN]`, in a pod with its own network namespace. Which of these succeed: (a) adding a route inside the pod, (b) `chown` of a file to another user, (c) loading a kernel module, (d) changing the node's routing table? Would a namespace that enforces the baseline Pod Security Standard admit the pod?",
+              "a": "(a) succeeds: `CAP_NET_ADMIN` covers network configuration in the pod's own namespace. (b) fails: no `CAP_CHOWN`. (c) fails: it needs `CAP_SYS_MODULE`. (d) fails: the capability applies to the pod's network namespace, not the host's, unless `hostNetwork` is true. The pod is rejected under baseline, which allows adding only the capabilities on its fixed list of runtime defaults, and `NET_ADMIN` is not on that list.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A container has the limits `memory: 128Mi` and `cpu: 1500m` on a cgroup v2 node. Give the contents of `memory.max` and `cpu.max`. The container runs four busy threads for 2 seconds of wall time on a node with four idle cores: how much CPU time does it receive in total, and after how much wall time in each period is the quota used up?",
+              "a": "`memory.max` is $128 \\times 1048576 = 134217728$. `cpu.max` is `150000 100000`. The quota is 150 ms of CPU time per 100 ms period, so 3 seconds of CPU time over 2 seconds. Four threads running in parallel use 150 ms of CPU time in 37.5 ms of wall time, after which all four are paused for the remaining 62.5 ms of the period.",
+              "points": 5
+            },
+            {
+              "q": "A container runs as user 0 with `capabilities: drop: [ALL]`, `add: [SYS_TIME]`. Which of these succeed: (a) setting the system clock, (b) `chown` of a file to another user, (c) `mount -t tmpfs`? For any that succeeds, say whether the effect stays inside the container. Would a namespace that enforces the baseline Pod Security Standard admit the pod?",
+              "a": "(a) succeeds, and the effect does not stay inside: the wall clock is not namespaced, so the whole node and every other container see the changed time. (b) fails without `CAP_CHOWN`. (c) fails without `CAP_SYS_ADMIN`. The pod is rejected under baseline because `SYS_TIME` is not on the list of capabilities that may be added.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a container is an ordinary process with a restricted view, and what each kernel mechanism restricts.",
+            "key_points": [
+              "Namespaces restrict what the process can see: process IDs, mounts, network interfaces, host name, IPC objects and user IDs.",
+              "Control groups restrict what it can use: memory, CPU time, number of processes and I/O.",
+              "Capabilities split the powers of user 0 into pieces, so that a container process can be given only the ones it needs.",
+              "All containers on a node share one kernel, so a kernel flaw or an excess privilege reaches across the boundary in a way it would not between virtual machines.",
+              "Without a user namespace, user 0 in the container is user 0 on the host, which is why images should run as another user."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Strengthening isolation: seccomp, AppArmor, sandboxed runtimes and runtime detection",
+          "pointer": "Chapter 8, Strengthening Container Isolation; chapter 9, Breaking Container Isolation; chapter 13, Container Runtime Protection; read with the Falco documentation listed as a reference",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "What does a seccomp profile filter, and what can it do with a call that is not allowed?",
+              "a": "The system calls a process makes, by name and optionally by argument. A call that is not allowed can be failed with an error code, logged, or answered by killing the process."
+            },
+            {
+              "q": "How does gVisor reduce the host kernel's exposure to a container, and how does Kata Containers do it differently?",
+              "a": "gVisor runs a kernel written for user space that receives the container's system calls and makes only a small set of calls to the host. Kata runs each pod in a small virtual machine with its own guest kernel, so the boundary is the hypervisor."
+            }
+          ],
+          "worked": {
+            "q": "A node has the file `/var/lib/kubelet/seccomp/profiles/api.json` with `\"defaultAction\": \"SCMP_ACT_ERRNO\"` and one `syscalls` entry with action `SCMP_ACT_ALLOW` naming the calls the service uses, among them `openat`, `read`, `write` and `futex`, but not `ptrace` or `mount`. Write the pod field that applies it, and say what the process sees when it calls `openat`, when it calls `ptrace`, and what happens on a node where the file is missing.",
+            "steps": [
+              "A local profile is named relative to the kubelet's seccomp directory: `securityContext: seccompProfile: type: Localhost`, `localhostProfile: profiles/api.json`.",
+              "`openat` is on the list with the allow action, so it runs normally.",
+              "`ptrace` is not listed, so the default action applies: the call is not executed and returns an error, by default `EPERM`. The process keeps running.",
+              "On a node without the file the runtime cannot load the profile, so the container is not created and the pod reports a container creation error; it does not start unconfined."
+            ],
+            "answer": "`seccompProfile` with type `Localhost` and `localhostProfile: profiles/api.json`; `openat` works, `ptrace` fails with `EPERM`, and on a node without the file the container does not start."
+          },
+          "faded": {
+            "q": "An AppArmor profile named `k8s-deny-write` contains the rules `file,` and `deny /** w,`. A container sets `securityContext: appArmorProfile: type: Localhost`, `localhostProfile: k8s-deny-write`. What happens when the process runs `touch /tmp/x` and `cat /etc/hostname` on a node where the profile is loaded, and what happens on a node where it is not loaded?",
+            "given": [
+              "`file,` allows file access in general and `deny /** w,` then denies writing to every path; a deny rule wins over an allow rule.",
+              "AppArmor profiles live in the node's kernel and must be loaded on every node that may run the pod."
+            ],
+            "todo": [
+              "Apply the two rules to a write and to a read.",
+              "Decide whether the kubelet starts a container whose named profile is not loaded.",
+              "Name the command that lists the loaded profiles on a node."
+            ],
+            "answer": "With the profile loaded, `touch /tmp/x` fails with permission denied and `cat /etc/hostname` works. On a node without the profile the container is not started and the pod reports the missing profile. `aa-status` on the node lists the loaded profiles."
+          },
+          "form_a": [
+            {
+              "q": "A Falco rule has the condition `spawned_process and container and proc.name in (bash, sh) and k8s.ns.name = tenant-a` and priority `WARNING`. Say whether it fires for: (a) `kubectl exec -it web -- sh` in `tenant-a`, (b) a container in `tenant-a` whose entrypoint is `sh -c ./start.sh`, (c) `kubectl exec web -- python3 -c pass` in `tenant-a`, (d) `kubectl exec -it api -- bash` in `tenant-b`. Name one extra condition that removes the false alarm, and say whether the rule stops the shell.",
+              "a": "(a) fires. (b) fires at every container start, a false alarm. (c) does not fire: the process name is `python3`. (d) does not fire: the namespace differs. Adding `and proc.tty != 0` limits the rule to shells attached to a terminal, which removes (b) and keeps (a). Falco only detects and reports; stopping the shell needs a preventive control such as no RBAC permission on `pods/exec`, or an image without a shell.",
+              "points": 5
+            },
+            {
+              "q": "A cluster has `kind: RuntimeClass` named `gvisor` with `handler: runsc`. Describe what happens to a pod with `runtimeClassName: gvisor` in each case: (a) it lands on a node whose containerd has no `runsc` handler configured, (b) it names `runtimeClassName: gvisr`, which does not exist. Which RuntimeClass field keeps such pods off nodes without the handler, and which kernel does a process in a correctly sandboxed pod talk to?",
+              "a": "(a) The pod is scheduled, but the sandbox cannot be created; it stays in `ContainerCreating` with a failed sandbox creation event. (b) The API server rejects the pod at admission because the RuntimeClass does not exist. The `scheduling.nodeSelector` field of the RuntimeClass is merged into the pod so that it only lands on labelled nodes. Inside the sandbox the process's system calls are handled by gVisor's own user-space kernel, not directly by the host kernel.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A Falco rule has the condition `open_write and container and fd.name startswith /etc/`. Say whether it fires for: (a) a container process appending to `/etc/passwd` on a writable root filesystem, (b) a container process running `cat /etc/passwd`, (c) a container process writing `/tmp/etc/x`, (d) an administrator editing `/etc/hosts` on the node itself. The container is then given `readOnlyRootFilesystem: true`: what happens to (a), and what must the rule match for the blocked attempt still to be recorded?",
+              "a": "(a) fires. (b) does not: the file is opened for reading only. (c) does not: the path does not start with `/etc/`. (d) does not: the `container` macro excludes host processes. With a read-only root filesystem the open in (a) fails with a read-only file system error, so the write is blocked. The default `open_write` macro only matches opens that succeeded, so the blocked attempt produces no alert; a second rule must match failed opens for writing, for example with `evt.failed = true`, for the attempt to be both blocked and detected.",
+              "points": 5
+            },
+            {
+              "q": "A cluster has a RuntimeClass `kata` with `handler: kata-qemu` and `overhead: podFixed:` of `memory: 160Mi` and `cpu: 250m`. A pod with `runtimeClassName: kata` has one container requesting `memory: 256Mi` and `cpu: 500m`. What does the scheduler count for the pod, does a namespace ResourceQuota count the overhead, and where does a system call made by the container land?",
+              "a": "The scheduler counts requests plus overhead: 416Mi of memory and 750m of CPU. A ResourceQuota counts the overhead as well. The system call lands in the guest kernel of the pod's virtual machine, not in the host kernel; to reach the host a process would have to break out through the hypervisor.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how seccomp, AppArmor, a sandboxed runtime and Falco fit together, and which of them prevent and which detect.",
+            "key_points": [
+              "seccomp reduces the kernel's attack surface by refusing system calls the workload never needs; it prevents.",
+              "AppArmor restricts what an allowed call may touch, by path, capability and network access, per profile loaded on the node; it prevents.",
+              "A sandboxed runtime puts another kernel between the workload and the host, at a cost in overhead and compatibility, and is chosen per pod with a RuntimeClass.",
+              "Falco watches system calls and reports events that match rules; it detects and does not block.",
+              "A blocked attempt leaves no trace unless a detection rule also matches failed or denied actions, so each attack in the log needs both a control and a record."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Images, vulnerabilities, signatures, admission and secrets",
+          "pointer": "Chapter 6, Container Images; chapter 7, Software Vulnerabilities in Images; chapter 11, Securely Connecting Components with TLS; chapter 12, Passing Secrets to Containers; read with the Sigstore and Kyverno documentation and the SLSA specification listed as references",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "Why does deploying `registry.internal:5000/api:1.4` not fix which bytes will run, and what reference does?",
+              "a": "A tag is a mutable pointer that can be pushed again with different content. A digest reference, `registry.internal:5000/api@sha256:...`, names the content itself."
+            },
+            {
+              "q": "What does a software bill of materials list, and how does a scanner use it?",
+              "a": "The packages and libraries in an artefact with their versions. A scanner matches those versions against vulnerability databases, and can do so again later without the image."
+            }
+          ],
+          "worked": {
+            "q": "A Kyverno ClusterPolicy with enforcement has one `verifyImages` rule: `imageReferences: [registry.internal:5000/tenant-a/*]` and one attestor with a Cosign public key. Three pods are created with the images (a) `registry.internal:5000/tenant-a/api:1.4`, signed with that key, (b) `registry.internal:5000/tenant-a/api:1.5`, unsigned, and (c) `docker.io/library/nginx:1.27`. What happens to each?",
+            "steps": [
+              "The rule only applies to images matching the reference pattern; (a) and (b) match, (c) does not.",
+              "(a): the signature for the image's digest verifies against the key, so the pod is admitted. Kyverno also rewrites the image reference to its digest, so the tag cannot be repointed afterwards.",
+              "(b): no signature verifies, and the policy enforces, so the admission request is denied.",
+              "(c): the rule does not apply, so nothing in this policy stops it."
+            ],
+            "answer": "(a) admitted and pinned to its digest, (b) denied, (c) admitted. A second policy restricting pods to the internal registry is needed to close (c)."
+          },
+          "faded": {
+            "q": "An image is signed with Cosign in CI and then mirrored into an offline registry by copying only the tag `tenant-a/api:1.4`. In the offline cluster `cosign verify --key cosign.pub` reports that no signatures were found, although the digest is identical to the one signed. Why, and what must the mirroring step do? What would verification report if someone later pushed different content under the same tag?",
+            "given": [
+              "A Cosign signature is a statement about an image digest, not about a tag.",
+              "By default Cosign stores the signature in the same repository as a separate object under a tag derived from the digest, of the form `sha256-<digest>.sig`."
+            ],
+            "todo": [
+              "Say which object the mirror failed to copy.",
+              "Say what the signature refers to when the tag is repointed to a new digest."
+            ],
+            "answer": "The mirror copied the image but not the separate signature object, so the offline registry holds nothing to verify. The mirroring step must copy the signature object too (for example with `cosign copy`) and any attestations. If the tag is later repointed, the new digest has no signature, so verification fails; the old signature still refers to the old digest only."
+          },
+          "form_a": [
+            {
+              "q": "A Trivy scan of an image reports 2 CRITICAL findings, of which 1 has a fixed version, and 5 HIGH findings, of which 4 have a fixed version. The pipeline runs `trivy image --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1` on the image. How many findings count and what is the exit code? After a rebuild that applies every available fix, what is the exit code, and what does the gate no longer show?",
+              "a": "5 findings count (1 critical and 4 high with fixes), so the exit code is 1 and the pipeline fails. After the rebuild no fixable finding is left, so the exit code is 0. The image still has 1 critical and 1 high finding without a fix; `--ignore-unfixed` hides them, so they must be tracked another way, for example with a second report that does not gate.",
+              "points": 5
+            },
+            {
+              "q": "A pod reads the Secret `db-pass` through an environment variable set with `secretKeyRef`. The Secret is updated in the API. Does the running process see the new value? How would a volume mount behave, with and without `subPath`? Name one way the environment variable form exposes the value more widely than a file does.",
+              "a": "No: environment variables are fixed when the container starts, so the pod must be restarted. A Secret mounted as a volume is updated in place by the kubelet after a delay, except for a mount that uses `subPath`, which is never updated. An environment variable is inherited by every child process and is readable in `/proc/<pid>/environ`, and it tends to end up in crash dumps and debug output; a file can be given a narrow mode and read once.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A Trivy scan of an image reports 0 CRITICAL findings, 3 HIGH findings, of which 1 has a fixed version, and 12 MEDIUM findings, of which 9 have a fixed version. Give the number of findings that count and the exit code for each of three gates: (a) `--severity CRITICAL,HIGH --exit-code 1`, (b) the same with `--ignore-unfixed`, (c) `--severity CRITICAL --exit-code 1`.",
+              "a": "(a) 3 findings count, exit code 1. (b) 1 finding counts, exit code 1. (c) 0 findings count, exit code 0. The MEDIUM findings count in none of the three because of the severity filter.",
+              "points": 5
+            },
+            {
+              "q": "An API server is started with an EncryptionConfiguration whose entry for `secrets` lists the providers in the order `aescbc` with one key named `key1`, then `identity`. How are new Secrets stored, what about Secrets written before the change, how do you bring those in line, and what would change if `identity` were listed first?",
+              "a": "The first provider is used for writing, so new Secrets are stored encrypted; read directly from etcd their value starts with `k8s:enc:aescbc:v1:key1:`. Secrets written earlier stay in plain form until they are written again, and are still readable because `identity` is in the list. Rewriting them all, for example `kubectl get secrets --all-namespaces -o json | kubectl replace -f -`, encrypts them. With `identity` first, new writes would be stored unencrypted while old encrypted ones could still be read.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the chain of evidence from a source commit to an admitted pod, and what each link proves.",
+            "key_points": [
+              "The build produces an image identified by a digest; everything later refers to that digest, never to a tag.",
+              "A bill of materials records what is inside, and a scan of it shows which known vulnerabilities are present at that moment.",
+              "Provenance in the SLSA sense records which builder made the artefact from which source, so that an image built elsewhere can be told apart.",
+              "A signature binds the digest to an identity or key; it proves who vouches for the image, not that the image is safe.",
+              "The admission controller is the enforcement point: it verifies signature and attestations for each pod and refuses the rest, including when the registry is an offline mirror."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "k8s_docs",
+      "title": "Kubernetes documentation: Security concepts, with the auditing and network policy pages",
+      "authors": "The Kubernetes Authors",
+      "kind": "course",
+      "tier": "core",
+      "why": "The only material open during the CKS sitting, and the authority for RBAC, Pod Security admission, audit policy, component hardening and NetworkPolicy semantics.",
+      "edition": "Online documentation for the current release: Concepts, Security (pages as listed in the unit pointers); Tasks, Debug, Auditing; Concepts, Services and Networking, Network Policies",
+      "access": "Free online: kubernetes.io/docs/concepts/security",
+      "checked": "toc_web",
+      "quarter": "Q6",
+      "feeds": [
+        "outside",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Access to the API: authentication, RBAC, admission and the Pod Security Standards",
+          "pointer": "Concepts, Security: Controlling Access to the Kubernetes API; Role Based Access Control Good Practices; Service Accounts; Pod Security Standards; Pod Security Admission. Reference: Using RBAC Authorization",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "Through which stages does a request to the API server pass before the object is stored, in order?",
+              "a": "Authentication, then authorisation, then admission control (mutating admission first, validating admission after), and only then is the object written to etcd."
+            },
+            {
+              "q": "Name the three levels of the Pod Security Standards and the three modes in which Pod Security admission can apply a level to a namespace.",
+              "a": "Levels: privileged, baseline, restricted. Modes: enforce (reject the pod), audit (add an annotation to the audit event), warn (return a warning to the user)."
+            }
+          ],
+          "worked": {
+            "q": "In namespace `tenant-a` a Role has two rules, both for the core API group: resources `pods` with verbs `get` and `list`, and resources `pods/log` with verb `get`. A RoleBinding gives it to the service account `ci` of the same namespace. Which of these does `ci` get: (a) list pods in `tenant-a`, (b) read the log of a pod in `tenant-a`, (c) exec into a pod in `tenant-a`, (d) list pods in `tenant-b`, (e) list secrets in `tenant-a`?",
+            "steps": [
+              "RBAC only adds permissions; anything not granted by some rule is denied.",
+              "(a) and (b) are granted by the two rules.",
+              "(c) is a `create` on the subresource `pods/exec`, which no rule names; a rule for `pods` does not cover its subresources.",
+              "(d): a Role and RoleBinding grant only inside their own namespace.",
+              "(e): `secrets` is not a listed resource."
+            ],
+            "answer": "(a) yes, (b) yes, (c) no, (d) no, (e) no. Each can be confirmed with `kubectl auth can-i` and `--as=system:serviceaccount:tenant-a:ci`."
+          },
+          "faded": {
+            "q": "The service account `ci` in `tenant-a` may create pods in that namespace and nothing else. The namespace also holds a service account `admin-bot` that is bound to the ClusterRole `cluster-admin`. What can `ci` do in effect, and what two changes close the path?",
+            "given": [
+              "A pod may name any service account of its own namespace in `serviceAccountName`.",
+              "The token of that service account is mounted into the pod unless mounting is turned off."
+            ],
+            "todo": [
+              "Say what a pod created by `ci` with `serviceAccountName: admin-bot` can reach.",
+              "Name one change to the bindings or the placement of `admin-bot`, and one admission rule, that remove the path."
+            ],
+            "answer": "`ci` can start a pod that runs as `admin-bot`, read the mounted token and act with cluster-admin rights: permission to create pods is permission to use every service account in the namespace. Fixes: do not keep a highly privileged service account in a tenant namespace (move it or reduce its binding), and add an admission policy that restricts which `serviceAccountName` values pods in the namespace may use."
+          },
+          "form_a": [
+            {
+              "q": "A namespace carries the labels `pod-security.kubernetes.io/enforce: baseline` and `pod-security.kubernetes.io/warn: restricted`. What happens to each pod: (a) a container with `privileged: true`, (b) a container that runs as user 0 with no other special settings, (c) a pod with `hostNetwork: true`, (d) a Deployment whose pod template has `privileged: true`?",
+              "a": "(a) Rejected: baseline forbids privileged containers. (b) Admitted, with a warning that lists what restricted would require, such as `runAsNonRoot`, `allowPrivilegeEscalation: false`, dropping all capabilities and a seccomp profile. (c) Rejected: baseline forbids host namespaces. (d) The Deployment object is accepted, with a warning, because enforcement applies to pods only; its pods are then rejected and the ReplicaSet reports that pod creation failed.",
+              "points": 5
+            },
+            {
+              "q": "A ClusterRole `secret-reader` grants `get` and `list` on `secrets`. A RoleBinding in namespace `tenant-a` gives it to the user `dana`. Which of these may `dana` do: (a) `kubectl get secrets -n tenant-a`, (b) `kubectl get secrets -n tenant-b`, (c) `kubectl get secrets --all-namespaces`? Why is `list` on secrets as sensitive as `get`?",
+              "a": "(a) Yes. (b) No. (c) No. A RoleBinding grants the rules of a ClusterRole only inside the binding's namespace; a request across all namespaces needs a ClusterRoleBinding. A `list` response contains the full objects, including the secret data, so it reveals every secret in the namespace at once.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A namespace carries the label `pod-security.kubernetes.io/enforce: restricted`. Pod (a) sets `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, `capabilities: drop: [ALL]` and `seccompProfile: type: RuntimeDefault`. Pod (b) is the same plus `add: [NET_BIND_SERVICE]`. Pod (c) is the same as (a) plus a `hostPath` volume. Pod (d) is the same as (a) without the seccomp profile. Which are admitted?",
+              "a": "(a) Admitted. (b) Admitted: `NET_BIND_SERVICE` is the one capability restricted allows to be added. (c) Rejected: `hostPath` is not among the volume types restricted allows, and baseline already forbids it. (d) Rejected: restricted requires the seccomp profile to be set to `RuntimeDefault` or `Localhost`.",
+              "points": 5
+            },
+            {
+              "q": "In namespace `tenant-b` a Role grants `get`, `list` and `patch` on `deployments` in the API group `apps`, bound to the group `tenant-b-devs`. The user `eli` is in that group. Which of these may `eli` do in `tenant-b`: (a) `kubectl patch deployment web` to change the image, (b) `kubectl scale deployment web --replicas=5`, (c) `kubectl delete deployment web`, (d) `kubectl get pods`?",
+              "a": "(a) Yes. (b) No: `kubectl scale` writes to the subresource `deployments/scale`, which the Role does not name (although `eli` could change `spec.replicas` with a patch of the Deployment itself). (c) No: the verb `delete` is not granted. (d) No: `pods` is in the core group and not in the Role.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a cluster needs admission control in addition to RBAC, using a tenant who is allowed to create pods as the example.",
+            "key_points": [
+              "RBAC answers who may use which verb on which resource in which namespace; it does not look at the content of the object.",
+              "A tenant allowed to create pods could therefore ask for a privileged pod, the host network or a host path, unless something inspects the pod.",
+              "Admission control runs after authorisation and sees the whole object; mutating steps may change it and validating steps accept or reject it.",
+              "Pod Security admission is the built-in validator: a namespace label selects the level, and enforce, audit and warn can be set to different levels.",
+              "Pods are usually created by controllers on behalf of a workload object, so the check must apply to the pod at creation, and policy engines add rules the standards do not cover, such as image signatures."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Hardening the cluster: component settings, audit policy and default-deny NetworkPolicy",
+          "pointer": "Concepts, Security: Security Checklist; Kubernetes API Server Bypass Risks; Security For Linux Nodes. Tasks, Debug: Auditing. Concepts, Services and Networking: Network Policies. Read with the CIS Kubernetes Benchmark listed as a reference",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Which two kubelet configuration settings stop an unauthenticated caller from using the kubelet API on port 10250?",
+              "a": "`authentication: anonymous: enabled: false`, so that callers must authenticate, and `authorization: mode: Webhook`, so that each request is checked with the API server and not always allowed."
+            },
+            {
+              "q": "Name the four audit levels of an API server audit policy, from least to most recorded.",
+              "a": "`None`, `Metadata` (who, what, when, result), `Request` (metadata plus the request body) and `RequestResponse` (plus the response body)."
+            }
+          ],
+          "worked": {
+            "q": "An audit policy has these rules in order: (1) level `Metadata` for the resources `secrets` and `configmaps` of the core group, (2) level `RequestResponse` for the verbs `create` and `delete` on the resource `pods` of the core group, (3) level `None` for the non-resource URL `/healthz*`, (4) level `Metadata` with no selectors. At which level is each recorded: (a) reading a Secret, (b) creating a pod, (c) `kubectl exec` into a pod, (d) a request to `/healthz`?",
+            "steps": [
+              "The first rule that matches a request decides its level.",
+              "(a) matches rule 1: `Metadata`, so the event names the user and the Secret but does not contain its value.",
+              "(b) matches rule 2: `RequestResponse`, with the full pod specification.",
+              "(c) is a `create` on the subresource `pods/exec`. A rule for `pods` does not match subresources, so rule 2 is skipped and rule 4 applies: `Metadata`.",
+              "(d) matches rule 3: not recorded."
+            ],
+            "answer": "(a) `Metadata`, (b) `RequestResponse`, (c) `Metadata`, (d) not recorded. To record exec requests in full the rule must name `pods/exec`."
+          },
+          "faded": {
+            "q": "An audit log holds an event with these fields: `\"verb\":\"create\"`, `\"user\":{\"username\":\"system:serviceaccount:tenant-b:default\"}`, `\"objectRef\":{\"resource\":\"pods\",\"namespace\":\"tenant-a\",\"name\":\"db-0\",\"subresource\":\"exec\"}`, `\"responseStatus\":{\"code\":403}`, `\"stage\":\"ResponseComplete\"`. Who tried what, which stage of request handling refused it, and what would the code have been if the token had been invalid?",
+            "given": [
+              "The user is the default service account of namespace `tenant-b`.",
+              "A `create` on `pods` with subresource `exec` is an attempt to run a command in the pod."
+            ],
+            "todo": [
+              "Name the target of the attempt.",
+              "Map status 403 to a stage, and say which status an authentication failure gives."
+            ],
+            "answer": "A workload using the default service account of `tenant-b` tried to exec into the pod `db-0` in `tenant-a`. The request was authenticated and then refused by authorisation (RBAC): 403 means forbidden. An invalid token would have given 401. The event is the detection record for this attack, and the missing RBAC permission is the control."
+          },
+          "form_a": [
+            {
+              "q": "Namespace `tenant-a` has a policy with `podSelector: {}` and `policyTypes: [Ingress, Egress]` and no rules. A second policy selects `app: api` and allows ingress on TCP 8080 from a `from` list with two separate items: a `namespaceSelector` matching `team: a`, and a `podSelector` matching `app: web`. Is each connection to an `api` pod on 8080 allowed: (a) from an `app: web` pod in `tenant-a`, (b) from an `app: batch` pod in a namespace labelled `team: a`, (c) from an `app: web` pod in a namespace without that label? Can the `api` pod open a connection to a database in the same namespace?",
+              "a": "(a) Allowed by the `podSelector` item, which on its own means pods in the policy's namespace. (b) Allowed by the `namespaceSelector` item, which admits every pod of a matching namespace. (c) Denied: it matches neither item. The two items are alternatives. The `api` pod cannot open the database connection: the first policy denies all egress in the namespace and nothing allows it; the database would also need an ingress rule.",
+              "points": 5
+            },
+            {
+              "q": "A benchmark scan of a kubeadm control plane reports: the API server runs with `--anonymous-auth=true`, `--profiling=true` and no `--audit-log-path`, and the kubelet configuration has `readOnlyPort: 10255`. Give the corrected setting for each of the four findings, and say where each is changed and how it takes effect.",
+              "a": "API server: `--anonymous-auth=false`, `--profiling=false`, and `--audit-log-path` set to a file together with `--audit-policy-file` (with the policy and log paths mounted into the pod). These are edited in `/etc/kubernetes/manifests/kube-apiserver.yaml`; the kubelet restarts the static pod when the file changes. Kubelet: `readOnlyPort: 0` in `/var/lib/kubelet/config.yaml`, followed by a restart of the kubelet service.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Namespace `tenant-c` has a policy with `podSelector: {}` and `policyTypes: [Ingress, Egress]` and no rules. A second policy selects `app: db` and allows ingress on TCP 5432 from a `from` list with one item that holds both a `namespaceSelector` matching `team: c` and a `podSelector` matching `app: api`. Is each connection to a `db` pod on 5432 allowed: (a) from an `app: api` pod in a namespace labelled `team: c`, (b) from an `app: report` pod in a namespace labelled `team: c`, (c) from an `app: api` pod in `tenant-c` itself, which has no `team` label? What must be added for an `api` pod inside `tenant-c` to reach the database?",
+              "a": "(a) Allowed: both selectors of the single item match. (b) Denied: the namespace matches but the pod label does not; within one item the selectors are combined with and. (c) Denied: the namespace does not carry `team: c`. For an `api` pod in `tenant-c`, add a second `from` item with only `podSelector: app: api` (or label the namespace), and add an egress rule for the `api` pod to the database on 5432, because the first policy denies all egress.",
+              "points": 5
+            },
+            {
+              "q": "A benchmark scan reports: the kubelet configuration has `authentication: anonymous: enabled: true` and `authorization: mode: AlwaysAllow`, etcd runs with `--client-cert-auth=false`, and the API server has no `--kubelet-certificate-authority`. Give the corrected setting for each of the four findings, and say what a caller on the node network could do through port 10250 before the fix.",
+              "a": "Kubelet: `anonymous: enabled: false` and `authorization: mode: Webhook`, in `/var/lib/kubelet/config.yaml`, then restart the kubelet. etcd: `--client-cert-auth=true` with `--trusted-ca-file` set, in its static pod manifest. API server: `--kubelet-certificate-authority` set to the CA that signs kubelet serving certificates, so the API server verifies the kubelet it connects to. Before the fix, anyone who could reach port 10250 could use the kubelet API without credentials, for example to run commands in any container on the node or read logs, bypassing the API server, RBAC and the audit log.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what the API server audit log can and cannot prove about an attempted attack on the cluster.",
+            "key_points": [
+              "It records every request that passes through the API server: user, source address, verb, resource, namespace and response code.",
+              "The policy decides how much is kept; secrets are logged at `Metadata` so that their values do not end up in the log.",
+              "A 403 or an admission denial in the log is evidence that a control refused the request, with the identity that tried.",
+              "It sees nothing that does not go through the API server: system calls in a container, packets between pods, or direct access to the kubelet or etcd. Those need Falco, flow records and component hardening.",
+              "A log kept only on the control plane node can be altered by whoever takes that node, so events are shipped to a store outside the cluster."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cks_curriculum",
+      "title": "Certified Kubernetes Security Specialist (CKS) curriculum",
+      "authors": "Cloud Native Computing Foundation and The Linux Foundation",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "The official list of exam domains and their weights; every unit is checked against it before the readiness sessions."
+    },
+    {
+      "id": "cis_benchmark",
+      "title": "CIS Kubernetes Benchmark",
+      "authors": "Center for Internet Security",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "The numbered component settings that kube-bench reports against; consulted for the exact flag behind each finding."
+    },
+    {
+      "id": "nsa_cisa_hardening",
+      "title": "Kubernetes Hardening Guide",
+      "authors": "National Security Agency and Cybersecurity and Infrastructure Security Agency",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "A second, threat-ordered view of the same hardening ground, used to check that the attack log covers each threat class."
+    },
+    {
+      "id": "martin_hausenblas",
+      "title": "Hacking Kubernetes: Threat-Driven Analysis and Defense",
+      "authors": "Andrew Martin and Michael Hausenblas",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Threat models per cluster component; consulted when choosing and justifying the eight scripted attacks."
+    },
+    {
+      "id": "kurose_ross",
+      "title": "Computer Networking: A Top-Down Approach",
+      "authors": "James F. Kurose and Keith W. Ross",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Background on DNS, TCP, routing and BGP when a unit assumes more than the first chapter of the networking book gives."
+    },
+    {
+      "id": "stevens_fall",
+      "title": "TCP/IP Illustrated, Volume 1: The Protocols",
+      "authors": "Kevin R. Fall and W. Richard Stevens",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Packet-by-packet reference for reading captures: TCP state, retransmission, path MTU discovery, ICMP and DNS messages."
+    },
+    {
+      "id": "gateway_api_docs",
+      "title": "Gateway API documentation",
+      "authors": "Kubernetes SIG Network",
+      "kind": "course",
+      "tier": "reference",
+      "why": "The authority for route attachment, ReferenceGrant and status conditions used in the tenant routing of the project."
+    },
+    {
+      "id": "falco_docs",
+      "title": "Falco documentation",
+      "authors": "The Falco Authors",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Rule syntax, default macros and supported fields for the runtime detections in the attack log."
+    },
+    {
+      "id": "sigstore_docs",
+      "title": "Sigstore documentation (Cosign)",
+      "authors": "The Sigstore Authors",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Signing, verification and attestation commands, and how signatures are stored and copied to a mirrored registry."
+    },
+    {
+      "id": "slsa_spec",
+      "title": "SLSA specification: Supply-chain Levels for Software Artifacts",
+      "authors": "The SLSA Authors, Open Source Security Foundation",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "Defines provenance and the build levels that the project's signed supply chain is described against."
+    }
+  ]
+}

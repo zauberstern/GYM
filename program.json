@@ -20,6 +20,7 @@
   },
   "evidence_tiers": {
     "A1": "Proctored in person with a government ID check, decided by an outside body. Bound to a person.",
+    "A1R": "Proctored remotely by an outside body: a live proctor on webcam and screen share, with a government ID shown to the camera. Bound to a person, but the room is the student's own, so the course also needs a recorded defence.",
     "A2": "Decided by an outside platform but bound to an account: a contest rating. It does not show who did the work, so it also needs a recorded defence.",
     "B": "Public artifact anyone can run, watch or read, plus a recorded defence of it on material picked by a public random beacon, marked against a pass mark published beforehand. It shows the artifact works and that the student could handle unprepared material on camera.",
     "C": "Self-reported log: hours, notes and practice scores recorded by the student. Workload only, never a result."
@@ -33,9 +34,9 @@
       "priority": 1,
       "hours": 300,
       "quarters": {
-        "Q1": 8,
+        "Q1": 7,
         "Q2": 7,
-        "Q4": 10
+        "Q4": 11
       },
       "examiner": "Codeforces rated contests and a recorded closed-book exam",
       "tier": "A2",
@@ -54,9 +55,9 @@
       "priority": 1,
       "hours": 210,
       "quarters": {
-        "Q1": 8,
+        "Q1": 7,
         "Q2": 4.5,
-        "Q4": 5
+        "Q4": 6
       },
       "examiner": "Public repository, the Maelstrom checker, a 90-day public service and recorded defences",
       "tier": "B",
@@ -75,7 +76,8 @@
       "priority": 2,
       "hours": 180,
       "quarters": {
-        "Q1": 15
+        "Q1": 5,
+        "Q2": 10
       },
       "examiner": "AWS Certification (Pearson VUE test centre)",
       "tier": "A1",
@@ -120,9 +122,9 @@
       "priority": 4,
       "hours": 300,
       "quarters": {
-        "Q1": 4,
-        "Q2": 14,
-        "Q3": 7
+        "Q2": 4,
+        "Q3": 10,
+        "Q4": 11
       },
       "examiner": "Public engine repository, the Elle checker and recorded defences",
       "tier": "B",
@@ -200,8 +202,8 @@
       "priority": 6,
       "hours": 300,
       "quarters": {
-        "Q4": 12.5,
-        "Q5": 12.5
+        "Q5": 12.5,
+        "Q6": 12.5
       },
       "examiner": "Society of Actuaries (Exam P, test centre) and a recorded closed-book exam",
       "tier": "A1",
@@ -213,6 +215,86 @@
       "sitting": "test_centre"
     },
     {
+      "code": "PLT-501",
+      "title": "Infrastructure as Code & Kubernetes",
+      "dir": "13_platform_engineering",
+      "group": "platform",
+      "priority": 1,
+      "hours": 240,
+      "quarters": {
+        "Q1": 16,
+        "Q2": 4
+      },
+      "examiner": "HashiCorp and the Linux Foundation (remotely proctored exams), a public platform repository and a recorded defence",
+      "tier": "A1R",
+      "pass_bar": "HashiCorp Terraform Associate (004) passed and CKA passed (Linux Foundation pass mark 66%), each with a public badge or a certificate ID anyone can check; plus a public repository for a self-managed, three-zone Kubernetes platform on AWS built only from Terraform, with a custom operator, an outside invariant verifier and five published game days, each with its commands, measured recovery time, measured data loss and zero invariant violations; plus one recorded defence in which the public beacon picks one of the five game days and it is rerun live",
+      "stretch": "The platform hosts the SYS-601 public service for its 90 days, and the DBS-701 engine replaces PostgreSQL as the stateful service",
+      "readiness": "Two timed Terraform practice exams at 80% or higher, and both exam simulator sessions for CKA at 80% or higher, before booking each exam",
+      "faculty": "computing",
+      "binding": "person",
+      "sitting": "remote_proctored"
+    },
+    {
+      "code": "LNX-601",
+      "title": "Linux Systems & the Hardware Boundary",
+      "dir": "14_linux_systems",
+      "group": "platform",
+      "priority": 4,
+      "hours": 180,
+      "quarters": {
+        "Q4": 6.5,
+        "Q5": 8.5
+      },
+      "examiner": "The Linux Foundation (remotely proctored exam), a public repository with a benchmark report and a recorded defence",
+      "tier": "A1R",
+      "pass_bar": "LFCS passed (Linux Foundation pass mark 67%) with a certificate ID anyone can check; plus a public repository that provisions a tuned host from one command, with an ingestion service built on io_uring and an XDP packet filter, and a benchmark report of throughput and p50, p99 and p99.99 latency before and after tuning, backed by flame graphs and kernel traces; plus one recorded defence in which the public beacon picks a fault from the registered list and it is diagnosed and repaired live on a fresh virtual machine",
+      "stretch": "The same benchmark repeated on physical hardware with a network or NVMe device passed through to a guest",
+      "readiness": "Both exam simulator sessions for LFCS at 80% or higher before booking, and the benchmark harness reproducing its own numbers within 5% on three runs",
+      "faculty": "computing",
+      "binding": "person",
+      "sitting": "remote_proctored"
+    },
+    {
+      "code": "SEC-701",
+      "title": "Cluster Security & Networking",
+      "dir": "15_cluster_security_and_networking",
+      "group": "platform",
+      "priority": 5,
+      "hours": 270,
+      "quarters": {
+        "Q5": 12.5,
+        "Q6": 10
+      },
+      "examiner": "The Linux Foundation (remotely proctored exams), a public repository with an attack log and a recorded defence",
+      "tier": "A1R",
+      "pass_bar": "CKS passed and CKNE passed (Linux Foundation pass mark 67% each), each with a certificate ID anyone can check; plus a public repository for a zero-trust, multi-tenant cluster that builds from one command, including from a mirrored registry with no internet, with a published log of eight scripted attacks, each blocked by a named control and recorded by a named alert or flow record; plus one recorded defence in which the public beacon picks one of the eight attacks and it is run live",
+      "stretch": "The same eight attacks run against the PLT-501 platform on AWS, with the differences written up",
+      "readiness": "Both exam simulator sessions at 80% or higher before booking CKS, and again before booking CKNE; every attack in the log runs from one command",
+      "faculty": "computing",
+      "binding": "person",
+      "sitting": "remote_proctored"
+    },
+    {
+      "code": "ACC-801",
+      "title": "Parallel Computing & Accelerators",
+      "dir": "16_accelerated_computing",
+      "group": "platform",
+      "priority": 7,
+      "hours": 180,
+      "quarters": {
+        "Q8": 10,
+        "Q9": 5
+      },
+      "examiner": "Public repository with profiles, a fabric lab and a serving benchmark, and a recorded defence",
+      "tier": "B",
+      "pass_bar": "Public repository with one custom GPU kernel that matches a reference implementation on random inputs and is profiled against a baseline, with a roofline chart stating the share of peak memory bandwidth or arithmetic throughput reached; a simulated leaf-spine fabric lab whose six scripted faults each run from one command; a serving benchmark on two rented multi-GPU nodes with published telemetry for time to first token, inter-token latency and saturation; and a postmortem of one induced bottleneck with its recovery curve; plus one recorded defence in which the public beacon picks a fabric fault that is diagnosed live in the simulated lab and a published figure that is explained from its raw telemetry",
+      "stretch": "NVIDIA AI Networking professional certification passed",
+      "readiness": "The kernel passes its reference test on 1,000 random inputs, and all six fabric faults are diagnosed once from a cold start inside 30 minutes each",
+      "faculty": "computing",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
       "code": "SIL-701",
       "title": "Operating Systems & Compilers",
       "dir": "08_os_compilers_and_silicon",
@@ -220,8 +302,8 @@
       "priority": 7,
       "hours": 240,
       "quarters": {
-        "Q5": 12,
-        "Q6": 8
+        "Q6": 12,
+        "Q7": 8
       },
       "examiner": "Published course autograders and a recorded closed-book exam",
       "tier": "B",
@@ -240,7 +322,7 @@
       "priority": 7,
       "hours": 180,
       "quarters": {
-        "Q6": 15
+        "Q7": 15
       },
       "examiner": "Public proof portfolio, a tested implementation and a recorded closed-book exam",
       "tier": "B",
@@ -259,7 +341,7 @@
       "priority": 7,
       "hours": 180,
       "quarters": {
-        "Q7": 15
+        "Q8": 15
       },
       "examiner": "Reproducible replication repository and a public leaderboard",
       "tier": "B",
@@ -278,8 +360,8 @@
       "priority": 8,
       "hours": 240,
       "quarters": {
-        "Q7": 6,
-        "Q8": 14
+        "Q8": 4,
+        "Q9": 16
       },
       "examiner": "Public preprint, reproducible artifact and a recorded defence",
       "tier": "B",
@@ -364,7 +446,7 @@
       {
         "name": "Laureate",
         "min_xp": 40000,
-        "min_results": 13,
+        "min_results": 17,
         "pips": 5
       }
     ],
@@ -425,6 +507,11 @@
         "for": "Outside results for all eight core courses"
       },
       {
+        "id": "platform_complete",
+        "name": "Bedrock",
+        "for": "Outside results for all four platform courses"
+      },
+      {
         "id": "all_twelve",
         "name": "Every Star",
         "for": "Outside results for every course"
@@ -465,7 +552,7 @@
   "defence_rule": {
     "limit_minutes": 120,
     "abandon_after_hours": 24,
-    "rule": "A course in tier A2 or B counts as passed only with a recorded defence that met its pass mark. The student starts it alone; a public random value that did not exist a minute earlier picks the material; the recording is made in one take with an AI model asking follow-up questions; the file's hash is timestamped by outside authorities within the time limit; the recording is published unedited with its score. Every started defence stays in the register: passed, failed or abandoned.",
+    "rule": "A course in tier A1R, A2 or B counts as passed only with a recorded defence that met its pass mark. The student starts it alone; a public random value that did not exist a minute earlier picks the material; the recording is made in one take with an AI model asking follow-up questions; the file's hash is timestamped by outside authorities within the time limit; the recording is published unedited with its score. Every started defence stays in the register: passed, failed or abandoned.",
     "exam_pass_pct": 70,
     "required": {
       "ALG-601": {
@@ -509,7 +596,11 @@
       "SIL-701": "The change asked for in the picked lab passes that lab's published test suite on camera.",
       "THY-801": "The picked proof is written closed-book and contains every key step listed in the published solution.",
       "QNT-801": "The one-command run finishes on camera and its numbers match the registered ones within the stated tolerance.",
-      "RES-901": "The picked figure is regenerated live and matches the published one, and each picked claim is answered with its supporting result on screen."
+      "RES-901": "The picked figure is regenerated live and matches the published one, and each picked claim is answered with its supporting result on screen.",
+      "PLT-501": "The picked game day runs from its one command on camera, and the verifier's summary shows zero invariant violations, every acknowledged write readable after recovery, and a recovery time no worse than twice the published one.",
+      "LNX-601": "The picked fault is found and repaired inside the time limit, the named check passes on screen, and the benchmark's p99 returns to within 10% of the published tuned figure.",
+      "SEC-701": "The picked attack is run live and is both blocked and recorded: the admission, network or runtime control refuses it, and the matching alert or flow record is shown on screen.",
+      "ACC-801": "The picked fabric fault is named with its evidence inside the time limit and the fabric passes its check after the fix, and the picked figure is rebuilt from the raw telemetry to within 5% of the published value."
     },
     "limit_minutes_exam": 240
   },
@@ -553,7 +644,11 @@
       "SIL-701": 60,
       "THY-801": 70,
       "QNT-801": 60,
-      "RES-901": 50
+      "RES-901": 50,
+      "PLT-501": 50,
+      "LNX-601": 40,
+      "SEC-701": 56,
+      "ACC-801": 40
     }
   }
 }

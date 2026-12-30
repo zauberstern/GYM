@@ -42,10 +42,10 @@ Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau. Arpaci-Dusseau Books, vers
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `SIL-701/ostep/u01` | [CPU scheduling: FIFO, SJF, STCF, round robin and MLFQ](ostep.md#u01) | Chapters 7 to 9 (scheduling introduction, multi-level feedback queue, proportional share) | 5 | Q5, week 2 |
-| `SIL-701/ostep/u02` | [Paging, TLBs and multi-level page tables](ostep.md#u02) | Chapters 18 to 20 (paging introduction, TLBs, smaller tables) | 5 | Q5, week 3 |
-| `SIL-701/ostep/u03` | [Locks, condition variables and deadlock](ostep.md#u03) | Chapters 28, 30, 31 and 32 (locks, condition variables, semaphores, common concurrency problems) | 5 | Q5, week 4 |
-| `SIL-701/ostep/u04` | [File-system layout and crash consistency](ostep.md#u04) | Chapters 40 and 42 (file-system implementation, FSCK and journaling) | 5 | Q5, week 5 |
+| `SIL-701/ostep/u01` | [CPU scheduling: FIFO, SJF, STCF, round robin and MLFQ](ostep.md#u01) | Chapters 7 to 9 (scheduling introduction, multi-level feedback queue, proportional share) | 5 | Q6, week 2 |
+| `SIL-701/ostep/u02` | [Paging, TLBs and multi-level page tables](ostep.md#u02) | Chapters 18 to 20 (paging introduction, TLBs, smaller tables) | 5 | Q6, week 3 |
+| `SIL-701/ostep/u03` | [Locks, condition variables and deadlock](ostep.md#u03) | Chapters 28, 30, 31 and 32 (locks, condition variables, semaphores, common concurrency problems) | 5 | Q6, week 4 |
+| `SIL-701/ostep/u04` | [File-system layout and crash consistency](ostep.md#u04) | Chapters 40 and 42 (file-system implementation, FSCK and journaling) | 5 | Q6, week 5 |
 
 ### xv6: a simple, Unix-like teaching operating system
 
@@ -55,10 +55,10 @@ Russ Cox, Frans Kaashoek and Robert Morris. RISC-V edition, 2024 revision (ten c
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `SIL-701/xv6_book/u01` | [Sv39 page tables and the xv6 address space](xv6_book.md#u01) | Chapters 2 and 3 (operating system organisation; page tables) | 5 | Q5, week 7 |
-| `SIL-701/xv6_book/u02` | [Traps, system calls and page faults](xv6_book.md#u02) | Chapter 4 (traps and system calls, including page-fault exceptions) and chapter 5 (interrupts and device drivers) | 5 | Q5, week 8 |
-| `SIL-701/xv6_book/u03` | [Spinlocks, scheduling, sleep and wakeup](xv6_book.md#u03) | Chapters 6, 7 and 9 (locking; scheduling; concurrency revisited) | 5 | Q5, week 9 |
-| `SIL-701/xv6_book/u04` | [The xv6 file system and its log](xv6_book.md#u04) | Chapter 8 (file system: buffer cache, logging, block allocator, inodes, directories, path names) | 5 | Q5, week 10 |
+| `SIL-701/xv6_book/u01` | [Sv39 page tables and the xv6 address space](xv6_book.md#u01) | Chapters 2 and 3 (operating system organisation; page tables) | 5 | Q6, week 7 |
+| `SIL-701/xv6_book/u02` | [Traps, system calls and page faults](xv6_book.md#u02) | Chapter 4 (traps and system calls, including page-fault exceptions) and chapter 5 (interrupts and device drivers) | 5 | Q6, week 8 |
+| `SIL-701/xv6_book/u03` | [Spinlocks, scheduling, sleep and wakeup](xv6_book.md#u03) | Chapters 6, 7 and 9 (locking; scheduling; concurrency revisited) | 5 | Q6, week 9 |
+| `SIL-701/xv6_book/u04` | [The xv6 file system and its log](xv6_book.md#u04) | Chapter 8 (file system: buffer cache, logging, block allocator, inodes, directories, path names) | 5 | Q6, week 10 |
 
 ### rCore-Tutorial-Book-v3
 
@@ -68,7 +68,7 @@ Yifan Wu and the rCore-OS community (Tsinghua University). Third version, online
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `SIL-701/rcore_book/u01` | [Trap contexts, task switching, stride scheduling and address spaces in rCore](rcore_book.md#u01) | Chapters 2 to 5 (batch system and traps; multiprogramming and time sharing; address spaces; processes) | 4 | Q5, week 11 |
+| `SIL-701/rcore_book/u01` | [Trap contexts, task switching, stride scheduling and address spaces in rCore](rcore_book.md#u01) | Chapters 2 to 5 (batch system and traps; multiprogramming and time sharing; address spaces; processes) | 4 | Q6, week 11 |
 
 ### Engineering a Compiler
 
@@ -78,9 +78,9 @@ Keith D. Cooper and Linda Torczon. Morgan Kaufmann, 2011, second edition. To buy
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `SIL-701/eac/u01` | [Live variables and iterative data-flow analysis](eac.md#u01) | Chapter 8, section 8.6.1 (live information), and chapter 9, section 9.2 (iterative data-flow analysis) | 4 | Q6, week 3 |
-| `SIL-701/eac/u02` | [Dominance and construction of SSA form](eac.md#u02) | Chapter 5, section 5.4.2 (static single-assignment form), and chapter 9, sections 9.2.1 and 9.3 (dominance; building SSA) | 4 | Q6, week 6 |
-| `SIL-701/eac/u03` | [Register allocation by graph colouring](eac.md#u03) | Chapter 13 (register allocation), the sections on global allocation: live ranges, spill costs, the interference graph, top-down and bottom-up colouring, coalescing | 4 | Q6, week 9 |
+| `SIL-701/eac/u01` | [Live variables and iterative data-flow analysis](eac.md#u01) | Chapter 8, section 8.6.1 (live information), and chapter 9, section 9.2 (iterative data-flow analysis) | 4 | Q7, week 3 |
+| `SIL-701/eac/u02` | [Dominance and construction of SSA form](eac.md#u02) | Chapter 5, section 5.4.2 (static single-assignment form), and chapter 9, sections 9.2.1 and 9.3 (dominance; building SSA) | 4 | Q7, week 6 |
+| `SIL-701/eac/u03` | [Register allocation by graph colouring](eac.md#u03) | Chapter 13 (register allocation), the sections on global allocation: live ranges, spill costs, the interference graph, top-down and bottom-up colouring, coalescing | 4 | Q7, week 9 |
 
 ### CS144 Introduction to Computer Networking: lab checkpoint handouts
 
@@ -90,4 +90,4 @@ Keith Winstein and the Stanford CS144 staff. Checkpoints 0 to 7 as published for
 
 | Unit | Title | Where in the source | Hours | Planned |
 | :--- | :--- | :--- | :-: | :--- |
-| `SIL-701/cs144_labs/u01` | [Reassembly, 32-bit sequence numbers, the receive window and the retransmission timer](cs144_labs.md#u01) | Checkpoints 0 to 3 of the lab handouts (byte stream; reassembler; wrapping integers and the TCP receiver; the TCP sender) | 4 | Q6, week 11 |
+| `SIL-701/cs144_labs/u01` | [Reassembly, 32-bit sequence numbers, the receive window and the retransmission timer](cs144_labs.md#u01) | Checkpoints 0 to 3 of the lab handouts (byte stream; reassembler; wrapping integers and the TCP receiver; the TCP sender) | 4 | Q7, week 11 |

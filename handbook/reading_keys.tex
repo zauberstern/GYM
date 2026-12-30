@@ -3836,6 +3836,1055 @@ Answer: $1 - \Phi(1.5) \approx 0.0668$; $30000 + 1.645 \cdot 2000 = 33290$ EUR.
 \end{itemize}
 
 \clearpage
+\section{\texorpdfstring{\code{PLT-501}}{PLT-501} Infrastructure as Code \& Kubernetes}
+
+\subsection{Terraform Documentation: Terraform Language and Terraform CLI}
+
+\hbtest{PLT-501/tf\_docs/u01}{State, the S3 backend and locking}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item A lock object named after the state key with the suffix \texttt{.\allowbreak{}tflock}, here \texttt{platform/\allowbreak{}terraform.\allowbreak{}tfstate.\allowbreak{}tflock}. Terraform creates it before the operation and deletes it when the operation ends.
+\item It fails with \texttt{Error acquiring the state lock} and prints the lock ID and who holds it. It changes nothing. With \texttt{-\allowbreak{}lock-\allowbreak{}timeout=\allowbreak{}5m} it would retry for up to five minutes first.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Confirm that no run is still in progress, since unlocking under a live run can corrupt state.
+\item Clear the lock with the ID from the error.
+\item Plan again to see whether the killed apply created resources that state does not record.
+\end{enumerate}
+Answer: Check the CI system and the lock info (who, when) to be sure the job is dead. Run \texttt{terraform force-\allowbreak{}unlock 6f1c2a9e}. Then run \texttt{terraform plan}: a resource created just before the kill but not written to state shows up as an object to create, and has to be imported or deleted by hand.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] \texttt{Plan:\allowbreak{} 0 to add,\allowbreak{} 0 to change,\allowbreak{} 1 to destroy.\allowbreak{}} The instance at the highest index, \texttt{aws\_\allowbreak{}instance.\allowbreak{}cp[2]}, is destroyed.
+\item[\code{a2}] The normal plan refreshes, sees the instance is gone and proposes to create it again: 1 to add. The refresh-only plan reports that the object was deleted outside Terraform and proposes only to remove it from state; it never proposes a change to infrastructure.
+\item[\code{b1}] \texttt{Plan:\allowbreak{} 1 to add,\allowbreak{} 0 to change,\allowbreak{} 1 to destroy.\allowbreak{}} It creates \texttt{aws\_\allowbreak{}instance.\allowbreak{}cp["d"]} and destroys \texttt{aws\_\allowbreak{}instance.\allowbreak{}cp["b"]}. The instances for a and c are untouched because their keys did not change.
+\item[\code{b2}] The plan proposes an update in place that sets the tag back to \texttt{cp-\allowbreak{}a}: 0 to add, 1 to change, 0 to destroy. \texttt{terraform apply -\allowbreak{}refresh-\allowbreak{}only} only writes \texttt{tmp} into state and changes no infrastructure, so the next normal plan still proposes the change back to \texttt{cp-\allowbreak{}a}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item State maps each resource address in the configuration to a real object ID and caches its attributes and dependencies.
+\item State can hold secrets in plain text, so the bucket is encrypted and access is restricted, and versioning is on so an older state can be recovered.
+\item Terraform takes a lock before any operation that may write state and releases it at the end.
+\item With \texttt{use\_\allowbreak{}lockfile =\allowbreak{} true} the lock is a \texttt{.\allowbreak{}tflock} object next to the state key, which needs get, put and delete permission; DynamoDB locking is deprecated.
+\item \texttt{terraform force-\allowbreak{}unlock} is only for a lock left by a dead run, never for one held by a live run.
+\end{itemize}
+
+\hbtest{PLT-501/tf\_docs/u02}{Modules, refactoring blocks, checks and ephemeral values}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item \texttt{\textasciitilde{}\textgreater{} 5.\allowbreak{}1} allows 5.1 and later below 6.0, so 5.8.1 is installed. \texttt{\textasciitilde{}\textgreater{} 5.\allowbreak{}1.\allowbreak{}0} allows only 5.1.x, so it selects 5.1.2.
+\item No. A failed check is reported as a warning and the apply goes on. A failed \texttt{validation}, \texttt{precondition} or \texttt{postcondition} is an error and stops the run.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Add the nested \texttt{lifecycle} setting that keeps the real bucket.
+\item Read the plan summary and say what state holds after the apply.
+\end{enumerate}
+Answer: Inside the \texttt{removed} block set \texttt{lifecycle} with \texttt{destroy =\allowbreak{} false}. The plan says the bucket will no longer be managed by Terraform but will not be destroyed, and prints 0 to add, 0 to change, 0 to destroy. After the apply the bucket is gone from state and still exists in AWS.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] \texttt{Plan:\allowbreak{} 1 to import,\allowbreak{} 0 to add,\allowbreak{} 0 to change,\allowbreak{} 0 to destroy.\allowbreak{}} The flag is \texttt{terraform plan -\allowbreak{}generate-\allowbreak{}config-\allowbreak{}out=\allowbreak{}generated.\allowbreak{}tf}, which writes a resource block for each import target that has no configuration.
+\item[\code{a2}] The plan fails with an \texttt{Invalid value for variable} error that shows the block's \texttt{error\_\allowbreak{}message}. Variable validation runs before any resource is planned, so nothing is planned or changed and the exit status is non-zero.
+\item[\code{b1}] The plan imports the group and then replaces it: 1 to import, 1 to add, 0 to change, 1 to destroy. To keep the real group, the configuration's description must match it. The command form is \texttt{terraform import aws\_\allowbreak{}security\_\allowbreak{}group.\allowbreak{}etcd sg-\allowbreak{}0123456789abcdef0}, which writes state at once and has no plan step.
+\item[\code{b2}] As a check, the apply completes with exit status 0 and prints a warning that the check block assertion failed. As a \texttt{postcondition}, the failure is an error: the apply stops with a non-zero status, the load balancer stays created and in state, and resources that depend on it are not created.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item An ephemeral resource is opened anew in each operation, and its values are never written to state or plan files.
+\item Ephemeral values may only flow into places that are not persisted: write-only arguments, provider configuration, other ephemeral blocks and locals derived from them.
+\item A write-only argument (suffix \texttt{\_\allowbreak{}wo}) is sent to the provider and then discarded, so Terraform cannot show a diff or detect drift for it.
+\item The paired \texttt{\_\allowbreak{}wo\_\allowbreak{}version} argument is stored; raising it tells Terraform to send the write-only value again, which is how a secret is rotated.
+\item \texttt{sensitive =\allowbreak{} true} only hides a value in CLI output, the value is still in state, so state encryption and access control remain necessary.
+\end{itemize}
+
+\subsection{Kubernetes Documentation: Concepts and Tasks}
+
+\hbtest{PLT-501/k8s\_docs/u01}{Control plane, kubeadm high availability and etcd quorum}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item 2 members form the quorum, so it survives the loss of 1.
+\item In \texttt{/\allowbreak{}etc/\allowbreak{}kubernetes/\allowbreak{}manifests}. The kubelet on that node runs them as static pods.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Upload the certificates again and note the new key.
+\item Print a join command with a valid token and CA hash.
+\item Add the two flags that make the join a control-plane join.
+\end{enumerate}
+Answer: On the first node run \texttt{kubeadm init phase upload-\allowbreak{}certs -\allowbreak{}-\allowbreak{}upload-\allowbreak{}certs}, which prints a new certificate key, and \texttt{kubeadm token create -\allowbreak{}-\allowbreak{}print-\allowbreak{}join-\allowbreak{}command}. On the new node run the printed \texttt{kubeadm join api.\allowbreak{}platform.\allowbreak{}internal:\allowbreak{}6443 -\allowbreak{}-\allowbreak{}token \textless{}token\textgreater{} -\allowbreak{}-\allowbreak{}discovery-\allowbreak{}token-\allowbreak{}ca-\allowbreak{}cert-\allowbreak{}hash sha256:\allowbreak{}\textless{}hash\textgreater{}} with \texttt{-\allowbreak{}-\allowbreak{}control-\allowbreak{}plane -\allowbreak{}-\allowbreak{}certificate-\allowbreak{}key \textless{}key\textgreater{}} appended.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] The group of 3 has the quorum of 3 and accepts writes; the group of 2 does not. After the crash no group has 3 members, so no writes commit anywhere: every create, update and delete through any API server fails or times out, as do linearizable reads. Pods that are already running keep running.
+\item[\code{a2}] 1. \texttt{crictl ps -\allowbreak{}a \textbar{} grep kube-\allowbreak{}apiserver} to see whether the container exists and keeps exiting (and the same for etcd). 2. \texttt{crictl logs \textless{}container-\allowbreak{}id\textgreater{}} for the reason, such as a bad flag or an unreachable etcd. 3. The manifest \texttt{/\allowbreak{}etc/\allowbreak{}kubernetes/\allowbreak{}manifests/\allowbreak{}kube-\allowbreak{}apiserver.\allowbreak{}yaml} for a typing or YAML error, with \texttt{journalctl -\allowbreak{}u kubelet} if no container was created at all.
+\item[\code{b1}] 4 members with a quorum of 3, and exactly 3 healthy members (a, b, d), so no further failure is tolerated; if d fails to start, 2 of 4 is below quorum and the cluster stops. Safer: \texttt{etcdctl member remove} for c first (2 members, quorum 2), then \texttt{etcdctl member add} for d (3 members, quorum 2).
+\item[\code{b2}] (a) They keep running. (b) The Deployment, ReplicaSet and 2 pods are created, but the pods stay Pending with no node assigned. (c) It also stays Pending, because DaemonSet pods are placed by the default scheduler. Moving the file back makes the kubelet start the scheduler again within seconds, and the Pending pods are then scheduled.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item etcd commits a write only with a majority of members, $\lfloor N/2 \rfloor + 1$.
+\item An even member count raises the quorum without tolerating one more failure.
+\item With three zones no single zone holds a majority, so the loss of one zone leaves a quorum.
+\item \texttt{-\allowbreak{}-\allowbreak{}control-\allowbreak{}plane-\allowbreak{}endpoint} names a load-balanced address, so kubelets and kubeconfigs keep working when any one API server is gone.
+\item The controller manager and the scheduler run on every control-plane node, but only the holder of the Lease is active.
+\end{itemize}
+
+\hbtest{PLT-501/k8s\_docs/u02}{Scheduling, workloads and disruption budgets}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Yes. \texttt{nodeName} bypasses the scheduler, and \texttt{NoSchedule} is only applied by the scheduler. A \texttt{NoExecute} taint would evict the pod.
+\item It cordons the node, but the eviction of that pod is refused because no disruption is allowed. The drain keeps retrying and never finishes unless a timeout is set or the budget changes.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item For the fifth pod, compute the skew after placing it in a, b or c and drop the placements above 1 and the cordoned node.
+\item Repeat for the sixth pod from the new spread.
+\end{enumerate}
+Answer: Fifth pod: a gives 3, 1, 1 (skew 2, refused); b gives 2, 2, 1 (skew 1, allowed); c is cordoned. It goes to zone b. Sixth pod: a gives 3, 2, 1 and b gives 2, 3, 1, both skew 2; only c would satisfy the constraint and it is cordoned. The sixth pod stays Pending until the node in zone c is uncordoned.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Both nodes are cordoned. The eviction on w1 is allowed and uses up the one allowed disruption; the replacement can only go to w4. The eviction on w2 is refused and retried until the pod on w4 is Ready, then it succeeds and the drain of w2 completes. That second replacement has no node left (w1 and w2 cordoned, w3 and w4 occupied) and stays Pending until a node is uncordoned.
+\item[\code{a2}] Surge rounds up: 25\% of 10 is 2.5, so 3 extra and at most 13 pods. Unavailable rounds down: 2, so at least 8 pods are available.
+\item[\code{b1}] With 4 healthy pods one disruption is allowed: one pod on w1 is evicted, the other is refused until the replacement is Ready on w2 or w3, then it is evicted too, so at least 3 pods are Ready throughout. If the pod on w3 is already unhealthy, 3 healthy equals the minimum, no disruption is allowed, and the drain retries without evicting either \texttt{gw} pod until the broken pod is fixed.
+\item[\code{b2}] 6 old pods stay Ready and 1 new pod is not Ready, 7 in total; no old pod is removed because none may be unavailable. After 600 seconds the condition \texttt{Progressing} turns False with reason \texttt{ProgressDeadlineExceeded}, and \texttt{kubectl rollout status} exits with an error. \texttt{kubectl rollout undo deployment/\allowbreak{}\textless{}name\textgreater{}} returns to the previous ReplicaSet.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item A PodDisruptionBudget limits voluntary disruptions, which go through the Eviction API.
+\item \texttt{kubectl drain} cordons the node and then evicts pod by pod, retrying each eviction that the budget refuses.
+\item A node crash, a Spot reclaim or a zone loss is involuntary: the budget cannot stop it, though the lost pods count against the budget.
+\item A Spot interruption handler uses the two-minute notice to cordon and drain, which turns part of the loss into a voluntary disruption.
+\item The budget only helps if replicas are spread over nodes and zones, and a budget that allows zero disruptions blocks every node upgrade.
+\end{itemize}
+
+\hbtest{PLT-501/k8s\_docs/u03}{Services, DNS, network policy and the Gateway API}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item All ingress to every pod in the namespace is denied. Egress is not restricted, because no policy with the Egress type selects the pods.
+\item \texttt{db.\allowbreak{}app.\allowbreak{}svc.\allowbreak{}cluster.\allowbreak{}local}. The name has fewer than 5 dots, so the search domains are tried in order before the bare name.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Allow egress from \texttt{verifier} to the DNS pods on port 53, for both UDP and TCP.
+\item Allow egress from \texttt{verifier} to the database pods on TCP 5432.
+\item Check the other end: the ingress policy in \texttt{data}.
+\end{enumerate}
+Answer: An egress rule in \texttt{app} for the verifier pod to namespace \texttt{kube-\allowbreak{}system}, pods \texttt{k8s-\allowbreak{}app=\allowbreak{}kube-\allowbreak{}dns}, UDP and TCP 53; an egress rule to namespace \texttt{data}, pods \texttt{app=\allowbreak{}pg}, TCP 5432; and, if \texttt{data} also denies by default, an ingress rule there admitting the verifier pod from namespace \texttt{app} on TCP 5432. Reply packets need no rule.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] (a) yes, (b) no, (c) yes, (d) no, (e) yes. Policies add up as a union of rules, but each rule ties its sources to its own ports. Egress is open because no policy of type Egress selects the pod.
+\item[\code{a2}] The selector matches no pod, so the Service has no endpoints and connections to 10.96.40.7:80 fail. \texttt{kubectl set selector service web app=\allowbreak{}web-\allowbreak{}v2} fixes it (or relabelling the pods); the EndpointSlice then lists the three pod IPs on port 8080.
+\item[\code{b1}] (a) yes. (b) no, an empty \texttt{podSelector} means all pods in the policy's own namespace only. (c) yes, replies on an allowed connection are allowed. (d) no and (e) no: with Egress listed and no egress rule, pg may open no connection at all, not even to DNS.
+\item[\code{b2}] The Service name returns the A records of the Ready pods, 3 addresses and no virtual IP. Replica 1 alone is \texttt{pg-\allowbreak{}1.\allowbreak{}pg.\allowbreak{}data.\allowbreak{}svc.\allowbreak{}cluster.\allowbreak{}local}. While \texttt{pg-\allowbreak{}2} is not Ready the Service name returns 2 addresses and the record for \texttt{pg-\allowbreak{}2} is not served, unless the Service sets \texttt{publishNotReadyAddresses:\allowbreak{} true}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item A GatewayClass is cluster-scoped and names the controller that implements gateways, here the CNI's gateway controller.
+\item A Gateway, owned by the platform operator, declares listeners (port, protocol, hostname, TLS) and with \texttt{allowedRoutes} which namespaces may attach routes.
+\item An HTTPRoute, owned by the application team, attaches through \texttt{parentRefs} and maps hostnames and paths to Services in \texttt{backendRefs}, optionally with weights.
+\item A route may only point at a Service in another namespace if a ReferenceGrant in that namespace permits it.
+\item Status conditions such as \texttt{Accepted}, \texttt{ResolvedRefs} and \texttt{Programmed} show whether the controller took the configuration into effect.
+\end{itemize}
+
+\hbtest{PLT-501/k8s\_docs/u04}{Storage, RBAC, Pod Security Standards and cluster upgrades}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item The volume is created at once in a zone chosen without regard to the pod. The pod must then run in that zone; if its constraints or free capacity point elsewhere, it stays Pending with a volume node affinity conflict. \texttt{WaitForFirstConsumer} avoids this.
+\item No. Skipping a minor version is unsupported; it goes to 1.34 first and then to 1.35.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Apply the kubelet rule to the pair 1.34 and 1.33.
+\item The controller manager may be at most one minor older than the API server and never newer; apply it to both API server versions.
+\item kubectl is supported within one minor version, older or newer, of every API server it may reach.
+\end{enumerate}
+Answer: (a) kubelets at 1.33, 1.32 or 1.31; 1.34 would be newer than the 1.33 API servers and 1.30 would be four minors older than the 1.34 one. (b) kube-controller-manager at 1.33 only. (c) kubectl at 1.34 or 1.33.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] yes, no, no, no. The binding grants only inside \texttt{app}; \texttt{pods/\allowbreak{}log} is a subresource that needs its own rule; delete is not among the verbs.
+\item[\code{a2}] The Deployment is created without an error, because enforcement applies to pods and not to workload objects. No pods appear: each pod creation by the ReplicaSet is rejected. \texttt{kubectl describe replicaset} shows FailedCreate events saying the pod violates PodSecurity \texttt{restricted} because \texttt{seccompProfile.\allowbreak{}type} must be \texttt{RuntimeDefault} or \texttt{Localhost}.
+\item[\code{b1}] no. Nodes are cluster-scoped, and a RoleBinding grants a ClusterRole's rules only for namespaced resources inside its namespace. \texttt{kubectl create clusterrolebinding dana-\allowbreak{}node-\allowbreak{}viewer -\allowbreak{}-\allowbreak{}clusterrole=\allowbreak{}node-\allowbreak{}viewer -\allowbreak{}-\allowbreak{}user=\allowbreak{}dana} grants it.
+\item[\code{b2}] The first is rejected as Forbidden: host namespaces violate the baseline level. The second is created, because it meets baseline, and kubectl prints a warning listing what would violate restricted: \texttt{allowPrivilegeEscalation} not false, capabilities not dropped, \texttt{runAsNonRoot} not true, and no \texttt{seccompProfile}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The claim names a StorageClass whose provisioner is \texttt{ebs.\allowbreak{}csi.\allowbreak{}aws.\allowbreak{}com}, and the CSI driver creates the volume and the PersistentVolume on demand.
+\item With \texttt{WaitForFirstConsumer} the volume is only created once a pod using the claim has been scheduled, in that node's zone.
+\item An EBS volume is zonal, so the PersistentVolume carries node affinity for its zone; after a zone loss the pod waits Pending instead of moving.
+\item The access mode \texttt{ReadWriteOnce} attaches the volume to one node at a time, so a replacement pod on another node waits for the detach.
+\item The reclaim policy decides the volume's fate when the claim is deleted: \texttt{Delete} removes the EBS volume, \texttt{Retain} keeps it.
+\end{itemize}
+
+\subsection{Kubernetes the Hard Way}
+
+\hbtest{PLT-501/kthw/u01}{Certificates, kubeconfigs and bootstrapping by hand}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Common name \texttt{system:\allowbreak{}node:\allowbreak{}w1} and organization \texttt{system:\allowbreak{}nodes}.
+\item It makes the API server encrypt Secrets before writing them to etcd. Without it Secrets are stored unencrypted in etcd, so anyone with the etcd data directory or a snapshot can read them.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Submit the request as a CertificateSigningRequest object with the right signer and usage.
+\item Approve it.
+\item Read the signed certificate out and put it into a kubeconfig user.
+\end{enumerate}
+Answer: Create a CertificateSigningRequest named \texttt{dana} with the base64 request, \texttt{signerName:\allowbreak{} kubernetes.\allowbreak{}io/\allowbreak{}kube-\allowbreak{}apiserver-\allowbreak{}client} and usage \texttt{client auth}. Run \texttt{kubectl certificate approve dana}. Extract with \texttt{kubectl get csr dana -\allowbreak{}o jsonpath=\allowbreak{}'\{.\allowbreak{}status.\allowbreak{}certificate\}' \textbar{} base64 -\allowbreak{}d \textgreater{} dana.\allowbreak{}crt}, then \texttt{kubectl config set-\allowbreak{}credentials dana -\allowbreak{}-\allowbreak{}client-\allowbreak{}certificate=\allowbreak{}dana.\allowbreak{}crt -\allowbreak{}-\allowbreak{}client-\allowbreak{}key=\allowbreak{}dana.\allowbreak{}key}. Access still needs an RBAC binding for the user or the group.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] An x509 error saying the certificate is valid for the listed names and not for \texttt{api.\allowbreak{}platform.\allowbreak{}internal}. Fix: add the name to \texttt{apiServer.\allowbreak{}certSANs} in the ClusterConfiguration, move the old \texttt{apiserver.\allowbreak{}crt} and \texttt{apiserver.\allowbreak{}key} out of \texttt{/\allowbreak{}etc/\allowbreak{}kubernetes/\allowbreak{}pki}, run \texttt{kubeadm init phase certs apiserver -\allowbreak{}-\allowbreak{}config \textless{}file\textgreater{}}, and restart the API server; repeat on every control-plane node.
+\item[\code{a2}] The common name in the scheduler's client certificate is misspelt. The built-in binding grants the scheduler role to the user \texttt{system:\allowbreak{}kube-\allowbreak{}scheduler}, so this identity has no rights and cannot take the leader Lease. Issue a new client certificate with the correct common name, rebuild \texttt{kube-\allowbreak{}scheduler.\allowbreak{}kubeconfig} with it and restart the scheduler.
+\item[\code{b1}] It authenticates as node w3. The Node authorizer and the NodeRestriction admission plugin let a node identity touch only its own Node, Lease and pods, so its updates to Node \texttt{w2}, the Lease of w2 and the pods bound to w2 are forbidden. \texttt{w2} never becomes Ready (or turns NotReady), while the kubelet could wrongly overwrite the status of w3.
+\item[\code{b2}] It cannot verify etcd's certificate, logs \texttt{x509:\allowbreak{} certificate signed by unknown authority} for the etcd endpoint, and fails its health checks or exits, so no API request is served. \texttt{-\allowbreak{}-\allowbreak{}etcd-\allowbreak{}cafile} must name the etcd CA, and \texttt{-\allowbreak{}-\allowbreak{}etcd-\allowbreak{}certfile} with \texttt{-\allowbreak{}-\allowbreak{}etcd-\allowbreak{}keyfile} must name a client certificate signed by a CA that etcd trusts through \texttt{-\allowbreak{}-\allowbreak{}trusted-\allowbreak{}ca-\allowbreak{}file}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The cluster CA signs the API server's serving certificate, whose subject alternative names must cover every name and address that clients use.
+\item Each client (kubelet, controller manager, scheduler, administrator) presents a client certificate; its common name is the user and its organizations are the groups that RBAC sees.
+\item The API server is itself a client of each kubelet, for logs and exec, and of etcd.
+\item etcd has its own server and peer certificates, often under a separate CA, so that a Kubernetes client certificate does not open etcd.
+\item ServiceAccount tokens are signed with a separate key pair, not with the CA.
+\end{itemize}
+
+\subsection{etcd Documentation: Disaster recovery}
+
+\hbtest{PLT-501/etcd\_recovery/u01}{Snapshot, restore and measured data loss}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item No. A restore overwrites the member ID and the cluster ID, so the result is a new logical cluster. Every member must be restored from the same snapshot.
+\item Every create, update and delete made between 14:00 and 14:25 is lost: 25 minutes here, up to 30 minutes in the worst case.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Subtract the two revisions.
+\item Say what a controller that has already seen revision 84010 would observe if the store restarted at 81250.
+\item Say what each of the two flags does about it.
+\end{enumerate}
+Answer: 2760 revisions are lost. Without the flags revisions would go backwards and new writes would reuse revision numbers that clients have already seen with other content, so watch caches could miss changes or stay stale. \texttt{-\allowbreak{}-\allowbreak{}bump-\allowbreak{}revision} lifts the revision above anything a client can have seen; \texttt{-\allowbreak{}-\allowbreak{}mark-\allowbreak{}compacted} marks the older revisions compacted, so open watches end and clients list again.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Cluster state goes back to the 09:00 snapshot: 47 minutes 30 seconds of API changes lost. The database loses 20 seconds (09:47:10 to 09:47:30). Recovery time is 45 minutes.
+\item[\code{a2}] The pod no longer exists in the API, so the kubelet on w3 stops its containers. The Deployment is back at 3 replicas and the two newer pod objects are gone, so their containers are stopped as well and 3 replicas remain. The scale-up has to be applied again, for example from Git.
+\item[\code{b1}] The 16:45 snapshot is incomplete and unusable, so cluster state goes back to 16:30: 15 minutes 20 seconds lost. The database loses the writes between 16:44:50 and 16:45:18, 28 seconds. Recovery time is 24 minutes.
+\item[\code{b2}] The claim and its PersistentVolume are gone from the API, but the EBS volume still exists in AWS as an orphan: it must be found by its tags and either deleted or brought back as a statically defined volume. The Secret exists again, so the deletion must be repeated. The runbook needs a reconciliation step that compares the restored state with Git and with the cloud inventory.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item A snapshot is taken from a live member with \texttt{etcdctl snapshot save}, checked with \texttt{etcdutl snapshot status}, and stored outside the cluster.
+\item A restore writes new data directories with a new cluster ID and new member IDs, so all members are restored from the same snapshot.
+\item The API servers are stopped during the restore and all control-plane components are restarted after it.
+\item The revision bump and the compaction mark keep revisions from going backwards, so watchers list again instead of trusting stale caches.
+\item Everything written after the snapshot is lost, so the snapshot interval bounds the data loss, and containers and volumes outside etcd must be reconciled afterwards.
+\end{itemize}
+
+\subsection{The Kubebuilder Book}
+
+\hbtest{PLT-501/kubebuilder\_book/u01}{Reconcile loops, finalizers, status conditions and leader election}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Reconciliation is level-based: it reads the current state and moves it towards the desired state. Events can be merged, missed or replayed after a restart, so the logic must not depend on them and must be safe to repeat.
+\item It sets \texttt{metadata.\allowbreak{}deletionTimestamp} and keeps the object. The object is removed only when its list of finalizers is empty.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Add the renew deadline to t = 0 for the old leader.
+\item The standby may take the Lease once it has seen no renewal for the lease duration, and it tries every retry period.
+\end{enumerate}
+Answer: The old leader stops at about t = 10 s. The standby acquires the Lease between t = 15 s and about t = 17 s. The 5 s between the two settings is the margin that keeps two leaders from being active together, as long as the clocks of the two replicas run at nearly the same rate.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Not known: the status describes spec generation 6 and the controller has not yet acted on 7. After the reconcile \texttt{observedGeneration} becomes 7 (also on the condition), \texttt{Ready} stays True, and \texttt{lastTransitionTime} stays as it was because the condition's status did not change. The write goes through the status subresource, so the generation stays 7.
+\item[\code{a2}] 1. Child objects have deterministic names and are created only if absent, so the second run finds the claim instead of failing or duplicating it. 2. Children carry an owner reference to the \texttt{BackupVerification}, so they are found again and garbage-collected with it. 3. Progress is read from observed objects and status conditions, never from memory, and outside effects such as the restore are repeatable.
+\item[\code{b1}] (a) The main endpoint ignores changes to status when the subresource is enabled, so the field is silently not saved. (b) Each status write produces a watch event, which triggers a reconcile, which writes again: a hot loop. Fix: write status only when it differs, filter events with a generation-changed predicate, and use a timed requeue for periodic work.
+\item[\code{b2}] It can still send the request it was about to send, because leader election does not fence a process that has not yet noticed the loss; it then fails to renew and exits. Protection comes from the API: updates carry a \texttt{resourceVersion} and fail with a conflict if the object changed, and deletes can carry a precondition on UID or \texttt{resourceVersion}. Outside systems such as S3 need their own conditional writes, and every step must be safe to repeat.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Each reconcile compares the desired spec with the observed state, takes the next step and returns or requeues.
+\item Steps are repeatable: deterministic names and create-if-absent mean that a rerun after a crash repairs instead of duplicating.
+\item Owner references tie scratch objects to the custom resource for garbage collection, and a finalizer covers cleanup outside the cluster.
+\item Status conditions with a reason, a message and the observed generation report progress, and are written through the status subresource.
+\item Leader election through a Lease keeps one replica active, but correctness rests on repeatable steps and optimistic concurrency, not on the Lease.
+\end{itemize}
+
+\clearpage
+\section{\texorpdfstring{\code{LNX-601}}{LNX-601} Linux Systems \& the Hardware Boundary}
+
+\subsection{How Linux Works: What Every Superuser Should Know}
+
+\hbtest{LNX-601/ward/u01}{Block devices, LVM, filesystems and persistent mounts}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item \texttt{pvcreate /\allowbreak{}dev/\allowbreak{}vdb}, then \texttt{vgcreate vg0 /\allowbreak{}dev/\allowbreak{}vdb}, then \texttt{lvcreate -\allowbreak{}L 5G -\allowbreak{}n data vg0}. The volume appears as \texttt{/\allowbreak{}dev/\allowbreak{}vg0/\allowbreak{}data} and \texttt{/\allowbreak{}dev/\allowbreak{}mapper/\allowbreak{}vg0-\allowbreak{}data}.
+\item Kernel device names depend on discovery order and can change when a disk is added or removed; the UUID is stored in the filesystem and does not. \texttt{blkid /\allowbreak{}dev/\allowbreak{}vdb1} or \texttt{lsblk -\allowbreak{}f} prints it.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Compute the size from the extent count.
+\item Make the filesystem and the mount point.
+\item Write the fstab line and mount from it, so that the line itself is tested.
+\end{enumerate}
+Answer: Size 1023 times 4 MiB, 4092 MiB. \texttt{mkfs.\allowbreak{}xfs /\allowbreak{}dev/\allowbreak{}vg0/\allowbreak{}logs}, \texttt{mkdir -\allowbreak{}p /\allowbreak{}var/\allowbreak{}log/\allowbreak{}app}, add the line \texttt{/\allowbreak{}dev/\allowbreak{}vg0/\allowbreak{}logs /\allowbreak{}var/\allowbreak{}log/\allowbreak{}app xfs defaults 0 0} to \texttt{/\allowbreak{}etc/\allowbreak{}fstab}, then \texttt{mount -\allowbreak{}a} and check with \texttt{findmnt /\allowbreak{}var/\allowbreak{}log/\allowbreak{}app}.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] 12 GiB is 12288 MiB, so 1536 extents. \texttt{lvcreate -\allowbreak{}L 12G -\allowbreak{}n pg vgdata}. Free afterwards: 1023 extents, 8184 MiB. An 8 GiB volume needs 1024 extents, so it fails by one extent (8 MiB).
+\item[\code{a2}] \texttt{dd if=\allowbreak{}/\allowbreak{}dev/\allowbreak{}zero of=\allowbreak{}/\allowbreak{}swapfile bs=\allowbreak{}1M count=\allowbreak{}2048}, \texttt{chmod 600 /\allowbreak{}swapfile}, \texttt{mkswap /\allowbreak{}swapfile}, \texttt{swapon /\allowbreak{}swapfile}, and the fstab line \texttt{/\allowbreak{}swapfile none swap sw 0 0}. \texttt{free -\allowbreak{}m} shows 2047: the first page holds the swap header, so the usable size is 4 KiB under 2048 MiB and \texttt{free} rounds down. Check with \texttt{swapon -\allowbreak{}-\allowbreak{}show}.
+\item[\code{b1}] 20 GiB is 20480 MiB, so 1280 extents. \texttt{lvcreate -\allowbreak{}L 20G -\allowbreak{}n cache vgfast}. Free afterwards: 319 extents, 5104 MiB. A 5 GiB volume needs 320 extents, so it fails by one extent (16 MiB).
+\item[\code{b2}] \texttt{lvcreate -\allowbreak{}L 1G -\allowbreak{}n swap1 vg0}, \texttt{mkswap /\allowbreak{}dev/\allowbreak{}vg0/\allowbreak{}swap1}, \texttt{swapon /\allowbreak{}dev/\allowbreak{}vg0/\allowbreak{}swap1}, and the fstab line \texttt{/\allowbreak{}dev/\allowbreak{}vg0/\allowbreak{}swap1 none swap sw 0 0}. The two areas hold 2,097,148 KiB and 1,048,572 KiB, 3,145,720 KiB together, which \texttt{free -\allowbreak{}m} rounds down to 3071; \texttt{swapon -\allowbreak{}-\allowbreak{}show} lists both areas.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item A physical volume is a disk or partition with an LVM label, divided into fixed-size extents.
+\item A volume group pools the extents of one or more physical volumes, so a disk can be added later with \texttt{vgextend}.
+\item A logical volume is a set of extents presented as a block device by the device mapper; it can grow while in use as long as the group has free extents.
+\item The filesystem is a separate layer and must be resized as well: ext4 and XFS grow while mounted, and XFS cannot be shrunk.
+\item A line in \texttt{/\allowbreak{}etc/\allowbreak{}fstab}, by UUID or by the stable \texttt{/\allowbreak{}dev/\allowbreak{}vg/\allowbreak{}lv} name, makes the mount persistent; systemd turns each line into a mount unit at boot.
+\end{itemize}
+
+\hbtest{LNX-601/ward/u02}{Boot, systemd units, the journal and local users}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item \texttt{systemctl daemon-\allowbreak{}reload} makes systemd read the unit files again. \texttt{enable} creates the symlinks named by the \texttt{[Install]} section, so the unit is pulled in at boot; \texttt{start} only runs it now.
+\item \texttt{/\allowbreak{}etc/\allowbreak{}shadow} holds the hash and \texttt{/\allowbreak{}etc/\allowbreak{}group} the members. \texttt{usermod -\allowbreak{}aG wheel ana}; without \texttt{-\allowbreak{}a} the supplementary groups are replaced.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Create a system account without a home directory and with a no-login shell.
+\item Restart the unit and check its state.
+\item Read the unit's journal for the current boot.
+\end{enumerate}
+Answer: The account does not exist. \texttt{useradd -\allowbreak{}-\allowbreak{}system -\allowbreak{}-\allowbreak{}no-\allowbreak{}create-\allowbreak{}home -\allowbreak{}-\allowbreak{}shell /\allowbreak{}usr/\allowbreak{}sbin/\allowbreak{}nologin ingest}, then \texttt{systemctl restart ingest.\allowbreak{}service} and \texttt{systemctl is-\allowbreak{}active ingest.\allowbreak{}service}. \texttt{journalctl -\allowbreak{}u ingest.\allowbreak{}service -\allowbreak{}b} shows the log. Files the service writes to must also be owned by \texttt{ingest}.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] File \texttt{/\allowbreak{}etc/\allowbreak{}systemd/\allowbreak{}system/\allowbreak{}sampler.\allowbreak{}service}. \texttt{[Unit]}: \texttt{After=\allowbreak{}network-\allowbreak{}online.\allowbreak{}target} and \texttt{Wants=\allowbreak{}network-\allowbreak{}online.\allowbreak{}target}. \texttt{[Service]}: \texttt{User=\allowbreak{}metrics}, \texttt{ExecStart=\allowbreak{}/\allowbreak{}usr/\allowbreak{}local/\allowbreak{}bin/\allowbreak{}sampler -\allowbreak{}-\allowbreak{}interval 5}, \texttt{Restart=\allowbreak{}on-\allowbreak{}failure}, \texttt{RestartSec=\allowbreak{}3}. \texttt{[Install]}: \texttt{WantedBy=\allowbreak{}multi-\allowbreak{}user.\allowbreak{}target}. Then \texttt{systemctl daemon-\allowbreak{}reload} and \texttt{systemctl enable -\allowbreak{}-\allowbreak{}now sampler.\allowbreak{}service}.
+\item[\code{a2}] \texttt{rotate-\allowbreak{}captures.\allowbreak{}service}: \texttt{[Service]} with \texttt{Type=\allowbreak{}oneshot} and \texttt{ExecStart=\allowbreak{}/\allowbreak{}usr/\allowbreak{}local/\allowbreak{}bin/\allowbreak{}rotate-\allowbreak{}captures}. \texttt{rotate-\allowbreak{}captures.\allowbreak{}timer}: \texttt{[Timer]} with \texttt{OnCalendar=\allowbreak{}*-\allowbreak{}*-\allowbreak{}* 02:\allowbreak{}30:\allowbreak{}00} and \texttt{Persistent=\allowbreak{}true}; \texttt{[Install]} with \texttt{WantedBy=\allowbreak{}timers.\allowbreak{}target}. \texttt{systemctl daemon-\allowbreak{}reload}, then \texttt{systemctl enable -\allowbreak{}-\allowbreak{}now rotate-\allowbreak{}captures.\allowbreak{}timer} (the timer, not the service). \texttt{systemctl list-\allowbreak{}timers} shows the next run.
+\item[\code{b1}] File \texttt{/\allowbreak{}etc/\allowbreak{}systemd/\allowbreak{}system/\allowbreak{}relayd.\allowbreak{}service}. \texttt{[Service]}: \texttt{User=\allowbreak{}relay}, \texttt{ExecStart=\allowbreak{}/\allowbreak{}opt/\allowbreak{}relay/\allowbreak{}relayd -\allowbreak{}c /\allowbreak{}etc/\allowbreak{}relay.\allowbreak{}conf}, \texttt{Restart=\allowbreak{}always}, \texttt{RestartSec=\allowbreak{}10}, \texttt{MemoryMax=\allowbreak{}512M}. \texttt{[Install]}: \texttt{WantedBy=\allowbreak{}multi-\allowbreak{}user.\allowbreak{}target}. Then \texttt{systemctl daemon-\allowbreak{}reload} and \texttt{systemctl enable -\allowbreak{}-\allowbreak{}now relayd.\allowbreak{}service}. \texttt{systemctl show relayd.\allowbreak{}service -\allowbreak{}p MemoryMax} confirms the limit (536870912).
+\item[\code{b2}] \texttt{trim-\allowbreak{}traces.\allowbreak{}timer}: \texttt{[Timer]} with \texttt{OnCalendar=\allowbreak{}Mon *-\allowbreak{}*-\allowbreak{}* 04:\allowbreak{}15:\allowbreak{}00} and \texttt{RandomizedDelaySec=\allowbreak{}10min}; \texttt{[Install]} with \texttt{WantedBy=\allowbreak{}timers.\allowbreak{}target}. A matching \texttt{trim-\allowbreak{}traces.\allowbreak{}service} with \texttt{Type=\allowbreak{}oneshot} and the \texttt{ExecStart} line must exist. \texttt{systemd-\allowbreak{}analyze calendar "Mon *-\allowbreak{}*-\allowbreak{}* 04:\allowbreak{}15:\allowbreak{}00"} prints the next elapse time. \texttt{systemctl daemon-\allowbreak{}reload}, then \texttt{systemctl enable -\allowbreak{}-\allowbreak{}now trim-\allowbreak{}traces.\allowbreak{}timer}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The kernel mounts the root filesystem and starts systemd as process 1, which reads unit files from \texttt{/\allowbreak{}usr/\allowbreak{}lib/\allowbreak{}systemd/\allowbreak{}system}, \texttt{/\allowbreak{}run/\allowbreak{}systemd/\allowbreak{}system} and \texttt{/\allowbreak{}etc/\allowbreak{}systemd/\allowbreak{}system}, the last taking precedence.
+\item It activates the default target; \texttt{Wants=\allowbreak{}} and \texttt{Requires=\allowbreak{}} pull units in and \texttt{After=\allowbreak{}} and \texttt{Before=\allowbreak{}} order them, and units with no ordering between them start in parallel.
+\item Each service runs in its own control group, so systemd knows every process of the unit and can limit or stop them together.
+\item \texttt{systemctl -\allowbreak{}-\allowbreak{}failed} lists failed units and \texttt{systemctl status UNIT} shows the state, the exit code or signal and the last log lines.
+\item \texttt{journalctl -\allowbreak{}u UNIT -\allowbreak{}b} gives the full log of the current boot; exit codes from 200 upwards, such as 203/EXEC and 217/USER, come from systemd's own setup steps, not from the program.
+\end{itemize}
+
+\hbtest{LNX-601/ward/u03}{Addresses, routes, listening sockets and reachability}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item A /22 spans four values of the third octet, here 4 to 7. Network 10.20.4.0, broadcast 10.20.7.255, $2^{10} - 2 = 1022$ usable addresses.
+\item \texttt{ss -\allowbreak{}ltnp} (run as root to see every process). A socket bound to 127.0.0.1 accepts connections only over the loopback interface, so a remote client gets connection refused.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Test each destination against the /22, the /16 and the default route.
+\item A \texttt{scope link} route has no gateway: the destination is asked for directly with ARP.
+\item Name the \texttt{ip} subcommand that resolves one destination.
+\end{enumerate}
+Answer: 10.30.8.5 goes via 10.20.7.254 (the /16). 10.20.7.200 lies inside 10.20.4.0/22 and is delivered directly on \texttt{eth0}. 8.8.8.8 goes via 10.20.4.1 (default). \texttt{ip route get 10.\allowbreak{}30.\allowbreak{}8.\allowbreak{}5} prints the chosen route.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] A /26 has blocks of 64: network 172.16.45.128, broadcast 172.16.45.191, 62 usable addresses. 172.16.45.200 lies in 172.16.45.192/26, a different subnet, so it is reached through a gateway.
+\item[\code{a2}] \texttt{ip addr add 192.\allowbreak{}168.\allowbreak{}50.\allowbreak{}10/\allowbreak{}24 dev eth1}, \texttt{ip link set eth1 up}, \texttt{ip route add 10.\allowbreak{}99.\allowbreak{}0.\allowbreak{}0/\allowbreak{}16 via 192.\allowbreak{}168.\allowbreak{}50.\allowbreak{}1}. They change kernel state only; nothing is written to disk. Persist them in the host's network configuration: a NetworkManager profile with \texttt{nmcli connection modify}, a netplan file, or a systemd-networkd \texttt{.\allowbreak{}network} file.
+\item[\code{b1}] A /27 has blocks of 32: network 192.168.9.64, broadcast 192.168.9.95, 30 usable addresses. 192.168.9.100 lies in 192.168.9.96/27, a different subnet, so it is reached through a gateway.
+\item[\code{b2}] \texttt{ip addr add 10.\allowbreak{}8.\allowbreak{}3.\allowbreak{}20/\allowbreak{}23 dev ens4}, \texttt{ip link set ens4 up}, \texttt{ip route add default via 10.\allowbreak{}8.\allowbreak{}2.\allowbreak{}1}. The /23 covers 10.8.2.0 to 10.8.3.255, so 10.8.2.1 is on-link and the route is accepted. \texttt{ip route get 1.\allowbreak{}1.\allowbreak{}1.\allowbreak{}1} must print \texttt{via 10.\allowbreak{}8.\allowbreak{}2.\allowbreak{}1 dev ens4 src 10.\allowbreak{}8.\allowbreak{}3.\allowbreak{}20}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Link and address: \texttt{ip -\allowbreak{}br addr} must show the interface up with the expected address and prefix.
+\item Route: \texttt{ip route get DESTINATION} shows the interface and gateway chosen, and the gateway must answer.
+\item Names: test by IP address first; if that works and the name does not, the fault is resolution (\texttt{getent hosts NAME}).
+\item Listener: \texttt{ss -\allowbreak{}ltnp} on the server must show the process bound to the right address and port, not only to loopback.
+\item Filter: a refusal means no listener, a timeout suggests a drop; check \texttt{nft list ruleset} and watch with \texttt{tcpdump} whether the SYN arrives and whether a reply leaves.
+\end{itemize}
+
+\subsection{Systems Performance: Enterprise and the Cloud}
+
+\hbtest{LNX-601/gregg\_sysperf/u01}{Methodology, latency percentiles and honest benchmarks}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Mean $(985 + 3000)/1000 = 3.985$ ms. The p99 is the 990th value in sorted order, which is 200 ms. $1 - 0.985^{100} \approx 0.78$, so about 78\%.
+\item Utilisation, saturation and errors. Utilisation: \texttt{mpstat -\allowbreak{}P ALL 1}. Saturation: the \texttt{r} column of \texttt{vmstat 1} compared with the CPU count, or run-queue latency. Errors: machine-check and other hardware messages in \texttt{dmesg} or the journal.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Compute the three ranks for 20,000 samples.
+\item Find the bucket that holds each rank.
+\item Express each change as a ratio.
+\end{enumerate}
+Answer: Ranks 10,000, 19,800 and 19,998. p50 at most 100, p99 at most 400, p99.99 at most 1,600 microseconds. Both tail figures are halved.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Cumulative: 21,000; 45,000; 49,300; 49,900; 49,980; 49,995; 50,000. Ranks 25,000, 49,500 and 49,995. p50 at most 100, p99 at most 400, p99.99 at most 1,600 microseconds.
+\item[\code{a2}] The closed-loop generator records one sample of 2 s among about 58,000 of 1 ms, so it reports a p99 of about 1 ms. On schedule, 2,000 requests fall in the stall and wait 2,000 ms down to 1 ms; 1,900 of them wait more than 100 ms (3.2\% of 60,000). The slowest 1\% is 600 requests, and the 600th slowest waited about 1.4 s, so the true p99 is about 1.4 s. This error is coordinated omission.
+\item[\code{b1}] Cumulative: 22,000; 34,000; 39,000; 39,550; 39,930; 39,992; 40,000. Ranks 20,000, 39,600 and 39,996. p50 at most 50, p99 at most 800, p99.99 at most 3,200 microseconds.
+\item[\code{b2}] The closed-loop generator records one sample of 3 s among about 58,500 fast ones, so it reports a p99 of about 0.2 ms. On schedule, 1,500 requests fall in the stall and wait 3,000 ms down to 2 ms in steps of 2 ms; 1,450 of them wait more than 100 ms (2.4\% of 60,000). The slowest 1\% is 600 requests, and the 600th slowest waited about 1.8 s, so the true p99 is about 1.8 s. This error is coordinated omission.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Latency distributions are skewed and often have several modes, so the mean describes no real request and hides the tail.
+\item A percentile states what share of requests was slower than the figure; a user who sends many requests meets the tail often.
+\item A high percentile needs many samples: p99.99 of 10,000 requests rests on one or two values.
+\item Latency must be measured from the intended send time at a fixed rate; a generator that waits for each reply under-reports every stall.
+\item The report states hardware, kernel version, tunables, load settings, warm-up and run length, shows several runs, and says what was observed on the host during the run to confirm what limited it.
+\end{itemize}
+
+\hbtest{LNX-601/gregg\_sysperf/u02}{CPUs: run queues, NUMA placement, interrupts and isolated cores}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item \texttt{r} counts runnable tasks, both those running and those waiting for a CPU. With 8 running, about 16 wait, two for every one on a CPU: the CPUs are saturated.
+\item \texttt{isolcpus} removes them from the scheduler's load balancing, so only explicitly pinned tasks run there. \texttt{nohz\_\allowbreak{}full} stops the periodic scheduler tick while a single task is runnable on the CPU. \texttt{rcu\_\allowbreak{}nocbs} moves RCU callback processing to kernel threads that can run on other CPUs.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Write the mask.
+\item Use the CPU-list form of \texttt{taskset}.
+\item Combine the three boot parameters from the reading.
+\item Recall that the scheduler does not balance tasks across isolated CPUs.
+\end{enumerate}
+Answer: Mask ff00. \texttt{taskset -\allowbreak{}c 8-\allowbreak{}15 .\allowbreak{}/\allowbreak{}ingestd}. Boot with \texttt{isolcpus=\allowbreak{}8-\allowbreak{}15 nohz\_\allowbreak{}full=\allowbreak{}8-\allowbreak{}15 rcu\_\allowbreak{}nocbs=\allowbreak{}8-\allowbreak{}15} and confirm with \texttt{cat /\allowbreak{}sys/\allowbreak{}devices/\allowbreak{}system/\allowbreak{}cpu/\allowbreak{}isolated}. Because isolated CPUs are not load balanced, threads allowed on all eight stay on one of them; each thread must be pinned to its own CPU.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] \texttt{numactl -\allowbreak{}-\allowbreak{}cpunodebind=\allowbreak{}1 -\allowbreak{}-\allowbreak{}membind=\allowbreak{}1 .\allowbreak{}/\allowbreak{}ingestd}. CPUs 8 to 15 are ff00 and CPUs 24 to 31 are ff000000, so the mask is ff00ff00. \texttt{/\allowbreak{}sys/\allowbreak{}devices/\allowbreak{}system/\allowbreak{}cpu/\allowbreak{}cpu8/\allowbreak{}topology/\allowbreak{}thread\_\allowbreak{}siblings\_\allowbreak{}list} names the sibling (with this numbering it prints \texttt{8,\allowbreak{}24}).
+\item[\code{a2}] All receive work, 182,000 interrupts per second and the softirq processing behind them, lands on CPU0, which is saturated while three CPUs idle. Remedy 1, if the card has more queues: \texttt{ethtool -\allowbreak{}L eth0 combined 4} and give each queue's IRQ its own CPU through \texttt{smp\_\allowbreak{}affinity}. Remedy 2, software steering: \texttt{echo e \textgreater{} /\allowbreak{}sys/\allowbreak{}class/\allowbreak{}net/\allowbreak{}eth0/\allowbreak{}queues/\allowbreak{}rx-\allowbreak{}0/\allowbreak{}rps\_\allowbreak{}cpus} spreads protocol processing over CPUs 1 to 3 (mask e is binary 1110).
+\item[\code{b1}] \texttt{numactl -\allowbreak{}-\allowbreak{}cpunodebind=\allowbreak{}0 -\allowbreak{}-\allowbreak{}membind=\allowbreak{}0 .\allowbreak{}/\allowbreak{}storaged}. CPUs 0 to 11 are fff and CPUs 24 to 35 are fff000000, so the mask is fff000fff. \texttt{numastat -\allowbreak{}p PID} (or \texttt{numastat -\allowbreak{}p storaged}) lists the process's memory per node; node 1 must be at or near zero.
+\item[\code{b2}] Mask 04 is CPU 2: both queue interrupts and their softirq work share the one CPU the service thread is pinned to, so the thread is pre-empted by interrupt work. \texttt{echo 10 \textgreater{} /\allowbreak{}proc/\allowbreak{}irq/\allowbreak{}77/\allowbreak{}smp\_\allowbreak{}affinity} and \texttt{echo 20 \textgreater{} /\allowbreak{}proc/\allowbreak{}irq/\allowbreak{}78/\allowbreak{}smp\_\allowbreak{}affinity}, then \texttt{systemctl stop irqbalance} (or exclude the IRQs) so that the masks are not rewritten. Verify that the CPU2 column stops rising in \texttt{/\allowbreak{}proc/\allowbreak{}interrupts}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Pin the thread to one dedicated core with \texttt{taskset} or \texttt{sched\_\allowbreak{}setaffinity}; check with \texttt{taskset -\allowbreak{}p PID} and the processor column of \texttt{ps}.
+\item Isolate that core at boot with \texttt{isolcpus}, \texttt{nohz\_\allowbreak{}full} and \texttt{rcu\_\allowbreak{}nocbs}; check \texttt{/\allowbreak{}proc/\allowbreak{}cmdline} and \texttt{/\allowbreak{}sys/\allowbreak{}devices/\allowbreak{}system/\allowbreak{}cpu/\allowbreak{}isolated}.
+\item Move device interrupts to other cores through \texttt{smp\_\allowbreak{}affinity} and stop \texttt{irqbalance}; the core's column in \texttt{/\allowbreak{}proc/\allowbreak{}interrupts} must stay flat.
+\item Keep the thread, its memory and its device on one NUMA node; check with \texttt{numastat -\allowbreak{}p PID} and the device's \texttt{numa\_\allowbreak{}node} file.
+\item Leave the hyperthread sibling idle and fix the frequency governor; confirm with involuntary context switches in \texttt{/\allowbreak{}proc/\allowbreak{}PID/\allowbreak{}status} and with the measured tail latency.
+\end{itemize}
+
+\hbtest{LNX-601/gregg\_sysperf/u03}{Memory: page faults, TLB reach, huge pages and reclaim}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item 1,536 times 4 KiB is 6 MiB. 1,536 times 2 MiB is 3,072 MiB, which is 3 GiB: 512 times more.
+\item A minor fault is served from memory: a zeroed frame, a page already in the page cache or a copy-on-write copy. A major fault must read the page from storage (a file or swap), so the thread blocks for the length of an I/O.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Write the fragment for 24 pages and make 1 GiB the default huge page size.
+\item Find the per-node count under \texttt{/\allowbreak{}sys/\allowbreak{}devices/\allowbreak{}system/\allowbreak{}node}.
+\item Divide 24 GiB by each page size.
+\end{enumerate}
+Answer: \texttt{default\_\allowbreak{}hugepagesz=\allowbreak{}1G hugepagesz=\allowbreak{}1G hugepages=\allowbreak{}24}. \texttt{/\allowbreak{}sys/\allowbreak{}devices/\allowbreak{}system/\allowbreak{}node/\allowbreak{}node0/\allowbreak{}hugepages/\allowbreak{}hugepages-\allowbreak{}1048576kB/\allowbreak{}nr\_\allowbreak{}hugepages} must read 12. The pool needs 24 entries with 1 GiB pages and 12,288 with 2 MiB pages.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] 4 KiB: 2,048 times 4 KiB is 8 MiB, about 0.1\% of 8 GiB. 2 MiB: 2,048 times 2 MiB is 4 GiB, 50\%. The array needs 4,096 pages of 2 MiB.
+\item[\code{a2}] No. Most memory is page cache that can be reclaimed; \texttt{available} estimates 22.1 GiB usable without swapping, and nothing is being swapped. Real pressure shows as non-zero \texttt{si} and \texttt{so}, rising \texttt{some} and \texttt{full} figures in \texttt{/\allowbreak{}proc/\allowbreak{}pressure/\allowbreak{}memory}, page scanning and major faults in \texttt{sar -\allowbreak{}B}, \texttt{kswapd} using CPU, or OOM-killer lines in \texttt{dmesg}.
+\item[\code{b1}] 4 KiB: 1,024 times 4 KiB is 4 MiB, about 0.13\% of 3 GiB. 2 MiB: 1,024 times 2 MiB is 2 GiB, about 67\%. The table needs 1,536 pages of 2 MiB.
+\item[\code{b2}] The host is short of memory and is thrashing: about 4 MiB per second is read back from swap and 7 MiB per second written out, so threads block on major faults and \texttt{wa} is high. \texttt{ps -\allowbreak{}eo pid,\allowbreak{}rss,\allowbreak{}comm -\allowbreak{}-\allowbreak{}sort=\allowbreak{}-\allowbreak{}rss \textbar{} head} ranks processes. Remedies: remove or cap the process that grew (for a unit, \texttt{MemoryMax=\allowbreak{}}), add memory, or lock the latency-critical process in memory with \texttt{mlockall} and lower \texttt{vm.\allowbreak{}swappiness}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The allocator calls \texttt{mmap}; the kernel records a virtual memory area and returns at once without assigning physical memory.
+\item The first touch of each page raises a minor fault: the kernel takes a zeroed frame, by default from the NUMA node of the CPU that touched it, and writes the page-table entry.
+\item With 4 KiB pages 1 GiB costs 262,144 faults; with 2 MiB pages it costs 512.
+\item The TLB caches translations and a miss costs a walk of up to four table levels; a 2 MiB page covers 512 times more per entry and its walk is one level shorter.
+\item Transparent huge pages do this without reservation but compaction can stall a thread; explicit huge pages are reserved in advance, and a latency-critical service pre-faults and locks its memory at start.
+\end{itemize}
+
+\hbtest{LNX-601/gregg\_sysperf/u04}{Disks, queue depth, and tracing with perf and Ftrace}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Not necessarily. \texttt{\%util} is the share of time with at least one request in flight; a device that serves many requests at once reaches 100\% long before its limit. 40,000 per second times 0.0002 s gives 8 in flight, which matches \texttt{aqu-\allowbreak{}sz}. Saturation would show as \texttt{r\_\allowbreak{}await} rising with load while \texttt{r/\allowbreak{}s} stops rising.
+\item \texttt{perf record -\allowbreak{}F 99 -\allowbreak{}a -\allowbreak{}g -\allowbreak{}-\allowbreak{} sleep 30}, then \texttt{perf script}. The text is folded with \texttt{stackcollapse-\allowbreak{}perf.\allowbreak{}pl} and drawn with \texttt{flamegraph.\allowbreak{}pl}.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Compute 128 divided by 200,000 per second.
+\item Convert 200,000 times 4 KiB to MiB/s.
+\item Form the two ratios against depth 32.
+\end{enumerate}
+Answer: 640 microseconds and 781.25 MiB/s. Throughput rose by 25\% while latency rose 3.2 times: the device is past its knee, and the extra depth is mostly waiting. A service with a latency target stays near depth 32 or lower.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] \texttt{mdadm -\allowbreak{}-\allowbreak{}create /\allowbreak{}dev/\allowbreak{}md0 -\allowbreak{}-\allowbreak{}level=\allowbreak{}0 -\allowbreak{}-\allowbreak{}raid-\allowbreak{}devices=\allowbreak{}2 /\allowbreak{}dev/\allowbreak{}nvme1n1 /\allowbreak{}dev/\allowbreak{}nvme2n1}; 1,920 GB usable, with no redundancy. Latency is 64 divided by 96,000 per second, about 667 microseconds. Throughput is 96,000 times 16 KiB, 1,536,000 KiB/s, which is 1,500 MiB/s.
+\item[\code{a2}] \texttt{echo vfs\_\allowbreak{}read \textgreater{} set\_\allowbreak{}graph\_\allowbreak{}function}, \texttt{echo function\_\allowbreak{}graph \textgreater{} current\_\allowbreak{}tracer}, \texttt{echo 1 \textgreater{} tracing\_\allowbreak{}on}, \texttt{sleep 5}, \texttt{echo 0 \textgreater{} tracing\_\allowbreak{}on}. Read the file \texttt{trace}. Reset with \texttt{echo nop \textgreater{} current\_\allowbreak{}tracer} and \texttt{echo \textgreater{} set\_\allowbreak{}graph\_\allowbreak{}function}.
+\item[\code{b1}] \texttt{mdadm -\allowbreak{}-\allowbreak{}create /\allowbreak{}dev/\allowbreak{}md0 -\allowbreak{}-\allowbreak{}level=\allowbreak{}10 -\allowbreak{}-\allowbreak{}raid-\allowbreak{}devices=\allowbreak{}4 /\allowbreak{}dev/\allowbreak{}nvme1n1 /\allowbreak{}dev/\allowbreak{}nvme2n1 /\allowbreak{}dev/\allowbreak{}nvme3n1 /\allowbreak{}dev/\allowbreak{}nvme4n1}; 960 GB usable, since every block is stored twice. Latency is 16 divided by 40,000 per second, 400 microseconds. Throughput is 40,000 times 8 KiB, 320,000 KiB/s, which is 312.5 MiB/s.
+\item[\code{b2}] \texttt{echo 4321 \textgreater{} set\_\allowbreak{}event\_\allowbreak{}pid}, \texttt{echo 1 \textgreater{} events/\allowbreak{}sched/\allowbreak{}sched\_\allowbreak{}switch/\allowbreak{}enable}, \texttt{echo 1 \textgreater{} tracing\_\allowbreak{}on}, \texttt{sleep 5}, \texttt{echo 0 \textgreater{} events/\allowbreak{}sched/\allowbreak{}sched\_\allowbreak{}switch/\allowbreak{}enable}. Read the file \texttt{trace}; each line shows the task switched out, its state and the task switched in. Undo with \texttt{echo \textgreater{} set\_\allowbreak{}event\_\allowbreak{}pid}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Each box is a function in a sampled stack; the vertical axis is stack depth, with the function that was on the CPU at the top of each tower.
+\item A box's width is the share of samples that contain that frame, so it is proportional to CPU time spent in the function and everything it calls.
+\item The horizontal axis is sorted by name to merge equal stacks; it is not time.
+\item Wide boxes at the top edge are where the CPU is spent directly; the frames beneath them say who asked for it.
+\item It shows only time on a CPU. Time spent blocked on I/O, locks or sleep needs off-CPU analysis from scheduler events, and stacks are only complete when frame pointers or other unwind data exist.
+\end{itemize}
+
+\subsection{XDP Hands-On Tutorial}
+
+\hbtest{LNX-601/xdp\_tutorial/u01}{An XDP packet filter: loading, parsing, maps and verdicts}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item \texttt{XDP\_\allowbreak{}PASS} hands it to the normal network stack. \texttt{XDP\_\allowbreak{}DROP} discards it. \texttt{XDP\_\allowbreak{}TX} sends it back out of the interface it arrived on. \texttt{XDP\_\allowbreak{}REDIRECT} sends it to another interface, another CPU or an AF\_XDP socket. \texttt{XDP\_\allowbreak{}ABORTED} discards it and raises the \texttt{xdp\_\allowbreak{}exception} tracepoint; it marks a program error.
+\item The verifier checks at load time that every packet access is provably inside the packet. Without the comparison on the path to the read, the program is rejected and never runs; there is no run-time fault to fall back on.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item State the check the verifier demands before the pointer is used.
+\item Say who else can write the slot this CPU sees.
+\item Say what one lookup from user space returns for a per-CPU map and what must be done with it.
+\end{enumerate}
+Answer: The pointer must be tested for null before the increment or the verifier rejects the program. Each CPU has its own copy of the value and the program cannot be interrupted by itself on that CPU, so a plain increment is safe. A lookup from user space returns one value per possible CPU, 16 here, and the reader sums them; \texttt{bpftool map dump name drop\_\allowbreak{}cnt} shows them all.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Ethernet 14 plus the tag 4 puts the IP header at 18, so the protocol field is at 27. The IP header is 24 bytes, so TCP starts at 42 and its destination port is at offsets 44 and 45. The program must have proved 46 bytes readable.
+\item[\code{a2}] \texttt{ip link set dev eth0 xdpdrv obj filter.\allowbreak{}o sec xdp}; \texttt{ip link show dev eth0} then prints a \texttt{prog/\allowbreak{}xdp id} line; \texttt{ip link set dev eth0 xdpdrv off} detaches. With \texttt{xdpgeneric} the program runs later, in the core stack after the socket buffer has been allocated: it works with any driver but loses most of the speed gain.
+\item[\code{b1}] EtherType 0x86DD. The IPv6 header starts at 14 and its next-header field is its seventh byte: offset 20. The header is a fixed 40 bytes, so UDP starts at 54 and its destination port is at offsets 56 and 57. The program must have proved 58 bytes readable.
+\item[\code{b2}] \texttt{bpftool prog show}, \texttt{bpftool net show}, \texttt{bpftool map dump name drop\_\allowbreak{}cnt}. \texttt{bpf\_\allowbreak{}printk} writes to the trace buffer, read with \texttt{cat /\allowbreak{}sys/\allowbreak{}kernel/\allowbreak{}tracing/\allowbreak{}trace\_\allowbreak{}pipe} or \texttt{bpftool prog tracelog}. \texttt{xdpoffload} asks the network card itself to run the program, which only a few cards support; \texttt{xdpdrv} runs it on the host CPU inside the driver.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item In native mode the program runs inside the driver's receive routine, before a socket buffer is allocated, so a drop costs little more than reading the headers.
+\item A netfilter rule runs after allocation and after the packet has entered the stack, so the per-packet work has already been spent.
+\item The bytecode is compiled to machine code and runs on the CPU that received the packet, with no context switch and no copy.
+\item The verifier accepts a program only if every memory access is proved in bounds, every map lookup is null-checked, loops are bounded and the stack stays within 512 bytes.
+\item State lives in maps shared with user space; per-CPU maps let every receive queue count without contending for one cache line.
+\end{itemize}
+
+\clearpage
+\section{\texorpdfstring{\code{SEC-701}}{SEC-701} Cluster Security \& Networking}
+
+\subsection{Networking and Kubernetes: A Layered Approach}
+
+\hbtest{SEC-701/strong\_lancey/u01}{The wire: Ethernet, IP, TCP, TLS and reading a capture}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item 1460 bytes: 1500 minus 20 bytes of IPv4 header and 20 bytes of TCP header.
+\item SYN, then SYN with ACK, then ACK. \texttt{tcpdump} prints \texttt{[S]}, \texttt{[S.\allowbreak{}]} and \texttt{[.\allowbreak{}]}.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Compute the number of addresses in a /24.
+\item Read the third octet of the pod address to name its node range.
+\end{enumerate}
+Answer: 256 node ranges of 256 addresses each (254 once the network and broadcast addresses are left out). The pod is in 10.244.37.0/24.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Capture 1: the SYN or its reply is being discarded silently; the sender retransmits with doubling gaps. Likely causes are a policy or firewall rule with a drop action, or no route back. Capture 2: the SYN reached a host whose TCP stack answered with a reset, so the path works and nothing listens on that port (or a rule rejects with a TCP reset). A drop points at the network or policy; a reset points at the destination host.
+\item[\code{a2}] It fails. The name matches and the leaf is inside its validity period, but the intermediate expired on 2026-05-01, nine days earlier, so the chain is not valid. Every certificate in the chain must be valid at the time of the check. The fix is a renewed intermediate and a leaf served with the new chain.
+\item[\code{b1}] Capture 1: a closed TCP port answers with a reset, not with ICMP, so the ICMP port unreachable comes from a packet filter rule with a reject action (the default reject type of iptables) on the host or on the path. The failure is at the network layer, by policy. Capture 2: the handshake completed, so routing, policy and the listener are fine; the application accepted and closed the connection. The failure is in the application, for example a connection limit or an access list in the server itself.
+\item[\code{b2}] First, by the client's clock the leaf is not yet valid (its start is 10 minutes in the future), so chain verification fails; the fix is clock synchronisation, or issuing with a start time set slightly in the past. Second, even with a valid chain the peer identity is \texttt{.\allowbreak{}.\allowbreak{}.\allowbreak{}/\allowbreak{}sa/\allowbreak{}api}, not \texttt{.\allowbreak{}.\allowbreak{}.\allowbreak{}/\allowbreak{}sa/\allowbreak{}web}, so authorisation refuses it. Authentication (is the chain valid) and authorisation (is this identity allowed) are separate checks.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item No ARP or neighbour reply for the next hop means the fault is on the local link or in the address plan, before IP routing matters.
+\item A SYN that is retransmitted with no answer means a silent drop or a missing return route; capture at the destination to see whether the SYN arrived.
+\item A reset or an ICMP unreachable is an active refusal: a reset comes from a host with no listener, an ICMP reject usually from a filter rule.
+\item A completed handshake followed by a TLS alert points at certificates: validity dates, trust chain, name or client certificate.
+\item A completed handshake and TLS session with an error status or an early close is an application fault, and the network is cleared.
+\end{itemize}
+
+\hbtest{SEC-701/strong\_lancey/u02}{Linux networking: routing, netfilter, iptables, nftables and conntrack}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item The \texttt{nat} table: \texttt{PREROUTING} for packets arriving on an interface, \texttt{OUTPUT} for locally generated packets.
+\item By conntrack. Only the first packet of a connection traverses the \texttt{nat} table; the connection entry then rewrites later packets the same way and reverses the change on replies.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Match 10.244.1.9 and 192.168.1.13 against the /24 routes.
+\item Find which route is left for 10.244.3.4 and say where the packet goes.
+\end{enumerate}
+Answer: 10.244.0.5: direct on \texttt{cni0}. 10.244.1.9: via 192.168.1.12 on \texttt{eth0}. 192.168.1.13: direct on \texttt{eth0}. 10.244.3.4: only the default route matches, so it goes to 192.168.1.1, the outside gateway. That is the fault: the route for the pod range of a fourth node is missing.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] (a) Accepted by rule 2. (b) Rejected by rule 3, which comes before rule 4; the sender gets an ICMP port unreachable. (c) Accepted by rule 4. (d) No rule matches, so the chain policy drops it silently. Replies to (a) and (c) are accepted by rule 1.
+\item[\code{a2}] (a) 10.244.1.4 to 10.96.0.50 port 80: the rewrite happens on node 1 after the packet leaves the pod. (b) 10.244.1.4 to 10.244.2.8 port 8080: the destination was rewritten and the source kept. (c) The reply appears to come from 10.96.0.50 port 80: conntrack on node 1 reverses the translation before the packet enters the client pod. The ClusterIP never appears on the wire between the nodes.
+\item[\code{b1}] (a) Accepted by the \texttt{tcp dport 443} rule, which comes before the drop for the 10.20.5.0/24 destination. (b) Dropped by \texttt{ip daddr 10.\allowbreak{}20.\allowbreak{}5.\allowbreak{}0/\allowbreak{}24 drop}. (c) Accepted by the last rule. (d) No rule matches, so the chain policy drops it. Replies to (a) and (c) are accepted by the \texttt{ct state} rule.
+\item[\code{b2}] The pod sees an address of node 1, not 203.0.113.7. Node 1 rewrites the destination to the pod and also masquerades the source, so that the reply returns through node 1 where conntrack can reverse both changes. With \texttt{Local} the node does not masquerade and the client address is kept, but a node only serves endpoints of its own: node 1 has none, so connections to node 1 are dropped and the client or load balancer must use node 2.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The ClusterIP is not assigned to any interface; it exists only as a match in the \texttt{nat} table rules on every node.
+\item The first packet passes \texttt{PREROUTING} (or \texttt{OUTPUT} for host processes), jumps to the Service chain and one endpoint chain is picked at random.
+\item The endpoint chain rewrites the destination to a pod address and port, and conntrack records the mapping.
+\item Later packets and replies never traverse the \texttt{nat} rules again; conntrack applies and reverses the recorded translation.
+\item Rules are walked in sequence, so the cost of the first packet and of every rule update grows with the number of Services, which is what IPVS and eBPF maps avoid.
+\end{itemize}
+
+\hbtest{SEC-701/strong\_lancey/u03}{Network namespaces, CNI, overlays, MTU and secondary interfaces}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item It connects the pod's network namespace to the host's. One end is \texttt{eth0} inside the pod; the other end sits in the host namespace, attached to a bridge or routed directly.
+\item 50 bytes: the inner Ethernet header (14), the VXLAN header (8), the outer UDP header (8) and the outer IPv4 header (20).
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Add up the inner Ethernet, VXLAN, UDP and outer IPv6 headers.
+\item Subtract the overhead from 1500, then subtract the inner IPv4 and TCP headers.
+\end{enumerate}
+Answer: Overhead $14 + 8 + 8 + 40 = 70$ bytes, pod MTU 1430, MSS 1390.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] \texttt{host-\allowbreak{}local} takes the first address of the subnet, 10.244.3.1, as the gateway, and \texttt{isGateway} assigns it to \texttt{cni0}. The first pod gets 10.244.3.2. Pods can use 10.244.3.2 to 10.244.3.254, which is 253 addresses. \texttt{ipMasq} makes the node masquerade traffic from this network to destinations outside it, so the packet leaves with the node's own address.
+\item[\code{a2}] The pod has \texttt{lo}, \texttt{eth0} from the cluster's default network and \texttt{net1} from the attachment. The default route and the pod IP reported in the pod status stay on \texttt{eth0}. A standard NetworkPolicy is enforced by the plugin of the default network and covers \texttt{eth0} only; traffic on \texttt{net1} bypasses it. The secondary network needs its own control, for example a separate multi-network policy implementation or isolation in the underlying network.
+\item[\code{b1}] 10 to 100 inclusive is 91 addresses, so 91 pods. A /25 starting at 10.244.8.0 ends at 10.244.8.127 (broadcast), so the highest host address is 10.244.8.126. For the 92nd pod the plugin's ADD call fails because no address is free; the sandbox cannot be created, the pod stays in \texttt{ContainerCreating} and its events show the failed sandbox creation with the IPAM error.
+\item[\code{b2}] It asks for an extra interface from the NetworkAttachmentDefinition \texttt{backup-\allowbreak{}net} that lives in namespace \texttt{tenant-\allowbreak{}a}, and the part after \texttt{@} names the interface \texttt{bk0} (without it the name would be \texttt{net1}). By default Multus accepts a reference into another namespace, so tenant B could join tenant A's network. Setting \texttt{namespaceIsolation} to true in the Multus configuration makes it refuse attachments from other namespaces, and the pod then fails to start with a sandbox error.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The container runtime creates the pod sandbox with a new network namespace that all containers of the pod share.
+\item The runtime, not the kubelet, calls the CNI plugins listed in the node's configuration with the ADD command and the path of the namespace.
+\item The main plugin creates the interface, typically a veth pair with one end moved into the namespace, and wires the host end to a bridge, a route or an eBPF program.
+\item The IPAM plugin allocates an address from the node's range, and the plugin sets the address and routes inside the namespace.
+\item The result goes back to the runtime and into the pod status; on deletion the runtime calls DEL so the address is released.
+\end{itemize}
+
+\hbtest{SEC-701/strong\_lancey/u04}{Services, cluster DNS, and Gateway API across namespaces}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item The name has fewer than 5 dots, so the resolver first tries it with each search domain appended, getting a negative answer each time, and only then asks for \texttt{example.\allowbreak{}com} itself.
+\item For a headless Service, one address record per ready pod behind it. For a ClusterIP Service, the single virtual address of the Service.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Count the names tried with \texttt{ndots:\allowbreak{}5}, including the final absolute one.
+\item Compare 3 dots with \texttt{ndots:\allowbreak{}2} and say which name is tried first.
+\item State what a trailing dot does.
+\end{enumerate}
+Answer: With \texttt{ndots:\allowbreak{}5}: four names, three failing search attempts and then the name itself. With \texttt{ndots:\allowbreak{}2}: the name is tried as written first, so one. Writing the name with a trailing dot, \texttt{payments.\allowbreak{}internal.\allowbreak{}example.\allowbreak{}com.\allowbreak{}}, makes it absolute and skips the search list.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Only the route in \texttt{tenant-\allowbreak{}a} attaches. The route in \texttt{tenant-\allowbreak{}b} is not attached; its status for that parent shows the condition \texttt{Accepted} as false with the reason \texttt{NotAllowedByListeners}. With \texttt{allowedRoutes} left out the default is \texttt{from:\allowbreak{} Same}, so only routes in \texttt{infra} itself could attach and both tenant routes would be refused.
+\item[\code{a2}] The DNS query is blocked by the default deny. Add an egress rule to the cluster DNS pods: a \texttt{to} entry combining a \texttt{namespaceSelector} for \texttt{kubernetes.\allowbreak{}io/\allowbreak{}metadata.\allowbreak{}name:\allowbreak{} kube-\allowbreak{}system} with a \texttt{podSelector} for \texttt{k8s-\allowbreak{}app:\allowbreak{} kube-\allowbreak{}dns}, on port 53 for both UDP and TCP. Connections to the Service address then work as well, because policy is applied to the pod the connection is translated to.
+\item[\code{b1}] A reference across namespaces is not honoured without consent from the target namespace. The route's \texttt{ResolvedRefs} condition is false with the reason \texttt{RefNotPermitted}, and requests that match the rule get a 500 response. A ReferenceGrant in \texttt{tenant-\allowbreak{}a}, the namespace of the Service, allows it: \texttt{from} lists group \texttt{gateway.\allowbreak{}networking.\allowbreak{}k8s.\allowbreak{}io}, kind \texttt{HTTPRoute}, namespace \texttt{tenant-\allowbreak{}b}, and \texttt{to} lists the core group and kind \texttt{Service}. For a zero-trust cluster the absence of the grant is the control.
+\item[\code{b2}] The answer did not fit in the UDP response, so the server set the truncation flag and the resolver retried over TCP. The policy only allows UDP 53, so the TCP SYN is dropped and the lookup times out. Allow TCP port 53 to the DNS pods as well as UDP.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item A GatewayClass names the controller that implements gateways; it is installed with the infrastructure.
+\item A Gateway, owned by the platform operator, defines listeners: port, protocol, hostname, TLS certificate and which namespaces may attach routes.
+\item An HTTPRoute, owned by the tenant, attaches with \texttt{parentRefs} and matches hostnames, paths and headers to backends.
+\item A backend or certificate in another namespace needs a ReferenceGrant created in that namespace, so the owner of the target consents.
+\item Status conditions report each step: \texttt{Accepted} and \texttt{Programmed} on the Gateway, \texttt{Accepted} and \texttt{ResolvedRefs} per parent on the route.
+\end{itemize}
+
+\subsection{Cilium documentation}
+
+\hbtest{SEC-701/cilium\_docs/u01}{Cilium: services without kube-proxy, identity policy and Hubble flows}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item On a numeric security identity. Each distinct set of security-relevant labels gets one identity, and all pods with the same labels share it.
+\item That the datapath itself discarded the packet because of policy, at which endpoint, and the identities, namespaces and pod names of source and destination.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Name the two installation values that give the agent a direct address for the API server.
+\item Name one check on the Cilium side and one on the iptables side that shows Services are served from eBPF maps.
+\end{enumerate}
+Answer: The agent needs the API server to start but is itself the component that would make the ClusterIP reachable. Set \texttt{k8sServiceHost} and \texttt{k8sServicePort} to the real address and port of the API server (for example the control plane endpoint and 6443). Afterwards the agent's status output reports the kube-proxy replacement as enabled and its service list shows the ClusterIPs with their backends, while \texttt{iptables-\allowbreak{}save} on a node contains no \texttt{KUBE-\allowbreak{}SVC} chains.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] (a) Forwarded. (b) Dropped: \texttt{db} is in default deny for ingress and \texttt{web} is not allowed. (c) Dropped: the rule only opens port 5432. (d) Forwarded: the policy has no egress section, so \texttt{db} is not in default deny for egress. (e) Forwarded: no policy selects \texttt{api}, so it has no default deny at all.
+\item[\code{a2}] It proves the attempt reached the datapath and was discarded there by network policy: a new connection (SYN) from a pod of tenant B, with identity 48213, to the database pod of tenant A on port 5432 was dropped, so the block was a control and not an accident of routing. The command is \texttt{hubble observe -\allowbreak{}-\allowbreak{}verdict DROPPED -\allowbreak{}-\allowbreak{}from-\allowbreak{}namespace tenant-\allowbreak{}b -\allowbreak{}-\allowbreak{}to-\allowbreak{}namespace tenant-\allowbreak{}a}. Drops are counted in \texttt{hubble\_\allowbreak{}drop\_\allowbreak{}total}, labelled with the reason, once the drop metric is enabled.
+\item[\code{b1}] The policy puts \texttt{pay} in default deny for egress, so its DNS queries are dropped and the name never resolves. Cilium also learns which addresses belong to a name only by seeing the DNS answers in its DNS proxy. The extra rule must (1) allow egress to the cluster DNS pods on port 53, and (2) carry a DNS rule on that port, for example \texttt{rules:\allowbreak{} dns:\allowbreak{}} with \texttt{matchPattern:\allowbreak{} "*"}, so the queries pass through the proxy. Allowing port 53 without the DNS rule lets names resolve but leaves the name-to-address mapping unknown, so the connection to port 443 is still dropped.
+\item[\code{b2}] At layer 7: the connection was allowed, and the proxy refused this one request because no HTTP rule allows \texttt{DELETE} on that path. The client received an HTTP 403 response. Methods and paths are only visible when a layer 7 rule sends the port through the proxy; with a layer 4 rule the request would have been forwarded and recorded only as TCP. The command is \texttt{hubble observe -\allowbreak{}-\allowbreak{}namespace tenant-\allowbreak{}a -\allowbreak{}-\allowbreak{}protocol http -\allowbreak{}-\allowbreak{}verdict DROPPED}.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item eBPF programs attached at the socket layer and at the network devices look the Service address up in a hash map of backends; there is no chain of rules to walk.
+\item For connections opened by pods and host processes the translation happens once, at connect time, so no per-packet address rewriting is needed.
+\item The agent needs a direct address for the API server, because the \texttt{kubernetes} ClusterIP does not work until the agent runs.
+\item An identity belongs to a set of labels, and each endpoint's policy map lists allowed identities and ports; a replacement pod with the same labels only adds an address-to-identity entry.
+\item Hubble reads the events of the same datapath, so every forwarded or dropped flow is recorded with identities, verdict and reason.
+\end{itemize}
+
+\subsection{Container Security: Fundamental Technology Concepts that Protect Containerized Applications}
+
+\hbtest{SEC-701/rice/u01}{What a container is: capabilities, cgroups and namespaces}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item \texttt{CAP\_\allowbreak{}CHOWN} for changing ownership and \texttt{CAP\_\allowbreak{}SYS\_\allowbreak{}ADMIN} for mounting.
+\item A new PID namespace, and a fresh \texttt{/\allowbreak{}proc} mounted inside it (in its own mount namespace), because \texttt{ps} reads \texttt{/\allowbreak{}proc}.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Name the capability each of (b), (c) and (d) would need.
+\item Conclude for each whether it succeeds with an empty capability set.
+\end{enumerate}
+Answer: (a) succeeds. (b) fails: it needs \texttt{CAP\_\allowbreak{}CHOWN}. (c) fails: bypassing file permissions needs \texttt{CAP\_\allowbreak{}DAC\_\allowbreak{}OVERRIDE}, and user 0 is neither the owner nor granted access by the mode bits. (d) fails: it needs \texttt{CAP\_\allowbreak{}SYS\_\allowbreak{}ADMIN}.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] \texttt{memory.\allowbreak{}max} is $512 \times 1048576 = 536870912$. \texttt{cpu.\allowbreak{}max} is \texttt{25000 100000}. The thread gets 25 ms in every 100 ms period, so 2.5 seconds of CPU time over 10 seconds, and it is throttled in all 100 periods.
+\item[\code{a2}] (a) succeeds: \texttt{CAP\_\allowbreak{}NET\_\allowbreak{}ADMIN} covers network configuration in the pod's own namespace. (b) fails: no \texttt{CAP\_\allowbreak{}CHOWN}. (c) fails: it needs \texttt{CAP\_\allowbreak{}SYS\_\allowbreak{}MODULE}. (d) fails: the capability applies to the pod's network namespace, not the host's, unless \texttt{hostNetwork} is true. The pod is rejected under baseline, which allows adding only the capabilities on its fixed list of runtime defaults, and \texttt{NET\_\allowbreak{}ADMIN} is not on that list.
+\item[\code{b1}] \texttt{memory.\allowbreak{}max} is $128 \times 1048576 = 134217728$. \texttt{cpu.\allowbreak{}max} is \texttt{150000 100000}. The quota is 150 ms of CPU time per 100 ms period, so 3 seconds of CPU time over 2 seconds. Four threads running in parallel use 150 ms of CPU time in 37.5 ms of wall time, after which all four are paused for the remaining 62.5 ms of the period.
+\item[\code{b2}] (a) succeeds, and the effect does not stay inside: the wall clock is not namespaced, so the whole node and every other container see the changed time. (b) fails without \texttt{CAP\_\allowbreak{}CHOWN}. (c) fails without \texttt{CAP\_\allowbreak{}SYS\_\allowbreak{}ADMIN}. The pod is rejected under baseline because \texttt{SYS\_\allowbreak{}TIME} is not on the list of capabilities that may be added.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Namespaces restrict what the process can see: process IDs, mounts, network interfaces, host name, IPC objects and user IDs.
+\item Control groups restrict what it can use: memory, CPU time, number of processes and I/O.
+\item Capabilities split the powers of user 0 into pieces, so that a container process can be given only the ones it needs.
+\item All containers on a node share one kernel, so a kernel flaw or an excess privilege reaches across the boundary in a way it would not between virtual machines.
+\item Without a user namespace, user 0 in the container is user 0 on the host, which is why images should run as another user.
+\end{itemize}
+
+\hbtest{SEC-701/rice/u02}{Strengthening isolation: seccomp, AppArmor, sandboxed runtimes and runtime detection}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item The system calls a process makes, by name and optionally by argument. A call that is not allowed can be failed with an error code, logged, or answered by killing the process.
+\item gVisor runs a kernel written for user space that receives the container's system calls and makes only a small set of calls to the host. Kata runs each pod in a small virtual machine with its own guest kernel, so the boundary is the hypervisor.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Apply the two rules to a write and to a read.
+\item Decide whether the kubelet starts a container whose named profile is not loaded.
+\item Name the command that lists the loaded profiles on a node.
+\end{enumerate}
+Answer: With the profile loaded, \texttt{touch /\allowbreak{}tmp/\allowbreak{}x} fails with permission denied and \texttt{cat /\allowbreak{}etc/\allowbreak{}hostname} works. On a node without the profile the container is not started and the pod reports the missing profile. \texttt{aa-\allowbreak{}status} on the node lists the loaded profiles.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] (a) fires. (b) fires at every container start, a false alarm. (c) does not fire: the process name is \texttt{python3}. (d) does not fire: the namespace differs. Adding \texttt{and proc.\allowbreak{}tty !=\allowbreak{} 0} limits the rule to shells attached to a terminal, which removes (b) and keeps (a). Falco only detects and reports; stopping the shell needs a preventive control such as no RBAC permission on \texttt{pods/\allowbreak{}exec}, or an image without a shell.
+\item[\code{a2}] (a) The pod is scheduled, but the sandbox cannot be created; it stays in \texttt{ContainerCreating} with a failed sandbox creation event. (b) The API server rejects the pod at admission because the RuntimeClass does not exist. The \texttt{scheduling.\allowbreak{}nodeSelector} field of the RuntimeClass is merged into the pod so that it only lands on labelled nodes. Inside the sandbox the process's system calls are handled by gVisor's own user-space kernel, not directly by the host kernel.
+\item[\code{b1}] (a) fires. (b) does not: the file is opened for reading only. (c) does not: the path does not start with \texttt{/\allowbreak{}etc/\allowbreak{}}. (d) does not: the \texttt{container} macro excludes host processes. With a read-only root filesystem the open in (a) fails with a read-only file system error, so the write is blocked. The default \texttt{open\_\allowbreak{}write} macro only matches opens that succeeded, so the blocked attempt produces no alert; a second rule must match failed opens for writing, for example with \texttt{evt.\allowbreak{}failed =\allowbreak{} true}, for the attempt to be both blocked and detected.
+\item[\code{b2}] The scheduler counts requests plus overhead: 416Mi of memory and 750m of CPU. A ResourceQuota counts the overhead as well. The system call lands in the guest kernel of the pod's virtual machine, not in the host kernel; to reach the host a process would have to break out through the hypervisor.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item seccomp reduces the kernel's attack surface by refusing system calls the workload never needs; it prevents.
+\item AppArmor restricts what an allowed call may touch, by path, capability and network access, per profile loaded on the node; it prevents.
+\item A sandboxed runtime puts another kernel between the workload and the host, at a cost in overhead and compatibility, and is chosen per pod with a RuntimeClass.
+\item Falco watches system calls and reports events that match rules; it detects and does not block.
+\item A blocked attempt leaves no trace unless a detection rule also matches failed or denied actions, so each attack in the log needs both a control and a record.
+\end{itemize}
+
+\hbtest{SEC-701/rice/u03}{Images, vulnerabilities, signatures, admission and secrets}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item A tag is a mutable pointer that can be pushed again with different content. A digest reference, \texttt{registry.\allowbreak{}internal:\allowbreak{}5000/\allowbreak{}api@sha256:\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}}, names the content itself.
+\item The packages and libraries in an artefact with their versions. A scanner matches those versions against vulnerability databases, and can do so again later without the image.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Say which object the mirror failed to copy.
+\item Say what the signature refers to when the tag is repointed to a new digest.
+\end{enumerate}
+Answer: The mirror copied the image but not the separate signature object, so the offline registry holds nothing to verify. The mirroring step must copy the signature object too (for example with \texttt{cosign copy}) and any attestations. If the tag is later repointed, the new digest has no signature, so verification fails; the old signature still refers to the old digest only.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] 5 findings count (1 critical and 4 high with fixes), so the exit code is 1 and the pipeline fails. After the rebuild no fixable finding is left, so the exit code is 0. The image still has 1 critical and 1 high finding without a fix; \texttt{-\allowbreak{}-\allowbreak{}ignore-\allowbreak{}unfixed} hides them, so they must be tracked another way, for example with a second report that does not gate.
+\item[\code{a2}] No: environment variables are fixed when the container starts, so the pod must be restarted. A Secret mounted as a volume is updated in place by the kubelet after a delay, except for a mount that uses \texttt{subPath}, which is never updated. An environment variable is inherited by every child process and is readable in \texttt{/\allowbreak{}proc/\allowbreak{}\textless{}pid\textgreater{}/\allowbreak{}environ}, and it tends to end up in crash dumps and debug output; a file can be given a narrow mode and read once.
+\item[\code{b1}] (a) 3 findings count, exit code 1. (b) 1 finding counts, exit code 1. (c) 0 findings count, exit code 0. The MEDIUM findings count in none of the three because of the severity filter.
+\item[\code{b2}] The first provider is used for writing, so new Secrets are stored encrypted; read directly from etcd their value starts with \texttt{k8s:\allowbreak{}enc:\allowbreak{}aescbc:\allowbreak{}v1:\allowbreak{}key1:\allowbreak{}}. Secrets written earlier stay in plain form until they are written again, and are still readable because \texttt{identity} is in the list. Rewriting them all, for example \texttt{kubectl get secrets -\allowbreak{}-\allowbreak{}all-\allowbreak{}namespaces -\allowbreak{}o json \textbar{} kubectl replace -\allowbreak{}f -\allowbreak{}}, encrypts them. With \texttt{identity} first, new writes would be stored unencrypted while old encrypted ones could still be read.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The build produces an image identified by a digest; everything later refers to that digest, never to a tag.
+\item A bill of materials records what is inside, and a scan of it shows which known vulnerabilities are present at that moment.
+\item Provenance in the SLSA sense records which builder made the artefact from which source, so that an image built elsewhere can be told apart.
+\item A signature binds the digest to an identity or key; it proves who vouches for the image, not that the image is safe.
+\item The admission controller is the enforcement point: it verifies signature and attestations for each pod and refuses the rest, including when the registry is an offline mirror.
+\end{itemize}
+
+\subsection{Kubernetes documentation: Security concepts, with the auditing and network policy pages}
+
+\hbtest{SEC-701/k8s\_docs/u01}{Access to the API: authentication, RBAC, admission and the Pod Security Standards}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Authentication, then authorisation, then admission control (mutating admission first, validating admission after), and only then is the object written to etcd.
+\item Levels: privileged, baseline, restricted. Modes: enforce (reject the pod), audit (add an annotation to the audit event), warn (return a warning to the user).
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Say what a pod created by \texttt{ci} with \texttt{serviceAccountName:\allowbreak{} admin-\allowbreak{}bot} can reach.
+\item Name one change to the bindings or the placement of \texttt{admin-\allowbreak{}bot}, and one admission rule, that remove the path.
+\end{enumerate}
+Answer: \texttt{ci} can start a pod that runs as \texttt{admin-\allowbreak{}bot}, read the mounted token and act with cluster-admin rights: permission to create pods is permission to use every service account in the namespace. Fixes: do not keep a highly privileged service account in a tenant namespace (move it or reduce its binding), and add an admission policy that restricts which \texttt{serviceAccountName} values pods in the namespace may use.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] (a) Rejected: baseline forbids privileged containers. (b) Admitted, with a warning that lists what restricted would require, such as \texttt{runAsNonRoot}, \texttt{allowPrivilegeEscalation:\allowbreak{} false}, dropping all capabilities and a seccomp profile. (c) Rejected: baseline forbids host namespaces. (d) The Deployment object is accepted, with a warning, because enforcement applies to pods only; its pods are then rejected and the ReplicaSet reports that pod creation failed.
+\item[\code{a2}] (a) Yes. (b) No. (c) No. A RoleBinding grants the rules of a ClusterRole only inside the binding's namespace; a request across all namespaces needs a ClusterRoleBinding. A \texttt{list} response contains the full objects, including the secret data, so it reveals every secret in the namespace at once.
+\item[\code{b1}] (a) Admitted. (b) Admitted: \texttt{NET\_\allowbreak{}BIND\_\allowbreak{}SERVICE} is the one capability restricted allows to be added. (c) Rejected: \texttt{hostPath} is not among the volume types restricted allows, and baseline already forbids it. (d) Rejected: restricted requires the seccomp profile to be set to \texttt{RuntimeDefault} or \texttt{Localhost}.
+\item[\code{b2}] (a) Yes. (b) No: \texttt{kubectl scale} writes to the subresource \texttt{deployments/\allowbreak{}scale}, which the Role does not name (although \texttt{eli} could change \texttt{spec.\allowbreak{}replicas} with a patch of the Deployment itself). (c) No: the verb \texttt{delete} is not granted. (d) No: \texttt{pods} is in the core group and not in the Role.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item RBAC answers who may use which verb on which resource in which namespace; it does not look at the content of the object.
+\item A tenant allowed to create pods could therefore ask for a privileged pod, the host network or a host path, unless something inspects the pod.
+\item Admission control runs after authorisation and sees the whole object; mutating steps may change it and validating steps accept or reject it.
+\item Pod Security admission is the built-in validator: a namespace label selects the level, and enforce, audit and warn can be set to different levels.
+\item Pods are usually created by controllers on behalf of a workload object, so the check must apply to the pod at creation, and policy engines add rules the standards do not cover, such as image signatures.
+\end{itemize}
+
+\hbtest{SEC-701/k8s\_docs/u02}{Hardening the cluster: component settings, audit policy and default-deny NetworkPolicy}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item \texttt{authentication:\allowbreak{} anonymous:\allowbreak{} enabled:\allowbreak{} false}, so that callers must authenticate, and \texttt{authorization:\allowbreak{} mode:\allowbreak{} Webhook}, so that each request is checked with the API server and not always allowed.
+\item \texttt{None}, \texttt{Metadata} (who, what, when, result), \texttt{Request} (metadata plus the request body) and \texttt{RequestResponse} (plus the response body).
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Name the target of the attempt.
+\item Map status 403 to a stage, and say which status an authentication failure gives.
+\end{enumerate}
+Answer: A workload using the default service account of \texttt{tenant-\allowbreak{}b} tried to exec into the pod \texttt{db-\allowbreak{}0} in \texttt{tenant-\allowbreak{}a}. The request was authenticated and then refused by authorisation (RBAC): 403 means forbidden. An invalid token would have given 401. The event is the detection record for this attack, and the missing RBAC permission is the control.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] (a) Allowed by the \texttt{podSelector} item, which on its own means pods in the policy's namespace. (b) Allowed by the \texttt{namespaceSelector} item, which admits every pod of a matching namespace. (c) Denied: it matches neither item. The two items are alternatives. The \texttt{api} pod cannot open the database connection: the first policy denies all egress in the namespace and nothing allows it; the database would also need an ingress rule.
+\item[\code{a2}] API server: \texttt{-\allowbreak{}-\allowbreak{}anonymous-\allowbreak{}auth=\allowbreak{}false}, \texttt{-\allowbreak{}-\allowbreak{}profiling=\allowbreak{}false}, and \texttt{-\allowbreak{}-\allowbreak{}audit-\allowbreak{}log-\allowbreak{}path} set to a file together with \texttt{-\allowbreak{}-\allowbreak{}audit-\allowbreak{}policy-\allowbreak{}file} (with the policy and log paths mounted into the pod). These are edited in \texttt{/\allowbreak{}etc/\allowbreak{}kubernetes/\allowbreak{}manifests/\allowbreak{}kube-\allowbreak{}apiserver.\allowbreak{}yaml}; the kubelet restarts the static pod when the file changes. Kubelet: \texttt{readOnlyPort:\allowbreak{} 0} in \texttt{/\allowbreak{}var/\allowbreak{}lib/\allowbreak{}kubelet/\allowbreak{}config.\allowbreak{}yaml}, followed by a restart of the kubelet service.
+\item[\code{b1}] (a) Allowed: both selectors of the single item match. (b) Denied: the namespace matches but the pod label does not; within one item the selectors are combined with and. (c) Denied: the namespace does not carry \texttt{team:\allowbreak{} c}. For an \texttt{api} pod in \texttt{tenant-\allowbreak{}c}, add a second \texttt{from} item with only \texttt{podSelector:\allowbreak{} app:\allowbreak{} api} (or label the namespace), and add an egress rule for the \texttt{api} pod to the database on 5432, because the first policy denies all egress.
+\item[\code{b2}] Kubelet: \texttt{anonymous:\allowbreak{} enabled:\allowbreak{} false} and \texttt{authorization:\allowbreak{} mode:\allowbreak{} Webhook}, in \texttt{/\allowbreak{}var/\allowbreak{}lib/\allowbreak{}kubelet/\allowbreak{}config.\allowbreak{}yaml}, then restart the kubelet. etcd: \texttt{-\allowbreak{}-\allowbreak{}client-\allowbreak{}cert-\allowbreak{}auth=\allowbreak{}true} with \texttt{-\allowbreak{}-\allowbreak{}trusted-\allowbreak{}ca-\allowbreak{}file} set, in its static pod manifest. API server: \texttt{-\allowbreak{}-\allowbreak{}kubelet-\allowbreak{}certificate-\allowbreak{}authority} set to the CA that signs kubelet serving certificates, so the API server verifies the kubelet it connects to. Before the fix, anyone who could reach port 10250 could use the kubelet API without credentials, for example to run commands in any container on the node or read logs, bypassing the API server, RBAC and the audit log.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item It records every request that passes through the API server: user, source address, verb, resource, namespace and response code.
+\item The policy decides how much is kept; secrets are logged at \texttt{Metadata} so that their values do not end up in the log.
+\item A 403 or an admission denial in the log is evidence that a control refused the request, with the identity that tried.
+\item It sees nothing that does not go through the API server: system calls in a container, packets between pods, or direct access to the kubelet or etcd. Those need Falco, flow records and component hardening.
+\item A log kept only on the control plane node can be altered by whoever takes that node, so events are shipped to a store outside the cluster.
+\end{itemize}
+
+\clearpage
+\section{\texorpdfstring{\code{ACC-801}}{ACC-801} Parallel Computing \& Accelerators}
+
+\subsection{Programming Massively Parallel Processors: A Hands-on Approach}
+
+\hbtest{ACC-801/pmpp/u01}{Blocks, warps and the SIMT execution model}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item $200/32 = 6.25$, so 7 warps (224 slots). The last warp has 8 live threads and 24 idle slots.
+\item All threads of a warp share one fetched instruction stream. When they disagree on the branch, the warp runs both sides one after the other with the non-participating threads masked off, so the warp pays for the sum of both sides while each thread does useful work on only one.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Compute the registers one block needs and how many whole blocks fit in 65536.
+\item Take the smallest of the three limits.
+\item Occupancy is resident threads divided by 1536.
+\end{enumerate}
+Answer: One block needs $256 * 48 = 12288$ registers, so $65536/12288 = 5.33$ gives 5 blocks. Registers bind. Resident threads are $5 * 256 = 1280$, an occupancy of $1280/1536 = 83.3$\%.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Threads allow $2048/384 = 5.33$, so 5 blocks. Registers: one block needs $384 * 40 = 15360$, and $65536/15360 = 4.27$, so 4 blocks. Registers bind; occupancy is $4 * 384/2048 = 75$\%. For 5 blocks, $1920 r \le 65536$ gives $r \le 34.1$, so 34 registers per thread ($1920 * 34 = 65280$ fits, $1920 * 35 = 67200$ does not).
+\item[\code{a2}] The warp runs until its longest thread ends: $100 * 6 = 600$ cycles. Thread-cycles $32 * 600 = 19200$; useful $(4 * 100 + 28 * 10) * 6 = 4080$, a share of 21.25\%. Before: $8 * 600 = 4800$ warp-cycles. After: 32 long threads fill 1 warp (600) and 224 short threads fill 7 warps of 60 cycles (420), total 1020, a factor of about 4.7.
+\item[\code{b1}] Threads allow $1536/512 = 3$ blocks. Registers: one block needs $512 * 36 = 18432$, and $49152/18432 = 2.67$, so 2 blocks. Registers bind; occupancy is $1024/1536 = 66.7$\%. For 3 blocks, $1536 r \le 49152$ gives $r \le 32$, so 32 registers per thread.
+\item[\code{b2}] The warp takes $64 * 5 = 320$ cycles. Thread-cycles $32 * 320 = 10240$; useful $(2 * 64 + 30 * 8) * 5 = 1840$, a share of about 18.0\%. Before: $16 * 320 = 5120$ warp-cycles. After: 32 long threads fill 1 warp (320) and 480 short threads fill 15 warps of 40 cycles (600), total 920, a factor of about 5.6.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item A block is split into warps of fixed size, and all threads of a warp execute the same instruction at the same time on different data.
+\item When threads of a warp take different control paths the warp executes each path in turn with the other threads masked, so time is the sum of the paths.
+\item Divergence depends on the data inside one warp, so regrouping or sorting the input, or turning a branch into arithmetic, can remove it.
+\item A multiprocessor keeps many more warps resident than it can execute at once and switches to a ready warp while others wait on memory, which hides memory latency.
+\item The number of resident warps is capped by threads, blocks, registers and shared memory per multiprocessor, so a kernel that uses too many registers or too much shared memory per block lowers occupancy and leaves latency exposed.
+\end{itemize}
+
+\hbtest{ACC-801/pmpp/u02}{Memory on a GPU: registers, shared memory, global memory and coalescing}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Pattern 1 touches $32 * 4 = 128$ contiguous bytes: 1 transaction. Pattern 2 has a stride of 128 bytes, so every thread lands in a different transaction: 32 transactions.
+\item It performs 2 floating-point operations for every 8 bytes it loads in single precision, 0.25 operations per byte. Throughput cannot exceed memory bandwidth times that ratio, which is far below the arithmetic peak, and more threads only queue for the same bandwidth.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Count how many 128-byte transactions cover bytes 0 to 748.
+\item Divide the 128 useful bytes by the bytes fetched.
+\item Repeat for the structure of arrays, where the 32 values are contiguous.
+\end{enumerate}
+Answer: Array of structures: 6 transactions, 768 bytes fetched, $128/768 = 16.7$\% used. Structure of arrays: 1 transaction, 100\% used.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Naive: $18/(36 + 4) = 0.45$ operations per byte, bound $300 * 0.45 = 135$ GFLOP/s. Tiled: $18/8 = 2.25$ operations per byte, bound $675$ GFLOP/s, five times higher. $675 < 6000$, so the tiled kernel is still limited by memory (the change of regime is at $6000/300 = 20$ operations per byte).
+\item[\code{a2}] K1 reads 32 neighbours in one row: 128 contiguous bytes, 1 transaction, 1 byte fetched per useful byte. K2 reads one element from each of 32 rows, $1024 * 4 = 4096$ bytes apart: 32 transactions, $32 * 128 = 4096$ bytes fetched for 128 useful, 32 bytes fetched per useful byte.
+\item[\code{b1}] Naive: $14/(56 + 8) = 0.21875$ operations per byte, bound $500 * 0.21875 = 109.4$ GFLOP/s. Tiled: $14/16 = 0.875$ operations per byte, bound $437.5$ GFLOP/s, four times higher. $437.5 < 4000$, so the tiled kernel is still limited by memory (the change of regime is at $4000/500 = 8$ operations per byte).
+\item[\code{b2}] Array of structures: the records span $32 * 64 = 2048$ bytes and every 128-byte transaction holds two records, so 16 transactions; used bytes are $32 * 16 = 512$, a share of 25\%. Structure of arrays: \texttt{x} is 256 contiguous bytes (2 transactions) and \texttt{y} likewise, 4 transactions, 512 bytes fetched, 100\% used.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item A kernel limited by memory can do no more operations per second than bandwidth times its operations per byte of global traffic.
+\item Tiling loads a block of data from global memory once and reuses each element many times from shared memory, which raises operations per byte without changing the arithmetic.
+\item The loads into the tile should be coalesced: neighbouring threads read neighbouring addresses, so a warp is served by few transactions.
+\item The gain ends when the kernel reaches the arithmetic peak, after which a larger tile buys nothing.
+\item Shared memory per block is limited and counts against the resident blocks per multiprocessor, so a larger tile can lower occupancy and must be measured, not assumed.
+\end{itemize}
+
+\subsection{Roofline: An Insightful Visual Performance Model for Multicore Architectures}
+
+\hbtest{ACC-801/roofline/u01}{The roofline model: operational intensity, the two roofs and the ceilings under them}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item At $2000/100 = 20$ operations per byte. To the left the kernel is limited by memory, so it needs less memory traffic per operation (or more bandwidth), not more arithmetic units.
+\item 2 operations (one multiply, one add). Traffic: read \texttt{x[i]} 8 bytes, read \texttt{y[i]} 8 bytes, write \texttt{y[i]} 8 bytes, 24 bytes. Intensity $2/24 = 0.083$ operations per byte.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Divide operations by bytes and multiply by the bandwidth.
+\item Elements per second at the bound is bandwidth divided by bytes per element; compare 12 bytes with 8.
+\end{enumerate}
+Answer: Intensity $3/12 = 0.25$ operations per byte, bound 200 GFLOP/s. Elements per second are at most $800/12 = 66.7$ billion against $800/8 = 100$ billion, so fusion can gain at most a factor of 1.5.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Intensity $9/12 = 0.75$ operations per byte. Roofs meet at $6000/480 = 12.5$. Bound $480 * 0.75 = 360$ GFLOP/s. Share $306/360 = 85$\%. Achieved bandwidth $306/0.75 = 408$ GB/s.
+\item[\code{a2}] The bound is $1000 * 0.5 = 500$ GFLOP/s, so 700 is above the roof and the numbers cannot all be right. Any two of: the data fitted in cache, so the real memory traffic was lower than counted; operations or bytes per element were miscounted; the bandwidth figure was measured differently or is too low; the timer stopped before the asynchronous kernel had finished, or set-up was left out of the time.
+\item[\code{b1}] Intensity $4/16 = 0.25$ operations per byte. Roofs meet at $9000/600 = 15$. Bound $600 * 0.25 = 150$ GFLOP/s. Share $120/150 = 80$\%. Achieved bandwidth $120/0.25 = 480$ GB/s.
+\item[\code{b2}] The bound is $400 * 2 = 800$ GFLOP/s, so 700 is consistent and is 87.5\% of the roof (350 GB/s achieved). The prediction cannot hold: at this intensity no change that keeps the same memory traffic can gain more than $800/700 = 1.14$ times. Only fewer bytes per operation would move the bound.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The flat roof is the peak arithmetic throughput and the slanted roof is memory bandwidth times operational intensity; the bound is the smaller of the two.
+\item Both roofs should be measured on the device with stated benchmarks, since a datasheet bandwidth is rarely what a kernel can reach.
+\item Operational intensity is operations per byte of traffic to and from main memory for the kernel as written, counted from the code and confirmed with counters where possible.
+\item The kernel is a point at its intensity and its measured throughput; the figure to state is the share of the roof above it, and for a kernel left of the meeting point that is a share of memory bandwidth.
+\item Ceilings below the roofs (for example no vectorisation, poor coalescing or low occupancy) name the optimisation that is missing, and the working set must be larger than the caches or the point is not on this chart at all.
+\end{itemize}
+
+\subsection{Introduction to Parallel Computing}
+
+\hbtest{ACC-801/grama/u01}{Speedup, efficiency and the laws of Amdahl and Gustafson}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item $S(9) = 1/(0.1 + 0.9/9) = 1/0.2 = 5$. The limit is $1/0.1 = 10$.
+\item Efficiency is speedup divided by the number of processors. A system is cost-optimal when processors times parallel time grows at the same rate as the best serial time, so efficiency stays bounded away from zero.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Evaluate the model at $p = 16$.
+\item Set the derivative $-96/p^2 + 0.5$ to zero and compare the whole numbers on either side.
+\end{enumerate}
+Answer: At 16 nodes $T = 4 + 6 + 7.5 = 17.5$ s, speedup 5.71. The derivative vanishes at $p = 13.9$; $T_{13} = 17.38$ s and $T_{14} = 17.36$ s, so 14 nodes, with a speedup of about 5.76.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] $f = 12/240 = 0.05$. $S(16) = 1/(0.05 + 0.95/16) = 1/0.109375 = 9.14$, efficiency 57\%. For $S = 10$: $0.05 + 0.95/p = 0.1$, so $p = 19$. Limit $1/0.05 = 20$.
+\item[\code{a2}] $s = 4/80 = 0.05$, so $S = 0.05 + 32 * 0.95 = 30.45$. One node: $4 + 32 * 76 = 2436$ s (and $2436/80 = 30.45$). Serial fraction of the one-node time: $4/2436 = 0.16$\%.
+\item[\code{b1}] $f = 40/500 = 0.08$. $S(24) = 1/(0.08 + 0.92/24) = 1/0.11833 = 8.45$, efficiency 35\%. For $S = 8$: $0.08 + 0.92/p = 0.125$, so $p = 20.4$ and 21 nodes are needed. Limit $1/0.08 = 12.5$.
+\item[\code{b2}] $s = 6/60 = 0.1$, so $S = 0.1 + 64 * 0.9 = 57.7$. One node: $6 + 64 * 54 = 3462$ s (and $3462/60 = 57.7$). Serial fraction of the one-node time: $6/3462 = 0.17$\%.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Amdahl fixes the problem size and asks how much faster it runs; the serial share is measured on one processor.
+\item Its speedup is bounded by one over the serial share however many processors are added.
+\item Gustafson fixes the run time and lets the problem grow with the machine; the serial share is measured in the parallel run.
+\item Its scaled speedup grows almost linearly because the parallel part of the work grows while the serial part does not.
+\item Both are the same accounting of serial and parallel time under different assumptions about the workload, and neither includes communication overhead, which a real measurement must add.
+\end{itemize}
+
+\hbtest{ACC-801/grama/u02}{Collective communication: broadcast, reduction, all-reduce and their cost models}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Doubling reaches 16 nodes in $\log_2 16 = 4$ steps. Each step costs $20 + 0.01 * 1000 = 30$ microseconds, so 120 microseconds.
+\item The ring splits the buffer into one chunk per node and every node sends and receives one chunk per step on its own link, so each node moves about twice the buffer in total. The tree moves the whole buffer in each of its $2 \log_2 p$ steps, so its per-byte cost is higher by about a factor $\log_2 p$.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Multiply out the ring time.
+\item Tree: $2 * 4 = 8$ steps of the whole 64 MB buffer.
+\item Set $30(50 + 80m/16) = 8(50 + 80m)$ and solve for $m$ in MB.
+\end{enumerate}
+Answer: Ring $30 * 370 = 11100$ microseconds (11.1 ms). Tree $8 * (50 + 5120) = 41360$ microseconds (41.4 ms). Equal when $1500 + 150m = 400 + 640m$, that is $m = 2.24$ MB; below that the tree's fewer start-ups win.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Ring: 6 steps of 50 MB, each $100 + 16000 = 16100$ microseconds, total 96.6 ms; each node sends $6 * 50 = 300$ MB. Tree: 4 steps of 200 MB, each $100 + 64000 = 64100$ microseconds, total 256.4 ms.
+\item[\code{a2}] Ring: 62 steps of 128 bytes, each $30 + 0.256 = 30.256$ microseconds, total 1875.9 microseconds. Tree: 10 steps of 4096 bytes, each $30 + 8.192 = 38.192$ microseconds, total 381.9 microseconds. The tree wins by about 4.9 times because start-up dominates a small message and the tree has far fewer steps.
+\item[\code{b1}] Ring: 14 steps of 50 MB, each $80 + 8000 = 8080$ microseconds, total 113.1 ms; each node sends $14 * 50 = 700$ MB. Tree: 6 steps of 400 MB, each $80 + 64000 = 64080$ microseconds, total 384.5 ms.
+\item[\code{b2}] Ring: 126 steps of 256 bytes, each $25 + 0.256 = 25.256$ microseconds, total 3182.3 microseconds. Tree: 12 steps of 16384 bytes, each $25 + 16.384 = 41.384$ microseconds, total 496.6 microseconds. The tree wins by about 6.4 times because start-up dominates a small message and the tree has far fewer steps.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item A message of $m$ bytes is modelled as a start-up time plus a per-byte time, so a collective's cost is its number of steps times start-up plus the bytes moved on the busiest link times the per-byte time.
+\item A ring all-reduce is a reduce-scatter followed by an all-gather: $2(p - 1)$ steps, each moving one chunk of $m/p$ per node.
+\item Its per-byte cost is about $2m$ per node whatever the node count, which is why it suits large gradient buffers.
+\item Its start-up cost grows linearly with the node count, so for small messages or many nodes a tree with $2 \log_2 p$ steps is faster.
+\item An all-to-all exchange sends a different block from every node to every other node, so its traffic grows with $p$ times the block size per node and it stresses the fabric's bisection, not one ring of links.
+\end{itemize}
+
+\subsection{RFC 7938: Use of BGP for Routing in Large-Scale Data Centers}
+
+\hbtest{ACC-801/rfc7938/u01}{Leaf-spine fabrics, equal-cost paths and EBGP as the only routing protocol}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item 4 paths, one through each spine. One spine carries a quarter of them, so 25\% of the capacity is lost and traffic is rehashed over the other 3.
+\item A session on every link is EBGP, so AS\_PATH length counts hops and loop detection needs no other protocol. Because all top-tier spines share one AS number, a spine rejects any path that already contains it, so a route can never go up, down and up again through a second spine.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Break the tie between P1 and P2 for the single best path.
+\item Compare the contents of the two AS\_PATHs for the strict rule.
+\item Compare only their lengths for the relaxed rule.
+\end{enumerate}
+Answer: Multipath off: P1 only. Strict multipath: P1 only, because \texttt{65001 65201} and \texttt{65002 65201} differ. Relaxed multipath: P1 and P2. P3 is never installed while a shorter path exists.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Down $32 * 50 = 1600$ Gbit/s, up 800 Gbit/s: 2:1. 8 paths. With two spines down, $1600/600 = 2.67$:1. 64 leaves times 32 servers is 2048 servers. A 1:1 ratio needs 16 uplinks.
+\item[\code{a2}] First P3, because local preference is compared before AS\_PATH length and 200 is highest. After the reset all have 100; P1 and P2 have length 2 while P3 and P4 have length 4 (prepending counts), so P1 is best by router ID, and relaxed multipath installs P1 and P2.
+\item[\code{b1}] Down $40 * 10 = 400$ Gbit/s, up 160 Gbit/s: 2.5:1. 4 paths. With one spine down, $400/120 = 3.33$:1. 48 leaves times 40 servers is 1920 servers. A 1:1 ratio needs 10 uplinks.
+\item[\code{b2}] S1 accepts the path from L1 and rejects the one from L2, because that AS\_PATH already contains 65000, its own AS number. L3 installs 4 next hops, since all four AS\_PATHs are identical. When the S1 to L1 link fails S1 has no acceptable path left, withdraws the prefix, and L3 keeps 3 next hops and rehashes its flows over them.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Every leaf-to-leaf path is leaf, spine, leaf, so all paths have the same length and equal-cost multipath uses every spine at once.
+\item A failed link removes one next hop from groups that are already installed, so the other paths carry traffic without waiting for a new computation.
+\item The spines share one AS number and reject paths that contain it, so no spine ever learns a detour through another leaf and there is no hunting through longer paths.
+\item The withdrawal has to reach only the devices that used that next hop, so the scope of a failure is small and the same on every leaf.
+\item Detection comes from the link going down or from a fast liveness check, not from waiting for BGP's hold timer.
+\end{itemize}
+
+\subsection{Congestion Control for Large-Scale RDMA Deployments}
+
+\hbtest{ACC-801/dcqcn/u01}{RDMA over Ethernet: ECN marking, priority flow control and DCQCN}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item The sender marked the packet ECN-capable, ECT(0), and a congested switch changed it to Congestion Experienced where it might otherwise have dropped it. The receiver must report this to the sender: in TCP by setting ECE on its acknowledgements until it sees CWR, in RoCEv2 with DCQCN by sending a congestion notification packet.
+\item Any two of: a pause stops a whole priority class on a port, so flows that are not congested are blocked behind those that are; pauses spread upstream hop by hop; flows are treated unfairly depending on which port they enter by; pause storms or cyclic buffer dependencies can stall a fabric.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Add the two cable delays and the response time.
+\item Multiply by the line rate.
+\item Add two frames of 1500 bytes: one the switch may be sending when it wants to pause, one the sender has already started.
+\end{enumerate}
+Answer: $(1000 + 600) * 12.5 = 20000$ bytes, plus 3000 bytes, gives 23000 bytes per port and priority.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] 80 KB: 0. 250 KB: $(250 - 100)/300 * 0.2 = 0.1$. 400 KB: 0.2. 450 KB: 1. At 25 Gbit/s, 100 microseconds carry 312500 bytes or 208.3 packets, of which about 20.8 are marked.
+\item[\code{a2}] 40 Gbit/s is 5 bytes per nanosecond; the cable delay is 1500 ns. $(3000 + 2000) * 5 = 25000$ bytes, plus $2 * 9000 = 18000$, gives 43000 bytes. For $32 * 2 = 64$ queues that is 2752000 bytes, about 2.75 MB.
+\item[\code{b1}] 50 KB: 0. 90 KB: $(90 - 50)/100 * 0.05 = 0.02$. 140 KB: 0.045. 160 KB: 1. At 40 Gbit/s, 50 microseconds carry 250000 bytes or 250 packets, of which 5 are marked.
+\item[\code{b2}] 25 Gbit/s is 3.125 bytes per nanosecond; the cable delay is 50 ns. $(100 + 1000) * 3.125 = 3437.5$ bytes, plus $2 * 4200 = 8400$, gives 11837.5 bytes. For 48 queues that is 568200 bytes, about 0.57 MB. The two frames, not the cable, dominate on a short link.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The switch marks packets Congestion Experienced with a probability that rises with egress queue depth between two thresholds.
+\item The receiving adapter, on seeing a marked packet of a flow, sends a congestion notification packet back to the sender, at most one per flow per short interval.
+\item The sender cuts that flow's rate multiplicatively by an amount that tracks how often notifications arrive, and raises it again in stages when they stop.
+\item The ECN thresholds must be reached before the pause threshold, so that senders slow down per flow before a pause blocks a whole priority class.
+\item Priority flow control stays on as the last resort that guarantees no loss, and its headroom must cover what arrives while a pause takes effect.
+\end{itemize}
+
+\hbtest{ACC-801/dcqcn/u02}{Reading and producing an evaluation: percentiles, tails and timelines}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item The median and the 99th percentile (the 990th sample) are at most 40 ms. The 99.9th percentile is only known to lie between 40 and 900 ms, and the ten tail samples can add anything from 0.4 to 9 ms to the mean, so neither is determined by this histogram.
+\item A percentile is a rank in one population, and ranks do not average. Seconds with few requests count as much as busy ones, and a burst of slow requests inside one second moves only one of the sixty values. The raw samples or the histograms must be merged first.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Subtract each arrival time from 90 ms and average.
+\item The other 49 tokens of each request take 49 steps of 20 ms.
+\item Divide 200 tokens by the total time.
+\end{enumerate}
+Answer: Times to first token: 90, 80, 65 and 52 ms, mean 71.75 ms. The last token appears at $90 + 980 = 1070$ ms, so throughput is $200/1.07 = 187$ tokens per second.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Cumulative counts: 400, 700, 900, 980, 1000. Median: $5 + (500 - 400)/300 * 5 = 6.7$ ms. 90th: the 900th sample is at the edge of the 10 to 25 ms bucket, 25 ms. 99th: $100 + (990 - 980)/20 * 900 = 550$ ms by interpolation, but it rests on 20 samples in a bucket 900 ms wide, so only 100 to 1000 ms is supported.
+\item[\code{a2}] $B = 1$: first token at 30 ms, 21 ms between tokens, total $30 + 99 * 21 = 2109$ ms, 47.4 tokens per second. $B = 8$: first token at 100 ms, 28 ms between tokens, total $100 + 99 * 28 = 2872$ ms, $800/2.872 = 278.6$ tokens per second. Throughput rises 5.9 times while time to first token rises 3.3 times.
+\item[\code{b1}] Cumulative counts: 550, 800, 950, 990, 1000. Median: $500/550 * 20 = 18.2$ ms. 90th: $40 + (900 - 800)/150 * 40 = 66.7$ ms. 99th: the 990th sample is at the edge of the 80 to 200 ms bucket, 200 ms. The 99.9th percentile is the 999th sample, among 10 samples in a bucket 1800 ms wide: only that it lies between 200 and 2000 ms.
+\item[\code{b2}] $B = 2$: first token at 50 ms, 19 ms between tokens, total $50 + 199 * 19 = 3831$ ms, $400/3.831 = 104.4$ tokens per second. $B = 16$: first token at 120 ms, 47 ms between tokens, total $120 + 199 * 47 = 9473$ ms, $3200/9.473 = 337.8$ tokens per second. Throughput rises 3.2 times while time to first token rises 2.4 times.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The load: arrival pattern and rate or the number of concurrent clients, the request mix, and whether new requests were sent on schedule or only after earlier ones returned.
+\item Where each timestamp was taken, on which clock, and what the interval covers (for time to first token: from arrival, including queueing, to the first token).
+\item How percentiles were computed: from raw samples or from histograms with stated bucket edges, merged over the run and never averaged across intervals.
+\item The run length, the warm-up that was dropped and the sample count, which must be large enough for the tail quoted.
+\item What was held fixed and recorded: hardware, software versions, the commit, the configuration, and how failed or timed-out requests were counted.
+\end{itemize}
+
+\clearpage
 \section{\texorpdfstring{\code{SIL-701}}{SIL-701} Operating Systems \& Compilers}
 
 \subsection{Operating Systems: Three Easy Pieces}

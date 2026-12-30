@@ -36,7 +36,7 @@ HANDBOOK = [
     ("02_study_record.pdf", "Study record", "Printable record sheet and exam sign-off"),
     ("03_assessment_guide.pdf", "Assessment guide", "Assessment weeks, mock exams and oral exam rubric"),
     ("04_methods_and_verification.pdf", "Methods and verification", "Study methods with sources; what the logs can show"),
-    ("05_advanced_courses.pdf", "Advanced courses", "The mathematics foundation and the four electives"),
+    ("05_advanced_courses.pdf", "Platform track and advanced courses", "The platform track, the mathematics foundation and the four electives"),
     ("06_problem_sets.pdf", "Problem sets", "Every reading unit: questions before reading, a worked and a faded problem, two closed-book test forms"),
     ("07_answer_keys.pdf", "Answer keys", "Marking keys for both test forms of every reading unit"),
 ]
@@ -48,6 +48,11 @@ MIST = "#B9C2D6"  # soft text on midnight
 HEAT = ["#E4DCCB", "#B9C2D6", "#7C8DB3", "#3D5289", "#101B33"]
 
 e = html.escape
+
+
+def n_of(count, noun: str) -> str:
+    """A count with its noun: 1 session, 2 sessions."""
+    return f"{count} {noun}" if count == 1 else f"{count} {noun}s"
 
 
 def g(x: float) -> str:
@@ -66,7 +71,7 @@ def state_sentence(stats: dict) -> str:
     if stats["log"]["sessions"] == 0:
         return "Not started. No sessions are logged and no results exist yet."
     return (f"{g(stats['units_earned'])} of {g(stats['units_total'])} units earned from "
-            f"{stats['results_passed']} outside result(s); {g(stats['hours']['total'])} hours logged since {stats['log']['first_session']}.")
+            f"{n_of(stats['results_passed'], 'outside result')}; {g(stats['hours']['total'])} hours logged since {stats['log']['first_session']}.")
 
 
 def standing_sentence(stats: dict) -> str:
@@ -78,7 +83,7 @@ def standing_sentence(stats: dict) -> str:
         if nxt["xp"]:
             needs.append(f"{nxt['xp']:,} more XP")
         if nxt["results"]:
-            needs.append(f"{nxt['results']} more outside result(s)")
+            needs.append(f"{n_of(nxt['results'], 'more outside result')}")
         line += f" {nxt['name']} needs {' and '.join(needs)}." if needs else ""
     return line
 
@@ -94,7 +99,7 @@ def evidence_note(stats: dict) -> str:
     bookings = sum(1 for b in reg if b["kind"] == "booking")
     return (f"Each line of the session log carries the hash of the line before it, a public random value from the moment it was started, "
             f"and timestamps signed by two outside authorities ({stamped} of {len(chain)} lines so far). Pass bars, outside accounts and exam bookings "
-            f"are registered and timestamped before their outcome is known ({reg_stamped} of {len(reg)} register lines stamped, {bookings} exam booking(s)).")
+            f"are registered and timestamped before their outcome is known ({reg_stamped} of {len(reg)} register lines stamped, {n_of(bookings, 'exam booking')}).")
 
 
 def latest_score(c: dict) -> str:
@@ -124,8 +129,9 @@ def living_seal(stats: dict, size: int | None = None, prefix: str = "s") -> str:
     core, adv = core_and_electives(stats)
     p = stats["program"]
     found = [c["passed"] for c in stats["courses"] if c["group"] == "foundation"]
+    plat = [c["passed"] for c in stats["courses"] if c["group"] == "platform"]
     return H.seal_svg(p["name"], p["city"], p["founded"], [c["passed"] for c in core], [c["passed"] for c in adv],
-                      study_days(stats), prefix=prefix, size=size, hub_lit=bool(found) and all(found))
+                      study_days(stats), prefix=prefix, size=size, hub_lit=bool(found) and all(found), platform_lit=plat)
 
 
 def scale_sentences(stats: dict) -> list[str]:
@@ -136,7 +142,7 @@ def scale_sentences(stats: dict) -> list[str]:
     return [
         f"All {len(stats['courses'])} courses come to {sc['planned_hours']:,} planned hours, {sc['degree_pct']}% of {sc['reference']} ({sc['degree_hours']:,} hours on the same scale).",
         f"By how the result is decided: {tiers}. Only tier A1 is sat in person under an identity check.",
-        f"Failures on record: {s['failed']} of {s['booked']} registered exam sitting(s), and {d['failed']} failed plus {d['abandoned']} abandoned of {d['opened']} recorded defence(s).",
+        f"Failures on record: {s['failed']} of {n_of(s['booked'], 'registered exam sitting')}, and {d['failed']} failed plus {d['abandoned']} abandoned of {n_of(d['opened'], 'recorded defence')}.",
         f"An outside comparison with university and professional programmes scored the design {sc['score']} out of {sc['score_out_of']} on {sc['score_date']}, before the changes it led to.",
     ]
 
@@ -197,7 +203,7 @@ def courses_svg(stats: dict) -> str:
     t = H.Glyphs("c")
     rows, y = [], 44
     bar_x, bar_w = 566, 170
-    for group, heading in (("core", "CORE PROGRAM"), ("foundation", "MATHEMATICS FOUNDATION"), ("advanced", "ADVANCED ELECTIVES")):
+    for group, heading in (("core", "CORE PROGRAM"), ("platform", "PLATFORM TRACK"), ("foundation", "MATHEMATICS FOUNDATION"), ("advanced", "ADVANCED ELECTIVES")):
         rows.append(t.text(heading, 28, y, "mono", 11, SOFT, tracking=2))
         y += 10
         for c in [c for c in stats["courses"] if c["group"] == group]:
@@ -226,9 +232,9 @@ def activity_svg(stats: dict) -> str:
     st = stats["standing"]
     legend = "".join(f'<rect x="{650 + i * 20}" y="122" width="14" height="14" rx="2" fill="{c}"/>' for i, c in enumerate(HEAT))
     lines = [
-        f"{stats['hours']['active_days']} day(s) with a logged session",
-        f"{stats['log']['sessions']} session(s), {stats['scores_count']} score(s), {stats['reviews']['count']} card review(s)",
-        f"{st['kept_weeks']} kept week(s); current run {st['kept_run']}, best {st['kept_run_best']}",
+        f"{n_of(stats['hours']['active_days'], 'day')} with a logged session",
+        f"{n_of(stats['log']['sessions'], 'session')}, {n_of(stats['scores_count'], 'score')}, {n_of(stats['reviews']['count'], 'card review')}",
+        f"{n_of(st['kept_weeks'], 'kept week')}; current run {st['kept_run']}, best {st['kept_run_best']}",
     ]
     body = [t.text(f"LOGGED HOURS PER DAY, {start.strftime('%d %b %Y')} TO {end.strftime('%d %b %Y')}".upper(), 28, 30, "mono", 11, SOFT, tracking=2)]
     body.append(heat_cells(stats, 28, 44, 13, 3))
@@ -283,10 +289,10 @@ def render_readme(stats: dict) -> str:
 
     def crest_wall() -> str:
         cells = [
-            f'<td align="center" width="14%"><a href="{c["dir"]}/README.md"><img src="assets/identity/crests/{c["code"]}.svg" width="84" alt="Crest of {e(c["title"])}" /></a><br /><sub><code>{c["code"]}</code><br />{e(c["title"])}</sub></td>'
+            f'<td align="center" width="16%"><a href="{c["dir"]}/README.md"><img src="assets/identity/crests/{c["code"]}.svg" width="84" alt="Crest of {e(c["title"])}" /></a><br /><sub><code>{c["code"]}</code><br />{e(c["title"])}</sub></td>'
             for c in stats["courses"]
         ]
-        rows = ["<tr>" + "".join(cells[i:i + 7]) + "</tr>" for i in range(0, len(cells), 7)]
+        rows = ["<tr>" + "".join(cells[i:i + 6]) + "</tr>" for i in range(0, len(cells), 6)]
         return "<table>\n" + "\n".join(rows) + "\n</table>"
 
     ladder = "\n".join(
@@ -335,6 +341,7 @@ The seal is drawn from the record every time the ledger changes. Nothing on it c
 
 - **Eight points, eight core courses.** A point turns gold when its course has an outside result with a public link. Until then it is an outline.
 - **Four small stars, four electives.** Same rule.
+- **Four bolts on the inner ring, four platform courses.** Same rule. They are the bedrock the star is fixed to.
 - **The centre is the mathematics foundation.** It turns gold when that course has its result.
 - **The rim is a year.** It carries 364 marks, one per day, ending on the date of the latest log line. A day with a logged session is drawn in full.
 
@@ -358,6 +365,14 @@ One unit is {stats['unit_rule']['hours_per_unit']} hours of workload, on the sam
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
 {table('core')}
 
+### Platform track ({g(stats['platform']['units'])} units, {stats['platform']['hours']:,} hours)
+
+Linux, Terraform, Kubernetes, cluster security and networking, and accelerators: five remotely proctored exams and four public projects that are broken on purpose and measured. See the [track page](00_PLATFORM_TRACK.md).
+
+| Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+{table('platform')}
+
 ### Mathematics foundation ({g(stats['foundation']['units'])} units, {stats['foundation']['hours']:,} hours)
 
 | Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
@@ -366,7 +381,7 @@ One unit is {stats['unit_rule']['hours_per_unit']} hours of workload, on the sam
 
 ### Advanced electives ({g(stats['advanced']['units'])} units, {stats['advanced']['hours']:,} hours)
 
-Scheduled in quarters 5 to 8, after the foundation. See the [schedule](00_SCHEDULE.md).
+Scheduled in quarters 6 to 9, after the foundation. See the [schedule](00_SCHEDULE.md).
 
 | Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
@@ -455,7 +470,7 @@ def reading_sentence(stats: dict) -> str:
     bank = ("The problem bank's hash is on the commitment register." if r["bank_registered"]
             else "The problem bank's hash is not on the commitment register yet, so sittings earn no XP until `make syllabus` is run.")
     return (f"{r['core']} of the {r['sources']} listed sources are core reading, split into {r['units']} units of {r['hours']:,g} hours in all. "
-            f"{r['passed']} unit(s) passed closed-book, {r['retained']} passed again on the other form at least {r['rule']['retest_gap_days']} days later, "
+            f"{n_of(r['passed'], 'unit')} passed closed-book, {r['retained']} passed again on the other form at least {r['rule']['retest_gap_days']} days later, "
             f"{r['due']} due for that second sitting. {bank}")
 
 
@@ -688,7 +703,7 @@ def render_html(stats: dict) -> str:
   </nav>
 
   <h2 id="standing">Standing</h2>
-  <p>The seal is drawn from the record. A point of the star turns gold when its core course has an outside result with a public link; the four small stars do the same for the electives and the centre for the mathematics foundation; the rim marks each of the last 364 days that has a logged session.</p>
+  <p>The seal is drawn from the record. A point of the star turns gold when its core course has an outside result with a public link; the four small stars do the same for the electives, the four bolts on the inner ring for the platform courses and the centre for the mathematics foundation; the rim marks each of the last 364 days that has a logged session.</p>
   <div class="standing">
     <div class="seal">{living_seal(stats).strip()}</div>
     <div>
@@ -719,6 +734,8 @@ def render_html(stats: dict) -> str:
   <p>One unit is {stats['unit_rule']['hours_per_unit']} hours of workload, the scale of an ECTS credit. A course's units count as earned only when its outside result exists and is linked. Hours are logged by the student and show workload.</p>
   <h3>Core program: {g(stats['core']['units_earned'])} of {g(stats['core']['units'])} units earned</h3>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('core')}</tbody></table></div>
+  <h3>Platform track: {g(stats['platform']['units_earned'])} of {g(stats['platform']['units'])} units earned</h3>
+  <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('platform')}</tbody></table></div>
   <h3>Mathematics foundation: {g(stats['foundation']['units_earned'])} of {g(stats['foundation']['units'])} units earned</h3>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('foundation')}</tbody></table></div>
   <h3>Advanced electives: {g(stats['advanced']['units_earned'])} of {g(stats['advanced']['units'])} units earned</h3>
@@ -739,7 +756,7 @@ def render_html(stats: dict) -> str:
   </div>
   <h3>Logged hours per day, 16 weeks to {end.strftime('%d %b %Y')}</h3>
   {heat}
-  <p class="small">{h['active_days']} day(s) with a session. Average deep work on those days: {g(h['deep_avg_per_day'])} h (cap {stats['caps']['deep_work_hours_per_day_cap']} h, exceeded on {h['days_over_deep_cap']} day(s)). {stats['review_flags']} traced jump(s) marked for review.</p>
+  <p class="small">{n_of(h['active_days'], 'day')} with a session. Average deep work on those days: {g(h['deep_avg_per_day'])} h (cap {stats['caps']['deep_work_hours_per_day_cap']} h, exceeded on {n_of(h['days_over_deep_cap'], 'day')}). {n_of(stats['review_flags'], 'traced jump')} marked for review.</p>
   <h3>What the tiers mean</h3>
   <div class="scroll"><table><tbody>{tiers}</tbody></table></div>
 

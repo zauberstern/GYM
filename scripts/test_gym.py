@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -256,7 +257,7 @@ Example inside code block (MUST be ignored):
         root = SCRIPTS_DIR.parent
         program = json.loads((root / "program.json").read_text(encoding="utf-8"))
         results = gym_telemetry.load_results()
-        self.assertEqual(len(program["courses"]), 13)
+        self.assertEqual(len(program["courses"]), 17)
         self.assertEqual(gym_audit.check_results(program, results), [])
         self.assertEqual(gym_audit.check_requirements_doc(program), [])
         self.assertEqual(gym_audit.check_workload(program), [])
@@ -493,6 +494,18 @@ Example inside code block (MUST be ignored):
         self.assertTrue(any("in-person" in p for p in gym_audit.check_results(program, online)))
         online["CLD-502"]["sitting"] = "test_centre"
         self.assertEqual(gym_audit.check_results(program, online), [])
+
+    def test_every_image_is_valid_xml(self) -> None:
+        # Browsers forgive a bad SVG placed inline in a page; as an image file it shows as broken.
+        ET.fromstring(heraldry.crest_svg("ALG-601", 'A & B < "C"', "#000000", False))
+        root = SCRIPTS_DIR.parent
+        images = sorted((root / "assets").rglob("*.svg"))
+        self.assertGreater(len(images), 20)
+        for svg in images:
+            try:
+                ET.parse(svg)
+            except ET.ParseError as err:
+                self.fail(f"{svg.relative_to(root)} is not valid XML and will show as a broken image: {err}")
 
     def test_identity_is_drawn_from_the_record(self) -> None:
         root = SCRIPTS_DIR.parent

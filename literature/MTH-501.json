@@ -12,7 +12,7 @@
    "edition": "CRC Press, 2019, second edition",
    "access": "Free online: probabilitybook.net",
    "checked": "memory",
-   "quarter": "Q4",
+   "quarter": "Q5",
    "feeds": [
     "outside",
     "readiness"
@@ -680,7 +680,7 @@
    "edition": "Wellesley-Cambridge Press, 2016, fifth edition",
    "access": "To buy or borrow",
    "checked": "memory",
-   "quarter": "Q5",
+   "quarter": "Q6",
    "feeds": [
     "exam"
    ],
@@ -1207,7 +1207,7 @@
    "edition": "MIT OpenCourseWare 6.042J text, revision of 2018",
    "access": "Free online: ocw.mit.edu, course 6.042J Mathematics for Computer Science, readings",
    "checked": "memory",
-   "quarter": "Q5",
+   "quarter": "Q6",
    "feeds": [
     "exam"
    ],
@@ -1518,7 +1518,7 @@
    "edition": "The syllabus and sample questions current on the Society of Actuaries Exam P page when the sitting is booked",
    "access": "Free online: soa.org, Exam P page",
    "checked": "memory",
-   "quarter": "Q5",
+   "quarter": "Q6",
    "feeds": [
     "outside",
     "readiness"

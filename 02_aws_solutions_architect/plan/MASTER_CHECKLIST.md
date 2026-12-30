@@ -6,6 +6,8 @@
 **Cadence:** ~18–25 hrs/week · ~3–4 focused hrs/day × 6 days · 1 light day  
 **Target exam:** SAP-C02 after **Gate C** only
 
+**Against the nine-quarter schedule:** a "day" here is a block of work, not a calendar day. Quarter 1 gives this course 60 hours, spent at about 20 a week in weeks 1 to 3, so Phase 1 is compressed: take the diagnostic first and skip any day whose topic already scores 80%. SAA-C03 is booked for week 3 only once Gate A is met; if it is not, the exam moves and the plan in [`00_SCHEDULE.md`](../../00_SCHEDULE.md) says which hours give way. Phases 2 to 4 run through quarter 2 at 10 hours a week, with SAP-C02 at its end.
+
 ---
 
 ## A. Setup (Day 0: complete before Day 1 study)
