@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The university's arms, seal, course crests, rank pips and honour ribbons, drawn in code.
+The university's arms, seal, course crests, rank pips and honour medals, drawn in code.
 
 Design rules (see 00_IDENTITY.md):
   * one shield shape, two tinctures per crest (a colour and a metal), one flat charge
@@ -397,22 +397,166 @@ def pips_shapes(n: int, total: int = 5, x0: float = 0, y: float = 10, step: floa
     return out
 
 
-RIBBON_COLOURS = ("#1F5FA8", "#1E6B4E", "#6B3F8F", "#9B2D2A", MIDNIGHT)
+# ----------------------------------------------------------------------------- medals
+
+BLUE, GREEN, PURPLE, RED, TEAL, STEEL = "#1F5FA8", "#1E6B4E", "#6B3F8F", "#9B2D2A", "#1F7A86", "#8FA0C4"
+MEDAL_SIZE = {"service": (100, 142), "distinction": (100, 142), "order": (112, 172), "grand": (140, 204)}
+
+# One medal per honour id: (class, ribbon stripes from the edge to the centre as (width, colour), clasps on the ribbon, emblem).
+# Half a ribbon is 22 wide. Classes run from "service" through "distinction" and "order" to "grand".
+MEDALS = {
+    "first_light": ("service", [(3, GOLD), (13, BLUE), (6, PAPER)], 0, "flag"),
+    "on_the_clock": ("service", [(5, GREEN), (2, PAPER), (9, GREEN), (6, GOLD)], 0, "clock"),
+    "kept_week": ("service", [(4, MIDNIGHT), (8, PURPLE), (3, GOLD), (7, PURPLE)], 0, "wall"),
+    "four_square": ("service", [(4, MIDNIGHT), (5, PURPLE), (3, GOLD), (3, PURPLE), (3, GOLD), (4, PURPLE)], 1, "ranks"),
+    "full_quarter": ("distinction", [(2, GOLD), (6, PURPLE), (3, PAPER), (4, MIDNIGHT), (3, GOLD), (4, PURPLE)], 2, "peaks"),
+    "under_exam": ("distinction", [(6, RED), (3, GOLD), (5, MIDNIGHT), (3, GOLD), (5, RED)], 0, "flame"),
+    "true_aim": ("distinction", [(8, GREEN), (3, PAPER), (4, GREEN), (3, RED), (4, PAPER)], 0, "target"),
+    "hundred_hours": ("service", [(3, GOLD), (7, STEEL), (4, BLUE), (8, STEEL)], 1, "chevron1"),
+    "thousand_hours": ("distinction", [(3, GOLD), (4, MIDNIGHT), (5, RED), (3, GOLD), (7, MIDNIGHT)], 3, "chevron3"),
+    "examined": ("distinction", [(5, BLUE), (3, GOLD), (6, RED), (3, GOLD), (5, PAPER)], 0, "colours"),
+    "core_complete": ("order", [(3, GOLD), (8, BLUE), (2, PAPER), (4, BLUE), (5, GOLD)], 2, "star"),
+    "platform_complete": ("order", [(3, GOLD), (6, TEAL), (3, MIDNIGHT), (5, TEAL), (5, GOLD)], 2, "bolts"),
+    "all_twelve": ("grand", [(3, GOLD), (5, MIDNIGHT), (2, PAPER), (4, RED), (2, PAPER), (6, GOLD)], 0, "star"),
+    "closed_book": ("service", [(3, PAPER), (12, TEAL), (7, GOLD)], 0, "arrow"),
+    "came_back": ("service", [(3, PAPER), (6, TEAL), (4, RED), (4, TEAL), (5, GOLD)], 1, "turn"),
+    "mixed_bag": ("distinction", [(5, BLUE), (3, PAPER), (5, GREEN), (3, PAPER), (6, RED)], 0, "crossed"),
+    "well_judged": ("distinction", [(4, GOLD), (7, GREEN), (3, MIDNIGHT), (3, GOLD), (5, GREEN)], 1, "eye"),
+    "cover_to_cover": ("distinction", [(5, STEEL), (3, MIDNIGHT), (6, TEAL), (3, GOLD), (5, MIDNIGHT)], 1, "tower"),
+    "full_shelf": ("order", [(3, GOLD), (8, RED), (2, GOLD), (4, RED), (5, PAPER)], 2, "baton"),
+}
 
 
-def ribbon_shapes(index: int, earned: bool, x: float = 0, y: float = 0, w: float = 46, h: float = 14):
-    """A medal ribbon bar. Each honour has its own colour and stripe pattern; unearned ones are outlines."""
-    if not earned:
-        return [rect(x, y, w, h, stroke="#B9B0A2", sw=1)]
-    col = RIBBON_COLOURS[index % len(RIBBON_COLOURS)]
-    s = [rect(x, y, w, h, fill=col)]
-    pattern = index % 3
-    if pattern == 0:
-        s.append(rect(x + w / 2 - 3, y, 6, h, fill=GOLD))
-    elif pattern == 1:
-        s += [rect(x + 6, y, 4, h, fill=GOLD), rect(x + w - 10, y, 4, h, fill=GOLD)]
+def _emblem(kind: str, cx: float, cy: float, col: str, field: str):
+    """A flat charge that fits a circle of radius 11."""
+    def p(*pts):
+        return [(cx + x, cy + y) for x, y in pts]
+    if kind == "flag":
+        return [line(p((-5, 9), (-5, -9)), col, 1.8), poly(p((-5, -9), (8, -5.5), (-5, -1)), fill=col)]
+    if kind == "colours":
+        return [line(p((-6, 9), (3, -9)), col, 1.7), line(p((6, 9), (-3, -9)), col, 1.7), poly(p((3, -9), (11, -5), (0, -2.5)), fill=col), poly(p((-3, -9), (-11, -5), (0, -2.5)), fill=col)]
+    if kind == "clock":
+        return [circle(cx, cy, 8.5, stroke=col, sw=1.8), line(p((0, -5.5), (0, 0), (4, 2.5)), col, 1.8)]
+    if kind == "wall":
+        return [rect(cx - 9, cy - 1 + 4.5 * r, 18, 3.4, fill=col) for r in range(2)] + [rect(cx - 9 + 7 * k, cy - 6, 4, 4, fill=col) for k in range(3)]
+    if kind == "ranks":
+        return [rect(cx - 8.5 + 5 * k, cy - 7.5, 2.8, 15, fill=col) for k in range(4)]
+    if kind == "peaks":
+        return [poly(p((-10, 7), (-3, -7), (1, 1), (4, -4), (10, 7)), fill=col)]
+    if kind == "flame":
+        return [poly(p((0, -10), (4, -4), (6.5, 2), (5, 7), (0, 10), (-5, 7), (-6.5, 2), (-3.5, -1), (-2.5, -5)), fill=col), poly(p((0, 0), (2.8, 4.5), (0, 8), (-2.8, 4.5)), fill=field)]
+    if kind == "target":
+        return [circle(cx, cy, 9, stroke=col, sw=1.7), circle(cx, cy, 5, stroke=col, sw=1.7), circle(cx, cy, 1.8, fill=col)]
+    if kind.startswith("chevron"):
+        n = int(kind[-1])
+        return [line(p((-8, 3 + 5 * k - 2.5 * (n - 1)), (0, -4 + 5 * k - 2.5 * (n - 1)), (8, 3 + 5 * k - 2.5 * (n - 1))), col, 2.4) for k in range(n)]
+    if kind == "arrow":
+        return [line(p((0, 9), (0, -5)), col, 2.4), poly(p((0, -10), (6, -2.5), (-6, -2.5)), fill=col)]
+    if kind == "turn":
+        return [line(arc_pts(cx, cy, 7, 7, -30, 230, 20), col, 2.4), poly(p((6, -9.5), (9.5, -1.5), (1.5, -2.5)), fill=col)]
+    if kind == "crossed":
+        return [line(p((-8, 8), (8, -8)), col, 2.2), line(p((8, 8), (-8, -8)), col, 2.2), line(p((-8, 3), (-3, 8)), col, 1.8), line(p((8, 3), (3, 8)), col, 1.8)]
+    if kind == "eye":
+        top, low = arc_pts(cx, cy + 6, 11, 12, 210, 330, 14), arc_pts(cx, cy - 6, 11, 12, 30, 150, 14)
+        return [poly(top + low, stroke=col, sw=1.7), circle(cx, cy, 3.4, fill=col), circle(cx, cy, 1.2, fill=field)]
+    if kind == "tower":
+        return [rect(cx - 6, cy - 4, 12, 13, fill=col), rect(cx - 1.8, cy + 3, 3.6, 6, fill=field)] + [rect(cx - 8 + 6.2 * k, cy - 9, 3.6, 5.4, fill=col) for k in range(3)]
+    if kind == "baton":
+        return [line(p((-7, 8), (7, -8)), col, 5), line(p((-3.6, 7.4), (-7.2, 4.2)), field, 1.1), line(p((3.6, -7.4), (7.2, -4.2)), field, 1.1), circle(cx - 8, cy + 9, 2, fill=col), circle(cx + 8, cy - 9, 2, fill=col)]
+    if kind == "bolts":
+        return [poly([polar(*polar(cx, cy, 6.6, d), 3.9, d + 90 * k) for k in range(4)], fill=col) for d in (0, 90, 180, 270)]
+    return [poly([polar(cx, cy, (11, 3.2, 7, 3.2)[i % 4], i * 22.5) for i in range(16)], fill=col)]
+
+
+def _laurel(cx: float, cy: float, r: float, fill, stroke, leaf: float = 1.0):
+    """Two branches of leaves, open at the top."""
+    out = []
+    for side in (1, -1):
+        out.append(line([polar(cx, cy, r, side * (180 - 10 * k)) for k in range(15)], stroke, 1))
+        for k in range(8):
+            d = side * (170 - 18.5 * k)
+            for inner in (0, 1):
+                x, y = polar(cx, cy, r, d)
+                lean = d - side * (130 if inner else 40)
+                tip = polar(x, y, 9 * leaf, lean)
+                mid = polar(x, y, 4.6 * leaf, lean)
+                a, b = polar(*mid, 2.3 * leaf, lean + 90), polar(*mid, 2.3 * leaf, lean - 90)
+                out.append(poly([(x, y), a, tip, b], fill=fill, stroke=stroke, sw=0.7))
+    return out
+
+
+def medal_svg(honour: str, won: bool, label: str = "", size: int | None = None) -> str:
+    return svg_doc(medal_shapes(honour, won), *MEDAL_SIZE[MEDALS[honour][0]], label, size)
+
+
+def medal_shapes(honour: str, won: bool = True):
+    """A medal on its ribbon, in the frame MEDAL_SIZE gives its class. The ribbon always has its colours; the metal is gold only once won."""
+    grade, stripes, clasps, emblem = MEDALS[honour]
+    big, high = grade == "grand", grade in ("order", "grand")
+    cx, half, top, side, tip = MEDAL_SIZE[grade][0] / 2, 22, 15, 64, 80
+    metal, edge = (GOLD, GOLD_DARK) if won else (DIM, GOLD)
+    bright = GOLD_LIGHT if won else MIDNIGHT
+    mark = MIDNIGHT if won else GOLD
+    s = []
+
+    def band(x0, x1, col):
+        """One vertical stripe between two distances from the centre, cut to the ribbon's point, on both sides."""
+        low = lambda x: side + (tip - side) * (1 - x / half)
+        if x0 <= 0:
+            return [poly([(cx - x1, top), (cx + x1, top), (cx + x1, low(x1)), (cx, tip), (cx - x1, low(x1))], fill=col)]
+        return [poly([(cx + d * x0, top), (cx + d * x1, top), (cx + d * x1, low(x1)), (cx + d * x0, low(x0))], fill=col) for d in (1, -1)]
+
+    x = half
+    for width, col in stripes:
+        s += band(x - width, x, col)
+        x -= width
+    for k in range(6):  # the weave: a fine chevron ripple in the silk
+        y = top + 9 + 8 * k
+        s.append(line([(cx - half, y), (cx, y + 11), (cx + half, y)], INK, 0.5, op=0.28))
+    s.append(poly([(cx - half, top), (cx + half, top), (cx + half, side), (cx, tip), (cx - half, side)], stroke=GOLD, sw=0.9))
+    for k in range(clasps):  # one bar on the ribbon for each step up within a family
+        y = 28 + 11 * k
+        s += [rect(cx - half - 2, y, 2 * half + 4, 6.4, fill=metal, stroke=edge, sw=0.9)]
+        s += sparkle(cx, y + 3.2, 3, lit=True) if not won else [poly([polar(cx, y + 3.2, 3 if i % 2 == 0 else 0.9, i * 45) for i in range(8)], fill=MIDNIGHT)]
+        s += [circle(cx + d * 15, y + 3.2, 0.9, fill=mark) for d in (1, -1)]
+    # the brooch bar the ribbon hangs from
+    s += [rect(cx - half - 5, 9, 2 * half + 10, 7.5, fill=metal, stroke=edge, sw=1), line([(cx - half - 1, 12.7), (cx + half + 1, 12.7)], mark, 0.8, op=0.8)]
+    s += [circle(cx + d * (half + 6), 12.7, 4, fill=bright, stroke=edge, sw=1) for d in (1, -1)]
+    if high:
+        s += [poly([polar(cx, 7, (7 if big else 6, 2)[i % 2], i * 45) for i in range(8)], fill=bright, stroke=edge, sw=0.9)]
+    if big:  # a pleated rosette on the silk
+        ry = 47
+        for i in range(24):
+            s.append(poly([(cx, ry), polar(cx, ry, 20, i * 15 - 7.5), polar(cx, ry, 22, i * 15), polar(cx, ry, 20, i * 15 + 7.5)], fill=RED if i % 2 else PAPER, stroke=GOLD, sw=0.5))
+        s += [circle(cx, ry, 12.5, fill=MIDNIGHT, stroke=GOLD, sw=1.4)] + star(cx, ry, 11, lit=[won] * 8, stroke_w=0.7)
+    my = 146 if big else 126 if high else 111
+    s += [circle(cx, 84, 4.4, stroke=GOLD, sw=1.8)]
+    if grade == "service":
+        s += [circle(cx, my, 24, fill=metal, stroke=edge, sw=1.4)]
+        s += [circle(*polar(cx, my, 20.6, i * 15), 1, fill=bright if won else GOLD) for i in range(24)]
+        s += [circle(cx, my, 17, fill=bright, stroke=edge, sw=1.2)]
+        s += _emblem(emblem, cx, my, mark, bright)
+    elif grade == "distinction":
+        for i in range(16):  # a cut-metal rim of sixteen facets around an enamel centre
+            a, m, b = polar(cx, my, 20, i * 22.5 - 11.25), polar(cx, my, 28, i * 22.5), polar(cx, my, 20, i * 22.5 + 11.25)
+            s += [poly([(cx, my), a, m], fill=GOLD_LIGHT if won else DIM), poly([(cx, my), m, b], fill=GOLD_DARK if won else MIDNIGHT)]
+        s.append(poly([polar(cx, my, 28 if i % 2 == 0 else 20, i * 11.25) for i in range(32)], stroke=GOLD, sw=1))
+        enamel = stripes[1][1] if stripes[1][1] not in (GOLD, PAPER) else stripes[0][1]
+        s += [circle(cx, my, 17.5, fill=metal, stroke=edge, sw=1), circle(cx, my, 14.6, fill=enamel if won else MIDNIGHT, stroke=GOLD, sw=1.1)]
+        s += _emblem(emblem, cx, my, PAPER if won else GOLD, enamel if won else MIDNIGHT)
     else:
-        s += [rect(x + w / 2 - 8, y, 4, h, fill=GOLD), rect(x + w / 2 - 2, y, 4, h, fill=PAPER), rect(x + w / 2 + 4, y, 4, h, fill=GOLD)]
+        long = 54 if big else 40
+        if big:  # a solid sunburst behind everything
+            burst = [polar(cx, my, (50, 38, 44, 38)[i % 4], i * 5) for i in range(72)]
+            s.append(poly(burst, fill=GOLD_DARK if won else DIM, stroke=GOLD, sw=1))
+            s.append(circle(cx, my, 36.5, fill=MIDNIGHT, stroke=GOLD, sw=1.2))
+        s += _laurel(cx, my, 29 if big else 28, GREEN if won else DIM, GOLD, 0.95 if big else 0.9)
+        if not won:  # keep the wreath from showing through the unstruck star
+            s += [poly([polar(cx, my, (long, 13, 36 if big else 24, 13)[i % 4], i * 22.5) for i in range(16)], fill=MIDNIGHT)]
+        s += star(cx, my, long, lit=[won] * 8, r_short=36 if big else 24, r_inner=15 if big else 13, stroke_w=1)
+        enamel = stripes[1][1]
+        s += [circle(cx, my, 16.5, fill=metal, stroke=edge, sw=1), circle(cx, my, 14, fill=enamel if won else MIDNIGHT, stroke=PAPER if won else GOLD, sw=1)]
+        s += _emblem(emblem, cx, my, GOLD_LIGHT if won else GOLD, enamel if won else MIDNIGHT)
     return s
 
 

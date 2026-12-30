@@ -247,21 +247,31 @@ def activity_svg(stats: dict) -> str:
 
 
 def honours_svg(stats: dict) -> str:
-    """One ribbon bar per honour, in colour once earned."""
+    """Every honour as a medal on its ribbon. The metal is gold once the honour is earned."""
     t = H.Glyphs("h")
-    hs = stats["standing"]["honours"]
-    body = []
-    for i, hn in enumerate(hs):
-        col, row = i % 3, i // 3
-        x, y = 28 + col * 306, 66 + row * 44
-        body.append(H.svg_shapes(H.ribbon_shapes(i, hn["earned"], x, y - 12, 46, 14)))
-        body.append(t.text(hn["name"], x + 58, y - 3, "display", 15, INK if hn["earned"] else SOFT))
-        body.append(t.text(hn["when"] if hn["earned"] else "not yet", x + 58, y + 12, "mono", 9.5, PASS if hn["earned"] else SOFT))
-    height = 66 + ((len(hs) - 1) // 3) * 44 + 34
-    head = t.text(f"HONOURS, {stats['standing']['honours_earned']} OF {len(hs)}", 28, 30, "mono", 11, SOFT, tracking=2)
+    hs = by_grandeur(stats["standing"]["honours"])
+    body, y = [], 58
+    for row, scale, height in ((hs[:4], 1.12, 290), (hs[4:9], 0.9, 190), (hs[9:14], 0.9, 190), (hs[14:], 0.9, 190)):
+        step = 904 / len(row)
+        for k, hn in enumerate(row):
+            w, h = H.MEDAL_SIZE[H.MEDALS[hn["id"]][0]]
+            cx = 28 + step * (k + 0.5)
+            body.append(f'<g transform="translate({cx - w * scale / 2:.1f} {y}) scale({scale})">{H.svg_shapes(H.medal_shapes(hn["id"], hn["earned"]))}</g>')
+            base = y + (height - 38)
+            body.append(t.text(hn["name"], cx, base, "display", 15, PAPER if hn["earned"] else MIST, anchor="middle"))
+            body.append(t.text(hn["when"] if hn["earned"] else "not yet", cx, base + 16, "text", 11.5, GOLD, anchor="middle"))
+        y += height
+    height = y + 4
+    head = t.text(f"Honours, {stats['standing']['honours_earned']} of {len(hs)}", 28, 36, "display", 20, H.GOLD_LIGHT)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" width="100%" role="img" '
             f'aria-label="Honours earned: {stats["standing"]["honours_earned"]} of {len(hs)}">{t.defs()}'
-            f'<rect width="960" height="{height}" rx="12" fill="{PAPER}"/>{head}{"".join(body)}</svg>\n')
+            f'<rect width="960" height="{height}" rx="12" fill="{NIGHT}"/>{head}{"".join(body)}</svg>\n')
+
+
+def by_grandeur(honours: list[dict]) -> list[dict]:
+    """The highest honours first; within a class, the order in program.json."""
+    rank = {"grand": 0, "order": 1, "distinction": 2, "service": 3}
+    return sorted(honours, key=lambda h: rank[H.MEDALS[h["id"]][0]])
 
 
 # ----------------------------------------------------------------------------- README
@@ -604,7 +614,7 @@ h1, h2, h3, .dare, .stat { font-family: var(--display); font-weight: 400; text-w
   @keyframes promise { 0% { opacity: 0; } 18%, 62% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes kept { 0% { opacity: 0; } 22%, 100% { opacity: 1; } }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .piece .gold { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .piece .gold, .medal, .medal .struck { transition: none; } .ribbons li:hover .medal { transform: none; } }
 .creed { padding: 130px 0 150px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: end; }
 .creed h2 { font-size: clamp(38px, 4.9vw, 74px); line-height: 1.04; letter-spacing: -.015em; }
 .creed p { font-size: 22px; line-height: 1.5; color: var(--mist); max-width: 34ch; }
@@ -640,13 +650,17 @@ h1, h2, h3, .dare, .stat { font-family: var(--display); font-weight: 400; text-w
 .ladder li.here { color: var(--light); }
 .ladder svg { flex: none; }
 .climb .hint { color: var(--mist); margin-top: 24px; max-width: 46ch; }
-.ribbons { margin-top: 104px; }
-.ribbons h3 { font-size: 34px; line-height: 1.15; }
-.ribbons ul { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 20px 24px; }
-.ribbons li { display: flex; gap: 14px; align-items: center; font-size: 17px; color: var(--mist); }
-.ribbons li.won { color: var(--paper); }
-.ribbons li:not(.won) svg { opacity: .36; }
-.ribbons svg { flex: none; outline: 1px solid var(--gold); outline-offset: -1px; }
+.ribbons { margin-top: 120px; }
+.ribbons h3 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.08; letter-spacing: -.015em; }
+.ribbons ul { list-style: none; padding: 0; margin: 64px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 0; }
+.ribbons li { width: 20%; text-align: center; font: 19px/1.25 var(--display); color: var(--mist); text-wrap: balance; padding: 0 10px; }
+.ribbons .front li { width: 30%; font-size: 24px; color: var(--paper); } .ribbons .grand li { width: 100%; font-size: 34px; color: var(--light); }
+.ribbons li.won { color: var(--light); }
+.medal { display: grid; width: 118px; margin: 0 auto 14px; transition: transform .3s ease; transform-origin: 50% 0; }
+.medal.order { width: 186px; } .medal.grand { width: 312px; margin-bottom: 20px; }
+.medal svg { grid-area: 1 / 1; width: 100%; height: auto; display: block; }
+.medal .struck { opacity: 0; transition: opacity .35s ease; }
+.ribbons li:hover .struck { opacity: 1; } .ribbons li:hover .medal { transform: rotate(-3deg); }
 .end { padding: 160px 0 130px; text-align: center; }
 .end h2 { font-size: clamp(50px, 8vw, 124px); line-height: 1; letter-spacing: -.024em; }
 .end p { font-size: 23px; color: var(--mist); max-width: 40ch; margin: 28px auto 0; text-wrap: balance; }
@@ -664,12 +678,12 @@ footer p { max-width: 92ch; }
   .creed, .ways div, .climb .grid { grid-template-columns: 1fr; gap: 26px; }
   .creed { padding: 84px 0 92px; } .ways { padding: 78px 0 20px; } .ways div { gap: 10px; padding: 28px 0; }
   .dares { padding: 70px 0 80px; } .house { margin-top: 58px; } .set { grid-template-columns: 1fr; }
-  .climb { padding: 84px 0; } .climb .grid { gap: 48px; } .ribbons { margin-top: 72px; } .end { padding: 110px 0 90px; }
+  .climb { padding: 84px 0; } .climb .grid { gap: 48px; } .ribbons { margin-top: 84px; } .ribbons li { width: 33.33%; } .ribbons .front li { width: 33.33%; } .ribbons .grand li { width: 100%; } .end { padding: 110px 0 90px; }
 }
 @media (max-width: 520px) {
   .top { font-size: 17px; gap: 10px; } .top .home { gap: 10px; } .top nav { font-size: 16px; } .top nav a:first-child { display: none; }
   .course { grid-template-columns: 76px 1fr; gap: 18px; padding: 20px 0; } .course svg { width: 76px; } .course .dare { font-size: 23px; }
-  .told b { font-size: 22px; } .ladder li { font-size: 21px; } .ribbons ul { grid-template-columns: 1fr 1fr; gap: 18px 14px; } .ribbons li { font-size: 15.5px; gap: 10px; line-height: 1.25; }
+  .told b { font-size: 22px; } .ladder li { font-size: 21px; } .ribbons ul { margin-top: 44px; gap: 34px 0; } .ribbons li { font-size: 16px; padding: 0 5px; } .ribbons .front li { font-size: 17px; } .ribbons .grand li { font-size: 25px; } .medal { width: 92px; } .medal.order { width: 112px; } .medal.grand { width: 232px; }
 }
 """
 
@@ -689,9 +703,15 @@ def render_home(stats: dict) -> str:
     ladder = "".join(
         f'<li{" class=here" if r["name"] == st["rank"] else ""}>{e(r["name"])}{H.svg_doc(H.pips_shapes(r["pips"], y=11, step=24, r=9), 116, 22, str(r["pips"]) + " of 5 rank stars", size=116).strip()}</li>'
         for r in reversed(st["ranks"]))
-    ribbons = "".join(
-        f'<li{" class=won" if hn["earned"] else ""}>{H.svg_doc(H.ribbon_shapes(i, True, 1, 1, 46, 14), 48, 16, "Earned" if hn["earned"] else "Not yet earned", size=48).strip()}{e(hn["name"])}</li>'
-        for i, hn in enumerate(st["honours"]))
+    def medal(hn: dict) -> str:
+        gold = H.medal_svg(hn["id"], True, "Earned" if hn["earned"] else "").strip()
+        dark = "" if hn["earned"] else H.medal_svg(hn["id"], False, "Not yet earned").strip()
+        gold = gold if hn["earned"] else gold.replace("<svg ", '<svg class="struck" ', 1).replace('role="img" aria-label=""', 'aria-hidden="true"', 1)
+        return f'<li{" class=won" if hn["earned"] else ""} title="{e(hn["for"])}"><span class="medal {H.MEDALS[hn["id"]][0]}">{dark}{gold}</span>{e(hn["name"])}</li>'
+
+    medals = [medal(hn) for hn in by_grandeur(st["honours"])]
+    # the Grand Order stands alone, the three orders behind it, then everyone else
+    grand, orders, ranks_behind = medals[0], "".join(medals[1:4]), "".join(medals[4:])
     state, wink = tonight(stats)
     prompt, under = f"{total.capitalize()} lights.", "Touch one."
     return f"""<!DOCTYPE html>
@@ -753,7 +773,7 @@ def render_home(stats: dict) -> str:
       <p class="hint">Hard work alone will make you a Scholar. To climb past that, you have to win something.</p>
     </div>
   </div>
-  <div class="ribbons"><h3>And ribbons, because glory should be worn.</h3><ul>{ribbons}</ul></div>
+  <div class="ribbons"><h3>And ribbons, because glory should be worn.</h3><ul class="front grand">{grand}</ul><ul class="front">{orders}</ul><ul>{ranks_behind}</ul></div>
 </div></section>
 <section class="wrap end">
   <h2>Admissions are closed.</h2>
@@ -858,7 +878,7 @@ summary { cursor: pointer; color: var(--link); }
 summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 details p { margin: 6px 0 0; }
 td details { margin: 3px 0 0; font-size: 14px; line-height: 1.45; }
-.honours { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 28px; margin-top: 14px; }
+.honours { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 4px 28px; margin-top: 14px; }
 .honour { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .honour svg { flex: none; }
 .honour b { font-family: var(--display); font-weight: 400; font-size: 16.5px; display: block; line-height: 1.2; }
@@ -927,13 +947,13 @@ def render_record(stats: dict) -> str:
     tier_note = "Share of planned hours settled at a test centre, tier A1. The rest: " + ", ".join(f"{pct}% tier {t}" for t, pct in sc["tier_pct"].items() if t != "A1") + "."
     head_row = '<tr><th>Code</th><th>Course</th><th class="num">Units</th><th class="num">Hours logged</th><th>Latest mock</th><th>Result</th></tr>'
 
-    def honour_card(i: int, hn: dict) -> str:
-        ribbon = H.svg_doc(H.ribbon_shapes(i, hn["earned"], 1, 1, 46, 14), 48, 16, "", size=48).strip()
+    def honour_card(hn: dict) -> str:
+        ribbon = H.medal_svg(hn["id"], hn["earned"], "Earned" if hn["earned"] else "Not yet earned", size={"order": 74, "grand": 92}.get(H.MEDALS[hn["id"]][0], 62)).strip()
         when = ". Earned " + e(hn["when"]) if hn["earned"] and hn["when"] != "yes" else ""
         cls = "honour" if hn["earned"] else "honour off"
         return f'<div class="{cls}">{ribbon}<div><b>{e(hn["name"])}</b><span class="small">{e(hn["for"])}{when}</span></div></div>'
 
-    honours = "".join(honour_card(i, hn) for i, hn in enumerate(st["honours"]))
+    honours = "".join(honour_card(hn) for hn in by_grandeur(st["honours"]))
 
     def ladder_row(r: dict) -> str:
         here = r["name"] == st["rank"]

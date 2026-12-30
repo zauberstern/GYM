@@ -11,7 +11,7 @@ The university keeps a small amount of ceremony on purpose. It makes a long plan
 | Renaissance printers and geometers (the Aldine anchor, Dürer's constructed letters, star charts and wind roses) | A device that is one simple silhouette, and a star built from a compass rose: four long points and four short |
 | Yale, Harvard, MIT | A seal for ceremony and a simpler mark for daily use, because a seal does not survive small sizes |
 | Generative identities (MIT Media Lab, Visit Nordkyn) | The identity is computed. Here the seal is drawn from the study record every time the ledger changes |
-| Guild ladders, judo and go grades, contest ratings, medal ribbons | Ranks that need a demonstrated result and not just time served; honours shown as ribbon bars |
+| Guild ladders, judo and go grades, contest ratings, medal ribbons | Ranks that need a demonstrated result and not just time served; honours shown as medals on striped ribbons |
 
 What was left out on purpose: Latin and Greek, invented faculty, mottoes about excellence, gradients and glow, anything that reads as either medieval costume or science fiction.
 
@@ -98,13 +98,17 @@ Reading earns XP only through tests: 15 for a unit passed closed-book, 25 more w
 | Master | 25,000 | 8 |
 | Laureate | 40,000 | 17 |
 
-**Honours** mark habits and milestones: the first logged session, a kept week, four kept weeks in a row, the first timed mock, well-calibrated recall, the first outside result, and so on. They carry service titles, from First Muster (the first logged session) to the Grand Order of the Zauberstern (a result in every course). Six belong to reading: First Sortie (first unit passed), The Counterattack (first unit retained), Combined Arms (first mixed set passed), The Scout's Eye (20 predictions within 10 points of the mark on average), Citadel Taken (every unit of one source retained) and The Marshal's Baton (every core source of one course retained). No ribbon borrows the name of a real military decoration. Each is awarded by the same script on the date the ledger first satisfies it, and shown as a ribbon bar. The full list is in `program.json` under `standing.honours`.
+**Honours** mark habits and milestones: the first logged session, a kept week, four kept weeks in a row, the first timed mock, well-calibrated recall, the first outside result, and so on. They carry service titles, from First Muster (the first logged session) to the Grand Order of the Zauberstern (a result in every course). Six belong to reading: First Sortie (first unit passed), The Counterattack (first unit retained), Combined Arms (first mixed set passed), The Scout's Eye (20 predictions within 10 points of the mark on average), Citadel Taken (every unit of one source retained) and The Marshal's Baton (every core source of one course retained). No ribbon borrows the name of a real military decoration. Each is awarded by the same script on the date the ledger first satisfies it, and shown as a medal. The full list is in `program.json` under `standing.honours`.
+
+<img src="assets/status/honours.svg" width="100%" alt="All nineteen honours, drawn as medals on their ribbons" />
+
+Each medal has its own ribbon and an emblem that fits its title. Its class shows in the metal: a beaded disc for service, a cut-metal rim around enamel for distinction, a star in a laurel wreath for an order, and a sunburst with a pleated rosette for the Grand Order alone. Gold bars across a ribbon mark steps up. The silk always has its colours; the metal stays dark until the honour is earned.
 
 ## How it is built
 
 | File | What it does |
 | :--- | :--- |
-| [`scripts/heraldry.py`](scripts/heraldry.py) | The geometry of the star, shield, seal, crests, rank stars and ribbons, with one renderer for SVG and one for TikZ |
+| [`scripts/heraldry.py`](scripts/heraldry.py) | The geometry of the star, shield, seal, crests, rank stars and medals, with one renderer for SVG and one for TikZ |
 | [`scripts/build_dashboard.py`](scripts/build_dashboard.py) | Writes `assets/identity/`, `assets/status/`, `README.md`, `docs/index.html` and `docs/record.html` |
 | [`scripts/build_handbook_data.py`](scripts/build_handbook_data.py) | Writes the same drawings into `handbook/courses.tex` for the PDFs |
 | [`scripts/dev_build_glyphs.py`](scripts/dev_build_glyphs.py) | Run once when a typeface changes; it needs the `fonttools` package and writes `assets/fonts/glyphs.json` |

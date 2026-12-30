@@ -180,6 +180,10 @@ Example inside code block (MUST be ignored):
         stats = gym_telemetry.compute_stats()
         for c in stats["courses"]:  # the craft is the goal; certificates and levels are milestones, named only in the pass bars
             self.assertIsNone(re.search(r"\b(AWS|CFA|CKA|CKS|LFCS|SOA|SAA|SAP|[ABC][12]|Level|Codeforces|Expert)\b", c["title"] + " " + bd.DARES[c["code"]]), c["code"])
+        self.assertEqual(set(bd.H.MEDALS), {h["id"] for h in stats["standing"]["honours"]}, "Every honour needs exactly one medal")
+        for key in bd.H.MEDALS:
+            self.assertEqual(sum(w for w, _ in bd.H.MEDALS[key][1]), 22, f"The ribbon of {key} must fill its width")
+            self.assertNotEqual(bd.H.medal_shapes(key, True), bd.H.medal_shapes(key, False))
         self.assertEqual(set(bd.DARES), {c["code"] for c in stats["courses"]}, "Every course needs exactly one dare")
         self.assertEqual(bd.star_chart(stats).count('class="piece lit"'), stats["results_passed"], "A light may be gold only with a result")
         for c in stats["courses"]:
