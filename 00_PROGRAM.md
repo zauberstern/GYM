@@ -12,6 +12,7 @@ The program has one aim: become demonstrably good at a small set of hard, slow-c
 | Distributed systems and system design | `SYS-601` | Reasoning about failure, capacity and trade-offs, checked by a public checker and by running one service for 90 days |
 | Cloud architecture | `CLD-502` | Two proctored AWS certifications with a fixed syllabus |
 | German | `GER-402` | Full fluency at C2 in reading, listening, writing and speaking; no certificate goal |
+| Mandarin | `MAN-401` | Conversation in the most widely spoken language there is, by ear and by mouth only. Its own course in quarters 7 to 9 |
 | Database systems | `DBS-701` | One deep build, defended on camera one subsystem at a time |
 | Finance | `FIN-501`, `FIN-502` | Modeling by hand under time, and CFA Level I |
 | Piano | `MUS-101` | Fifteen minutes a day of something that is not a screen |
@@ -49,8 +50,8 @@ A course's units count as earned only when its tier A1, A1R, A2 or B evidence ex
 
 The program is small next to a degree, and most of it is not proctored. These figures are generated from `program.json`, and `make audit` fails if this section drifts from them.
 
-- All seventeen courses come to 4,305 hours of planned work. That is 80% of a three-year bachelor's degree of 180 credits (5,400 hours on the same scale).
-- An outside body decides the result in person, under an identity check, for 18% of planned hours: AWS, CFA Institute and the Society of Actuaries. A further 16% is decided by HashiCorp and the Linux Foundation under remote proctoring, and 7% rests on a contest rating bound to an account. The remaining 59% rests (figures are rounded) on public artifacts, public checkers, exam papers written by university faculties and recorded defences, all of which the student sits alone.
+- All eighteen courses come to 4,785 hours of planned work. That is 89% of a three-year bachelor's degree of 180 credits (5,400 hours on the same scale).
+- An outside body decides the result in person, under an identity check, for 16% of planned hours: AWS, CFA Institute and the Society of Actuaries. A further 14% is decided by HashiCorp and the Linux Foundation under remote proctoring, and 6% rests on a contest rating bound to an account. The remaining 63% rests (figures are rounded) on public artifacts, public checkers, exam papers written by university faculties and recorded defences, all of which the student sits alone.
 - Every exam sitting and every recorded defence is registered before its outcome is known. Failures stay on the record and are counted on the [record](https://zauberstern.github.io/GYM/record.html).
 - A comparison with university and professional programmes in Russia, China, the United States and Singapore, written on 2026-12-29, scored the earlier design 5 out of 10 and found that the claim to be the hardest programme anywhere does not hold. Ten changes followed from it: the electives were scheduled, every defence got a pass mark, published university exams and public checkers were added, the mathematics foundation was added, and the algorithms bar was raised. The comparison estimates a ceiling of about 6 out of 10 for any program one person runs alone. It is in [`research/curriculum_benchmark.md`](research/curriculum_benchmark.md).
 
@@ -70,7 +71,7 @@ The university has a rank ladder, XP and honours, computed from the ledger. They
 
 ## Practice partners
 
-Mock interviews, oral drills and first-pass grading of German writing are done with an AI model (called Jarvis in these files) playing an interviewer, a reviewer or a German-speaking manager. The program is run by one person with AI tools and needs no one else to be recruited. That is practice. It is logged as tier C and is never counted as an outside assessment.
+Mock interviews, oral drills and first-pass grading of German writing are done with an AI model (called Jarvis in these files) playing an interviewer, a reviewer, a German-speaking manager or a Mandarin conversation partner. The program is run by one person with AI tools and needs no one else to be recruited. That is practice. It is logged as tier C and is never counted as an outside assessment.
 
 ## Documents
 

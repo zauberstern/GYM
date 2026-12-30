@@ -1,6 +1,6 @@
 # What the library is missing
 
-Five sources for each of the 17 courses, in order of return on the time spent reading them: 35 books, 46 papers and 4 official guides, compiled on 2026-12-30. None of the 85 is on the reading registers today.
+Five sources for each of the 17 courses, in order of return on the time spent reading them: 35 books, 46 papers and 4 official guides, compiled on 2026-12-30. None of the 85 is on the reading registers today. `MAN-401` was added later the same day; its ten books are listed in [`17_mandarin/README.md`](../17_mandarin/README.md).
 
 **How they were chosen.** Each course's pass bar was set against its register in [`literature/`](../literature/README.md), and a source earned its place by covering something the bar tests and the shelf lacks. After that came standing in its field, then brevity. Books and papers compete for the same five places, so some courses are mostly papers.
 
@@ -65,7 +65,7 @@ Plenty of exam guides, and none of the documents or papers in which AWS explains
 
 Next in line: The Firecracker paper (NSDI 2020); Bornholt and others on checking S3 with lightweight formal methods (SOSP 2021).
 
-## `GER-402` German, for Life
+## `GER-402` German
 
 The course aims at C2 and its textbooks stop at C1. There is no C2 coursebook, no authoritative grammar and nothing on style.
 

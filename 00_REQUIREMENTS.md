@@ -6,7 +6,7 @@ Every number on this page comes from [`program.json`](program.json). `make audit
 
 One unit is 30 hours of total workload. That is the upper end of the 25 to 30 hours per credit set out in the ECTS Users' Guide (European Commission, 2015), under which a full-time academic year is 60 credits. Units here are a measure of planned workload on that scale. They are not ECTS credits, because only an accredited institution can award those.
 
-On this scale the core program is 76.5 units. Without German it is 46.5 units, about three quarters of a full-time academic year; German adds 30 units spread over two years. The platform track adds 29, the mathematics foundation 10 and the advanced electives 28, for 143.5 units and 4,305 hours in all. That is 80% of a three-year bachelor's degree of 180 credits; see [How this compares](00_PROGRAM.md#how-this-compares).
+On this scale the core program is 76.5 units. Without German it is 46.5 units, about three quarters of a full-time academic year; German adds 30 units spread over two years. The platform track adds 29, the mathematics foundation 10, the advanced electives 28 and spoken Mandarin 16, for 159.5 units and 4,785 hours in all. That is 89% of a three-year bachelor's degree of 180 credits; see [How this compares](00_PROGRAM.md#how-this-compares).
 
 Units are **earned** only when the course's outside assessment is passed and linked in [`ledger/external_proofs.json`](ledger/external_proofs.json). Logged hours show workload and never earn units.
 
@@ -17,7 +17,7 @@ Units are **earned** only when the course's outside assessment is passed and lin
 | `ALG-601` | [Algorithms & Problem Solving](07_algorithmic_thinker/README.md) | 10 | 300 | Codeforces rated contests; recorded exam | A2 | Public handle, at least 20 rated contests, rating 1600 or higher (Expert); one past algorithms exam from a public course, beacon-picked, closed-book on camera, 70% or higher |
 | `SYS-601` | [Distributed Systems & System Design](05_system_design_and_eng/README.md) | 7 | 210 | Public repository; Maelstrom checker; recorded defences | B | 2 failure labs with postmortems; all six Gossip Glomers challenges passing under the Maelstrom checker in CI; one service run in public for 90 days with a status page and a published report; 3 recorded 45-minute design defences on beacon-picked prompts; one past distributed systems exam from a public course, beacon-picked, closed-book on camera, 70% or higher |
 | `CLD-502` | [Cloud Architecture](02_aws_solutions_architect/README.md) | 6 | 180 | AWS Certification | A1 | SAA-C03 and SAP-C02 passed, each with a public Credly badge |
-| `GER-402` | [German, for Life](03_deutsch_c2/README.md) | 30 | 900 | Keyed model papers; recorded defences | B | Four recorded defences at C2 on beacon-picked material. Reading and listening: a published C2 model paper, 60% or higher against its official key. Writing and speaking: scored on the published rubric by two different AI models run separately, both placing the work at C2 |
+| `GER-402` | [German](03_deutsch_c2/README.md) | 30 | 900 | Keyed model papers; recorded defences | B | Four recorded defences at C2 on beacon-picked material. Reading and listening: a published C2 model paper, 60% or higher against its official key. Writing and speaking: scored on the published rubric by two different AI models run separately, both placing the work at C2 |
 | `DBS-701` | [Database Systems](06_dbms_and_oss_creator/README.md) | 10 | 300 | Public repository; Elle checker; recorded defences | B | Public engine repository whose CI runs crash-recovery and simulation tests and an Elle history check with zero anomalies; 2 recorded 60-minute defences on a beacon-picked subsystem, explained and changed live; one past database systems exam from a public course, beacon-picked, closed-book on camera, 70% or higher |
 | `FIN-501` | [Financial Modeling](excel-portfolio/README.md) | 2 | 60 | Unedited recordings | B | 4 unedited recordings of a timed build from a blank sheet, every audit check at zero |
 | `MUS-101` | [Piano](04_piano_beginner/README.md) | 1.5 | 45 | Unedited recording | B | One unedited single-take recording of the recital programme |
@@ -53,12 +53,21 @@ Scheduled in quarters 6 to 9. If a core course an elective builds on has no resu
 | `QNT-801` | [Probability, Machine Learning & Quantitative Methods](10_stochastic_ml_rl_and_quant/README.md) | 6 | 180 | Replication repository; public leaderboard | B | A published result reproduced from fixed seeds with one command, with an ablation table and a leakage check; one closed competition on a public leaderboard finished in the top 20% from an account registered beforehand |
 | `RES-901` | [Independent Research Project](11_independent_research/README.md) | 8 | 240 | Public preprint and artifact; recorded defence | B | A public preprint, an artifact that reproduces every figure from one command, and a recorded 90-minute defence with a beacon-picked figure reproduced live |
 
+## Spoken Mandarin (16 units, 480 hours)
+
+Scheduled in quarters 7 to 9, in the hours those quarters had free. German is a separate course and keeps all of its hours. Speaking and listening only: no characters are read or written.
+
+| Code | Course | Units | Hours | Result decided by | Tier | Pass bar |
+| :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `MAN-401` | [Mandarin](17_mandarin/README.md) | 16 | 480 | Keyed HSK paper; recorded defences | B | Two recorded defences on beacon-picked material. Listening: the listening section of an official HSK Level 4 paper, 60% or higher against its key. Speaking: a 20-minute unscripted conversation, placed at B1 or above on the published rubric by two different AI models run separately |
+
 ## Where the hour budgets come from
 
 | Course | Budget | Basis |
 | :--- | :---: | :--- |
 | `CLD-502` | 180 h | AWS sets pass marks of 720 (SAA-C03) and 750 (SAP-C02) out of 1,000 and recommends hands-on experience before each. The budget covers two syllabi, 19 labs and four timed practice exams |
 | `GER-402` | 900 h | Goethe-Institut guidance: 600 to 800 teaching units of 45 minutes to reach B2 from zero and more than 1,000 for C2, with self-study on top. The US Foreign Service Institute lists German at 36 weeks, about 828 class hours, to professional working proficiency. From A2, 900 hours is the lower end for C2 |
+| `MAN-401` | 480 h | The hours left under the weekly cap in quarters 7 to 9. The US Foreign Service Institute plans about 2,200 class hours to professional level, reading included, so this budget aims at B1 in conversation and leaves fluency to the years after |
 | `FIN-502` | 300 h | CFA Institute recommends about 300 hours of study per level |
 | `DBS-701` | 300 h | CMU 15-445 runs about 180 hours for four projects on a prepared codebase; a from-scratch engine needs more and still has to be scoped tightly |
 | `ALG-601` | 300 h | No reliable hours-to-rating data exists, so the budget is a judgement: 180 hours in quarters 1 and 2 for the first ten contests, and 120 more in quarter 4 for the second ten. If the rating is below 1600 after 20 contests the course stays open; the bar does not drop |
@@ -94,6 +103,7 @@ The sources each course names are listed in [`literature/`](literature/README.md
 | `THY-801` | 3 | 13 | 70 | 39% |
 | `QNT-801` | 5 | 12 | 60 | 33% |
 | `RES-901` | 6 | 8 | 50 | 21% |
+| `MAN-401` | 4 | 12 | 184 | 38% |
 
 ## Rules
 

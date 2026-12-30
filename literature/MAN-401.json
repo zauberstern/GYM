@@ -1,0 +1,1027 @@
+{
+  "course": "MAN-401",
+  "note": "Mandarin by ear and by mouth. Everything here works in pinyin and sound; no unit asks for a character to be read or written. The chapter pointers were written before the books arrived and are confirmed on first use.",
+  "sources": [
+    {
+      "id": "lin_sounds",
+      "title": "The Sounds of Chinese",
+      "authors": "Yen-Hwei Lin",
+      "kind": "book",
+      "tier": "core",
+      "why": "Explains how each sound and tone is made and how tones change in speech, which is what a beginner cannot hear alone.",
+      "edition": "Cambridge University Press, 2007",
+      "access": "To buy",
+      "checked": "memory",
+      "quarter": "Q7",
+      "feeds": [
+        "listening",
+        "speaking",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Initials, finals and the syllable",
+          "pointer": "The chapters on the consonants, the vowels and the structure of the syllable",
+          "book_exercises": "The exercises at the end of those chapters",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "Neither b nor p in pinyin is voiced. What separates them?",
+              "a": "A puff of air. The p is aspirated and the b is not."
+            },
+            {
+              "q": "Which vowel does the letter u stand for after j, q, x and y?",
+              "a": "The rounded front vowel ü, as in qù. The dots are left off because a plain u never follows those letters."
+            }
+          ],
+          "worked": {
+            "q": "Group zh, ch, sh, z, c, s, j, q, x by where the tongue goes, and name the pairs that differ only by a puff of air.",
+            "steps": [
+              "z, c and s are made with the tongue tip at the teeth.",
+              "zh, ch and sh are made with the tip raised and drawn back behind the ridge.",
+              "j, q and x are made with the front of the tongue against the hard palate and the tip down.",
+              "Inside each group the first two are stops released into a hiss, one without and one with a puff of air."
+            ],
+            "answer": "Three groups: z c s, zh ch sh, j q x. The pairs that differ by aspiration alone are z and c, zh and ch, j and q."
+          },
+          "faded": {
+            "q": "Pair up b, p, d, t, g, k and say what separates the two sounds of each pair and what the pairs share.",
+            "given": [
+              "b and p are both made with the lips.",
+              "The p has a puff of air and the b has none."
+            ],
+            "todo": [
+              "Do the same for d and t, then for g and k.",
+              "Say whether any of the six is voiced as in English."
+            ],
+            "answer": "b and p at the lips, d and t at the ridge, g and k at the back. In each pair only the second is aspirated. None of the six is voiced."
+          },
+          "form_a": [
+            {
+              "q": "Say what separates the two sounds in each pair: d and t; zh and z; q and ch; final n and final ng; x and sh.",
+              "a": "One point each. t is aspirated, d is not. zh has the tongue tip drawn back, z has it at the teeth. q has the front of the tongue at the palate with the tip down, ch has the tip raised and drawn back. Final n closes at the ridge, final ng closes at the back of the mouth. x is made at the palate with the tip down, sh with the tip raised and drawn back.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Record these ten syllables in an order drawn at random: zhī, jī, chī, qī, shī, xī, zī, cī, sī, rì. At least a day later, listen without the list and write down in pinyin what you hear.",
+              "a": "Half a point for each syllable where what you wrote is what the list says you read. A syllable you cannot tell apart on your own recording scores nothing.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say what separates the two sounds in each pair: g and k; ch and c; j and zh; final an and final ang; lü and lu.",
+              "a": "One point each. k is aspirated, g is not. ch has the tongue tip drawn back, c has it at the teeth. j is made at the palate with the tip down, zh with the tip raised and drawn back. an closes at the ridge, ang at the back of the mouth. lü has a front rounded vowel, lu a back one.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Record these ten syllables in an order drawn at random: zhū, jū, chū, qū, shū, xū, zū, cū, sū, lǜ. At least a day later, listen without the list and write down in pinyin what you hear.",
+              "a": "Half a point for each syllable where what you wrote is what the list says you read. A syllable you cannot tell apart on your own recording scores nothing.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how English reading habits mislead a reader of pinyin, with an example for each point.",
+            "key_points": [
+              "b, d and g are unvoiced and unaspirated, unlike the voiced English sounds.",
+              "The letters q, x and c stand for sounds English does not write that way.",
+              "The letter i has three values: after zh ch sh r, after z c s, and everywhere else.",
+              "The letter u after j, q, x and y is ü.",
+              "The spellings iu, ui and un hide a middle vowel, as in liù, guì and lùn."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Tones, tone changes and stress",
+          "pointer": "The chapters on tone, on tonal processes and on stress and intonation",
+          "book_exercises": "The exercises at the end of those chapters",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "Describe the four tones on a pitch scale from 1 (low) to 5 (high).",
+              "a": "First tone high and level, 55. Second rising, 35. Third low and dipping, 214. Fourth falling, 51."
+            },
+            {
+              "q": "What happens to the first of two third tones in a row?",
+              "a": "It is said as a rising tone. nǐ hǎo is said ní hǎo, and the spelling does not change."
+            }
+          ],
+          "worked": {
+            "q": "Give the spoken tones of bù and yī in: bù shì, bù hǎo, yī gè, yī tiān, dì-yī.",
+            "steps": [
+              "By itself and before first, second and third tones, bù falls: bù hǎo.",
+              "Before a falling tone bù rises, and shì falls, so it is bú shì.",
+              "yī is high and level when it counts or ranks: dì-yī.",
+              "Before a falling tone yī rises, and gè falls by origin, so it is yí gè.",
+              "Before any other tone yī falls: yì tiān."
+            ],
+            "answer": "bú shì, bù hǎo, yí gè, yì tiān, dì-yī."
+          },
+          "faded": {
+            "q": "Work out the spoken tones of wǒ hěn hǎo, three third tones in a row, at slow and at fast speed.",
+            "given": [
+              "hěn and hǎo belong together, so hěn meets a third tone and rises: hén hǎo."
+            ],
+            "todo": [
+              "Decide what happens to wǒ at slow speed, when it stands apart.",
+              "Decide what happens to it at fast speed."
+            ],
+            "answer": "Slow: a low wǒ, then hén hǎo. Fast: wó hén hǎo, with the first two syllables both rising."
+          },
+          "form_a": [
+            {
+              "q": "Give the tones as they are spoken: bù qù; bù lái; yī běn shū; yī kuài qián; shuǐguǒ.",
+              "a": "One point each: bú qù; bù lái; yì běn shū; yí kuài qián; shuíguǒ.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Have your audio set play ten two-syllable words you have not studied, once each and by at least two voices. Write down both tones of each word before you check.",
+              "a": "Half a point for each word with both tones right. Write tones as they are spoken, after any change.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Give the tones as they are spoken: bù duì; bù máng; yī zhāng zhǐ; yī wèi lǎoshī; kěyǐ.",
+              "a": "One point each: bú duì; bù máng; yì zhāng zhǐ; yí wèi lǎoshī; kéyǐ.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Say these ten words into a speech recogniser, one attempt each: tiānqì, xuéxí, hǎokàn, fàndiàn, péngyou, mǐfàn, diànyǐng, kāfēi, lǎoshī, zuótiān. Turn what it writes into pinyin with a dictionary.",
+              "a": "Half a point for each word the recogniser wrote as intended. A recogniser can guess from context, so say the words singly and never in a sentence.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how tone carries meaning and what happens to tones in connected speech.",
+            "key_points": [
+              "Tone separates words, as in mǎi, to buy, and mài, to sell.",
+              "Before any other tone the third tone stays low and does not rise at the end.",
+              "The first of two third tones rises.",
+              "The neutral tone is short, and its pitch depends on the tone before it.",
+              "Sentence melody widens or shifts the whole range; it does not replace the tone of a word."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kubler_basic",
+      "title": "Basic Mandarin Chinese: Speaking and Listening Textbook",
+      "authors": "Cornelius C. Kubler",
+      "kind": "book",
+      "tier": "core",
+      "why": "The spine of the first quarter: conversations recorded by many speakers, taught in pinyin, with speaking kept apart from reading.",
+      "edition": "Tuttle, ISBN 9780804847247",
+      "access": "To buy",
+      "checked": "memory",
+      "quarter": "Q7",
+      "feeds": [
+        "listening",
+        "speaking",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Names, greetings and first questions",
+          "pointer": "Units 1 to 3 with their recordings. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The build-up and substitution drills of those units, aloud, with the practice book",
+          "hours": 18,
+          "pre": [
+            {
+              "q": "Name two ways to turn a statement into a yes or no question without changing the word order.",
+              "a": "Add ma at the end, as in Nǐ máng ma? Or put the verb beside its negative, as in Nǐ máng bu máng?"
+            },
+            {
+              "q": "Does the sentence She is busy need shì?",
+              "a": "No. An adjective is a predicate by itself, usually with hěn: Tā hěn máng."
+            }
+          ],
+          "worked": {
+            "q": "Say: Are you American? No, I am German. And your friend?",
+            "steps": [
+              "Nationality is a noun, so it takes shì: Nǐ shì Měiguó rén ma?",
+              "A falling tone follows, so bù rises: Bú shì.",
+              "A question that returns the topic takes ne: Nǐ de péngyou ne?"
+            ],
+            "answer": "Nǐ shì Měiguó rén ma? Bú shì, wǒ shì Déguó rén. Nǐ de péngyou ne?"
+          },
+          "faded": {
+            "q": "Ask a stranger politely for a surname, hear the answer Wáng, and ask for the full name.",
+            "given": [
+              "The polite question for a surname uses guì: Nín guìxìng?"
+            ],
+            "todo": [
+              "Give the stranger's answer.",
+              "Ask what they are called, still politely."
+            ],
+            "answer": "Nín guìxìng? Wǒ xìng Wáng. Nín jiào shénme míngzi?"
+          },
+          "form_a": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. My surname is Li. 2. She is not a teacher, she is a student. 3. Are your parents well? 4. Who is that person? 5. I am very tired today, and you?",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Wǒ xìng Lǐ. 2. Tā bú shì lǎoshī, tā shì xuésheng. 3. Nǐ fùmǔ hǎo ma? 4. Nàge rén shì shéi? 5. Wǒ jīntiān hěn lèi, nǐ ne?",
+              "points": 5
+            },
+            {
+              "q": "Turn each statement into a question that puts the verb beside its negative, aloud. 1. Tā shì lǎoshī. 2. Nǐ máng. 3. Tāmen yǒu chē. 4. Nǐ xǐhuan kāfēi. 5. Zhège guì.",
+              "a": "One point each. 1. Tā shì bu shì lǎoshī? 2. Nǐ máng bu máng? 3. Tāmen yǒu méiyǒu chē? 4. Nǐ xǐ bu xǐhuan kāfēi? 5. Zhège guì bu guì?",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. What is your friend called? 2. We are all students. 3. He is not Chinese, he is Japanese. 4. My mother is very busy too. 5. Do you know her?",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Nǐ de péngyou jiào shénme míngzi? 2. Wǒmen dōu shì xuésheng. 3. Tā bú shì Zhōngguó rén, tā shì Rìběn rén. 4. Wǒ māma yě hěn máng. 5. Nǐ rènshi tā ma?",
+              "points": 5
+            },
+            {
+              "q": "Make each sentence negative, aloud. 1. Tā shì wǒ de péngyou. 2. Wǒ yǒu gēge. 3. Tā hěn gāo. 4. Wǒmen dōu rènshi tā, to mean that none of us does. 5. Wǒ zhīdào.",
+              "a": "One point each. 1. Tā bú shì wǒ de péngyou. 2. Wǒ méiyǒu gēge. 3. Tā bù gāo. 4. Wǒmen dōu bú rènshi tā. 5. Wǒ bù zhīdào.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how a simple Mandarin sentence is built, and how it becomes a question or a negative.",
+            "key_points": [
+              "The order is subject, verb, object, and verbs do not change for person.",
+              "shì links nouns; an adjective stands without it, usually with hěn.",
+              "Yes or no questions add ma or set the verb beside its negative.",
+              "A question word stands where the answer would stand.",
+              "bù negates most verbs and méi negates yǒu."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Numbers, time, money and measure words",
+          "pointer": "Units 4 and 5 with their recordings. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The number, time and price drills of those units, aloud, with the practice book",
+          "hours": 18,
+          "pre": [
+            {
+              "q": "What stands between a number and a noun?",
+              "a": "A measure word: sān běn shū, three books. The general one is gè."
+            },
+            {
+              "q": "In what order are the parts of a date said?",
+              "a": "Largest first: year, month, day, weekday, time."
+            }
+          ],
+          "worked": {
+            "q": "Say: Monday, 15 March 2027, half past two in the afternoon.",
+            "steps": [
+              "Start with the year, digit by digit: èr líng èr qī nián.",
+              "Then month and day: sān yuè shíwǔ hào.",
+              "Then the weekday: xīngqīyī.",
+              "Then the part of the day and the clock. Two before a measure word is liǎng: xiàwǔ liǎng diǎn bàn."
+            ],
+            "answer": "èr líng èr qī nián sān yuè shíwǔ hào, xīngqīyī, xiàwǔ liǎng diǎn bàn."
+          },
+          "faded": {
+            "q": "Order two cups of coffee at 18 yuan each, then state the price of one and the total.",
+            "given": [
+              "Two before a measure word is liǎng, and cups take bēi: liǎng bēi kāfēi."
+            ],
+            "todo": [
+              "Say the price of one cup.",
+              "Say the total with yígòng."
+            ],
+            "answer": "Wǒ yào liǎng bēi kāfēi. Yì bēi shíbā kuài, yígòng sānshíliù kuài."
+          },
+          "form_a": [
+            {
+              "q": "Say aloud and record: 1. 205. 2. 1,350. 3. 24,000. 4. A quarter past eight in the morning. 5. Three books.",
+              "a": "One point each. 1. èrbǎi líng wǔ, or liǎngbǎi líng wǔ. 2. yìqiān sānbǎi wǔshí. 3. liǎngwàn sìqiān. 4. zǎoshang bā diǎn yí kè, or bā diǎn shíwǔ fēn. 5. sān běn shū.",
+              "points": 5
+            },
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. What time is it now? 2. How much is this? 3. Too expensive, can it be a little cheaper? 4. My birthday is 9 October. 5. I get up at half past six every day.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Xiànzài jǐ diǎn? 2. Zhège duōshao qián? 3. Tài guì le, kěyǐ piányi yìdiǎnr ma? 4. Wǒ de shēngrì shì shí yuè jiǔ hào. 5. Wǒ měi tiān liù diǎn bàn qǐchuáng.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say aloud and record: 1. 602. 2. 2,480. 3. 130,000. 4. A quarter to five in the afternoon. 5. Two people.",
+              "a": "One point each. 1. liùbǎi líng èr. 2. liǎngqiān sìbǎi bāshí. 3. shísān wàn. 4. xiàwǔ sì diǎn sān kè, or chà yí kè wǔ diǎn. 5. liǎng ge rén.",
+              "points": 5
+            },
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. What day of the week is it today? 2. How much is a jin of apples? 3. I would like three bottles of water. 4. The shop opens at nine. 5. The film starts at ten to eight in the evening.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Jīntiān xīngqījǐ? 2. Píngguǒ duōshao qián yì jīn? 3. Wǒ yào sān píng shuǐ. 4. Shāngdiàn jiǔ diǎn kāi mén. 5. Diànyǐng wǎnshang qī diǎn wǔshí kāishǐ.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how Mandarin counts things, money and time.",
+            "key_points": [
+              "A measure word stands between a number, or this and that, and the noun.",
+              "Two is liǎng before a measure word and èr in plain counting and inside tens.",
+              "Large numbers are grouped by ten thousand, wàn.",
+              "A gap inside a number is said with líng.",
+              "Dates and times run from the largest part to the smallest, and the time stands before the verb."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Places, directions and what has happened",
+          "pointer": "Units 6 and 7 with their recordings. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The direction and past-event drills of those units, aloud, with the practice book",
+          "hours": 18,
+          "pre": [
+            {
+              "q": "Where does the place go in the sentence I work in Frankfurt?",
+              "a": "Before the verb: Wǒ zài Fǎlánkèfú gōngzuò."
+            },
+            {
+              "q": "Does le after a verb mean past tense?",
+              "a": "No. It marks an event as completed. Mandarin verbs have no tense."
+            }
+          ],
+          "worked": {
+            "q": "Say: The bank is behind the station. Go straight on, then turn left at the second crossing.",
+            "steps": [
+              "Location: thing, zài, landmark, side. Yínháng zài huǒchēzhàn hòubianr.",
+              "Straight on is Yìzhí zǒu.",
+              "The place comes before the verb: zài dì-èr ge lùkǒu.",
+              "The direction comes before the turn: wǎng zuǒ guǎi."
+            ],
+            "answer": "Yínháng zài huǒchēzhàn hòubianr. Yìzhí zǒu, zài dì-èr ge lùkǒu wǎng zuǒ guǎi."
+          },
+          "faded": {
+            "q": "Say: I went to Shanghai last year. I have never been to Beijing.",
+            "given": [
+              "A finished trip takes le after the verb: Qùnián wǒ qùle Shànghǎi."
+            ],
+            "todo": [
+              "Choose the ending for experience.",
+              "Negate it with the right word."
+            ],
+            "answer": "Qùnián wǒ qùle Shànghǎi. Wǒ méi qùguo Běijīng."
+          },
+          "form_a": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. Where is the toilet? 2. There is a supermarket next to my home. 3. I came by train. 4. He has already gone home. 5. Have you ever eaten Sichuan food?",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Xǐshǒujiān zài nǎr? 2. Wǒ jiā pángbiān yǒu yí ge chāoshì. 3. Wǒ shì zuò huǒchē lái de. 4. Tā yǐjīng huí jiā le. 5. Nǐ chīguo Sìchuān cài ma?",
+              "points": 5
+            },
+            {
+              "q": "Each sentence has one error. Say it correctly. 1. Wǒ gōngzuò zài yínháng. 2. Wǒ méi chīle zǎofàn. 3. Tā bù yǒu shíjiān. 4. Wǒ qù Běijīng míngtiān. 5. Yínháng zài nǎr ma?",
+              "a": "One point each. 1. Wǒ zài yínháng gōngzuò. 2. Wǒ méi chī zǎofàn. 3. Tā méiyǒu shíjiān. 4. Wǒ míngtiān qù Běijīng. 5. Yínháng zài nǎr?",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. My phone is on the table. 2. How do I get to the airport? 3. I walk to work. 4. She bought a lot of things yesterday. 5. I have never been to China.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Wǒ de shǒujī zài zhuōzi shang. 2. Qù jīchǎng zěnme zǒu? 3. Wǒ zǒu lù qù shàngbān. 4. Tā zuótiān mǎile hěn duō dōngxi. 5. Wǒ méi qùguo Zhōngguó.",
+              "points": 5
+            },
+            {
+              "q": "Each sentence has one error. Say it correctly. 1. Wǒ chī fàn zài jiā. 2. Tā méi láile. 3. Wǒ bù yǒu chē. 4. Wǒmen kàn diànyǐng jīntiān wǎnshang. 5. Nǐ zuò shénme gōngzuò ma?",
+              "a": "One point each. 1. Wǒ zài jiā chī fàn. 2. Tā méi lái. 3. Wǒ méiyǒu chē. 4. Wǒmen jīntiān wǎnshang kàn diànyǐng. 5. Nǐ zuò shénme gōngzuò?",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how Mandarin places an event in time and space, and how it says that something has happened.",
+            "key_points": [
+              "The usual order is subject, time, place, verb.",
+              "le after a verb marks completion and is not a past tense.",
+              "guo marks experience: having done something at least once.",
+              "méi negates both, and with it le drops while guo stays.",
+              "shì with de picks out how, when or where a known event took place."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Comparing, being able, and making plans",
+          "pointer": "Units 8 to 10 with their recordings. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The comparison and arrangement drills of those units, aloud, with the practice book",
+          "hours": 18,
+          "pre": [
+            {
+              "q": "What is the pattern for A is taller than B?",
+              "a": "A bǐ B gāo. There is no hěn in it."
+            },
+            {
+              "q": "Which word for can fits a learned skill, a permission, and being free to do something?",
+              "a": "huì for the skill, kěyǐ for the permission, néng for what circumstances allow."
+            }
+          ],
+          "worked": {
+            "q": "Say: Today is much colder than yesterday. I do not want to go out.",
+            "steps": [
+              "Put the standard after bǐ: Jīntiān bǐ zuótiān.",
+              "The adjective follows, then the degree: lěng de duō.",
+              "Not wanting takes bù, and xiǎng is a third tone, so bù stays falling."
+            ],
+            "answer": "Jīntiān bǐ zuótiān lěng de duō. Wǒ bù xiǎng chūqu."
+          },
+          "faded": {
+            "q": "Invite a friend to dinner on Saturday evening and settle where and when to meet.",
+            "given": [
+              "Time first, then the proposal: Xīngqīliù wǎnshang wǒmen yìqǐ chī fàn, zěnmeyàng?"
+            ],
+            "todo": [
+              "Suggest seven o'clock at the metro station, with the place before the verb.",
+              "Soften it with ba."
+            ],
+            "answer": "Xīngqīliù wǎnshang wǒmen yìqǐ chī fàn, zěnmeyàng? Wǒmen qī diǎn zài dìtiězhàn jiàn ba."
+          },
+          "form_a": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. My older brother is two years older than me. 2. This one is not as good as that one. 3. I can speak a little Chinese. 4. May one smoke here? 5. If it rains tomorrow, we will not go.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Wǒ gēge bǐ wǒ dà liǎng suì. 2. Zhège méiyǒu nàge hǎo. 3. Wǒ huì shuō yìdiǎnr Zhōngwén. 4. Zhèr kěyǐ chōu yān ma? 5. Rúguǒ míngtiān xià yǔ, wǒmen jiù bú qù le.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Talk for two minutes, unscripted and recorded, about an ordinary week in your life.",
+              "a": "One point each: the talk runs the full time with no pause longer than five seconds; one comparison with bǐ or méiyǒu is right; every time phrase stands before its verb; one le or guo is used correctly; no English word is used.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. The train is faster than the bus. 2. My Chinese is not as good as yours. 3. I cannot come tomorrow, I have to work. 4. You do not need to wait for me. 5. I did not go because I was ill.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Huǒchē bǐ gōnggòng qìchē kuài. 2. Wǒ de Zhōngwén méiyǒu nǐ de hǎo. 3. Wǒ míngtiān bù néng lái, wǒ děi gōngzuò. 4. Nǐ búyòng děng wǒ. 5. Yīnwèi wǒ bìng le, suǒyǐ méi qù.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Talk for two minutes, unscripted and recorded, about a journey you would like to make and why.",
+              "a": "One point each: the talk runs the full time with no pause longer than five seconds; one use of huì, néng or kěyǐ is right; every place phrase stands before its verb; one reason is given with yīnwèi; no English word is used.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how Mandarin compares two things and how it divides the English word can.",
+            "key_points": [
+              "bǐ and the standard stand before the adjective, never with hěn.",
+              "The size of the difference follows the adjective: de duō, yìdiǎnr, liǎng suì.",
+              "Not as much as is said with méiyǒu.",
+              "huì is a learned skill or a likelihood.",
+              "néng is ability or circumstance, and kěyǐ is permission."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spring_connections",
+      "title": "Making Connections: Enhance Your Listening Comprehension in Chinese",
+      "authors": "Madeline K. Spring",
+      "kind": "book",
+      "tier": "core",
+      "why": "Practice for the ear alone, in the quarter with the fewest hours.",
+      "edition": "Cheng and Tsui, second edition, simplified, ISBN 9780887277672",
+      "access": "To buy",
+      "checked": "memory",
+      "quarter": "Q8",
+      "feeds": [
+        "listening"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Listening for the gist, then the detail",
+          "pointer": "The first half of the lessons, by ear before any text. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The listening questions of those lessons, answered aloud",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "In a story about shopping you hear Wǒ mǎi bu dào. What has happened?",
+              "a": "The speaker tried to buy the thing and could not find any."
+            },
+            {
+              "q": "You hear Tā gāng zǒu. Is she still there?",
+              "a": "No. She has just left."
+            }
+          ],
+          "worked": {
+            "q": "You hear: Duìbuqǐ, wǒ lái wǎn le. Lùshang dǔchē dǔ de hěn lìhai. Nǐmen dōu diǎn cài le ma? Say who is speaking to whom, where, and why.",
+            "steps": [
+              "lái wǎn le: the speaker has arrived late and says sorry.",
+              "dǔchē: the reason is a traffic jam.",
+              "diǎn cài: ordering dishes, so the place is a restaurant.",
+              "nǐmen dōu: the listeners are a group."
+            ],
+            "answer": "Someone arrives late at a restaurant where friends are waiting, blames the traffic, and asks whether they have all ordered."
+          },
+          "faded": {
+            "q": "You hear: Wéi, Xiǎo Wáng ma? Wǒ jīntiān bù shūfu, bù néng qù shàngbān le. Nǐ bāng wǒ gēn jīnglǐ shuō yíxià, hǎo ma? Say what is going on.",
+            "given": [
+              "Wéi opens a telephone call, and the speaker is talking to a colleague."
+            ],
+            "todo": [
+              "Give the reason for the call.",
+              "Give the favour asked."
+            ],
+            "answer": "The speaker is unwell and cannot come to work, and asks the colleague to tell the manager."
+          },
+          "form_a": [
+            {
+              "q": "Read these lines aloud once at speed, cover them, then answer in English. Wéi, nǐ hǎo, wǒ xiǎng dìng yì zhāng zhuōzi, míngtiān wǎnshang qī diǎn, liù ge rén. Zuì hǎo kào chuānghu. Yàoshi méiyǒu, lǐbianr de yě xíng. What is the speaker doing, for when, for how many, what is preferred, and what would do instead?",
+              "a": "One point each: booking a table; tomorrow at seven in the evening; six people; a table by the window; one further inside.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Pick a recording from these lessons that you have never heard. Hear it twice with no text. Say in English who is speaking, where they are, what each one wants, what gets in the way and how it ends. Then check the transcript, turned into pinyin if needed.",
+              "a": "One point for each of the five that the transcript confirms. A recording with only one speaker is marked on speaker, setting, purpose, problem and outcome.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Read these lines aloud once at speed, cover them, then answer in English. Shīfu, wǒ qù jīchǎng. Wǒ de fēijī sān diǎn bàn qǐfēi, xiànzài yǐjīng yì diǎn le. Nín kàn zǒu gāosù lái de jí ma? Who is addressed, where is the speaker going, when does the plane leave, what time is it, and what is asked?",
+              "a": "One point each: a taxi driver; the airport; half past three; one o'clock already; whether taking the motorway will get them there in time.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Pick another recording from these lessons that you have never heard. Hear it twice with no text and note every number, time, name and place. Then check the transcript, turned into pinyin if needed.",
+              "a": "One point for each correct detail up to five. Take one point off for each detail noted that is not in the transcript. If the recording holds fewer than five such details, pick another before you start.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to listen to a conversation in which you know about half the words.",
+            "key_points": [
+              "Use the first hearing to settle who is speaking, where, and what for.",
+              "Hold on to question words, time words and connectors as landmarks.",
+              "Listen for negatives, bù, méi and bié, because they turn the meaning round.",
+              "Do not stop at an unknown word; keep its sound and look it up afterwards.",
+              "Use the second hearing to test your guesses, and open the transcript only after that."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Natural speed and what goes unsaid",
+          "pointer": "The second half of the lessons, by ear before any text. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The listening questions of those lessons, answered aloud",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "What does the speaker mean by Bú shì shuō hǎo le ma?",
+              "a": "We had agreed on this, had we not? It is a reproach in the form of a question."
+            },
+            {
+              "q": "What do nàge and jiùshì often do in unplanned speech?",
+              "a": "They hold the speaker's turn while the next words come. As fillers they carry no meaning."
+            }
+          ],
+          "worked": {
+            "q": "A guest arrives with a gift and the host says: Nǐ tài kèqi le, lái jiù lái ba, hái dài shénme dōngxi! Is the host annoyed?",
+            "steps": [
+              "Word for word: you are too polite, if you are coming then just come, why bring things as well.",
+              "The setting is a guest handing over a gift.",
+              "The form is a complaint, and at such a moment it is the usual way of accepting."
+            ],
+            "answer": "No. The host is thanking the guest."
+          },
+          "faded": {
+            "q": "You ask a colleague to help you move on Sunday and hear: Xīngqītiān a, wǒ kàn qíngkuàng ba. What is the answer, and what do you say next?",
+            "given": [
+              "The drawn-out a shows hesitation, and kàn qíngkuàng means to see how things stand."
+            ],
+            "todo": [
+              "Decide whether this is closer to yes or to no.",
+              "Give a reply that lets the colleague off."
+            ],
+            "answer": "Most likely a polite no. Reply: Méi guānxi, nǐ máng nǐ de."
+          },
+          "form_a": [
+            {
+              "q": "Say in English what each speaker means. 1. Zài shuō ba. 2. Nǎli, nǎli, in reply to praise. 3. Búyòng le, xièxie. 4. Kě bú shì ma! 5. Nǐ kànzhe bàn ba.",
+              "a": "One point each. 1. Let us leave it for later, often a soft no. 2. A modest answer to praise. 3. No need, thank you. 4. Exactly, I agree. 5. Do as you see fit.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Pick 30 seconds of dialogue from these lessons. Hear it three times, then shadow it once, recorded, speaking along just behind the voice with no text. Compare your recording with the transcript, turned into pinyin if needed.",
+              "a": "5 points if at least 95% of the syllables are there and in order, 3 points for at least 85%, otherwise 0.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say in English what each speaker means. 1. Mǎmahūhū. 2. Suíbiàn. 3. Nǐ kāi shénme wánxiào! 4. Suàn le. 5. Yǒu huà hǎohāor shuō.",
+              "a": "One point each. 1. So-so. 2. Anything is fine, you choose. 3. You must be joking. 4. Forget it, let it go. 5. Calm down and talk it through.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Pick a recording from these lessons that you have never heard. Hear it twice with no text, then retell it in Mandarin from memory in at least six sentences, recorded.",
+              "a": "One point for each fact or event, up to five, that the transcript confirms and that your retelling states in Mandarin.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why ordinary conversation is harder to follow than a textbook recording.",
+            "key_points": [
+              "Syllables shorten and run together, as when bú yào becomes bié.",
+              "Unstressed syllables lose their tone, and tone changes blur what is left.",
+              "Fillers and repeats take up time and carry no content.",
+              "Refusals and complaints are often wrapped in politeness.",
+              "Accents differ by region: many speakers merge sh with s, and in the north many words end in an r sound."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kubler_intermediate",
+      "title": "Intermediate Spoken Chinese",
+      "authors": "Cornelius C. Kubler",
+      "kind": "book",
+      "tier": "core",
+      "why": "Carries on from the basic textbook at the point where conversation stops being about yourself; units 11 to 24.",
+      "edition": "Tuttle, ISBN 9780804850490",
+      "access": "To buy",
+      "checked": "memory",
+      "quarter": "Q9",
+      "feeds": [
+        "listening",
+        "speaking",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Telling what happened, in order",
+          "pointer": "Units 11 to 14 with their recordings. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The drills and role plays of those units, aloud, with the practice book",
+          "hours": 20,
+          "pre": [
+            {
+              "q": "What does bǎ do in a sentence?",
+              "a": "It brings a known object in front of the verb, to say what was done with it. Something must follow the verb."
+            },
+            {
+              "q": "How do you say that one thing happened as soon as another did?",
+              "a": "With yī before the first verb and jiù before the second."
+            }
+          ],
+          "worked": {
+            "q": "Say: I left my phone in the taxi.",
+            "steps": [
+              "The phone is known and something happened to it, so use bǎ: Wǒ bǎ shǒujī.",
+              "The verb is wàng, to forget, and the place it ended up follows it: wàng zài chūzūchē shang.",
+              "Close with le, because the event is complete."
+            ],
+            "answer": "Wǒ bǎ shǒujī wàng zài chūzūchē shang le."
+          },
+          "faded": {
+            "q": "Say: As soon as I got home, it began to rain.",
+            "given": [
+              "The first event takes yī, which rises before dào: Wǒ yí dào jiā."
+            ],
+            "todo": [
+              "Open the second event with jiù.",
+              "Close with le for the new situation."
+            ],
+            "answer": "Wǒ yí dào jiā, jiù kāishǐ xià yǔ le."
+          },
+          "form_a": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. Please close the door. 2. I have finished reading that book. 3. I was cooking when he rang. 4. First we ate, then we went to see a film. 5. He put the key on the table.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Qǐng bǎ mén guānshang. 2. Nà běn shū wǒ kànwán le. 3. Tā dǎ diànhuà de shíhou, wǒ zhèngzài zuò fàn. 4. Wǒmen xiān chīle fàn, ránhòu qù kàn diànyǐng le. 5. Tā bǎ yàoshi fàng zài zhuōzi shang le.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Tell the story of a journey that went wrong, for three minutes, unscripted and recorded.",
+              "a": "One point each: the talk runs the full time with no pause longer than five seconds; the order of events is clear from words such as xiān, ránhòu or jiù; one bǎ sentence is right; at most two mistakes with le or guo; at most two English words.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. Do not throw the ticket away. 2. I did not hear clearly what he said. 3. After graduating she moved to Berlin. 4. I had just gone out when it rained. 5. Someone has taken my umbrella.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Bié bǎ piào rēng le. 2. Wǒ méi tīng qīngchu tā shuō de huà. 3. Tā bìyè yǐhòu bāndào Bólín qù le. 4. Wǒ gāng chū mén jiù xià yǔ le. 5. Yǒu rén bǎ wǒ de yǔsǎn názǒu le.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Tell the plot of a film you know well, for three minutes, unscripted and recorded.",
+              "a": "One point each: the talk runs the full time with no pause longer than five seconds; it is always clear who is doing what; one bǎ sentence is right; one event is placed with yǐqián, yǐhòu or de shíhou; at most two English words.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain when Mandarin uses bǎ and when it cannot.",
+            "key_points": [
+              "The object must be one the listener can identify.",
+              "Something must follow the verb: a result, a place, a direction or le.",
+              "Negatives and words such as xiǎng and néng stand before bǎ.",
+              "Verbs that do nothing to the object, such as zhīdào, xǐhuan and yǒu, do not take it.",
+              "It is common in requests and instructions about moving or changing things."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Results, possibility and degree",
+          "pointer": "Units 15 to 17 with their recordings. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The drills and role plays of those units, aloud, with the practice book",
+          "hours": 20,
+          "pre": [
+            {
+              "q": "What is the difference between kàn and kànjiàn?",
+              "a": "kàn is to look; kànjiàn is to see, the look that succeeded."
+            },
+            {
+              "q": "What does tīng bu dǒng say?",
+              "a": "That the speaker hears and cannot understand."
+            }
+          ],
+          "worked": {
+            "q": "Say: He speaks too fast, I cannot keep up.",
+            "steps": [
+              "How an action is done follows the verb and de: Tā shuō de tài kuài le.",
+              "To keep up is gēnshang, a verb with a result.",
+              "Cannot is said by putting bu between the two."
+            ],
+            "answer": "Tā shuō de tài kuài le, wǒ gēn bu shàng."
+          },
+          "faded": {
+            "q": "Say: There is too much food, we cannot finish it.",
+            "given": [
+              "State the situation: Cài tài duō le."
+            ],
+            "todo": [
+              "Choose the verb and the ending that means finished.",
+              "Make it impossible with bu."
+            ],
+            "answer": "Cài tài duō le, wǒmen chī bu wán."
+          },
+          "form_a": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. I cannot find my passport. 2. Can you hear me? 3. He sings very well. 4. I was so tired that I fell asleep. 5. It is too expensive, I cannot afford it.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Wǒ zhǎo bu dào wǒ de hùzhào. 2. Nǐ tīng de jiàn ma? 3. Tā chàng gē chàng de hěn hǎo. 4. Wǒ lèi de shuìzháo le. 5. Tài guì le, wǒ mǎi bu qǐ.",
+              "points": 5
+            },
+            {
+              "q": "Say in English how the two differ. 1. tīng and tīngdǒng. 2. kàn bu jiàn and bú kàn. 3. zuòwán and zuòhǎo. 4. jì de zhù and jìzhù le. 5. xué and xuéhuì.",
+              "a": "One point each. 1. To listen; to understand by listening. 2. Cannot see it; does not look. 3. Finished doing it; done properly and ready. 4. Is able to remember; has fixed it in memory. 5. To study; to have learned how.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. I cannot recall his name. 2. There is not enough time, we will not make it. 3. She runs faster than I do. 4. I have eaten my fill. 5. I cannot get to sleep.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Wǒ xiǎng bu qǐlái tā de míngzi le. 2. Shíjiān bú gòu, wǒmen lái bu jí le. 3. Tā pǎo de bǐ wǒ kuài. 4. Wǒ chībǎo le. 5. Wǒ shuì bu zháo.",
+              "points": 5
+            },
+            {
+              "q": "Say in English how the two differ. 1. zhǎo and zhǎodào. 2. tīng bu qīngchu and tīng bu dǒng. 3. chī bu wán and chī bu qǐ. 4. kànjiàn and kàndǒng. 5. mǎi bu dào and mǎi bu qǐ.",
+              "a": "One point each. 1. To look for; to find. 2. Cannot hear clearly; cannot understand. 3. Cannot finish it; cannot afford to eat it. 4. To catch sight of; to understand by looking. 5. None to be had; too expensive for the speaker.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how Mandarin says whether an action succeeded, could succeed, or how well it was done.",
+            "key_points": [
+              "The verb names the action and an ending names the outcome.",
+              "An outcome that did not happen is negated with méi.",
+              "de or bu between verb and ending says can or cannot.",
+              "de after a verb introduces manner or degree.",
+              "With an object, the verb is repeated or the object moves forward, as in Tā chàng gē chàng de hěn hǎo."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Opinions, reasons and disagreement",
+          "pointer": "Units 18 to 20 with their recordings. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The drills and role plays of those units, aloud, with the practice book",
+          "hours": 20,
+          "pre": [
+            {
+              "q": "Which pair says although and but, and may one half be dropped?",
+              "a": "suīrán with dànshì or kěshì. Mandarin normally keeps the but, even after although."
+            },
+            {
+              "q": "Give one way to open a disagreement gently.",
+              "a": "Grant something first: Nǐ shuō de yǒu dàolǐ, búguò, followed by your own point."
+            }
+          ],
+          "worked": {
+            "q": "Say: Although city life is convenient, I would still rather live in the country, because the air there is better.",
+            "steps": [
+              "Open the concession: Suīrán zài chéngshì shēnghuó hěn fāngbiàn.",
+              "Turn with dànshì, and use háishi for still: dànshì wǒ háishi xiǎng zhù zài xiāngxià.",
+              "Give the reason last: yīnwèi nàr de kōngqì bǐjiào hǎo."
+            ],
+            "answer": "Suīrán zài chéngshì shēnghuó hěn fāngbiàn, dànshì wǒ háishi xiǎng zhù zài xiāngxià, yīnwèi nàr de kōngqì bǐjiào hǎo."
+          },
+          "faded": {
+            "q": "A friend says that Chinese is too hard to learn. Disagree politely and give a reason.",
+            "given": [
+              "Grant the point first: Zhōngwén quèshí bù róngyì."
+            ],
+            "todo": [
+              "Turn the argument with búguò.",
+              "Give one reason and an encouragement."
+            ],
+            "answer": "Zhōngwén quèshí bù róngyì, búguò yǔfǎ bǐjiào jiǎndān, duō liànxí jiù huì shuō le."
+          },
+          "form_a": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. In my opinion this is not important. 2. It is not that I do not want to go, it is that I have no time. 3. The more I study, the more interesting I find it. 4. Besides Chinese he also speaks Japanese. 5. However busy she is, she runs every day.",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Wǒ juéde zhè bú zhòngyào. 2. Bú shì wǒ bù xiǎng qù, ér shì wǒ méiyǒu shíjiān. 3. Wǒ yuè xué yuè juéde yǒu yìsi. 4. Chúle Zhōngwén yǐwài, tā hái huì shuō Rìyǔ. 5. Bùguǎn duō máng, tā měi tiān dōu pǎobù.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Discuss for four minutes, recorded, with an AI voice partner told to disagree with you: should private cars be kept out of city centres?",
+              "a": "One point each: your opinion is stated in the first minute; two reasons are given with connectors; you grant one point and return to your own; you answer the partner's follow-up question; no English is used.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Say each in Mandarin, once, without notes, and record it. 1. I agree with you, but the cost is too high. 2. Since you are already here, stay and eat. 3. It is not only cheap, it is also tasty. 4. Only by practising every day can you learn it well. 5. What do you think of this idea?",
+              "a": "One point for each sentence with the right words in the right order and tones a listener could follow; another wording with the same meaning counts. 1. Wǒ tóngyì nǐ de kànfǎ, búguò fèiyong tài gāo le. 2. Jìrán nǐ yǐjīng lái le, jiù liú xiàlái chī fàn ba. 3. Zhège búdàn piányi, érqiě hěn hǎochī. 4. Zhǐyǒu měi tiān liànxí, cái néng xuéhǎo. 5. Nǐ juéde zhège zhǔyi zěnmeyàng?",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Discuss for four minutes, recorded, with an AI voice partner told to disagree with you: is it better to work at home than in an office?",
+              "a": "One point each: your opinion is stated in the first minute; two reasons are given with connectors; you restate the partner's view before answering it; you ask the partner a question; no English is used.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to disagree in Mandarin and keep the conversation friendly.",
+            "key_points": [
+              "Grant a point before making your own.",
+              "Mark an opinion as yours with Wǒ juéde.",
+              "Use connectors in pairs, such as suīrán with dànshì and yīnwèi with suǒyǐ.",
+              "Soften with kěnéng, a closing ba, or a question.",
+              "Check that you have understood by restating the other view: Nǐ de yìsi shì."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Long turns, repair and staying in the conversation",
+          "pointer": "Units 21 to 24 with their recordings. Confirm the lessons against the table of contents when the book arrives",
+          "book_exercises": "The drills and role plays of those units, aloud, with the practice book",
+          "hours": 20,
+          "pre": [
+            {
+              "q": "Ask someone to say it again, more slowly.",
+              "a": "Qǐng nǐ zài shuō yí biàn, shuō màn yìdiǎnr."
+            },
+            {
+              "q": "How can you ask for a thing whose name you do not know?",
+              "a": "Describe its use: shì yòng lái, then what it does, then de. Then ask Zhège Zhōngwén zěnme shuō?"
+            }
+          ],
+          "worked": {
+            "q": "You need a corkscrew and do not know the word. Get one from a shop assistant.",
+            "steps": [
+              "Name the class: yì zhǒng dōngxi.",
+              "Name the use: kāi hóngjiǔ yòng de.",
+              "Ask for the word, so that you have it next time."
+            ],
+            "answer": "Wǒ xiǎng mǎi yì zhǒng dōngxi, shì kāi hóngjiǔ yòng de. Zhège Zhōngwén zěnme shuō?"
+          },
+          "faded": {
+            "q": "Your partner says Tā zhège rén hěn xiǎoqi, and you do not know the last word. Keep the conversation going in Mandarin.",
+            "given": [
+              "Return the word as a question: Xiǎoqi shì shénme yìsi?"
+            ],
+            "todo": [
+              "Offer a guess in your own words.",
+              "Make the guess a question the partner can confirm."
+            ],
+            "answer": "Xiǎoqi shì shénme yìsi? Shì bu shì shuō tā bú yuànyì huā qián?"
+          },
+          "form_a": [
+            {
+              "q": "Explain each thing in Mandarin without its name, recorded, so that a listener could name it: 1. an umbrella. 2. a dentist. 3. a lift. 4. a menu. 5. breakfast.",
+              "a": "One point for each that an AI model names correctly from the transcript of your explanation alone. For example: 1. xià yǔ de shíhou yòng de dōngxi. 2. bāng nǐ kàn yá de yīshēng. 3. shàng lóu de shíhou bù xiǎng zǒu lù, jiù zuò zhège. 4. zài fànguǎnr diǎn cài yǐqián kàn de dōngxi. 5. zǎoshang chī de fàn.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Hold a ten-minute unscripted conversation with an AI voice partner that chooses the topic, recorded.",
+              "a": "One point each: the ten minutes stay in Mandarin on your side; you open two new topics or questions; one misunderstanding or unknown word is dealt with in Mandarin; no more than three pauses over five seconds; one of your turns runs longer than 45 seconds.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Explain each thing in Mandarin without its name, recorded, so that a listener could name it: 1. a fridge. 2. a passport. 3. a neighbour. 4. sunglasses. 5. a driving licence.",
+              "a": "One point for each that an AI model names correctly from the transcript of your explanation alone. For example: 1. fàng cài hé niúnǎi de, lǐmiàn hěn lěng. 2. chū guó de shíhou yídìng yào dài de. 3. zhù zài nǐ jiā pángbiān de rén. 4. tàiyáng hěn dà de shíhou dài de yǎnjìng. 5. kāi chē yídìng yào yǒu de zhèngjiàn.",
+              "points": 5
+            },
+            {
+              "q": "Performance task. Rent a flat in a ten-minute unscripted role play, recorded, with an AI voice partner as the landlord who raises one problem.",
+              "a": "One point each: you say what you are looking for; you ask about price, deposit and date; you deal with the problem in Mandarin; you accept or decline politely with a reason; no English is used.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to keep a conversation going when a word is missing or something was not understood.",
+            "key_points": [
+              "Ask for a repeat or a slower one.",
+              "Go round a missing word by its class and its use.",
+              "Check what you understood by saying it back in your own words.",
+              "Hold your turn with a filler such as nàge or zěnme shuō ne.",
+              "Hand the turn back with a question such as Nǐ juéde ne?"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kubler_basic_practice",
+      "title": "Basic Mandarin Chinese: Speaking and Listening Practice Book",
+      "authors": "Cornelius C. Kubler",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The drills that go with the basic textbook; its hours sit inside the textbook's units."
+    },
+    {
+      "id": "kubler_intermediate_practice",
+      "title": "Intermediate Mandarin Chinese: Speaking and Listening Practice",
+      "authors": "Cornelius C. Kubler",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The drills that go with the intermediate textbook; its hours sit inside the textbook's units."
+    },
+    {
+      "id": "ross_grammar",
+      "title": "Modern Mandarin Chinese Grammar: A Practical Guide",
+      "authors": "Claudia Ross, Jing-heng Sheng Ma, Pei-Chia Chen, Baozhang He and Meng Yeh",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Third edition. Looked up by what you want to say, whenever a conversation shows a gap."
+    },
+    {
+      "id": "robson_speed",
+      "title": "Speed Up Your Chinese",
+      "authors": "Shin Yong Robson",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A short list of the mistakes English speakers make most; read against the error log."
+    },
+    {
+      "id": "defrancis_intermediate",
+      "title": "Intermediate Chinese",
+      "authors": "John DeFrancis",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Pinyin edition. Extra dialogues and drills with free recordings, for the weeks after a unit is passed."
+    },
+    {
+      "id": "abc_dictionary",
+      "title": "ABC Chinese-English Comprehensive Dictionary",
+      "authors": "John DeFrancis, editor",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Ordered by pinyin, so a word that was only heard can be found."
+    },
+    {
+      "id": "shu_recordings",
+      "title": "Recordings for the DeFrancis Chinese textbooks",
+      "authors": "Seton Hall University",
+      "kind": "audio",
+      "tier": "reference",
+      "why": "Free online under a non-commercial licence; the sound for the DeFrancis dialogues."
+    },
+    {
+      "id": "fsi_standard_chinese",
+      "title": "Standard Chinese: A Modular Approach",
+      "authors": "Foreign Service Institute and Defense Language Institute",
+      "kind": "audio",
+      "tier": "reference",
+      "why": "Free recordings and texts made for diplomats; old in places, and many hours of plain drill."
+    },
+    {
+      "id": "wang_1999",
+      "title": "Training American listeners to perceive Mandarin tones",
+      "authors": "Yue Wang, Michelle M. Spence, Allard Jongman and Joan A. Sereno",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Journal of the Acoustical Society of America, 1999. The basis for the daily tone drill with several voices; not examined."
+    },
+    {
+      "id": "hsk4_papers",
+      "title": "HSK Level 4 official papers H41001, H41002 and H41003",
+      "authors": "Hanban",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "The listening defence is sat on one of these; each holds the transcript and the answer key. Not opened before the defence."
+    },
+    {
+      "id": "kubler_continuing",
+      "title": "Continuing Mandarin Chinese",
+      "authors": "Cornelius C. Kubler",
+      "kind": "book",
+      "tier": "out",
+      "why": "Teaches reading and writing as well, which this course leaves out."
+    }
+  ]
+}

@@ -36,9 +36,10 @@ Each quarter is 12 weeks: 11 weeks of study and one assessment week. Hours are p
 | `QNT-801` Quantitative methods |  |  |  |  |  |  |  | 15 |  | 180 |
 | `ACC-801` Accelerators |  |  |  |  |  |  |  | 10 | 5 | 180 |
 | `RES-901` Research |  |  |  |  |  |  |  | 4 | 16 | 240 |
-| **Study hours per week** | **44.25** | **44.75** | **44.25** | **44.5** | **43.5** | **44.5** | **33** | **39** | **21** | **4,305** |
+| `MAN-401` Mandarin |  |  |  |  |  |  | 11.5 | 5.5 | 23 | 480 |
+| **Study hours per week** | **44.25** | **44.75** | **44.25** | **44.5** | **43.5** | **44.5** | **44.5** | **44.5** | **44** | **4,785** |
 
-Quarters 1 to 6 run close to the cap. That is the cost of adding the platform track without dropping anything: `PLT-501` takes 16 hours a week in quarter 1, `DBS-701` moves back a quarter to make room, and `CLD-502` is split so that SAA-C03 falls in week 3 and SAP-C02 at the end of quarter 2. Quarters 7 to 9 are lighter, and quarter 9 is kept for the research paper and the rented-hardware sprint of `ACC-801`.
+Every quarter now runs close to the cap. In quarters 1 to 6 that is the cost of adding the platform track without dropping anything: `PLT-501` takes 16 hours a week in quarter 1, `DBS-701` moves back a quarter to make room, and `CLD-502` is split so that SAA-C03 falls in week 3 and SAP-C02 at the end of quarter 2. In quarters 7 to 9 `MAN-401` takes the hours that were free. It is the first to give way if the research paper or the rented-hardware sprint of `ACC-801` needs more in quarter 9; Mandarin goes on after the program and its defences can wait.
 
 **The first twelve weeks.** The quarter table gives averages; inside quarter 1 the hours are front-loaded by exam. Weeks 1 to 3: `CLD-502` takes about 12 hours a week and SAA-C03 is sat in week 3. Weeks 4 and 5: `PLT-501` takes the freed hours and Terraform Associate is sat in week 5. Weeks 6 to 11: the cluster, the operator and CKA, which is sat in week 11 after both simulator sessions. A fail moves the next exam back; it does not move the cap.
 
@@ -56,9 +57,9 @@ Job applications and interviews run alongside (see `40_CAREER_WARROOM/` in the p
 | **4** | Codeforces rating bar (20 contests), algorithms exam paper, the 90-day service report, distributed systems exam paper, Elle check passing in CI, two database engine defences and the databases exam paper, LFCS, first comprehensive defence | Service live before the quarter starts, the tuned host building from one command |
 | **5** | CKNE, the host benchmark report and its recorded defence | Three Exam P practice papers at 75%, default-deny policy in every namespace of the cluster |
 | **6** | SOA Exam P at a test centre, linear algebra exam paper, CKS, the attack log and its recorded defence | rCore labs passing in CI, German level checks at C1, 100 hours of logged speaking |
-| **7** | Operating systems exam paper and lab suites, theory exam paper and proof portfolio | Two practice C2 papers at 60% |
+| **7** | Operating systems exam paper and lab suites, theory exam paper and proof portfolio | Two practice C2 papers at 60%, Mandarin tone test at 90% |
 | **8** | Replication repository and leaderboard result, four German defences at C2, second comprehensive defence | Research proposal, the GPU kernel passing its reference test, the fabric lab with its six faults |
-| **9** | Research preprint and defence, the serving benchmark with its postmortem and the accelerator defence | Artifact reproducing every figure from one command |
+| **9** | Research preprint and defence, the serving benchmark with its postmortem and the accelerator defence, two Mandarin defences | Artifact reproducing every figure from one command |
 
 ## Reading inside the quarters
 
@@ -76,7 +77,8 @@ Six days a week. Times are a default and can shift; the block lengths are what m
 | Deep work 1 | 2 h | The hardest new material of the day: unseen problems, new AWS domains, engine design |
 | Deep work 2 | 2 h | Second demanding block, different course from the first |
 | Practice | 2 to 3 h | Labs, German output, upsolving, coding against tests |
-| Piano | 15 min | `MUS-101` daily session |
+| Piano | 15 min | `MUS-101` daily session, quarters 1 to 3 |
+| Ear and voice | 15 min | `MAN-401` tone and shadowing drill, quarters 7 to 9 |
 | Close | 15 min | Log the sessions, update error logs, write tomorrow's first task |
 
 Two different courses in the deep-work blocks each day is deliberate: mixing topics makes practice feel harder and improves later test performance (Rohrer, Dedrick & Stershic, 2015). The planner in `scripts/gym_telemetry.py` reports how evenly the week's hours were spread.

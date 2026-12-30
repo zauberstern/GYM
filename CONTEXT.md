@@ -1,6 +1,6 @@
 # 50_MASTERY_AND_LIFESTYLE: Zauberstern University
 
-Kartik's self-directed study program. Seventeen courses, a session log, a card scheduler and a generated public record. It is not an accredited institution and awards no degree; say so whenever the program is described to anyone.
+Kartik's self-directed study program. Eighteen courses, a session log, a card scheduler and a generated public record. It is not an accredited institution and awards no degree; say so whenever the program is described to anyone.
 
 This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages from `docs/`). Nothing private belongs in it.
 
@@ -20,7 +20,7 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 | 1 | `SYS-601` | Distributed Systems & System Design | [`05_system_design_and_eng/`](05_system_design_and_eng/README.md) |
 | 1 | `PLT-501` | Platform Engineering (quarter 1 with `CLD-502`: SAA-C03, Terraform Associate and CKA inside twelve weeks) | [`13_platform_engineering/`](13_platform_engineering/README.md) |
 | 2 | `CLD-502` | Cloud Architecture | [`02_aws_solutions_architect/`](02_aws_solutions_architect/README.md) |
-| 3 | `GER-402` | German, for Life | [`03_deutsch_c2/`](03_deutsch_c2/README.md) |
+| 3 | `GER-402` | German | [`03_deutsch_c2/`](03_deutsch_c2/README.md) |
 | 4 | `DBS-701` | Database Systems | [`06_dbms_and_oss_creator/`](06_dbms_and_oss_creator/README.md) |
 | 5 | `FIN-501` | Financial Modeling | [`excel-portfolio/`](excel-portfolio/README.md) |
 | 5 | `MUS-101` | Piano | [`04_piano_beginner/`](04_piano_beginner/README.md) |
@@ -30,6 +30,7 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 | 6 | `MTH-501` | Probability, Linear Algebra & Discrete Mathematics (quarters 5 and 6) | [`12_mathematics_foundation/`](12_mathematics_foundation/README.md) |
 | 7 | `SIL-701`, `THY-801`, `QNT-801` | Advanced electives, quarters 6 to 8 | [`08_…`](08_os_compilers_and_silicon/README.md), [`09_…`](09_theory_crypto_and_quantum/README.md), [`10_…`](10_stochastic_ml_rl_and_quant/README.md) |
 | 7 | `ACC-801` | Parallel Computing & Accelerators (quarters 8 and 9) | [`16_accelerated_computing/`](16_accelerated_computing/README.md) |
+| 7 | `MAN-401` | Mandarin, speaking and listening only (quarters 7 to 9; separate from German, no characters) | [`17_mandarin/`](17_mandarin/README.md) |
 | 8 | `RES-901` | Independent Research Project, quarters 8 and 9 | [`11_independent_research/`](11_independent_research/README.md) |
 
 ## Rules an agent must keep
@@ -38,7 +39,7 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 2. **Never write to the session log by hand.** Use `make log`, `make live`, `make score`, `make review` or `scripts/gym_watch.py`. Never log a session the student did not do.
 3. **Generated files are not edited.** `README.md`, `docs/index.html`, `docs/record.html`, `assets/status/`, `assets/identity/`, `handbook/courses.tex`, `handbook/reading_sets.tex`, `handbook/reading_keys.tex` and everything under `reading/` are built by scripts. To change a reading unit or a problem, edit `literature/CODE.json` and run `make reading-build`. Run `make dashboard` (and `make pdfs` after changing `program.json` or the handbook).
 4. **A changed pass bar is registered first.** Run `python3 scripts/gym_commit.py target`, then edit `program.json` and the matching row in `00_REQUIREMENTS.md`, and add a line to the change log in `00_STUDY_RECORD.md`. Every exam is registered with `make booking` before it is sat and closed with `make outcome`, pass or fail.
-5. **Solo by design.** One person and AI tools. Never propose a pass bar that needs another person to say yes (examiners, interviewers, readers, maintainers, reviewers). Tier A1R, A2 and B courses are passed with recorded defences, each closed with a verdict against the pass mark in `program.json` (`defence_rule.pass_criteria`): `python3 scripts/gym_commit.py defence-open --course CODE`, then `defence-close --verdict pass|fail --score "..."`. A failed defence is registered and published like a passed one. Never lower a pass mark or a bar to fit a result. German has no certificate goal; the target is C2 in all four skills.
+5. **Solo by design.** One person and AI tools. Never propose a pass bar that needs another person to say yes (examiners, interviewers, readers, maintainers, reviewers). Tier A1R, A2 and B courses are passed with recorded defences, each closed with a verdict against the pass mark in `program.json` (`defence_rule.pass_criteria`): `python3 scripts/gym_commit.py defence-open --course CODE`, then `defence-close --verdict pass|fail --score "..."`. A failed defence is registered and published like a passed one. Never lower a pass mark or a bar to fit a result. German has no certificate goal; the target is C2 in all four skills. Mandarin is spoken only: never add characters, reading or writing to it, and never take its hours from German.
 5b. **Platform projects live in their own repositories.** `PLT-501`, `LNX-601`, `SEC-701` and `ACC-801` each have a `PROJECT.md` here that states what is built and measured. The code is never nested in this repository; register each repository in the parent workspace's `20_VENTURES_AND_GITHUB/portfolio_registry.yaml`. A project counts only with the raw output of its failure or attack runs published.
 5a. **Workload limits are part of the plan.** 45 hours a week, 4 hours of deep work a day. Do not propose schedules that exceed them.
 6. **Ceremony, plainly.** The arms, seal, crests, ranks, XP and honours are wanted features (see `00_IDENTITY.md`). They are computed from the ledger; never award or adjust them by hand, and never present them as evidence. No invented Latin or Greek and no faculty personas. Cite real courses and books by their real names.

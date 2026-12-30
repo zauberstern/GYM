@@ -1,5 +1,5 @@
 {
- "note": "Material for recorded defences. When a defence is opened, the public beacon value picks one line from each part. The file's hash is stored in the register line, so the bank cannot be changed after the pick. Courses not listed here draw from their registered deliverables and from 00_ADVANCED_PROBLEMS.md.",
+ "note": "Material for recorded defences. When a defence is opened, the public beacon value picks one line from each part. The file's hash is stored in the register line, so the bank cannot be changed after the pick. Courses not listed here draw from their registered deliverables and from 00_ADVANCED_PROBLEMS.md. The three HSK Level 4 papers of MAN-401 were opened on 2026-12-30: each holds the listening section, its transcript and its answer key.",
  "GER-402": {
   "reading": [
    "Goethe-Zertifikat C2 Pruefungstraining 1 (the Modellsatz, goethe.de), module Lesen: the module is sat in one recorded take under the paper's own time limit and marked against its official answer key; 60% passes",
@@ -28,6 +28,23 @@
    "20 minutes unscripted: defend a position on AI regulation in a panel with the AI examiner as hostile moderator",
    "20 minutes unscripted: tell a personal story with a turning point, then answer follow-up questions",
    "20 minutes unscripted: mediate a conflict between two colleagues, played by the AI examiner"
+  ]
+ },
+ "MAN-401": {
+  "listening": [
+   "HSK Level 4 official paper H41001, listening section (45 questions, about 30 minutes): sat in one recorded take, the recording heard once, the printed choices shown in pinyin, marked against the paper's own answer key; 27 of 45 passes",
+   "HSK Level 4 official paper H41002, listening section (45 questions, about 30 minutes): sat in one recorded take, the recording heard once, the printed choices shown in pinyin, marked against the paper's own answer key; 27 of 45 passes",
+   "HSK Level 4 official paper H41003, listening section (45 questions, about 30 minutes): sat in one recorded take, the recording heard once, the printed choices shown in pinyin, marked against the paper's own answer key; 27 of 45 passes"
+  ],
+  "speaking": [
+   "20 minutes unscripted with an AI voice partner: you have just moved to Chengdu and are talking to a new neighbour; describe your last home, ask about the area, and settle one small problem in the building",
+   "20 minutes unscripted with an AI voice partner: tell the story of a journey that went wrong, then answer the partner's questions about it",
+   "20 minutes unscripted with an AI voice partner: argue for living in a small town while the partner argues for a big city",
+   "20 minutes unscripted with an AI voice partner: explain to a doctor what has been wrong for the past week, and ask about the treatment",
+   "20 minutes unscripted with an AI voice partner: return something you bought to a shop that does not want to take it back",
+   "20 minutes unscripted with an AI voice partner: explain what you do for a living to someone who has never heard of it, then ask about their work",
+   "20 minutes unscripted with an AI voice partner: plan a weekend away with a friend whose budget and tastes differ from yours",
+   "20 minutes unscripted with an AI voice partner: describe a film or book that mattered to you and say why, against a partner who found it dull"
   ]
  },
  "ALG-601": {

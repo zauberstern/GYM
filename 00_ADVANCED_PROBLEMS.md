@@ -71,7 +71,7 @@ One or two harder problems per course. Coursework covers the standard case; thes
 
 <a id="ger-402"></a>
 
-## `GER-402`: German, for Life
+## `GER-402`: German
 
 ### GER-ADV-01: Four-Register Precision Matrix
 - **Problem Space:** Most advanced learners speak in one flat textbook register, sounding either overly stiff in casual settings or awkwardly blunt in executive Frankfurt negotiations.
@@ -111,6 +111,19 @@ One or two harder problems per course. Coursework covers the standard case; thes
 
 ### MUS-ADV-01: Polyphonic Voice Dominance & Metric Independence
 - **Task:** Perform a 2-voice baroque piece (e.g., Bach *Minuet* or *Invention No. 1*) in one unedited take: play Pass 1 bringing out the right-hand melody (`mf`) over a soft left hand (`p`), then immediately on Pass 2 invert dominance (`LH mf` over `RH p`) without losing rhythmic steadiness or collapsing wrist ergonomics.
+
+---
+
+<a id="man-401"></a>
+
+## `MAN-401`: Mandarin
+
+### MAN-ADV-01: Interpreter for One Evening
+- **Problem Space:** Following a conversation and holding one are different loads. Interpreting between two speakers takes both at once, and the listener's memory gives out before the vocabulary does.
+- **Task:** Set up two AI voices, one speaking only Mandarin and one only English, who are negotiating the sale of a used car. Interpret both ways for 15 minutes, aloud, in one recorded take. From the recording, count every fact that was dropped, added or changed, and publish the count with the recording.
+
+<!-- Q: Why does a speech recogniser pass a wrong tone inside a sentence that it would reject in a single word? -->
+<!-- A: It scores whole word sequences, so the surrounding words make the intended word the most likely one even when the tone was wrong. Tones are therefore checked on single words and by blind listening. -->
 
 ---
 

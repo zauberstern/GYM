@@ -14,7 +14,7 @@
 
 The program has one aim: become demonstrably good at a small set of hard, slow-changing skills, and collect proof of each one that a stranger can check without taking the student's word. The name and the course codes give a long plan a structure that is easy to navigate and easy to audit. They claim nothing more.
 
-There are \CourseCount{} courses in four faculties, \TotalUnits{} units and \TotalHours{} hours, laid out over nine quarters of twelve weeks. Eight form the core: seven fall mainly in the first four quarters and German runs for eight. Four form the platform track, which starts in quarter 1. One is the mathematics foundation. Four are advanced electives in quarters 6 to 9.
+There are \CourseCount{} courses in four faculties, \TotalUnits{} units and \TotalHours{} hours, laid out over nine quarters of twelve weeks. Eight form the core: seven fall mainly in the first four quarters and German runs for eight. Four form the platform track, which starts in quarter 1. One is the mathematics foundation. Four are advanced electives in quarters 6 to 9. Mandarin, spoken only, fills the hours that quarters 7 to 9 had free.
 
 \section{Units and evidence}
 
@@ -108,6 +108,30 @@ The pass bar is what must exist, with a link, for the course to count. The readi
 \bottomrule
 \end{tabularx}
 
+\needspace{16\baselineskip}
+\section{Spoken Mandarin}
+
+\SpokenUnits{} units, \SpokenHours{} hours, in quarters 7 to 9. Speaking and listening only: no characters are read or written. German is a separate course and keeps all of its hours. Handbook 5 describes the course.
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} L{4.5cm} R{0.8cm} R{0.9cm} Y C{0.7cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Units} & \hd{Hours} & \hd{Result decided by} & \hd{Tier} \\
+\midrule
+\SpokenRows
+\bottomrule
+\end{tabularx}
+
+{\small
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} Y L{3.4cm} L{3.1cm} @{}}
+\toprule
+\hd{Code} & \hd{Pass bar} & \hd{Readiness check} & \hd{Stretch} \\
+\midrule
+\endhead
+\SpokenBars
+\bottomrule
+\end{tabularx}
+}
+
 \section{Schedule}
 
 The plan is built around a weekly cap, not a finish date. Quarter 1 starts on the day of the first logged session.
@@ -139,7 +163,7 @@ Each quarter is \QuarterWeeks{} weeks: eleven of study and one assessment week.
 \end{tabularx}
 }
 
-Quarters 1 to 6 run close to the cap: that is the cost of adding the platform track without dropping anything. Inside quarter 1 the hours follow the exams: \code{CLD-502} first for SAA-C03 in week 3, then \code{PLT-501} for Terraform Associate in week 5 and CKA in week 11. If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first.
+Every quarter runs close to the cap: in quarters 1 to 6 that is the cost of adding the platform track without dropping anything, and in quarters 7 to 9 Mandarin takes the hours that were free. Inside quarter 1 the hours follow the exams: \code{CLD-502} first for SAA-C03 in week 3, then \code{PLT-501} for Terraform Associate in week 5 and CKA in week 11. If a core course an elective builds on has no result when the elective is due to open, the core course takes those hours first.
 
 In a week with job interviews, interview preparation replaces \code{ALG-601} and \code{SYS-601} hours one for one. The cap does not move.
 
@@ -156,9 +180,9 @@ In a week with job interviews, interview preparation replaces \code{ALG-601} and
 4 & Codeforces rating bar after 20 contests; algorithms exam paper; the 90-day service report; distributed systems exam paper; Elle check passing in CI; two database engine defences and the databases exam paper; LFCS; first comprehensive defence & Service live before the quarter starts; the tuned host building from one command \\
 5 & CKNE; the host benchmark report and its defence & Three Exam P practice papers at 75\%; default-deny policy in every namespace \\
 6 & SOA Exam P at a test centre; linear algebra exam paper; CKS; the attack log and its defence & rCore labs passing in CI; German level checks at C1; 100 hours of logged speaking \\
-7 & Operating systems exam paper and lab suites; theory exam paper and proof portfolio & Two practice C2 papers at 60\% \\
+7 & Operating systems exam paper and lab suites; theory exam paper and proof portfolio & Two practice C2 papers at 60\%; Mandarin tone test at 90\% \\
 8 & Replication repository and leaderboard result; four German defences at C2; second comprehensive defence & Research proposal; the GPU kernel passing its reference test; the fabric lab with its six faults \\
-9 & Research preprint and defence; the serving benchmark, its postmortem and the accelerator defence & Artifact reproducing every figure from one command \\
+9 & Research preprint and defence; the serving benchmark, its postmortem and the accelerator defence; two Mandarin defences & Artifact reproducing every figure from one command \\
 \bottomrule
 \end{tabularx}
 
@@ -209,7 +233,7 @@ The university keeps a small amount of ceremony on purpose. It makes a long plan
 \begin{minipage}[c]{\dimexpr\textwidth-4.6cm}\setlength{\parskip}{5pt}
 \textbf{The arms} are a gold eight-point star on a midnight shield. The star has one point for each core course.
 
-\smallskip\textbf{The seal} sets the star inside a rim of 364 marks, one for each day of a year. The seal printed here is the ceremonial form with every point gold. The living seal on the website is drawn from the ledger: a point is gold only when its course has an outside result, the four small stars do the same for the electives, the four square bolts on the inner ring for the platform courses, the centre for the mathematics foundation, and a day on the rim is drawn in full only if a session was logged on it.
+\smallskip\textbf{The seal} sets the star inside a rim of 364 marks, one for each day of a year. The seal printed here is the ceremonial form with every point gold. The living seal on the website is drawn from the ledger: a point is gold only when its course has an outside result, the four small stars do the same for the electives, the four square bolts on the inner ring for the platform courses, the centre for the mathematics foundation, the crescent for Mandarin, and a day on the rim is drawn in full only if a session was logged on it.
 
 \smallskip\textbf{The motto} is \emph{\Motto}: \MottoEnglish.
 \end{minipage}

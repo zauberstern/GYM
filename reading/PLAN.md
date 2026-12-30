@@ -211,34 +211,40 @@ The second sitting of a unit falls a week or more after the first, so it lands i
 
 ## Quarter 7
 
-20 units, 110 hours of reading and problem sets, about 10.0 hours a week: `GER-402` 24 h, `SIL-701` 16 h, `THY-801` 70 h.
+26 units, 198 hours of reading and problem sets, about 18.0 hours a week: `GER-402` 24 h, `SIL-701` 16 h, `THY-801` 70 h, `MAN-401` 88 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | `THY-801/sipser/u01` | Finite automata, regular expressions and the pumping lemma | Introduction to the Theory of Computation | 6 |
+| 1 | `MAN-401/lin_sounds/u01` | Initials, finals and the syllable | The Sounds of Chinese | 8 |
 | 2 | `THY-801/sipser/u02` | Context-free grammars, pushdown automata and the pumping lemma for context-free languages | Introduction to the Theory of Computation | 6 |
+| 2 | `MAN-401/lin_sounds/u02` | Tones, tone changes and stress | The Sounds of Chinese | 8 |
 | 3 | `SIL-701/eac/u01` | Live variables and iterative data-flow analysis | Engineering a Compiler | 4 |
 | 3 | `THY-801/sipser/u03` | Turing machines, decidable languages and diagonalization | Introduction to the Theory of Computation | 6 |
 | 4 | `GER-402/schopenhauer_aphorismen/u01` | The three-part division: what one is and what one has | Aphorismen zur Lebensweisheit | 8 |
 | 4 | `THY-801/sipser/u04` | Reducibility and undecidable problems | Introduction to the Theory of Computation | 6 |
 | 5 | `THY-801/sipser/u05` | Time complexity, NP and NP-completeness | Introduction to the Theory of Computation | 7 |
+| 5 | `MAN-401/kubler_basic/u01` | Names, greetings and first questions | Basic Mandarin Chinese: Speaking and Listening Textbook | 18 |
 | 6 | `SIL-701/eac/u02` | Dominance and construction of SSA form | Engineering a Compiler | 4 |
 | 6 | `THY-801/sipser/u06` | Space complexity: Savitch, PSPACE-completeness, L and NL | Introduction to the Theory of Computation | 7 |
 | 7 | `THY-801/sipser/u07` | Hierarchy theorems, relativization and probabilistic algorithms | Introduction to the Theory of Computation | 5 |
+| 7 | `MAN-401/kubler_basic/u02` | Numbers, time, money and measure words | Basic Mandarin Chinese: Speaking and Listening Textbook | 18 |
 | 8 | `GER-402/schopenhauer_aphorismen/u02` | Honour, rank and fame: the opinion of others | Aphorismen zur Lebensweisheit | 8 |
 | 8 | `THY-801/arora_barak/u01` | Interactive proofs: definitions, private coins and public coins | Computational Complexity: A Modern Approach | 4 |
 | 9 | `SIL-701/eac/u03` | Register allocation by graph colouring | Engineering a Compiler | 4 |
 | 9 | `THY-801/arora_barak/u02` | The sum-check protocol and IP = PSPACE | Computational Complexity: A Modern Approach | 5 |
 | 9 | `THY-801/boneh_shoup/u01` | Security games, advantage and the hybrid argument | A Graduate Course in Applied Cryptography | 5 |
+| 9 | `MAN-401/kubler_basic/u03` | Places, directions and what has happened | Basic Mandarin Chinese: Speaking and Listening Textbook | 18 |
 | 10 | `THY-801/boneh_shoup/u02` | Schnorr identification: completeness, special soundness and honest-verifier zero knowledge | A Graduate Course in Applied Cryptography | 5 |
 | 11 | `GER-402/schopenhauer_aphorismen/u03` | Maxims for conduct and the ages of life | Aphorismen zur Lebensweisheit | 8 |
 | 11 | `SIL-701/cs144_labs/u01` | Reassembly, 32-bit sequence numbers, the receive window and the retransmission timer | CS144 Introduction to Computer Networking: lab checkpoint handouts | 4 |
 | 11 | `THY-801/boneh_shoup/u03` | From identification to signatures: the Fiat-Shamir transform | A Graduate Course in Applied Cryptography | 4 |
 | 11 | `THY-801/boneh_shoup/u04` | Learning with errors, Regev encryption and Ring-LWE | A Graduate Course in Applied Cryptography | 4 |
+| 11 | `MAN-401/kubler_basic/u04` | Comparing, being able, and making plans | Basic Mandarin Chinese: Speaking and Listening Textbook | 18 |
 
 ## Quarter 8
 
-23 units, 122 hours of reading and problem sets, about 11.1 hours a week: `GER-402` 16 h, `ACC-801` 26 h, `QNT-801` 60 h, `RES-901` 20 h.
+25 units, 138 hours of reading and problem sets, about 12.5 hours a week: `GER-402` 16 h, `ACC-801` 26 h, `QNT-801` 60 h, `MAN-401` 16 h, `RES-901` 20 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
@@ -253,6 +259,7 @@ The second sitting of a unit falls a week or more after the first, so it lands i
 | 5 | `RES-901/craft_of_research/u01` | From a topic to a question to a problem | The Craft of Research | 5 |
 | 6 | `GER-402/remarque_im_westen/u01` | Narrator, tense and the language of the front | Im Westen nichts Neues | 8 |
 | 6 | `QNT-801/afml/u01` | Labels that overlap, sample uniqueness and purged k-fold | Advances in Financial Machine Learning | 5 |
+| 6 | `MAN-401/spring_connections/u01` | Listening for the gist, then the detail | Making Connections: Enhance Your Listening Comprehension in Chinese | 8 |
 | 7 | `ACC-801/roofline/u01` | The roofline model: operational intensity, the two roofs and the ceilings under them | Roofline: An Insightful Visual Performance Model for Multicore Architectures | 6 |
 | 7 | `QNT-801/afml/u02` | Backtest overfitting, combinatorial purged cross-validation and the deflated Sharpe ratio | Advances in Financial Machine Learning | 5 |
 | 8 | `QNT-801/hull/u01` | Itô's lemma, geometric Brownian motion and the Black-Scholes-Merton price | Options, Futures, and Other Derivatives | 5 |
@@ -264,18 +271,23 @@ The second sitting of a unit falls a week or more after the first, so it lands i
 | 11 | `ACC-801/grama/u02` | Collective communication: broadcast, reduction, all-reduce and their cost models | Introduction to Parallel Computing | 5 |
 | 11 | `QNT-801/sutton_barto/u02` | Markov decision processes, Bellman equations and dynamic programming | Reinforcement Learning: An Introduction | 5 |
 | 11 | `QNT-801/sutton_barto/u03` | Temporal-difference learning: TD(0), Sarsa and Q-learning | Reinforcement Learning: An Introduction | 5 |
+| 11 | `MAN-401/spring_connections/u02` | Natural speed and what goes unsaid | Making Connections: Enhance Your Listening Comprehension in Chinese | 8 |
 | 11 | `RES-901/sigplan_checklist/u01` | Reviewing a proposal and a paper against the checklist | SIGPLAN Empirical Evaluation Checklist | 5 |
 
 ## Quarter 9
 
-7 units, 44 hours of reading and problem sets, about 4.0 hours a week: `ACC-801` 14 h, `RES-901` 30 h.
+11 units, 124 hours of reading and problem sets, about 11.3 hours a week: `ACC-801` 14 h, `MAN-401` 80 h, `RES-901` 30 h.
 
 | Week | Unit | Title | Source | Hours |
 | :-: | :--- | :--- | :--- | :-: |
 | 2 | `RES-901/heiser_crimes/u01` | Benchmarking faults, overhead arithmetic and means of ratios | Systems Benchmarking Crimes | 5 |
+| 3 | `MAN-401/kubler_intermediate/u01` | Telling what happened, in order | Intermediate Spoken Chinese | 20 |
 | 3 | `RES-901/acm_badging/u01` | Artifact badges and the terms repeatable, reproducible, replicable | Artifact Review and Badging | 3 |
 | 5 | `ACC-801/rfc7938/u01` | Leaf-spine fabrics, equal-cost paths and EBGP as the only routing protocol | RFC 7938: Use of BGP for Routing in Large-Scale Data Centers | 6 |
+| 6 | `MAN-401/kubler_intermediate/u02` | Results, possibility and degree | Intermediate Spoken Chinese | 20 |
 | 7 | `RES-901/jain/u01` | Confidence intervals, paired comparisons and sample size | The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling | 11 |
 | 8 | `ACC-801/dcqcn/u01` | RDMA over Ethernet: ECN marking, priority flow control and DCQCN | Congestion Control for Large-Scale RDMA Deployments | 4 |
+| 9 | `MAN-401/kubler_intermediate/u03` | Opinions, reasons and disagreement | Intermediate Spoken Chinese | 20 |
 | 11 | `ACC-801/dcqcn/u02` | Reading and producing an evaluation: percentiles, tails and timelines | Congestion Control for Large-Scale RDMA Deployments | 4 |
+| 11 | `MAN-401/kubler_intermediate/u04` | Long turns, repair and staying in the conversation | Intermediate Spoken Chinese | 20 |
 | 11 | `RES-901/jain/u02` | Factorial designs with two levels: effects, variation and replication | The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling | 11 |

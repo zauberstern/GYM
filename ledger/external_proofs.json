@@ -153,6 +153,15 @@
       "sitting": "",
       "attempts": [],
       "checks": []
+    },
+    "MAN-401": {
+      "status": "pending",
+      "date": "",
+      "proof_urls": [],
+      "note": "",
+      "sitting": "",
+      "attempts": [],
+      "checks": []
     }
   }
 }

@@ -130,8 +130,9 @@ def living_seal(stats: dict, size: int | None = None, prefix: str = "s") -> str:
     p = stats["program"]
     found = [c["passed"] for c in stats["courses"] if c["group"] == "foundation"]
     plat = [c["passed"] for c in stats["courses"] if c["group"] == "platform"]
+    moon = [c["passed"] for c in stats["courses"] if c["group"] == "spoken"]
     return H.seal_svg(p["name"], p["city"], p["founded"], [c["passed"] for c in core], [c["passed"] for c in adv],
-                      study_days(stats), prefix=prefix, size=size, hub_lit=bool(found) and all(found), platform_lit=plat)
+                      study_days(stats), prefix=prefix, size=size, hub_lit=bool(found) and all(found), platform_lit=plat, moon_lit=bool(moon) and all(moon))
 
 
 def scale_sentences(stats: dict) -> list[str]:
@@ -203,7 +204,7 @@ def courses_svg(stats: dict) -> str:
     t = H.Glyphs("c")
     rows, y = [], 44
     bar_x, bar_w = 566, 170
-    for group, heading in (("core", "CORE PROGRAM"), ("platform", "PLATFORM TRACK"), ("foundation", "MATHEMATICS FOUNDATION"), ("advanced", "ADVANCED ELECTIVES")):
+    for group, heading in (("core", "CORE PROGRAM"), ("platform", "PLATFORM TRACK"), ("foundation", "MATHEMATICS FOUNDATION"), ("advanced", "ADVANCED ELECTIVES"), ("spoken", "SPOKEN MANDARIN")):
         rows.append(t.text(heading, 28, y, "mono", 11, SOFT, tracking=2))
         y += 10
         for c in [c for c in stats["courses"] if c["group"] == group]:
@@ -337,7 +338,7 @@ def render_readme(stats: dict) -> str:
 
 If the university were invented tonight, nobody would start with a lecture hall. They would start with one curious mind, a machine that never tires of a question, and a list of dares.
 
-This is that list. There are {in_words(len(stats['courses']))}, across computing, platform engineering, mathematics, finance, German and music. Win one and its star turns gold. **[Enter the university]({p['site_url']})**, or stay here and read the workings.
+This is that list. There are {in_words(len(stats['courses']))}, across computing, platform engineering, mathematics, finance, languages and music. Win one and its star turns gold. **[Enter the university]({p['site_url']})**, or stay here and read the workings.
 
 **Status on {stats['log']['head_ts'][:10]}:** {state_sentence(stats)}
 
@@ -357,6 +358,7 @@ The seal is drawn from the record every time the ledger changes. Nothing on it c
 - **Four small stars, four electives.** Same rule.
 - **Four bolts on the inner ring, four platform courses.** Same rule. They are the bedrock the star is fixed to.
 - **The centre is the mathematics foundation.** It turns gold when that course has its result.
+- **The crescent is Mandarin.** It is learned by ear alone and turns gold like the rest.
 - **The rim is a year.** It carries 364 marks, one per day, ending on the date of the latest log line. A day with a logged session is drawn in full.
 
 Today {stats['results_passed']} of {len(stats['courses'])} lights are lit and {sum(study_days(stats))} of the last 364 days carry a session.
@@ -400,6 +402,14 @@ Scheduled in quarters 6 to 9, after the foundation. See the [schedule](00_SCHEDU
 | Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
 {table('advanced')}
+
+### Spoken Mandarin ({g(stats['spoken']['units'])} units, {stats['spoken']['hours']:,} hours)
+
+Speaking and listening only, in quarters 7 to 9. No characters are read or written.
+
+| Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+{table('spoken')}
 
 ## Reading
 
@@ -499,7 +509,7 @@ def reading_rows(stats: dict) -> list[tuple]:
 
 # ----------------------------------------------------------------------------- site: the front page
 
-# The front page is the brand and nothing else: what the university believes, the seventeen dares and the star
+# The front page is the brand and nothing else: what the university believes, the dares and the star
 # they light. Every table, rule and hash lives on record.html. A dare names the craft, never a certificate, and must not contradict the
 # course's pass bar in program.json, which the record page prints in full.
 DARES = {
@@ -519,6 +529,7 @@ DARES = {
     "SIL-701": "Open the black box. Write the kernel, the compiler and the network.",
     "THY-801": "Prove you know a secret without giving it away.",
     "QNT-801": "Enter a public competition. Beat four strangers in every five.",
+    "MAN-401": "Talk your way through a city whose signs you can't read.",
     "RES-901": "Publish a paper. Defend whatever chance picks from it.",
 }
 HOUSES = (
@@ -526,6 +537,7 @@ HOUSES = (
     ("platform", "The bedrock", "What the star is bolted to."),
     ("foundation", "The centre", "Every point runs through it."),
     ("advanced", "The four small stars", "Far out, and last to be reached."),
+    ("spoken", "The moon", "It keeps its own time."),
 )
 LECTURE_STUDY = "https://doi.org/10.1073/pnas.1319030111"  # Freeman et al., PNAS 2014: 225 studies, 1.5 times as likely to fail
 
@@ -537,7 +549,7 @@ def in_words(n: int) -> str:
 
 
 def star_chart(stats: dict) -> str:
-    """The front-page star: seventeen pieces, one per course, each a link to its dare.
+    """The front-page star and its moon: one piece per course, each a link to its dare.
 
     Every piece has a dark outline and a gold layer. The gold stays only where the course has its outside result.
     """
@@ -566,6 +578,8 @@ def star_chart(stats: dict) -> str:
         x, y = H.polar(c, c, 243, 45 + 90 * j)
         out.append(piece(course, H.bolt(x, y, 13, 45 + 90 * j, lit=False), H.bolt(x, y, 13, 45 + 90 * j), 9 + j, disc(x, y)))
     out.append(piece(by["foundation"][0], H.hub(c, c, 25, lit=False), H.hub(c, c, 25), 8, disc(c, c)))
+    x, y = H.polar(c, c, 205, 22.5)
+    out.append(piece(by["spoken"][0], H.moon(x, y, 22, -25, lit=False), H.moon(x, y, 22, -25), 17, disc(x, y)))
     return (f'<svg id="star" viewBox="0 0 600 600" role="group" aria-label="The star of the university: {stats["results_passed"]} of {len(stats["courses"])} lights lit">{"".join(out)}</svg>')
 
 
@@ -1045,6 +1059,8 @@ def render_record(stats: dict) -> str:
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('foundation')}</tbody></table></div>
   <h3>Advanced electives: {g(stats['advanced']['units_earned'])} of {g(stats['advanced']['units'])} units</h3>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('advanced')}</tbody></table></div>
+  <h3>Spoken Mandarin: {g(stats['spoken']['units_earned'])} of {g(stats['spoken']['units'])} units</h3>
+  <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('spoken')}</tbody></table></div>
 
   <h2 id="standing">Rank</h2>
   <p>{e(standing_sentence(stats))}</p>

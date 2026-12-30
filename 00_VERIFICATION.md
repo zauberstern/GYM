@@ -130,6 +130,7 @@ A test nobody can fail is not a test. Each defence is marked against the line be
 | `SYS-601` | At least 10 of the 14 items on the published design checklist are covered, each with its timestamp in the score sheet. |
 | `DBS-701` | The requested change compiles, and its named tests and the crash-recovery suite pass on camera inside the time limit. |
 | `GER-402` | Reading and listening: 60% or higher against the official answer key. Writing and speaking: two different AI models, run separately on the published rubric, both place the work at C2. |
+| `MAN-401` | Listening: 60% or higher (27 of 45) against the official answer key. Speaking: two different AI models, run separately on the published rubric, both place the conversation at B1 or above. |
 | `FIN-501` | Every audit check in the workbook reads zero when the recording ends. |
 | `MUS-101` | The whole recital programme is played in one take with no restart. |
 | `SIL-701` | The change asked for in the picked lab passes that lab's published test suite on camera. |
@@ -149,6 +150,7 @@ A course with no line here needs one general defence if it is in tier A1R, A2 or
 | `SYS-601` | 3 general, 1 exam |
 | `DBS-701` | 2 general, 1 exam |
 | `GER-402` | 1 reading, 1 listening, 1 writing, 1 speaking |
+| `MAN-401` | 1 listening, 1 speaking |
 | `SIL-701` | 1 general, 1 exam |
 | `THY-801` | 1 general, 1 exam |
 | `MTH-501` | 1 exam |
@@ -160,6 +162,10 @@ Six courses include a past exam from a public university course. The list of pap
 ### German without a certificate
 
 German has no certificate goal, so its defences are made as countable as that allows. Reading and listening are sat on a published C2 model paper with its official answer key, and 60% passes, the mark the Goethe-Institut uses per module. Writing and speaking are scored by two different AI models, each run separately on the criteria in [`03_deutsch_c2/05_exams/LEVEL_CHECKS.md`](03_deutsch_c2/05_exams/LEVEL_CHECKS.md); both must place the work at C2, and the prompts and full outputs are published. AI scoring of C2 writing and speaking has not been validated against trained raters. A proctored C2 exam would be stronger evidence, and the program has chosen not to use one.
+
+### Mandarin by ear
+
+Mandarin is defended the same way in two skills. Listening is sat on an official HSK Level 4 paper that contains its own answer key, with the printed choices shown in pinyin because the course teaches no characters. What level that paper stands for is disputed, so a pass is reported as HSK Level 4 listening and nothing more. AI models judge tones less reliably than grammar, so the speaking rubric also has them score single words cut from the recording. The details and the open points are in [`17_mandarin/05_exams/LEVEL_CHECKS.md`](17_mandarin/05_exams/LEVEL_CHECKS.md).
 
 ### Comprehensive defence
 

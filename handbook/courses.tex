@@ -4,7 +4,7 @@
 \newcommand{\CoreRows}{\code{ALG-601} & Algorithms \& Problem Solving & 10 & 300 & Codeforces rated contests and a recorded closed-book exam & A2 \\
 \code{SYS-601} & Distributed Systems \& System Design & 7 & 210 & Public repository, the Maelstrom checker, a 90-day public service and recorded defences & B \\
 \code{CLD-502} & Cloud Architecture & 6 & 180 & AWS Certification (Pearson VUE test centre) & A1 \\
-\code{GER-402} & German, for Life & 30 & 900 & Keyed C2 model papers and recorded defences on beacon-picked material & B \\
+\code{GER-402} & German & 30 & 900 & Keyed C2 model papers and recorded defences on beacon-picked material & B \\
 \code{DBS-701} & Database Systems & 10 & 300 & Public engine repository, the Elle checker and recorded defences & B \\
 \code{FIN-501} & Financial Modeling & 2 & 60 & Unedited recordings of timed builds & B \\
 \code{MUS-101} & Piano & 1.5 & 45 & Unedited single-take recording & B \\
@@ -49,9 +49,15 @@
 \code{QNT-801} & Public repository that reproduces a published result from fixed seeds with one command, with an ablation table and a data-leakage check, plus one closed competition on a public leaderboard platform finished in the top 20\% from an account registered beforehand & 10 worked derivations & A second replication in a different area \\
 \code{RES-901} & A paper published as a public preprint with an artifact that reproduces every figure from one command, plus a recorded 90-minute defence in which the public beacon picks a figure to reproduce live and the claims to defend & 10-page proposal, self-reviewed against a published checklist after a critique by an AI model & Paper submitted to a peer-reviewed workshop or conference \\
 }
-\newcommand{\TotalHours}{4,305}
-\newcommand{\TotalUnits}{143.5}
-\newcommand{\CourseCount}{17}
+\newcommand{\SpokenHours}{480}
+\newcommand{\SpokenUnits}{16}
+\newcommand{\SpokenRows}{\code{MAN-401} & Mandarin & 16 & 480 & Keyed HSK listening paper and a recorded conversation & B \\
+}
+\newcommand{\SpokenBars}{\code{MAN-401} & Two recorded defences in Standard Mandarin, each on material picked by the public beacon when the recording starts. Listening is sat on the listening section of an official HSK Level 4 paper, with the printed choices shown in pinyin, and scored 60\% or higher against the official answer key. Speaking is a 20-minute unscripted conversation scored on the published rubric by two different AI models run separately from the recording, and both must place it at B1 or above. Every recording, prompt and model output is published unedited & A tone test at 90\% (both tones of 50 unseen two-syllable words by several voices), one unseen HSK Level 4 listening section at 60\%, and 100 hours of logged speaking & Conversational fluency: the same speaking defence placed at B2, on a new topic. The course goes on after the program ends \\
+}
+\newcommand{\TotalHours}{4,785}
+\newcommand{\TotalUnits}{159.5}
+\newcommand{\CourseCount}{18}
 \newcommand{\HoursPerUnit}{30}
 \newcommand{\WeeklyCap}{45}
 \newcommand{\DeepCap}{4}
@@ -85,11 +91,12 @@ C & Self-reported log: hours, notes and practice scores recorded by the student.
 \code{SEC-701} &  &  &  &  & 12.5 & 10 &  &  &  & 270 \\
 \code{SIL-701} &  &  &  &  &  & 12 & 8 &  &  & 240 \\
 \code{THY-801} &  &  &  &  &  &  & 15 &  &  & 180 \\
+\code{MAN-401} &  &  &  &  &  &  & 11.5 & 5.5 & 23 & 480 \\
 \code{QNT-801} &  &  &  &  &  &  &  & 15 &  & 180 \\
 \code{ACC-801} &  &  &  &  &  &  &  & 10 & 5 & 180 \\
 \code{RES-901} &  &  &  &  &  &  &  & 4 & 16 & 240 \\
 \midrule
-Per week & 44.25 & 44.75 & 44.25 & 44.5 & 43.5 & 44.5 & 33 & 39 & 21 & \\
+Per week & 44.25 & 44.75 & 44.25 & 44.5 & 43.5 & 44.5 & 44.5 & 44.5 & 44 & \\
 }
 \newcommand{\PassMarkRows}{Any closed-book exam & 70\% or higher against the published solutions. The marked script is published with the recording so anyone can re-mark it. \\
 \code{ALG-601} & The picked problem is solved on camera and its stated check passes inside the time limit: an accepted verdict from the public judge, or the stress test against a brute-force solution. \\
@@ -106,6 +113,7 @@ Per week & 44.25 & 44.75 & 44.25 & 44.5 & 43.5 & 44.5 & 33 & 39 & 21 & \\
 \code{LNX-601} & The picked fault is found and repaired inside the time limit, the named check passes on screen, and the benchmark's p99 returns to within 10\% of the published tuned figure. \\
 \code{SEC-701} & The picked attack is run live and is both blocked and recorded: the admission, network or runtime control refuses it, and the matching alert or flow record is shown on screen. \\
 \code{ACC-801} & The picked fabric fault is named with its evidence inside the time limit and the fabric passes its check after the fix, and the picked figure is rebuilt from the raw telemetry to within 5\% of the published value. \\
+\code{MAN-401} & Listening: 60\% or higher (27 of 45) against the official answer key. Speaking: two different AI models, run separately on the published rubric, both place the conversation at B1 or above. \\
 }
 \newcommand{\DefenceCountRows}{\code{ALG-601} & 1 general, 1 exam \\
 \code{SYS-601} & 3 general, 1 exam \\
@@ -114,17 +122,18 @@ Per week & 44.25 & 44.75 & 44.25 & 44.5 & 43.5 & 44.5 & 33 & 39 & 21 & \\
 \code{SIL-701} & 1 general, 1 exam \\
 \code{THY-801} & 1 general, 1 exam \\
 \code{MTH-501} & 1 exam \\
+\code{MAN-401} & 1 listening, 1 speaking \\
 }
 \newcommand{\DefenceLimit}{120}
 \newcommand{\ExamLimit}{240}
 \newcommand{\ComprehensiveRule}{In the assessment week of quarters 4 and 8, one recorded defence of up to two hours covers work already passed: the public beacon picks three passed courses and one task from each, marked against the same pass marks. A failed part is published and reopens that course's review deck. It does not remove earned units.}
 \newcommand{\DegreeHours}{5,400}
-\newcommand{\DegreeShare}{80}
+\newcommand{\DegreeShare}{89}
 \newcommand{\DegreeReference}{a three-year bachelor's degree of 180 credits}
-\newcommand{\TierShareRows}{A1 & 780 & 18\% \\
-A1R & 690 & 16\% \\
-A2 & 300 & 7\% \\
-B & 2,535 & 59\% \\
+\newcommand{\TierShareRows}{A1 & 780 & 16\% \\
+A1R & 690 & 14\% \\
+A2 & 300 & 6\% \\
+B & 3,015 & 63\% \\
 }
 \newcommand{\BenchmarkScore}{5 out of 10}
 \newcommand{\Motto}{Stern für Stern}
@@ -645,6 +654,34 @@ B & 2,535 & 59\% \\
     \path[fill={rgb,255:red,155;green,45;blue,42}] (60,60) circle[radius=2.5];
     \path[draw={rgb,255:red,201;green,162;blue,39}, line width=3.500pt, line join=round, line cap=round] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
   \end{tikzpicture}}
+\expandafter\newcommand\csname hbcrest@MAN-401\endcsname{\begin{tikzpicture}[x=1.0000pt, y=-1.0000pt, baseline=(current bounding box.south)]
+    \path[fill={rgb,255:red,107;green,63;blue,143}] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+    \path[fill={rgb,255:red,16;green,27;blue,51}] (10,8) -- (110,8) -- (110,40) -- (10,40) -- cycle;
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=1.600pt, line join=round, line cap=round] (10,40) -- (110,40);
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,21) -- (60,11) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,11) -- (61.24,21) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,21) -- (65.06,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,18.94) -- (63,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,22.76) -- (73,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (73,24) -- (63,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (63,25.24) -- (65.06,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (65.06,29.06) -- (61.24,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (61.24,27) -- (60,37) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (60,37) -- (58.76,27) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (58.76,27) -- (54.94,29.06) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,29.06) -- (57,25.24) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,25.24) -- (47,24) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (47,24) -- (57,22.76) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}] (60,24) -- (57,22.76) -- (54.94,18.94) -- cycle;
+    \path[fill={rgb,255:red,156;green,122;blue,18}] (60,24) -- (54.94,18.94) -- (58.76,21) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (26,62) -- (34,56) -- (86,56) -- (94,62) -- (94,66) -- (26,66) -- cycle;
+    \path[fill={rgb,255:red,245;green,240;blue,230}] (32,69) -- (88,69) -- (88,106) -- (32,106) -- cycle;
+    \path[fill={rgb,255:red,107;green,63;blue,143}] (50.54,101.52) -- (48.91,100.21) -- (47.45,98.72) -- (46.2,97.05) -- (45.17,95.23) -- (44.38,93.3) -- (43.83,91.29) -- (43.55,89.22) -- (43.52,87.14) -- (43.76,85.06) -- (44.26,83.04) -- (45.02,81.09) -- (46.01,79.26) -- (47.22,77.56) -- (48.64,76.03) -- (50.24,74.69) -- (52,73.57) -- (53.89,72.67) -- (55.87,72.03) -- (57.92,71.63) -- (60,71.5) -- (62.08,71.63) -- (64.13,72.03) -- (66.11,72.67) -- (68,73.57) -- (69.76,74.69) -- (71.36,76.03) -- (72.78,77.56) -- (73.99,79.26) -- (74.98,81.09) -- (75.74,83.04) -- (76.24,85.06) -- (76.48,87.14) -- (76.45,89.22) -- (76.17,91.29) -- (75.62,93.3) -- (74.83,95.23) -- (73.8,97.05) -- (72.55,98.72) -- (71.09,100.21) -- (69.46,101.52) -- cycle;
+    \path[fill={rgb,255:red,107;green,63;blue,143}] (50.5,100) -- (69.5,100) -- (69.5,107) -- (50.5,107) -- cycle;
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=4.000pt, line join=round, line cap=round] (26,109) -- (50,109);
+    \path[draw={rgb,255:red,245;green,240;blue,230}, line width=4.000pt, line join=round, line cap=round] (70,109) -- (94,109);
+    \path[draw={rgb,255:red,201;green,162;blue,39}, line width=3.500pt, line join=round, line cap=round] (10,8) -- (110,8) -- (110,78) -- (109.85,81.92) -- (109.38,85.82) -- (108.62,89.67) -- (107.55,93.45) -- (106.19,97.13) -- (104.55,100.7) -- (102.63,104.12) -- (100.45,107.39) -- (98.02,110.47) -- (95.36,113.36) -- (92.47,116.02) -- (89.39,118.45) -- (86.12,120.63) -- (82.7,122.55) -- (79.13,124.19) -- (75.45,125.55) -- (71.67,126.62) -- (67.82,127.38) -- (63.92,127.85) -- (60,128) -- (56.08,127.85) -- (52.18,127.38) -- (48.33,126.62) -- (44.55,125.55) -- (40.87,124.19) -- (37.3,122.55) -- (33.88,120.63) -- (30.61,118.45) -- (27.53,116.02) -- (24.64,113.36) -- (21.98,110.47) -- (19.55,107.39) -- (17.37,104.12) -- (15.45,100.7) -- (13.81,97.13) -- (12.45,93.45) -- (11.38,89.67) -- (10.62,85.82) -- (10.15,81.92) -- (10,78) -- cycle;
+  \end{tikzpicture}}
 \newcommand{\hbsealraw}{\begin{tikzpicture}[x=0.2pt, y=-0.2pt, baseline=(current bounding box.south)]
     \path[fill={rgb,255:red,16;green,27;blue,51}] (300,300) circle[radius=296];
     \path[draw={rgb,255:red,201;green,162;blue,39}, line width=0.800pt, line join=round, line cap=round] (300,300) circle[radius=290];
@@ -1118,14 +1155,15 @@ B & 2,535 & 59\% \\
     \path[fill={rgb,255:red,201;green,162;blue,39}] (400.41,385.41) -- (403.59,397.23) -- (415.41,400.41) -- (403.59,403.59) -- (400.41,415.41) -- (397.23,403.59) -- (385.41,400.41) -- (397.23,397.23) -- cycle;
     \path[fill={rgb,255:red,201;green,162;blue,39}] (199.59,385.41) -- (202.77,397.23) -- (214.59,400.41) -- (202.77,403.59) -- (199.59,415.41) -- (196.41,403.59) -- (184.59,400.41) -- (196.41,397.23) -- cycle;
     \path[fill={rgb,255:red,201;green,162;blue,39}] (199.59,184.59) -- (202.77,196.41) -- (214.59,199.59) -- (202.77,202.77) -- (199.59,214.59) -- (196.41,202.77) -- (184.59,199.59) -- (196.41,196.41) -- cycle;
+    \path[fill={rgb,255:red,230;green,203;blue,106}, draw={rgb,255:red,16;green,27;blue,51}, line width=0.240pt, line join=round, line cap=round] (374.79,158.59) -- (373.98,160.08) -- (373.01,161.47) -- (371.88,162.74) -- (370.62,163.88) -- (369.24,164.86) -- (367.76,165.69) -- (366.19,166.34) -- (364.56,166.81) -- (362.88,167.09) -- (361.19,167.18) -- (359.5,167.08) -- (357.82,166.79) -- (356.2,166.31) -- (354.63,165.65) -- (353.15,164.82) -- (351.78,163.83) -- (350.52,162.68) -- (349.4,161.41) -- (348.44,160.01) -- (347.63,158.52) -- (347.01,156.94) -- (346.56,155.31) -- (346.3,153.63) -- (346.23,151.93) -- (346.36,150.24) -- (346.67,148.57) -- (347.17,146.95) -- (347.85,145.4) -- (348.7,143.93) -- (349.71,142.57) -- (350.87,141.33) -- (352.16,140.23) -- (353.57,139.28) -- (355.08,138.5) -- (356.66,137.89) -- (358.31,137.47) -- (359.99,137.23) -- (361.68,137.19) -- (363.37,137.33) -- (365.04,137.67) -- (365.04,137.67) -- (363.69,137.97) -- (362.38,138.42) -- (361.13,139.02) -- (359.96,139.76) -- (358.88,140.63) -- (357.91,141.61) -- (357.06,142.71) -- (356.34,143.89) -- (355.76,145.15) -- (355.33,146.47) -- (355.06,147.83) -- (354.94,149.21) -- (354.99,150.59) -- (355.19,151.96) -- (355.55,153.3) -- (356.06,154.59) -- (356.72,155.81) -- (357.51,156.94) -- (358.43,157.98) -- (359.46,158.9) -- (360.6,159.7) -- (361.81,160.37) -- (363.1,160.89) -- (364.43,161.25) -- (365.8,161.46) -- (367.19,161.51) -- (368.57,161.41) -- (369.93,161.14) -- (371.25,160.72) -- (372.51,160.15) -- (373.7,159.43) -- (374.8,158.59) -- cycle;
     \path[fill={rgb,255:red,201;green,162;blue,39}] (539,291) -- (540.91,298.09) -- (548,300) -- (540.91,301.91) -- (539,309) -- (537.09,301.91) -- (530,300) -- (537.09,298.09) -- cycle;
     \path[fill={rgb,255:red,201;green,162;blue,39}] (61,291) -- (62.91,298.09) -- (70,300) -- (62.91,301.91) -- (61,309) -- (59.09,301.91) -- (52,300) -- (59.09,298.09) -- cycle;
     \path[decorate, decoration={text along path, text align=center, text={|\hbsealfont{6.6}{14}\color{rgb,255:red,201;green,162;blue,39}|ZAUBERSTERN UNIVERSITY}}] (74.48,260.23) -- (76.57,249.79) -- (79.15,239.44) -- (82.21,229.24) -- (85.74,219.18) -- (89.73,209.30) -- (94.18,199.61) -- (99.07,190.15) -- (104.40,180.92) -- (110.15,171.94) -- (116.31,163.25) -- (122.88,154.85) -- (129.82,146.77) -- (137.13,139.02) -- (144.80,131.61) -- (152.80,124.58) -- (161.12,117.92) -- (169.74,111.65) -- (178.65,105.80) -- (187.82,100.36) -- (197.22,95.36) -- (206.86,90.80) -- (216.69,86.69) -- (226.71,83.05) -- (236.88,79.87) -- (247.19,77.17) -- (257.61,74.96) -- (268.13,73.23) -- (278.71,71.99) -- (289.35,71.25) -- (300.00,71.00) -- (310.65,71.25) -- (321.29,71.99) -- (331.87,73.23) -- (342.39,74.96) -- (352.81,77.17) -- (363.12,79.87) -- (373.29,83.05) -- (383.31,86.69) -- (393.14,90.80) -- (402.78,95.36) -- (412.18,100.36) -- (421.35,105.80) -- (430.26,111.65) -- (438.88,117.92) -- (447.20,124.58) -- (455.20,131.61) -- (462.87,139.02) -- (470.18,146.77) -- (477.12,154.85) -- (483.69,163.25) -- (489.85,171.94) -- (495.60,180.92) -- (500.93,190.15) -- (505.82,199.61) -- (510.27,209.30) -- (514.26,219.18) -- (517.79,229.24) -- (520.85,239.44) -- (523.43,249.79) -- (525.52,260.23);
     \path[decorate, decoration={text along path, text align=center, text={|\hbsealfont{4.6}{14}\color{rgb,255:red,201;green,162;blue,39}|FRANKFURT AM MAIN 2026}}] (66.96,384.82) -- (70.60,394.24) -- (74.63,403.50) -- (79.03,412.59) -- (83.80,421.49) -- (88.92,430.19) -- (94.40,438.68) -- (100.22,446.94) -- (106.36,454.95) -- (112.83,462.70) -- (119.61,470.19) -- (126.69,477.39) -- (134.06,484.30) -- (141.70,490.90) -- (149.60,497.19) -- (157.75,503.15) -- (166.14,508.77) -- (174.75,514.05) -- (183.57,518.97) -- (192.58,523.53) -- (201.77,527.72) -- (211.12,531.53) -- (220.62,534.95) -- (230.26,537.99) -- (240.00,540.63) -- (249.85,542.88) -- (259.78,544.72) -- (269.78,546.15) -- (279.82,547.18) -- (289.90,547.79) -- (300.00,548.00) -- (310.10,547.79) -- (320.18,547.18) -- (330.22,546.15) -- (340.22,544.72) -- (350.15,542.88) -- (360.00,540.63) -- (369.74,537.99) -- (379.38,534.95) -- (388.88,531.53) -- (398.23,527.72) -- (407.42,523.53) -- (416.43,518.97) -- (425.25,514.05) -- (433.86,508.77) -- (442.25,503.15) -- (450.40,497.19) -- (458.30,490.90) -- (465.94,484.30) -- (473.31,477.39) -- (480.39,470.19) -- (487.17,462.70) -- (493.64,454.95) -- (499.78,446.94) -- (505.60,438.68) -- (511.08,430.19) -- (516.20,421.49) -- (520.97,412.59) -- (525.37,403.50) -- (529.40,394.24) -- (533.04,384.82);
   \end{tikzpicture}}
-\newcommand{\CrestGrid}{\hbcrest{ALG-601}{1.55cm}\newline\code{ALG-601}\newline{\footnotesize Algorithms \& Problem Solving} & \hbcrest{SYS-601}{1.55cm}\newline\code{SYS-601}\newline{\footnotesize Distributed Systems \& System Design} & \hbcrest{CLD-502}{1.55cm}\newline\code{CLD-502}\newline{\footnotesize Cloud Architecture} & \hbcrest{GER-402}{1.55cm}\newline\code{GER-402}\newline{\footnotesize German, for Life} & \hbcrest{DBS-701}{1.55cm}\newline\code{DBS-701}\newline{\footnotesize Database Systems} & \hbcrest{FIN-501}{1.55cm}\newline\code{FIN-501}\newline{\footnotesize Financial Modeling} & \hbcrest{MUS-101}{1.55cm}\newline\code{MUS-101}\newline{\footnotesize Piano} \\[10pt]
+\newcommand{\CrestGrid}{\hbcrest{ALG-601}{1.55cm}\newline\code{ALG-601}\newline{\footnotesize Algorithms \& Problem Solving} & \hbcrest{SYS-601}{1.55cm}\newline\code{SYS-601}\newline{\footnotesize Distributed Systems \& System Design} & \hbcrest{CLD-502}{1.55cm}\newline\code{CLD-502}\newline{\footnotesize Cloud Architecture} & \hbcrest{GER-402}{1.55cm}\newline\code{GER-402}\newline{\footnotesize German} & \hbcrest{DBS-701}{1.55cm}\newline\code{DBS-701}\newline{\footnotesize Database Systems} & \hbcrest{FIN-501}{1.55cm}\newline\code{FIN-501}\newline{\footnotesize Financial Modeling} & \hbcrest{MUS-101}{1.55cm}\newline\code{MUS-101}\newline{\footnotesize Piano} \\[10pt]
 \hbcrest{FIN-502}{1.55cm}\newline\code{FIN-502}\newline{\footnotesize Finance \& Investment} & \hbcrest{MTH-501}{1.55cm}\newline\code{MTH-501}\newline{\footnotesize Probability, Linear Algebra \& Discrete Mathematics} & \hbcrest{PLT-501}{1.55cm}\newline\code{PLT-501}\newline{\footnotesize Platform Engineering} & \hbcrest{LNX-601}{1.55cm}\newline\code{LNX-601}\newline{\footnotesize Linux Systems \& the Hardware Boundary} & \hbcrest{SEC-701}{1.55cm}\newline\code{SEC-701}\newline{\footnotesize Cluster Security \& Networking} & \hbcrest{ACC-801}{1.55cm}\newline\code{ACC-801}\newline{\footnotesize Parallel Computing \& Accelerators} & \hbcrest{SIL-701}{1.55cm}\newline\code{SIL-701}\newline{\footnotesize Operating Systems \& Compilers} \\[10pt]
-\hbcrest{THY-801}{1.55cm}\newline\code{THY-801}\newline{\footnotesize Theory of Computation \& Cryptography} & \hbcrest{QNT-801}{1.55cm}\newline\code{QNT-801}\newline{\footnotesize Probability, Machine Learning \& Quantitative Methods} & \hbcrest{RES-901}{1.55cm}\newline\code{RES-901}\newline{\footnotesize Independent Research Project} \\[10pt]
+\hbcrest{THY-801}{1.55cm}\newline\code{THY-801}\newline{\footnotesize Theory of Computation \& Cryptography} & \hbcrest{QNT-801}{1.55cm}\newline\code{QNT-801}\newline{\footnotesize Probability, Machine Learning \& Quantitative Methods} & \hbcrest{RES-901}{1.55cm}\newline\code{RES-901}\newline{\footnotesize Independent Research Project} & \hbcrest{MAN-401}{1.55cm}\newline\code{MAN-401}\newline{\footnotesize Mandarin} \\[10pt]
 }
 \newcommand{\StandingRule}{XP and rank are computed from the ledger by scripts/gym\_telemetry.py; nothing is typed in. XP rewards logged work, weighted by how it was recorded, and reading only when a unit is passed closed-book in a sitting the tool timed; pages and chapters read earn nothing. Rank needs XP and linked outside results, so no amount of logging alone can raise rank past Scholar. Neither XP nor rank is evidence of anything: the evidence is the outside results.}
 \newcommand{\RankRows}{none & Candidate & 0 & 0 \\
@@ -1133,7 +1171,7 @@ B & 2,535 & 59\% \\
 {\color{hbGold}$\bigstar$$\bigstar$} & Fellow & 5,000 & 1 \\
 {\color{hbGold}$\bigstar$$\bigstar$$\bigstar$} & Senior Fellow & 12,000 & 3 \\
 {\color{hbGold}$\bigstar$$\bigstar$$\bigstar$$\bigstar$} & Master & 25,000 & 8 \\
-{\color{hbGold}$\bigstar$$\bigstar$$\bigstar$$\bigstar$$\bigstar$} & Laureate & 40,000 & 17 \\
+{\color{hbGold}$\bigstar$$\bigstar$$\bigstar$$\bigstar$$\bigstar$} & Laureate & 40,000 & 18 \\
 }
 \newcommand{\HonourRows}{First Muster & The first logged session \\
 The First Watch & 10 hours recorded as timed or traced \\
@@ -1163,10 +1201,10 @@ One timed, closed-book mock & 20 \\
 One published note & 5 \\
 One unit earned from an outside result & 300 \\
 }
-\newcommand{\ReadingUnits}{213}
-\newcommand{\ReadingCore}{77}
-\newcommand{\ReadingSources}{355}
-\newcommand{\ReadingHours}{1330}
+\newcommand{\ReadingUnits}{225}
+\newcommand{\ReadingCore}{81}
+\newcommand{\ReadingSources}{370}
+\newcommand{\ReadingHours}{1514}
 \newcommand{\SittingMax}{15}
 \newcommand{\SittingPass}{12}
 \newcommand{\RetestGap}{7}
@@ -1175,7 +1213,7 @@ One unit earned from an outside result & 300 \\
 \newcommand{\ReadingRows}{\code{ALG-601} & Algorithms \& Problem Solving & 4 & 7 & 2 & 13 & 70 of 300 \\
 \code{SYS-601} & Distributed Systems \& System Design & 5 & 23 & 28 & 13 & 70 of 210 \\
 \code{CLD-502} & Cloud Architecture & 4 & 11 & 5 & 13 & 60 of 180 \\
-\code{GER-402} & German, for Life & 9 & 26 & 30 & 26 & 300 of 900 \\
+\code{GER-402} & German & 9 & 26 & 30 & 26 & 300 of 900 \\
 \code{DBS-701} & Database Systems & 7 & 16 & 4 & 14 & 80 of 300 \\
 \code{FIN-501} & Financial Modeling & 3 & 13 & 4 & 5 & 15 of 60 \\
 \code{MUS-101} & Piano & 4 & 4 & 1 & 5 & 9 of 45 \\
@@ -1189,4 +1227,5 @@ One unit earned from an outside result & 300 \\
 \code{THY-801} & Theory of Computation \& Cryptography & 3 & 10 & 5 & 13 & 70 of 180 \\
 \code{QNT-801} & Probability, Machine Learning \& Quantitative Methods & 5 & 27 & 3 & 12 & 60 of 180 \\
 \code{RES-901} & Independent Research Project & 6 & 1 & 0 & 8 & 50 of 240 \\
+\code{MAN-401} & Mandarin & 4 & 10 & 1 & 12 & 184 of 480 \\
 }

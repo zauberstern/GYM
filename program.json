@@ -90,7 +90,7 @@
     },
     {
       "code": "GER-402",
-      "title": "German, for Life",
+      "title": "German",
       "dir": "03_deutsch_c2",
       "group": "core",
       "priority": 3,
@@ -371,6 +371,27 @@
       "faculty": "research",
       "binding": "recording",
       "sitting": "not_applicable"
+    },
+    {
+      "code": "MAN-401",
+      "title": "Mandarin",
+      "dir": "17_mandarin",
+      "group": "spoken",
+      "priority": 7,
+      "hours": 480,
+      "quarters": {
+        "Q7": 11.5,
+        "Q8": 5.5,
+        "Q9": 23
+      },
+      "examiner": "Keyed HSK listening paper and a recorded conversation",
+      "tier": "B",
+      "pass_bar": "Two recorded defences in Standard Mandarin, each on material picked by the public beacon when the recording starts. Listening is sat on the listening section of an official HSK Level 4 paper, with the printed choices shown in pinyin, and scored 60% or higher against the official answer key. Speaking is a 20-minute unscripted conversation scored on the published rubric by two different AI models run separately from the recording, and both must place it at B1 or above. Every recording, prompt and model output is published unedited",
+      "stretch": "Conversational fluency: the same speaking defence placed at B2, on a new topic. The course goes on after the program ends",
+      "readiness": "A tone test at 90% (both tones of 50 unseen two-syllable words by several voices), one unseen HSK Level 4 listening section at 60%, and 100 hours of logged speaking",
+      "faculty": "arts",
+      "binding": "recording",
+      "sitting": "not_applicable"
     }
   ],
   "motto": "Stern für Stern",
@@ -446,7 +467,7 @@
       {
         "name": "Laureate",
         "min_xp": 40000,
-        "min_results": 17,
+        "min_results": 18,
         "pips": 5
       }
     ],
@@ -583,6 +604,10 @@
       },
       "MTH-501": {
         "exam": 1
+      },
+      "MAN-401": {
+        "listening": 1,
+        "speaking": 1
       }
     },
     "pass_criteria": {
@@ -600,7 +625,8 @@
       "PLT-501": "The picked game day runs from its one command on camera, and the verifier's summary shows zero invariant violations, every acknowledged write readable after recovery, and a recovery time no worse than twice the published one.",
       "LNX-601": "The picked fault is found and repaired inside the time limit, the named check passes on screen, and the benchmark's p99 returns to within 10% of the published tuned figure.",
       "SEC-701": "The picked attack is run live and is both blocked and recorded: the admission, network or runtime control refuses it, and the matching alert or flow record is shown on screen.",
-      "ACC-801": "The picked fabric fault is named with its evidence inside the time limit and the fabric passes its check after the fix, and the picked figure is rebuilt from the raw telemetry to within 5% of the published value."
+      "ACC-801": "The picked fabric fault is named with its evidence inside the time limit and the fabric passes its check after the fix, and the picked figure is rebuilt from the raw telemetry to within 5% of the published value.",
+      "MAN-401": "Listening: 60% or higher (27 of 45) against the official answer key. Speaking: two different AI models, run separately on the published rubric, both place the conversation at B1 or above."
     },
     "limit_minutes_exam": 240
   },
@@ -648,7 +674,8 @@
       "PLT-501": 50,
       "LNX-601": 40,
       "SEC-701": 56,
-      "ACC-801": 40
+      "ACC-801": 40,
+      "MAN-401": 184
     }
   }
 }

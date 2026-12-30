@@ -1,4 +1,4 @@
-# GER-402: German, for Life
+# GER-402: German
 
 | Group | Units | Planned hours | Result decided by | Evidence tier |
 | :--- | :---: | :---: | :--- | :--- |

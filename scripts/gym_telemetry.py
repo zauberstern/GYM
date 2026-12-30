@@ -415,6 +415,7 @@ def compute_stats() -> dict:
         "advanced": adv,
         "foundation": found,
         "platform": plat,
+        "spoken": group_totals("spoken"),
         "scale": scale(program, per),
         "units_total": sum(p["units"] for p in per.values()),
         "units_earned": sum(p["units"] for p in per.values() if p["passed"]),

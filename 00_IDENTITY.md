@@ -31,7 +31,7 @@ Motto: *Stern für Stern*, star by star. On the site and the README it appears i
 
 One idea carries everything: **the lecture had nine hundred years. Look up.** This is the university someone would invent tonight, and it teaches by dares.
 
-- **The front page makes the reader feel something. The record proves it.** `docs/index.html` holds the belief, the star and the seventeen dares. Every table, rule, percentage and hash belongs on `docs/record.html`.
+- **The front page makes the reader feel something. The record proves it.** `docs/index.html` holds the belief, the star and the dares. Every table, rule, percentage and hash belongs on `docs/record.html`.
 - **A course is introduced by its dare**, in the imperative and short enough to remember: *Build a database. Pull the plug. Lose nothing.* The title comes second. A dare must never contradict the course's pass bar.
 - **Name the craft, never the certificate.** Exams, levels and vendor names are milestones. They belong in the pass bars on the record, and no course title or dare may carry one.
 - **Never open with an apology, an inventory or an explanation.** Leave something for the reader to find.
@@ -44,7 +44,7 @@ One idea carries everything: **the lecture had nine hundred years. Look up.** Th
 
 <img src="assets/identity/seal.svg" width="220" align="right" alt="The ceremonial seal with every point lit" />
 
-The seal sets the star inside a rim of 364 marks, one for each day of a year, with four small stars for the electives and four square bolts on the inner ring for the platform courses: the bedrock the star is fixed to. The centre of the star stands for the mathematics foundation that the other courses rest on.
+The seal sets the star inside a rim of 364 marks, one for each day of a year, with four small stars for the electives and four square bolts on the inner ring for the platform courses: the bedrock the star is fixed to. A crescent beside the star is the Mandarin course, which keeps its own orbit. The centre of the star stands for the mathematics foundation that the other courses rest on.
 
 It exists in two forms. The **ceremonial seal**, shown here, has every point gold and is used on the handbook. The **living seal** on the README and the front page is drawn from the ledger:
 
@@ -52,6 +52,7 @@ It exists in two forms. The **ceremonial seal**, shown here, has every point gol
 - a small star is gold only when its elective has one;
 - a bolt is gold only when its platform course has one;
 - the centre is gold only when the mathematics foundation has one;
+- the crescent is gold only when Mandarin has one;
 - a day on the rim is drawn in full only if a session was logged on it.
 
 `make audit` fails if the published seal does not match the ledger, and a test checks that no point can be gold without a result.
@@ -66,7 +67,7 @@ Every crest uses the same shield: a midnight band with the star, a field in the 
 | :--- | :--- | :--- |
 | Computing | blue `#1F5FA8` | `ALG-601` a branching tree, `SYS-601` three linked nodes, `CLD-502` a cloud, `DBS-701` a stack of discs, `SIL-701` a chip, `THY-801` a key |
 | Finance | green `#1E6B4E` | `FIN-501` a ledger grid, `FIN-502` a balance, `QNT-801` a bell curve |
-| Language and Music | purple `#6B3F8F` | `GER-402` a bridge, `MUS-101` piano keys |
+| Language and Music | purple `#6B3F8F` | `GER-402` a bridge, `MAN-401` a moon gate, `MUS-101` piano keys |
 | Research | red `#9B2D2A` | `RES-901` a pair of dividers |
 
 ## Type
@@ -96,7 +97,7 @@ Reading earns XP only through tests: 15 for a unit passed closed-book, 25 more w
 | Fellow | 5,000 | 1 |
 | Senior Fellow | 12,000 | 3 |
 | Master | 25,000 | 8 |
-| Laureate | 40,000 | 17 |
+| Laureate | 40,000 | 18 |
 
 **Honours** mark habits and milestones: the first logged session, a kept week, four kept weeks in a row, the first timed mock, well-calibrated recall, the first outside result, and so on. They carry service titles, from First Muster (the first logged session) to the Grand Order of the Zauberstern (a result in every course). Six belong to reading: First Sortie (first unit passed), The Counterattack (first unit retained), Combined Arms (first mixed set passed), The Scout's Eye (20 predictions within 10 points of the mark on average), Citadel Taken (every unit of one source retained) and The Marshal's Baton (every core source of one course retained). No ribbon borrows the name of a real military decoration. Each is awarded by the same script on the date the ledger first satisfies it, and shown as a medal. The full list is in `program.json` under `standing.honours`.
 

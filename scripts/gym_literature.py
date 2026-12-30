@@ -34,8 +34,8 @@ FEEDS = ("outside", "exam", "general", "artifact", "readiness", "reading", "list
 SLUG = re.compile(r"[a-z0-9][a-z0-9_]{1,31}")
 UNIT_ID = re.compile(r"u\d{2}")
 FORBIDDEN = ("z-library", "z_library", "1lib", "z-lib", "copyright act", "all rights reserved")
-# Characters allowed outside mathematics: ASCII, Latin-1 letters, and German quotation marks.
-ALLOWED_EXTRA = set("äöüÄÖÜßéèêàáâçñóòôíîúûëïæøåÉÈÀÇ„“”’°§€£·×")
+# Characters allowed outside mathematics: ASCII, Latin-1 letters, German quotation marks and pinyin tone marks.
+ALLOWED_EXTRA = set("äöüÄÖÜßéèêàáâçñóòôíîúûëïæøåÉÈÀÇ„“”’°§€£·×" "āǎēěīǐìōǒūǔùǖǘǚǜ")  # the second string is pinyin
 DIGEST_DIRS = {
     "CLD-502": "02_aws_solutions_architect/references/summaries",
     "GER-402": "03_deutsch_c2/01_readings/digests",

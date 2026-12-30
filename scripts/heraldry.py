@@ -206,6 +206,13 @@ def _charge(code: str, col: str):
                 s.append(rect(36 + 17.5 * k, 60 + 17.5 * r, 13, 13, fill=P))
         s += [line([(30, 66.5 + 17.5 * r), (36, 66.5 + 17.5 * r)], P, 2.6) for r in range(3)]
         s += [line([(84, 66.5 + 17.5 * r), (90, 66.5 + 17.5 * r)], P, 2.6) for r in range(3)]
+    elif code == "MAN-401":  # a moon gate: a garden wall with a round way through
+        s.append(poly([(26, 62), (34, 56), (86, 56), (94, 62), (94, 66), (26, 66)], fill=P))
+        s.append(rect(32, 69, 56, 37, fill=P))
+        s.append(poly(arc_pts(60, 88, 16.5, 16.5, 125, 415, 40), fill=col))
+        s.append(rect(50.5, 100, 19, 7, fill=col))
+        s.append(line([(26, 109), (50, 109)], P, 4))
+        s.append(line([(70, 109), (94, 109)], P, 4))
     elif code == "RES-901":  # a pair of dividers
         s += [line([(60, 62), (43, 108)], P, 4.5), line([(60, 62), (77, 108)], P, 4.5)]
         s.append(line(arc_pts(60, 62, 30, 30, 70, 110, 12), P, 3))
@@ -349,12 +356,23 @@ def bolt(cx, cy, r, deg, lit=True):
     return [poly(pts, fill=MIDNIGHT, stroke=GOLD, sw=r * 0.16, op=0.75)]
 
 
+def moon(cx, cy, r, deg, lit=True):
+    """A crescent: the spoken-Mandarin course, which keeps its own orbit outside the star."""
+    outer, inner = arc_pts(0, 0, r, r, 50.3, 309.7, 40), arc_pts(0.42 * r, 0, 0.8 * r, 0.8 * r, 285.9, 74.1, 32)
+    a = math.radians(deg)
+    pts = [(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)) for x, y in outer + inner]
+    if lit:
+        return [poly(pts, fill=GOLD_LIGHT, stroke=MIDNIGHT, sw=r * 0.08)]
+    return [poly(pts, fill=MIDNIGHT, stroke=GOLD, sw=r * 0.1, op=0.75)]
+
+
 def seal_svg(name: str, place: str, year: int, core_lit=None, elective_lit=None, days=None, prefix: str = "s", size: int | None = None,
-             hub_lit=None, platform_lit=None) -> str:
+             hub_lit=None, platform_lit=None, moon_lit=None) -> str:
     """The round seal. With no record passed in, every point is lit (the ceremonial form).
 
     core_lit: eight booleans in course order. elective_lit: four booleans. hub_lit: the foundation course.
     platform_lit: four booleans, one per platform course, drawn as bolts on the inner ring.
+    moon_lit: the spoken-Mandarin course, a crescent beside the star.
     days: 364 booleans, oldest first; a True day is drawn as a full tick on the rim.
     """
     c = 300
@@ -379,6 +397,7 @@ def seal_svg(name: str, place: str, year: int, core_lit=None, elective_lit=None,
         on = True if core_lit is None else bool(platform_lit[j]) if platform_lit else False
         x, y = polar(c, c, 176, deg)
         s += bolt(x, y, 8.5, deg, lit=on)
+    s += moon(*polar(c, c, 160, 22.5), 15, -25, lit=True if core_lit is None else bool(moon_lit))
     legend = g.on_circle(name.upper(), c, c, 228, "display_bold", 31, GOLD, tracking=5.5)
     legend += g.on_circle(f"{place} · {year}".upper(), c, c, 249, "display", 21, GOLD, tracking=4.5, bottom=True)
     for deg in (90, 270):
