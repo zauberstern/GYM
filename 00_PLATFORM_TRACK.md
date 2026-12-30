@@ -12,7 +12,7 @@ A certificate gets an application past a filter. A demo that works proves little
 
 | Code | Course | Quarters | Hours | Exams | Project |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| `PLT-501` | [Infrastructure as Code & Kubernetes](13_platform_engineering/README.md) | 1, 2 | 240 | Terraform Associate (004), CKA | [A platform that survives five game days](13_platform_engineering/PROJECT.md) |
+| `PLT-501` | [Platform Engineering](13_platform_engineering/README.md) | 1, 2 | 240 | Terraform Associate (004), CKA | [A platform that survives five game days](13_platform_engineering/PROJECT.md) |
 | `LNX-601` | [Linux Systems & the Hardware Boundary](14_linux_systems/README.md) | 4, 5 | 180 | LFCS | [A tuned host and a low-jitter data plane](14_linux_systems/PROJECT.md) |
 | `SEC-701` | [Cluster Security & Networking](15_cluster_security_and_networking/README.md) | 5, 6 | 270 | CKNE, CKS | [A cluster for tenants who do not trust each other](15_cluster_security_and_networking/PROJECT.md) |
 | `ACC-801` | [Parallel Computing & Accelerators](16_accelerated_computing/README.md) | 8, 9 | 180 | None (stretch: NVIDIA AI Networking) | [One kernel, one fabric, one serving benchmark](16_accelerated_computing/PROJECT.md) |

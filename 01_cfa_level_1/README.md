@@ -1,4 +1,4 @@
-# FIN-502: CFA Level I
+# FIN-502: Finance & Investment
 
 | Group | Units | Planned hours | Result decided by | Evidence tier |
 | :--- | :---: | :---: | :--- | :--- |

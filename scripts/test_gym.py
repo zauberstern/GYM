@@ -178,6 +178,8 @@ Example inside code block (MUST be ignored):
     def test_front_page_dares_and_honest_star(self) -> None:
         import build_dashboard as bd
         stats = gym_telemetry.compute_stats()
+        for c in stats["courses"]:  # the craft is the goal; certificates and levels are milestones, named only in the pass bars
+            self.assertIsNone(re.search(r"\b(AWS|CFA|CKA|CKS|LFCS|SOA|SAA|SAP|[ABC][12]|Level|Codeforces|Expert)\b", c["title"] + " " + bd.DARES[c["code"]]), c["code"])
         self.assertEqual(set(bd.DARES), {c["code"] for c in stats["courses"]}, "Every course needs exactly one dare")
         self.assertEqual(bd.star_chart(stats).count('class="piece lit"'), stats["results_passed"], "A light may be gold only with a result")
         for c in stats["courses"]:

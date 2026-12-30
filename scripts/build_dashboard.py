@@ -490,17 +490,17 @@ def reading_rows(stats: dict) -> list[tuple]:
 # ----------------------------------------------------------------------------- site: the front page
 
 # The front page is the brand and nothing else: what the university believes, the seventeen dares and the star
-# they light. Every table, rule and hash lives on record.html. A dare may be bold, but it must agree with the
+# they light. Every table, rule and hash lives on record.html. A dare names the craft, never a certificate, and must not contradict the
 # course's pass bar in program.json, which the record page prints in full.
 DARES = {
-    "ALG-601": "Walk into twenty contests. Walk out an Expert.",
+    "ALG-601": "Sit down with a problem you have never seen. Get up with the answer.",
     "SYS-601": "Keep a service alive for ninety days. Attack it every week.",
-    "CLD-502": "Pass the AWS architect exam. Then pass the hard one.",
-    "GER-402": "Arrive ordering coffee. Leave arguing with Thomas Mann.",
+    "CLD-502": "Build on other people's computers as if every one of them will fail.",
+    "GER-402": "Dream in a second language. Never finish learning it.",
     "DBS-701": "Build a database. Pull the plug. Lose nothing.",
     "FIN-501": "A blank sheet, a running clock. Make it balance.",
     "MUS-101": "One piano, one take. The wrong notes stay in.",
-    "FIN-502": "Enter a very quiet room. Leave with CFA Level I.",
+    "FIN-502": "Know what a thing is worth before anyone tells you the price.",
     "MTH-501": "Learn to reason about luck without needing any.",
     "PLT-501": "Raise a platform from code. Wreck it five times. Time the recovery.",
     "LNX-601": "Hunt down the slowest request in ten thousand.",
@@ -737,6 +737,7 @@ def render_home(stats: dict) -> str:
   <div><h2>Let chance ask the questions.</h2><p>The camera is running. A public lottery draws the topic. Begin.</p></div>
   <div><h2>Forget it, then win it back.</h2><p>Every chapter returns a week later with new questions and the book shut.</p></div>
   <div><h2>Keep the defeats.</h2><p>They stay on the record for good. Gold looks better beside them.</p></div>
+  <div><h2>Pass the exams, then outgrow them.</h2><p>A certificate marks a day. The craft asks for the rest of your life.</p></div>
 </section>
 <section class="wrap dares" id="dares">
   <h2>{total.capitalize()} dares.</h2>
@@ -914,7 +915,7 @@ def render_record(stats: dict) -> str:
             out.append(f"""
           <tr>
             <td class="code" style="color:{colour_of(stats, c)}">{e(c['code'])}</td>
-            <td><a href="{blob}{e(c['dir'])}/README.md">{e(c['title'])}</a><details><summary>What it takes</summary><p>{e(c['pass_bar'])}.</p></details></td>
+            <td><a href="{blob}{e(c['dir'])}/README.md">{e(c['title'])}</a><details><summary>What turns it gold</summary><p>{e(c['pass_bar'])}.</p></details></td>
             <td class="num">{g(c['units'])}</td>
             <td class="num">{g(c['logged_h'])} of {c['hours']} h<div class="bar{' done' if c['passed'] else ''}"><i style="width:{frac:.1f}%"></i></div></td>
             <td>{score_cell}</td>
@@ -1015,7 +1016,7 @@ def render_record(stats: dict) -> str:
   <p class="asof">As it stood on {end.day} {end.strftime('%B %Y')}.</p>
 
   <h2 id="record">Courses</h2>
-  <p>A course is won when its result exists and a stranger can look it up. One unit is {stats['unit_rule']['hours_per_unit']} hours of work, the same as an ECTS credit.</p>
+  <p>A course is won when its result exists and a stranger can look it up. Gold marks a milestone, and the craft goes on past it. One unit is {stats['unit_rule']['hours_per_unit']} hours of work, the same as an ECTS credit.</p>
   <h3>Core program: {g(stats['core']['units_earned'])} of {g(stats['core']['units'])} units</h3>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('core')}</tbody></table></div>
   <h3>Platform track: {g(stats['platform']['units_earned'])} of {g(stats['platform']['units'])} units</h3>

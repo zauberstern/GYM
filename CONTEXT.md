@@ -18,13 +18,13 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 | :-: | :--- | :--- | :--- |
 | 1 | `ALG-601` | Algorithms & Problem Solving | [`07_algorithmic_thinker/`](07_algorithmic_thinker/README.md) |
 | 1 | `SYS-601` | Distributed Systems & System Design | [`05_system_design_and_eng/`](05_system_design_and_eng/README.md) |
-| 1 | `PLT-501` | Infrastructure as Code & Kubernetes (quarter 1 with `CLD-502`: SAA-C03, Terraform Associate and CKA inside twelve weeks) | [`13_platform_engineering/`](13_platform_engineering/README.md) |
-| 2 | `CLD-502` | AWS Solutions Architecture | [`02_aws_solutions_architect/`](02_aws_solutions_architect/README.md) |
-| 3 | `GER-402` | German to Full Fluency (A2 to C2) | [`03_deutsch_c2/`](03_deutsch_c2/README.md) |
+| 1 | `PLT-501` | Platform Engineering (quarter 1 with `CLD-502`: SAA-C03, Terraform Associate and CKA inside twelve weeks) | [`13_platform_engineering/`](13_platform_engineering/README.md) |
+| 2 | `CLD-502` | Cloud Architecture | [`02_aws_solutions_architect/`](02_aws_solutions_architect/README.md) |
+| 3 | `GER-402` | German, for Life | [`03_deutsch_c2/`](03_deutsch_c2/README.md) |
 | 4 | `DBS-701` | Database Systems | [`06_dbms_and_oss_creator/`](06_dbms_and_oss_creator/README.md) |
-| 5 | `FIN-501` | Financial Modeling in Excel | [`excel-portfolio/`](excel-portfolio/README.md) |
-| 5 | `MUS-101` | Piano for Beginners | [`04_piano_beginner/`](04_piano_beginner/README.md) |
-| 6 | `FIN-502` | CFA Level I | [`01_cfa_level_1/`](01_cfa_level_1/README.md) |
+| 5 | `FIN-501` | Financial Modeling | [`excel-portfolio/`](excel-portfolio/README.md) |
+| 5 | `MUS-101` | Piano | [`04_piano_beginner/`](04_piano_beginner/README.md) |
+| 6 | `FIN-502` | Finance & Investment | [`01_cfa_level_1/`](01_cfa_level_1/README.md) |
 | 4 | `LNX-601` | Linux Systems & the Hardware Boundary (quarters 4 and 5) | [`14_linux_systems/`](14_linux_systems/README.md) |
 | 5 | `SEC-701` | Cluster Security & Networking (quarters 5 and 6) | [`15_cluster_security_and_networking/`](15_cluster_security_and_networking/README.md) |
 | 6 | `MTH-501` | Probability, Linear Algebra & Discrete Mathematics (quarters 5 and 6) | [`12_mathematics_foundation/`](12_mathematics_foundation/README.md) |

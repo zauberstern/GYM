@@ -1,4 +1,4 @@
-# CLD-502: AWS Solutions Architecture
+# CLD-502: Cloud Architecture
 
 | Group | Units | Planned hours | Result decided by | Evidence tier |
 | :--- | :---: | :---: | :--- | :--- |

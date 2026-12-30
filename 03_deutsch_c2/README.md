@@ -1,10 +1,10 @@
-# GER-402: German to Full Fluency (A2 to C2)
+# GER-402: German, for Life
 
 | Group | Units | Planned hours | Result decided by | Evidence tier |
 | :--- | :---: | :---: | :--- | :--- |
 | Core | `30` | `900h` | Keyed C2 model papers and recorded defences on beacon-picked material | B (public artifact with a recorded defence) |
 
-The target is full command of German at C2 and beyond in all four skills: reading, listening, writing and speaking. There is no certificate goal. A certificate would follow from the skill; the course aims at the skill.
+German is a lifelong companion here. C2 in all four skills (reading, listening, writing and speaking) is the milestone that turns the light gold, and the language goes on well past it. There is no certificate goal.
 
 ---
 

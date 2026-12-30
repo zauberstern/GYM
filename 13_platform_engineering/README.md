@@ -1,4 +1,4 @@
-# PLT-501: Infrastructure as Code & Kubernetes
+# PLT-501: Platform Engineering
 
 | Group | Units | Planned hours | Result decided by | Evidence tier |
 | :--- | :---: | :---: | :--- | :--- |

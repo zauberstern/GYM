@@ -70,7 +70,7 @@
     },
     {
       "code": "CLD-502",
-      "title": "AWS Solutions Architecture",
+      "title": "Cloud Architecture",
       "dir": "02_aws_solutions_architect",
       "group": "core",
       "priority": 2,
@@ -90,7 +90,7 @@
     },
     {
       "code": "GER-402",
-      "title": "German to Full Fluency (A2 to C2)",
+      "title": "German, for Life",
       "dir": "03_deutsch_c2",
       "group": "core",
       "priority": 3,
@@ -137,7 +137,7 @@
     },
     {
       "code": "FIN-501",
-      "title": "Financial Modeling in Excel",
+      "title": "Financial Modeling",
       "dir": "excel-portfolio",
       "group": "core",
       "priority": 5,
@@ -156,7 +156,7 @@
     },
     {
       "code": "MUS-101",
-      "title": "Piano for Beginners",
+      "title": "Piano",
       "dir": "04_piano_beginner",
       "group": "core",
       "priority": 5,
@@ -177,7 +177,7 @@
     },
     {
       "code": "FIN-502",
-      "title": "CFA Level I",
+      "title": "Finance & Investment",
       "dir": "01_cfa_level_1",
       "group": "core",
       "priority": 6,
@@ -216,7 +216,7 @@
     },
     {
       "code": "PLT-501",
-      "title": "Infrastructure as Code & Kubernetes",
+      "title": "Platform Engineering",
       "dir": "13_platform_engineering",
       "group": "platform",
       "priority": 1,

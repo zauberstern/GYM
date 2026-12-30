@@ -27,7 +27,7 @@ Each quarter is 12 weeks: 11 weeks of study and one assessment week. Hours are p
 | `DBS-701` Databases |  | 4 | 10 | 11 |  |  |  |  |  | 300 |
 | `MUS-101` Piano | 1.25 | 1.25 | 1.25 |  |  |  |  |  |  | 45 |
 | `FIN-501` Excel modeling |  | 5 |  |  |  |  |  |  |  | 60 |
-| `FIN-502` CFA Level I |  |  | 25 |  |  |  |  |  |  | 300 |
+| `FIN-502` Finance & Investment |  |  | 25 |  |  |  |  |  |  | 300 |
 | `LNX-601` Linux systems |  |  |  | 6.5 | 8.5 |  |  |  |  | 180 |
 | `MTH-501` Mathematics |  |  |  |  | 12.5 | 12.5 |  |  |  | 300 |
 | `SEC-701` Cluster security and networking |  |  |  |  | 12.5 | 10 |  |  |  | 270 |

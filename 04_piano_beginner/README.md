@@ -1,4 +1,4 @@
-# MUS-101: Piano for Beginners
+# MUS-101: Piano
 
 | Group | Units | Planned hours | Result decided by | Evidence tier |
 | :--- | :---: | :---: | :--- | :--- |

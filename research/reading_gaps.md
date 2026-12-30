@@ -51,7 +51,7 @@ Twenty-eight sources and hardly any theory. The course builds on Raft and Spanne
 
 Next in line: Saltzer, Reed and Clark, *End-to-End Arguments in System Design* (1984); Fischer, Lynch and Paterson on the impossibility of consensus (1985).
 
-## `CLD-502` AWS Solutions Architecture
+## `CLD-502` Cloud Architecture
 
 Plenty of exam guides, and none of the documents or papers in which AWS explains itself.
 
@@ -65,7 +65,7 @@ Plenty of exam guides, and none of the documents or papers in which AWS explains
 
 Next in line: The Firecracker paper (NSDI 2020); Bornholt and others on checking S3 with lightweight formal methods (SOSP 2021).
 
-## `GER-402` German to Full Fluency (A2 to C2)
+## `GER-402` German, for Life
 
 The course aims at C2 and its textbooks stop at C1. There is no C2 coursebook, no authoritative grammar and nothing on style.
 
@@ -93,7 +93,7 @@ Excellent on structures and isolation. Thin on the failure the course is really 
 
 Next in line: Hellerstein, Stonebraker and Hamilton, *Architecture of a Database System* (2007), for the whole-system view.
 
-## `FIN-501` Financial Modeling in Excel
+## `FIN-501` Financial Modeling
 
 Good on spreadsheets, light on valuation, and silent on the evidence that spreadsheets are usually wrong.
 
@@ -107,7 +107,7 @@ Good on spreadsheets, light on valuation, and silent on the evidence that spread
 
 Next in line: Damodaran's books on valuation, for hard cases such as young or loss-making companies.
 
-## `MUS-101` Piano for Beginners
+## `MUS-101` Piano
 
 A beginner's course with no beginner's method: pieces and scales, and nothing that connects them.
 
@@ -121,7 +121,7 @@ A beginner's course with no beginner's method: pieces and scales, and nothing th
 
 Next in line: Ericsson, Krampe and Tesch-Römer on deliberate practice (1993), already cited in the handbook.
 
-## `FIN-502` CFA Level I
+## `FIN-502` Finance & Investment
 
 The official curriculum is enough to pass, and mock exams are worth more than any book here. These five are for understanding what is being memorised.
 
@@ -149,7 +149,7 @@ Four core texts, one reference and no book on how to write a proof, although THY
 
 Next in line: Trefethen and Bau, *Numerical Linear Algebra* (1997), ahead of ACC-801.
 
-## `PLT-501` Infrastructure as Code & Kubernetes
+## `PLT-501` Platform Engineering
 
 Manuals and exam lists. Missing are the ideas behind the system, the craft of infrastructure code, and any research on breaking operators, which is the project itself.
 

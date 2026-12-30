@@ -37,7 +37,7 @@ One or two harder problems per course. Coursework covers the standard case; thes
 
 <a id="cld-502"></a>
 
-## `CLD-502`: AWS Solutions Architecture
+## `CLD-502`: Cloud Architecture
 
 ### CLD-ADV-01: Multi-Account Transitive Inspection & Zero Double-NAT FinOps
 - **Problem Space:** Enterprise AWS landing zones routinely burn `$15k to $40k/month` on avoidable NAT Gateway data-processing charges and cross-AZ data transfer, or silently drop packets due to asymmetric routing through centralized inspection VPCs.
@@ -71,7 +71,7 @@ One or two harder problems per course. Coursework covers the standard case; thes
 
 <a id="ger-402"></a>
 
-## `GER-402`: German to Full Fluency (A2 to C2)
+## `GER-402`: German, for Life
 
 ### GER-ADV-01: Four-Register Precision Matrix
 - **Problem Space:** Most advanced learners speak in one flat textbook register, sounding either overly stiff in casual settings or awkwardly blunt in executive Frankfurt negotiations.
@@ -107,7 +107,7 @@ One or two harder problems per course. Coursework covers the standard case; thes
 
 <a id="mus-101"></a>
 
-## `MUS-101`: Piano for Beginners
+## `MUS-101`: Piano
 
 ### MUS-ADV-01: Polyphonic Voice Dominance & Metric Independence
 - **Task:** Perform a 2-voice baroque piece (e.g., Bach *Minuet* or *Invention No. 1*) in one unedited take: play Pass 1 bringing out the right-hand melody (`mf`) over a soft left hand (`p`), then immediately on Pass 2 invert dominance (`LH mf` over `RH p`) without losing rhythmic steadiness or collapsing wrist ergonomics.
@@ -164,7 +164,7 @@ One or two harder problems per course. Coursework covers the standard case; thes
 
 <a id="plt-501"></a>
 
-## `PLT-501`: Infrastructure as Code & Kubernetes
+## `PLT-501`: Platform Engineering
 
 The five game days of the platform project. The beacon picks one for the recorded defence, and it is rerun live from its one command while the verifier runs.
 

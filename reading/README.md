@@ -8,14 +8,14 @@ The program names 355 books, papers, public courses, standards and scores. 77 of
 | :--- | :--- | :-: | :-: | :-: | :-: | :-: |
 | [`ALG-601`](ALG-601/README.md) | Algorithms & Problem Solving | 4 | 7 | 2 | 13 | 70 of 300 |
 | [`SYS-601`](SYS-601/README.md) | Distributed Systems & System Design | 5 | 23 | 28 | 13 | 70 of 210 |
-| [`CLD-502`](CLD-502/README.md) | AWS Solutions Architecture | 4 | 11 | 5 | 13 | 60 of 180 |
-| [`GER-402`](GER-402/README.md) | German to Full Fluency (A2 to C2) | 9 | 26 | 30 | 26 | 300 of 900 |
+| [`CLD-502`](CLD-502/README.md) | Cloud Architecture | 4 | 11 | 5 | 13 | 60 of 180 |
+| [`GER-402`](GER-402/README.md) | German, for Life | 9 | 26 | 30 | 26 | 300 of 900 |
 | [`DBS-701`](DBS-701/README.md) | Database Systems | 7 | 16 | 4 | 14 | 80 of 300 |
-| [`FIN-501`](FIN-501/README.md) | Financial Modeling in Excel | 3 | 13 | 4 | 5 | 15 of 60 |
-| [`MUS-101`](MUS-101/README.md) | Piano for Beginners | 4 | 4 | 1 | 5 | 9 of 45 |
-| [`FIN-502`](FIN-502/README.md) | CFA Level I | 1 | 3 | 0 | 21 | 150 of 300 |
+| [`FIN-501`](FIN-501/README.md) | Financial Modeling | 3 | 13 | 4 | 5 | 15 of 60 |
+| [`MUS-101`](MUS-101/README.md) | Piano | 4 | 4 | 1 | 5 | 9 of 45 |
+| [`FIN-502`](FIN-502/README.md) | Finance & Investment | 1 | 3 | 0 | 21 | 150 of 300 |
 | [`MTH-501`](MTH-501/README.md) | Probability, Linear Algebra & Discrete Mathematics | 4 | 1 | 0 | 22 | 150 of 300 |
-| [`PLT-501`](PLT-501/README.md) | Infrastructure as Code & Kubernetes | 5 | 10 | 0 | 9 | 50 of 240 |
+| [`PLT-501`](PLT-501/README.md) | Platform Engineering | 5 | 10 | 0 | 9 | 50 of 240 |
 | [`LNX-601`](LNX-601/README.md) | Linux Systems & the Hardware Boundary | 3 | 9 | 0 | 8 | 40 of 180 |
 | [`SEC-701`](SEC-701/README.md) | Cluster Security & Networking | 4 | 10 | 0 | 10 | 56 of 270 |
 | [`ACC-801`](ACC-801/README.md) | Parallel Computing & Accelerators | 5 | 9 | 0 | 8 | 40 of 180 |
