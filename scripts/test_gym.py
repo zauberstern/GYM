@@ -1009,6 +1009,8 @@ class TestReading(unittest.TestCase):
             saved = gym_commit.REGISTER_PATH
             try:
                 gym_commit.REGISTER_PATH = Path(tmp) / "commitments.jsonl"
+                versions = SCRIPTS_DIR.parent / "ledger" / "syllabus_versions"
+                kept_before = sorted((f.name, f.stat().st_mtime_ns) for f in versions.glob("*.json"))
                 with contextlib.redirect_stdout(io.StringIO()):
                     gym_commit.cmd_init(None)
                     before = len(gym_commit.read_register())
@@ -1021,7 +1023,7 @@ class TestReading(unittest.TestCase):
                 self.assertEqual((line["kind"], line["bank_sha256"], line["units"]), ("syllabus", gym_literature.bank_hash(lit), sum(1 for _ in gym_literature.iter_units(lit))))
                 self.assertTrue(gym_commit.verify_register()[0])
                 self.assertEqual(gym_commit.check(self.program, {}), [], "a syllabus line breaks no register rule")
-                self.assertFalse((SCRIPTS_DIR.parent / "ledger" / "syllabus_versions" / (line["bank_sha256"] + ".json")).exists(), "a test never writes to the real ledger")
+                self.assertEqual(sorted((f.name, f.stat().st_mtime_ns) for f in versions.glob("*.json")), kept_before, "a test never writes to the real ledger")
             finally:
                 gym_commit.REGISTER_PATH = saved
 

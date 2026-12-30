@@ -72,7 +72,7 @@ Scheduled in quarters 5 to 8, after the foundation. See the [schedule](00_SCHEDU
 
 ## Reading
 
-A source counts as read here only when each of its units has been passed twice with the book closed: once on a test form the public beacon picks, and again on the other form at least 7 days later. A sitting is 15 points, and 12 passes. 60 of the 300 listed sources are core reading, split into 178 units of 1,144 hours in all. 0 unit(s) passed closed-book, 0 passed again on the other form at least 7 days later, 0 due for that second sitting. The problem bank's hash is not on the commitment register yet, so sittings earn no XP until `make syllabus` is run.
+A source counts as read here only when each of its units has been passed twice with the book closed: once on a test form the public beacon picks, and again on the other form at least 7 days later. A sitting is 15 points, and 12 passes. 60 of the 300 listed sources are core reading, split into 178 units of 1,144 hours in all. 0 unit(s) passed closed-book, 0 passed again on the other form at least 7 days later, 0 due for that second sitting. The problem bank's hash is on the commitment register.
 
 | Course | Core sources | Reference | Set aside | Units | Hours | Passed | Retained |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -131,7 +131,7 @@ XP per logged hour: 10 traced, 6 timed, 3 self-reported. 1 per card review, 20 p
 | **B** | Public artifact anyone can run, watch or read, plus a recorded defence of it on material picked by a public random beacon, marked against a pass mark published beforehand. It shows the artifact works and that the student could handle unprepared material on camera. |
 | **C** | Self-reported log: hours, notes and practice scores recorded by the student. Workload only, never a result. |
 
-Each line of the session log carries the hash of the line before it, a public random value from the moment it was started, and timestamps signed by two outside authorities (1 of 1 lines so far). Pass bars, outside accounts and exam bookings are registered and timestamped before their outcome is known (21 of 21 register lines stamped, 0 exam booking(s)). That shows the record was written when it says and was not edited afterwards. It does not show that a logged session was spent studying, or that unsupervised work was unaided, which is why hours earn no units here. What this record can and cannot show: [`00_VERIFICATION.md`](00_VERIFICATION.md).
+Each line of the session log carries the hash of the line before it, a public random value from the moment it was started, and timestamps signed by two outside authorities (1 of 1 lines so far). Pass bars, outside accounts and exam bookings are registered and timestamped before their outcome is known (22 of 22 register lines stamped, 0 exam booking(s)). That shows the record was written when it says and was not edited afterwards. It does not show that a logged session was spent studying, or that unsupervised work was unaided, which is why hours earn no units here. What this record can and cannot show: [`00_VERIFICATION.md`](00_VERIFICATION.md).
 
 ```bash
 make verify-external
