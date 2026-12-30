@@ -128,11 +128,11 @@ def study_days(stats: dict) -> list[bool]:
 def living_seal(stats: dict, size: int | None = None, prefix: str = "s") -> str:
     core, adv = core_and_electives(stats)
     p = stats["program"]
-    found = [c["passed"] for c in stats["courses"] if c["group"] == "foundation"]
+    found = {c["code"]: c["passed"] for c in stats["courses"] if c["group"] == "foundation"}
     plat = [c["passed"] for c in stats["courses"] if c["group"] == "platform"]
     moon = [c["passed"] for c in stats["courses"] if c["group"] == "spoken"]
     return H.seal_svg(p["name"], p["city"], p["founded"], [c["passed"] for c in core], [c["passed"] for c in adv],
-                      study_days(stats), prefix=prefix, size=size, hub_lit=bool(found) and all(found), platform_lit=plat, moon_lit=bool(moon) and all(moon))
+                      study_days(stats), prefix=prefix, size=size, hub_lit=found.get("MTH-501"), halo_lit=found.get("STO-601"), platform_lit=plat, moon_lit=bool(moon) and all(moon))
 
 
 def scale_sentences(stats: dict) -> list[str]:
@@ -357,7 +357,7 @@ The seal is drawn from the record every time the ledger changes. Nothing on it c
 - **Eight points, eight core courses.** A point turns gold when its course has an outside result with a public link. Until then it is an outline.
 - **Four small stars, four electives.** Same rule.
 - **Four bolts on the inner ring, four platform courses.** Same rule. They are the bedrock the star is fixed to.
-- **The centre is the mathematics foundation.** It turns gold when that course has its result.
+- **The centre is the mathematics foundation, and the ring round it is stochastic calculus.** Each turns gold when its course has a result.
 - **The crescent is Mandarin.** It is learned by ear alone and turns gold like the rest.
 - **The rim is a year.** It carries 364 marks, one per day, ending on the date of the latest log line. A day with a logged session is drawn in full.
 
@@ -390,6 +390,8 @@ Linux, Terraform, Kubernetes, cluster security and networking, and accelerators:
 {table('platform')}
 
 ### Mathematics foundation ({g(stats['foundation']['units'])} units, {stats['foundation']['hours']:,} hours)
+
+Probability, linear algebra and discrete mathematics in quarters 5 and 6, then stochastic calculus and the Green Book in quarter 10.
 
 | Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
@@ -522,6 +524,7 @@ DARES = {
     "MUS-101": "One piano, one take. The wrong notes stay in.",
     "FIN-502": "Know what a thing is worth before anyone tells you the price.",
     "MTH-501": "Learn to reason about luck without needing any.",
+    "STO-601": "Follow a path no one can predict. Name its price.",
     "PLT-501": "Raise a platform from code. Wreck it five times. Time the recovery.",
     "LNX-601": "Hunt down the slowest request in ten thousand.",
     "SEC-701": "Burgle your own cluster eight ways. Get caught every time.",
@@ -577,7 +580,9 @@ def star_chart(stats: dict) -> str:
     for j, course in enumerate(by["platform"]):
         x, y = H.polar(c, c, 243, 45 + 90 * j)
         out.append(piece(course, H.bolt(x, y, 13, 45 + 90 * j, lit=False), H.bolt(x, y, 13, 45 + 90 * j), 9 + j, disc(x, y)))
-    out.append(piece(by["foundation"][0], H.hub(c, c, 25, lit=False), H.hub(c, c, 25), 8, disc(c, c)))
+    base, ring = by["foundation"]
+    out.append(piece(ring, H.halo(c, c, 43, 7, lit=False), H.halo(c, c, 43, 7), 18, f'<circle cx="{c}" cy="{c}" r="43" fill="none" stroke="transparent" stroke-width="22" pointer-events="stroke"/>'))
+    out.append(piece(base, H.hub(c, c, 25, lit=False), H.hub(c, c, 25), 8, disc(c, c)))
     x, y = H.polar(c, c, 205, 22.5)
     out.append(piece(by["spoken"][0], H.moon(x, y, 22, -25, lit=False), H.moon(x, y, 22, -25), 17, disc(x, y)))
     return (f'<svg id="star" viewBox="0 0 600 600" role="group" aria-label="The star of the university: {stats["results_passed"]} of {len(stats["courses"])} lights lit">{"".join(out)}</svg>')

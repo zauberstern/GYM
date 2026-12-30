@@ -3836,6 +3836,265 @@ Answer: $1 - \Phi(1.5) \approx 0.0668$; $30000 + 1.645 \cdot 2000 = 33290$ EUR.
 \end{itemize}
 
 \clearpage
+\section{\texorpdfstring{\code{STO-601}}{STO-601} Stochastic Calculus \& Quant Problem Solving}
+
+\subsection{Stochastic Calculus for Finance II: Continuous-Time Models}
+
+\hbtest{STO-601/shreve2/u01}{Brownian motion, quadratic variation and martingales}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item $Cov(W_s, W_t) = s$, because $W_t = W_s + (W_t - W_s)$ and the increment is independent of $W_s$. The increment is normal with mean 0 and variance $t - s$.
+\item $T$ for Brownian motion, with probability one. Zero for a continuously differentiable function. That difference is the whole reason Itô calculus has an extra term.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Put in $W_2 = -1$.
+\item Use $Cov(W_s, W_t) = s$ and divide by both standard deviations.
+\end{enumerate}
+Answer: $E[W_5^2 | F_2] = 4$. Correlation: $2/\sqrt{2 \cdot 18} = \frac{1}{3}$.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] $E[e^{2(W_t - W_s)}] = e^{2(t-s)}$, so $c = 2$. Then $E[e^{2W_3} | F_1] = e^{2W_1 + 2 \cdot 2} = e^{5} = 148.4$.
+\item[\code{a2}] $P(max_{t \le 4} W_t \ge 3) = 2P(W_4 \ge 3) = 2(1 - \Phi(1.5)) = 0.1336$.
+\item[\code{b1}] Expand $(W_s + D)^3$ with $D$ normal, mean 0, variance $t-s$: $E[W_t^3 | F_s] = W_s^3 + 3(t-s)W_s$, and subtracting $3tW_s$ leaves $W_s^3 - 3sW_s$. Hence $E[W_5^3 | F_2] = 1 + 3 \cdot 3 \cdot 1 = 10$.
+\item[\code{b2}] By symmetry and reflection, $2\Phi(-6/3) = 2\Phi(-2) = 0.0455$. After time 9: $1 - 0.0455 = 0.9545$.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Quadratic variation is the limit of the sum of squared increments as the partition is refined.
+\item For a smooth function each squared increment is of order the step squared, so the sum tends to zero.
+\item For Brownian motion each squared increment has mean equal to the step length, so the sum tends to the elapsed time.
+\item The variance of that sum tends to zero, so the limit is a constant and not a random quantity.
+\item Consequently Brownian paths are nowhere differentiable, and second-order terms survive in a Taylor expansion.
+\end{itemize}
+
+\hbtest{STO-601/shreve2/u02}{The Itô integral and Itô's formula}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item For a square-integrable adapted integrand, $E[\int_0^T H_t dW_t] = 0$ and, by Itô's isometry, the variance is $E[\int_0^T H_t^2 dt]$.
+\item So that the position is chosen before the next increment is seen. That keeps the integral a martingale; in trading terms, no one trades on a price that has not happened yet.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Put the three derivatives into Itô's formula.
+\item Take expectations; the $dW$ part vanishes.
+\end{enumerate}
+Answer: $d(tW_t^2) = (W_t^2 + t) dt + 2tW_t dW_t$. $E[TW_T^2] = \int_0^T 2t dt = T^2$.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] $d(W^4) = 4W^3 dW + 6W^2 dt$. Taking expectations, $E[W_t^4] = 6\int_0^t s ds = 3t^2$, which is 12 at $t = 2$.
+\item[\code{a2}] The integrand is deterministic, so the integral is normal with mean 0 and variance $\int_0^2 t^4 dt = 6.4$. $P = 1 - \Phi(4/2.530) = 1 - \Phi(1.581) = 0.0569$.
+\item[\code{b1}] $d(W^3) = 3W^2 dW + 3W dt$. The integral has mean 0 and, by isometry, variance $\int_0^2 3t^2 dt = 8$.
+\item[\code{b2}] Normal with mean 0 and variance $\int_0^1 (1-t)^2 dt = \frac{1}{3}$. $P = \Phi(-\sqrt{3}) = \Phi(-1.732) = 0.0416$.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Split the interval and Taylor-expand the function over each small step to second order.
+\item The terms in $dt$ and $dW$ give the ordinary chain rule.
+\item The squared increments of $W$ add up to elapsed time, so $dW dW = dt$ and the term $\frac{1}{2} f_{xx} dt$ survives.
+\item The terms in $dt dt$ and $dt dW$ vanish as the partition is refined.
+\item Result: $df = (f_t + \frac{1}{2} f_{xx}) dt + f_x dW$; ordinary calculus stops at first order and misses the $f_{xx}$ term.
+\end{itemize}
+
+\hbtest{STO-601/shreve2/u03}{Change of measure and risk-neutral pricing}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item $Z$ must be non-negative (positive for the two measures to agree on which events are impossible) and have $E[Z] = 1$.
+\item The discounted price of every traded asset, for a stock that pays no dividend $e^{-rt} S_t$. Under that measure the stock itself drifts at the risk-free rate $r$, whatever its real-world drift.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Work out the two means.
+\item Divide each by 0.20 and look up $\Phi$.
+\end{enumerate}
+Answer: $\theta = 0.40$. Real world: $\Phi(0.45) = 0.674$. Risk neutral: $\Phi(0.05) = 0.520$.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Under $Q$, $E[S_T^2] = S_0^2 e^{(2r + \sigma^2)T}$. Discounting gives $S_0^2 e^{(r + \sigma^2)T} = 100 e^{0.11} = 111.63$.
+\item[\code{a2}] $V(t,S) = e^{-r(T-t)}(ln(S/S_0) + (r - \sigma^2/2)(T-t))$. Today: $e^{-0.1} \cdot 0.03 \cdot 2 = 0.0543$. Hedge: $V_S = e^{-0.1}/50 = 0.0181$ shares.
+\item[\code{b1}] Under $Q$, $E[S_T^{-1}] = S_0^{-1} e^{(-r + \sigma^2)T}$. Discounting gives $0.05 e^{-0.08 + 0.0625} = 0.05 e^{-0.0175} = 0.0491$.
+\item[\code{b2}] $Z = e^{-0.3W_9 - 0.405}$. Under $Q$, $W_9$ is normal with mean $-2.7$ and standard deviation 3, so $Q(W_9 > 0) = 1 - \Phi(0.9) = 0.1841$. $E^P[Z^2] = e^{\theta^2 T} = e^{0.81} = 2.248$.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Girsanov's theorem changes the drift of the Brownian motion and leaves its volatility alone.
+\item The new measure is chosen so that every discounted asset price is a martingale.
+\item Martingale representation says any payoff in the model can be written as a starting value plus an integral against the driving Brownian motion.
+\item That integral is a trading strategy, so the payoff can be replicated, and its price must be the cost of the replication.
+\item The discounted expectation computes that cost; the measure is a device for it and makes no forecast.
+\end{itemize}
+
+\hbtest{STO-601/shreve2/u04}{Stochastic differential equations and their partial differential equations}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item Given the present value, the past adds nothing to the forecast. A price is then a function of time and the current state alone, so it can satisfy a partial differential equation.
+\item $u$ solves $u_t + a u_x + \frac{1}{2} b^2 u_{xx} = 0$ with $u(T,x) = h(x)$. Discounting at $r$ puts $ru$ on the right-hand side.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Solve $e^{-0.5t} = \frac{1}{2}$.
+\item Let $t$ grow without bound in the variance.
+\end{enumerate}
+Answer: Half-life $2 ln 2 = 1.386$. Long-run standard deviation $\sqrt{0.01} = 0.1$.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] $X_t = 1 + e^{-0.5t} + 0.4\int_0^t e^{-0.5(t-s)} dW_s$. Mean $1 + e^{-1} = 1.368$; variance $0.16(1 - e^{-2}) = 0.1383$. $P = \Phi(-0.3679/0.3719) = \Phi(-0.989) = 0.161$.
+\item[\code{a2}] Here $\frac{1}{2}\sigma^2 = 2$, so $\sigma = 2$ and $u(t,x) = e^{-0.1(1-t)}(x^2 + 4(1-t))$. $u(0,3) = 13e^{-0.1} = 11.76$.
+\item[\code{b1}] $X_t = e^{-t} + 0.6\int_0^t e^{-(t-s)} dW_s$. Mean $e^{-1} = 0.3679$; variance $0.18(1 - e^{-2}) = 0.1556$. $P = 1 - \Phi(0.6321/0.3945) = 1 - \Phi(1.602) = 0.0545$.
+\item[\code{b2}] $u(t,x) = e^{-0.1(2-t)} E[e^{x + W_{2-t}}] = e^{x + 0.4(2-t)}$. $u(0,0) = e^{0.8} = 2.226$.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Define the function as a conditional expectation of a payoff given the current state; the Markov property makes that a function of time and state.
+\item As a process in time, that conditional expectation (discounted if needed) is a martingale.
+\item Apply Itô's formula and set the drift to zero: what remains is the partial differential equation, with the payoff as its terminal condition.
+\item The equation is solved well on a grid when there are few state variables or early exercise.
+\item Simulation of the stochastic equation wins when there are many state variables or the payoff depends on the path.
+\end{itemize}
+
+\hbtest{STO-601/shreve2/u05}{Barriers, maxima and path-dependent claims}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item The plain call: whatever the path does, exactly one of the two is alive at expiry. So the knock-in price is the plain price minus the knock-out price.
+\item Averaging damps the variation of the underlying, so the effective volatility is lower and there is less chance of a large payoff.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Turn the barrier into a number of standard deviations.
+\item Reflect, then discount for three months.
+\end{enumerate}
+Answer: $|ln(0.8)|/0.20 = 1.1157$; probability $2\Phi(-1.1157) = 0.2645$; price $0.2645 e^{-0.02} = 0.259$ EUR.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] $0.045 - 0.09/2 = 0$. Distance $ln(1.25)/0.30 = 0.7438$. Probability $2(1 - \Phi(0.7438)) = 0.4570$; price $0.4570 e^{-0.045} = 0.437$ EUR.
+\item[\code{a2}] Down-and-in: $10.45 - 7.80 = 2.65$. Buy the plain call and sell both barrier calls: receive $3.10 + 7.80 = 10.90$, pay 10.45, keep 0.45 now. At expiry the positions cancel on every path.
+\item[\code{b1}] $0.02 - 0.04/2 = 0$. Distance $|ln(0.75)|/0.40 = 0.7192$. Probability $2\Phi(-0.7192) = 0.4720$; price $0.4720 e^{-0.08} = 0.436$ EUR.
+\item[\code{b2}] Up-and-in: $6.20 - 4.90 = 1.30$. Buy both barrier puts for $1.00 + 4.90 = 5.90$ and sell the plain put for 6.20, keeping 0.30 now. At expiry the positions cancel on every path.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item For a driftless Brownian motion, each path that crosses a level and ends below it has a mirror image that ends above it with the same probability.
+\item So the chance of reaching a level by a given time is twice the chance of ending above it.
+\item That gives the distribution of the maximum, and jointly with the end point it gives knock-out prices.
+\item With a drift the mirror image is no longer equally likely; Girsanov's theorem moves to a measure with no drift, and the density is carried along as a weight.
+\item The result assumes continuous monitoring; a barrier checked once a day is crossed less often.
+\end{itemize}
+
+\subsection{A Practical Guide to Quantitative Finance Interviews}
+
+\hbtest{STO-601/zhou/u01}{Brain teasers, calculus and linear algebra}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item No. Each domino covers one black and one white square, but opposite corners have the same colour, so 32 squares of one colour face 30 of the other.
+\item Write $x^x = e^{x ln x}$, so the derivative is $x^x(ln x + 1)$, zero at $x = 1/e$, which is the minimum.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Count the multiples of 5, then of 25, then of 125.
+\item Add them.
+\end{enumerate}
+Answer: $25 + 5 + 1 = 31$.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] Zeros: $80 + 16 + 3 = 99$. A locker ends open when it has an odd number of divisors, that is, when its number is a square: 20 lockers.
+\item[\code{a2}] The correlation matrix must be positive semidefinite, which gives $0.8 \cdot 0.6 \pm \sqrt{(1 - 0.64)(1 - 0.36)} = 0.48 \pm 0.48$. The range is 0 to 0.96.
+\item[\code{b1}] Zeros: $130 + 26 + 5 + 1 = 162$. Lockers with square numbers end open: 25, since $25^2 = 625$ and $26^2 = 676$.
+\item[\code{b2}] $0.36 \pm \sqrt{0.64 \cdot 0.64} = 0.36 \pm 0.64$. The range is $-0.28$ to 1.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Restate the problem aloud and settle what is ambiguous before computing.
+\item Solve the smallest case, then the next, and look for the pattern or the recursion.
+\item Look for a quantity that never changes, a symmetry or a parity.
+\item State a plan and a rough bound before the algebra, so that an error has something to collide with.
+\item Check the answer against an extreme case, and say plainly when a step is a guess.
+\end{itemize}
+
+\hbtest{STO-601/zhou/u02}{Probability at the whiteboard}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item 6. With $a$ from the start and $b$ after one head: $a = 1 + b/2 + a/2$ and $b = 1 + a/2$, so $a = 6$.
+\item $\frac{n}{n+1}$: the $n$ points cut the interval into $n+1$ gaps with equal expected length.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Write the expected wait for each new face.
+\item Add the six waits.
+\end{enumerate}
+Answer: $6(1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \frac{1}{6}) = 14.7$.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] HHH: $2 + 4 + 8 = 14$. HTH overlaps itself only in its last letter: $8 + 2 = 10$. Setting up the states and solving gives the same.
+\item[\code{a2}] The complement is two triangles of side $\frac{3}{4}$: $1 - \frac{9}{16} = \frac{7}{16}$. Expected distance $\int_0^1 2d(1-d) dd = \frac{1}{3}$.
+\item[\code{b1}] Two sixes: $6 + 36 = 42$. Six then five has no overlap with itself: 36.
+\item[\code{b2}] They miss each other with probability $(\frac{5}{6})^2$, so they meet with probability $\frac{11}{36}$. The expected gap is one third of an hour, 20 minutes.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item Linearity holds without independence, so a count is best written as a sum of indicator variables.
+\item Conditioning on the first step turns an unknown expectation into an equation or a small system.
+\item Symmetry replaces an integral when the parts are interchangeable, as with gaps between uniform points.
+\item Each tool is matched to an example that it fits.
+\item The answer is checked against a small case or a bound.
+\end{itemize}
+
+\hbtest{STO-601/zhou/u03}{Random walks, Markov chains and optimal stopping}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item $\frac{b}{a+b}$. The stake is a martingale, so $a = (a+b)(1-p)$, where $p$ is the probability of ruin.
+\item A bounded stopping time is enough, or a stopped process that stays bounded. Doubling the stake until the first win fails: it always ends one ahead, but needs unlimited time and credit.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Use the first for the probability.
+\item Use the second for the expected time.
+\end{enumerate}
+Answer: $\frac{7}{10}$, and $E[T] = E[S_T^2] = 0.7 \cdot 9 + 0.3 \cdot 49 = 21$.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] $(\frac{2}{3})^{S_n}$ is a martingale. $P = (1 - (\frac{2}{3})^2)/(1 - (\frac{2}{3})^5) = \frac{135}{211} = 0.640$.
+\item[\code{a2}] One roll: 2.5. Two: keep 3 or 4, $\frac{7}{4} + \frac{1}{2} \cdot 2.5 = 3$. Three: keep 4 (a 3 is worth the same as rolling on), $\frac{4}{4} + \frac{3}{4} \cdot 3 = 3.25$.
+\item[\code{b1}] $1.5^{S_n}$ is a martingale. $P = (1.5^3 - 1)/(1.5^6 - 1) = 1/(1.5^3 + 1) = \frac{8}{35} = 0.229$.
+\item[\code{b2}] One roll: 4.5. Two: keep 5 to 8, $\frac{26}{8} + \frac{1}{2} \cdot 4.5 = 5.5$. Three: keep 6, 7 or 8 on the first roll, $\frac{21}{8} + \frac{5}{8} \cdot 5.5 = 6.0625$.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The question asks for an exit probability or an expected time of a process that stops at a boundary.
+\item For a fair walk the position is a martingale, and the position squared minus time is another.
+\item For a biased walk an exponential of the position is a martingale; its base is the ratio of the down and up probabilities.
+\item Optional stopping equates the starting value with the expected value at the stop, once a condition for it has been checked.
+\item If the choice of when to stop belongs to the player, use backward induction instead.
+\end{itemize}
+
+\hbtest{STO-601/zhou/u04}{Options, hedging and simulation}
+\hbpart{Opening questions}
+\begin{enumerate}
+\item $c - p = S - Ke^{-rT}$. A call bought and a put sold pay $S_T - K$ in every case, which is also what a share financed by a loan of $Ke^{-rT}$ pays.
+\item Keep the first. Replace the kept item by the $k$-th with probability $1/k$. By induction, after $n$ items each has been kept with probability $1/n$.
+\end{enumerate}
+\hbpart{The steps left to you}
+\begin{enumerate}
+\item Find the standard deviation $\sqrt{p(1-p)}$ of one point.
+\item Multiply by 4 and divide by the square root of the number of points.
+\end{enumerate}
+Answer: $4 \cdot 0.4105/100 = 0.0164$.
+\hbpart{Forms A and B}
+\begin{description}[leftmargin=2.2em, labelwidth=1.6em, labelsep=0.6em, itemsep=3pt, topsep=2pt]
+\item[\code{a1}] $0.4 \cdot 200 \cdot 0.25 \cdot 0.5 = 10$. With $1/\sqrt{2\pi} = 0.3989$ the call is 9.97. At zero rates the put costs the same, so the straddle is 19.95.
+\item[\code{a2}] $m = \sqrt{2 \cdot 0.10/0.02} = \sqrt{10} = 3.16$. Profit: $\frac{1}{2} \cdot 0.02 \cdot 25 - 0.10 = 0.15$.
+\item[\code{b1}] $0.4 \cdot 80 \cdot 0.40 \cdot 0.25 = 3.2$. With 0.3989 the call is 3.19 and the straddle 6.38.
+\item[\code{b2}] $m = \sqrt{2 \cdot 0.04/0.05} = \sqrt{1.6} = 1.26$. Profit: $\frac{1}{2} \cdot 0.05 - 0.04 = -0.015$, a loss.
+\end{description}
+\hbpart{Explanation: one point for each}
+\begin{itemize}
+\item The hedge removes the direction of the stock, so the first-order term is gone.
+\item What remains is gamma times half the squared move, which is never negative for a bought option.
+\item Against it stands time decay, which is the price paid for that gamma.
+\item Over the life of the option the position gains when realised volatility exceeds the volatility paid for, weighted by gamma along the path.
+\item Discrete hedging and trading costs add noise and a drag that the continuous model leaves out.
+\end{itemize}
+
+\clearpage
 \section{\texorpdfstring{\code{PLT-501}}{PLT-501} Platform Engineering}
 
 \subsection{Terraform Documentation: Terraform Language and Terraform CLI}

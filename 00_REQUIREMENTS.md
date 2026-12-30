@@ -6,7 +6,7 @@ Every number on this page comes from [`program.json`](program.json). `make audit
 
 One unit is 30 hours of total workload. That is the upper end of the 25 to 30 hours per credit set out in the ECTS Users' Guide (European Commission, 2015), under which a full-time academic year is 60 credits. Units here are a measure of planned workload on that scale. They are not ECTS credits, because only an accredited institution can award those.
 
-On this scale the core program is 76.5 units. Without German it is 46.5 units, about three quarters of a full-time academic year; German adds 30 units spread over two years. The platform track adds 29, the mathematics foundation 10, the advanced electives 28 and spoken Mandarin 16, for 159.5 units and 4,785 hours in all. That is 89% of a three-year bachelor's degree of 180 credits; see [How this compares](00_PROGRAM.md#how-this-compares).
+On this scale the core program is 76.5 units. Without German it is 46.5 units, about three quarters of a full-time academic year; German adds 30 units spread over two years. The platform track adds 29, the mathematics foundation 18, the advanced electives 28 and spoken Mandarin 16, for 167.5 units and 5,025 hours in all. That is 93% of a three-year bachelor's degree of 180 credits; see [How this compares](00_PROGRAM.md#how-this-compares).
 
 Units are **earned** only when the course's outside assessment is passed and linked in [`ledger/external_proofs.json`](ledger/external_proofs.json). Logged hours show workload and never earn units.
 
@@ -34,13 +34,14 @@ Linux, infrastructure as code, Kubernetes, cluster security and networking, and 
 | `SEC-701` | [Cluster Security & Networking](15_cluster_security_and_networking/README.md) | 9 | 270 | Linux Foundation; public repository; recorded defence | A1R | CKS and CKNE passed; a zero-trust, multi-tenant cluster that also builds offline, with a log of eight scripted attacks, each blocked by a named control and recorded; one recorded defence in which a beacon-picked attack is run live |
 | `ACC-801` | [Parallel Computing & Accelerators](16_accelerated_computing/README.md) | 6 | 180 | Public repository; recorded defence | B | One custom GPU kernel tested against a reference and placed on a roofline chart; a simulated leaf-spine fabric with six scripted faults; a two-node serving benchmark with published telemetry; a postmortem of one induced bottleneck; one recorded defence on a beacon-picked fault and figure |
 
-## Mathematics foundation (10 units, 300 hours)
+## Mathematics foundation (18 units, 540 hours)
 
-Scheduled in quarters 5 and 6. It comes before `THY-801` and `QNT-801`, which assume it.
+`MTH-501` is scheduled in quarters 5 and 6. It comes before `THY-801` and `QNT-801`, which assume it. `STO-601` builds on it and has quarter 10 to itself.
 
 | Code | Course | Units | Hours | Result decided by | Tier | Pass bar |
 | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
 | `MTH-501` | [Probability, Linear Algebra & Discrete Mathematics](12_mathematics_foundation/README.md) | 10 | 300 | Society of Actuaries; recorded exam | A1 | SOA Exam P passed at a test centre; one past linear algebra exam from a public course, beacon-picked, closed-book on camera, 70% or higher |
+| `STO-601` | [Stochastic Calculus & Quant Problem Solving](18_stochastic_calculus/README.md) | 8 | 240 | Past university final; recorded sitting | B | Two recorded defences on beacon-picked material. Theory: a past final in stochastic calculus, closed-book, 70% or higher against its solutions. Problems: 12 from Zhou's Green Book in 90 minutes, aloud, at least 9 right |
 
 ## Advanced electives (28 units, 840 hours)
 
@@ -73,6 +74,7 @@ Scheduled in quarters 7 to 9, in the hours those quarters had free. German is a 
 | `ALG-601` | 300 h | No reliable hours-to-rating data exists, so the budget is a judgement: 180 hours in quarters 1 and 2 for the first ten contests, and 120 more in quarter 4 for the second ten. If the rating is below 1600 after 20 contests the course stays open; the bar does not drop |
 | `SYS-601` | 210 h | 12 design documents at about 5 hours, 2 labs at about 20 hours, six Gossip Glomers challenges, 24 timed drills, 3 recorded design defences, and 60 hours in quarter 4 to run one service for 90 days |
 | `MTH-501` | 300 h | The actuarial rule of thumb is about 100 hours of study per exam hour, so about 300 hours for the three-hour Exam P. Linear algebra and discrete mathematics share the same budget, which is tight |
+| `STO-601` | 240 h | An estimate, with no outside figure behind it: 90 hours for Shreve and the Green Book, 60 for eight written problem sets, 70 for problems at the whiteboard and 20 for papers and defences |
 | `MUS-101` | 45 h | 180 sessions of 15 minutes |
 | `PLT-501` | 240 h | About 25 hours for Terraform Associate and 65 for CKA, in line with common preparation times for candidates who already work in a terminal, and 150 for the platform: four layers, an operator, a verifier and five game days with postmortems |
 | `LNX-601` | 180 h | About 60 hours for LFCS and 120 for the host, the service and the benchmark |
@@ -95,6 +97,7 @@ The sources each course names are listed in [`literature/`](literature/README.md
 | `MUS-101` | 4 | 5 | 9 | 20% |
 | `FIN-502` | 1 | 21 | 150 | 50% |
 | `MTH-501` | 4 | 22 | 150 | 50% |
+| `STO-601` | 2 | 9 | 90 | 38% |
 | `PLT-501` | 5 | 9 | 50 | 21% |
 | `LNX-601` | 3 | 8 | 40 | 22% |
 | `SEC-701` | 4 | 10 | 56 | 21% |

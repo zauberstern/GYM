@@ -291,3 +291,19 @@ The second sitting of a unit falls a week or more after the first, so it lands i
 | 11 | `ACC-801/dcqcn/u02` | Reading and producing an evaluation: percentiles, tails and timelines | Congestion Control for Large-Scale RDMA Deployments | 4 |
 | 11 | `MAN-401/kubler_intermediate/u04` | Long turns, repair and staying in the conversation | Intermediate Spoken Chinese | 20 |
 | 11 | `RES-901/jain/u02` | Factorial designs with two levels: effects, variation and replication | The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling | 11 |
+
+## Quarter 10
+
+9 units, 90 hours of reading and problem sets, about 8.2 hours a week: `STO-601` 90 h.
+
+| Week | Unit | Title | Source | Hours |
+| :-: | :--- | :--- | :--- | :-: |
+| 2 | `STO-601/shreve2/u01` | Brownian motion, quadratic variation and martingales | Stochastic Calculus for Finance II: Continuous-Time Models | 10 |
+| 3 | `STO-601/shreve2/u02` | The Itô integral and Itô's formula | Stochastic Calculus for Finance II: Continuous-Time Models | 10 |
+| 4 | `STO-601/shreve2/u03` | Change of measure and risk-neutral pricing | Stochastic Calculus for Finance II: Continuous-Time Models | 10 |
+| 5 | `STO-601/shreve2/u04` | Stochastic differential equations and their partial differential equations | Stochastic Calculus for Finance II: Continuous-Time Models | 10 |
+| 7 | `STO-601/shreve2/u05` | Barriers, maxima and path-dependent claims | Stochastic Calculus for Finance II: Continuous-Time Models | 10 |
+| 8 | `STO-601/zhou/u01` | Brain teasers, calculus and linear algebra | A Practical Guide to Quantitative Finance Interviews | 10 |
+| 9 | `STO-601/zhou/u02` | Probability at the whiteboard | A Practical Guide to Quantitative Finance Interviews | 10 |
+| 10 | `STO-601/zhou/u03` | Random walks, Markov chains and optimal stopping | A Practical Guide to Quantitative Finance Interviews | 10 |
+| 11 | `STO-601/zhou/u04` | Options, hedging and simulation | A Practical Guide to Quantitative Finance Interviews | 10 |

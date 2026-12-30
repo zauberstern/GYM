@@ -96,5 +96,25 @@
    "MIT 18.06 Linear Algebra, Fall 2022, final exam (web.mit.edu/18.06/www/old.shtml): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions"
   ]
  },
- "checked": "Paper lists checked on 2026-12-29: each page was opened and listed the paper with official solutions or an answer key. Not confirmed and left out: CMU 15-445 (site unreachable, files reported as campus-only) and the OESD C2 model paper (no answer key stated). Known thin spots: the database papers are quizzes, not finals; theory of computation has two sample finals and one set of practice quizzes; the 18.06 archive links were seen but the files after Spring 2010 were not opened. Confirm each file opens before the first exam defence of a course, and register any change to a list in the change log."
+ "STO-601": {
+  "exam": [
+   "CMU 46-944 Stochastic Calculus for Finance 1, 2016 final (listed with solutions at https://www.math.cmu.edu/~gautam/sj/teaching/2016-17/944-scalc-finance1/scanned.html): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "CMU 46-944 Stochastic Calculus for Finance 1, the older final listed with solutions on the same page as the 2016 one: sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "CMU 21-420 Continuous Time Finance, 2022 final (listed with solutions at https://www.math.cmu.edu/~gautam/c/2024-420/): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions",
+   "CMU 21-420 Continuous Time Finance, 2023 final (listed with solutions at https://www.math.cmu.edu/~gautam/c/2024-420/): sat closed-book in one recorded take under the paper's own time limit, then marked against the published solutions"
+  ],
+  "problems": [
+   "Green Book set 1: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 1 and 11 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 2: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 2 and 12 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 3: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 3 and 13 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 4: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 4 and 14 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 5: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 5 and 15 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 6: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 6 and 16 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 7: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 7 and 17 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 8: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 8 and 18 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 9: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 9 and 19 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes",
+   "Green Book set 10: number the problems of each of the six problem chapters (2 to 7) in printed order and take numbers 10 and 20 of each, counting on from the start where a chapter is shorter. 12 problems, 90 minutes, aloud, no notes"
+  ]
+ },
+ "checked": "Paper lists checked on 2026-12-29: each page was opened and listed the paper with official solutions or an answer key. Not confirmed and left out: CMU 15-445 (site unreachable, files reported as campus-only) and the OESD C2 model paper (no answer key stated). Known thin spots: the database papers are quizzes, not finals; theory of computation has two sample finals and one set of practice quizzes; the 18.06 archive links were seen but the files after Spring 2010 were not opened. Confirm each file opens before the first exam defence of a course, and register any change to a list in the change log. The four stochastic calculus finals of STO-601 were found on 2026-12-30 as entries marked with solutions on Carnegie Mellon's course pages; the site did not answer that day, so the files were not opened."
 }

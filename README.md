@@ -6,7 +6,7 @@
 
 If the university were invented tonight, nobody would start with a lecture hall. They would start with one curious mind, a machine that never tires of a question, and a list of dares.
 
-This is that list. There are eighteen, across computing, platform engineering, mathematics, finance, languages and music. Win one and its star turns gold. **[Enter the university](https://zauberstern.github.io/GYM/)**, or stay here and read the workings.
+This is that list. There are nineteen, across computing, platform engineering, mathematics, finance, languages and music. Win one and its star turns gold. **[Enter the university](https://zauberstern.github.io/GYM/)**, or stay here and read the workings.
 
 **Status on 2026-12-29:** Not started. No sessions are logged and no results exist yet.
 
@@ -25,11 +25,11 @@ The seal is drawn from the record every time the ledger changes. Nothing on it c
 - **Eight points, eight core courses.** A point turns gold when its course has an outside result with a public link. Until then it is an outline.
 - **Four small stars, four electives.** Same rule.
 - **Four bolts on the inner ring, four platform courses.** Same rule. They are the bedrock the star is fixed to.
-- **The centre is the mathematics foundation.** It turns gold when that course has its result.
+- **The centre is the mathematics foundation, and the ring round it is stochastic calculus.** Each turns gold when its course has a result.
 - **The crescent is Mandarin.** It is learned by ear alone and turns gold like the rest.
 - **The rim is a year.** It carries 364 marks, one per day, ending on the date of the latest log line. A day with a logged session is drawn in full.
 
-Today 0 of 18 lights are lit and 0 of the last 364 days carry a session.
+Today 0 of 19 lights are lit and 0 of the last 364 days carry a session.
 
 <br clear="right" />
 
@@ -37,8 +37,9 @@ Today 0 of 18 lights are lit and 0 of the last 364 days carry a session.
 
 <table>
 <tr><td align="center" valign="top" width="16%"><a href="07_algorithmic_thinker/README.md"><img src="assets/identity/crests/ALG-601.svg" width="84" alt="Crest of Algorithms &amp; Problem Solving" /></a><br /><sub><code>ALG-601</code><br />Algorithms &amp; Problem Solving</sub></td><td align="center" valign="top" width="16%"><a href="05_system_design_and_eng/README.md"><img src="assets/identity/crests/SYS-601.svg" width="84" alt="Crest of Distributed Systems &amp; System Design" /></a><br /><sub><code>SYS-601</code><br />Distributed Systems &amp; System Design</sub></td><td align="center" valign="top" width="16%"><a href="02_aws_solutions_architect/README.md"><img src="assets/identity/crests/CLD-502.svg" width="84" alt="Crest of Cloud Architecture" /></a><br /><sub><code>CLD-502</code><br />Cloud Architecture</sub></td><td align="center" valign="top" width="16%"><a href="03_deutsch_c2/README.md"><img src="assets/identity/crests/GER-402.svg" width="84" alt="Crest of German" /></a><br /><sub><code>GER-402</code><br />German</sub></td><td align="center" valign="top" width="16%"><a href="06_dbms_and_oss_creator/README.md"><img src="assets/identity/crests/DBS-701.svg" width="84" alt="Crest of Database Systems" /></a><br /><sub><code>DBS-701</code><br />Database Systems</sub></td><td align="center" valign="top" width="16%"><a href="excel-portfolio/README.md"><img src="assets/identity/crests/FIN-501.svg" width="84" alt="Crest of Financial Modeling" /></a><br /><sub><code>FIN-501</code><br />Financial Modeling</sub></td></tr>
-<tr><td align="center" valign="top" width="16%"><a href="04_piano_beginner/README.md"><img src="assets/identity/crests/MUS-101.svg" width="84" alt="Crest of Piano" /></a><br /><sub><code>MUS-101</code><br />Piano</sub></td><td align="center" valign="top" width="16%"><a href="01_cfa_level_1/README.md"><img src="assets/identity/crests/FIN-502.svg" width="84" alt="Crest of Finance &amp; Investment" /></a><br /><sub><code>FIN-502</code><br />Finance &amp; Investment</sub></td><td align="center" valign="top" width="16%"><a href="12_mathematics_foundation/README.md"><img src="assets/identity/crests/MTH-501.svg" width="84" alt="Crest of Probability, Linear Algebra &amp; Discrete Mathematics" /></a><br /><sub><code>MTH-501</code><br />Probability, Linear Algebra &amp; Discrete Mathematics</sub></td><td align="center" valign="top" width="16%"><a href="13_platform_engineering/README.md"><img src="assets/identity/crests/PLT-501.svg" width="84" alt="Crest of Platform Engineering" /></a><br /><sub><code>PLT-501</code><br />Platform Engineering</sub></td><td align="center" valign="top" width="16%"><a href="14_linux_systems/README.md"><img src="assets/identity/crests/LNX-601.svg" width="84" alt="Crest of Linux Systems &amp; the Hardware Boundary" /></a><br /><sub><code>LNX-601</code><br />Linux Systems &amp; the Hardware Boundary</sub></td><td align="center" valign="top" width="16%"><a href="15_cluster_security_and_networking/README.md"><img src="assets/identity/crests/SEC-701.svg" width="84" alt="Crest of Cluster Security &amp; Networking" /></a><br /><sub><code>SEC-701</code><br />Cluster Security &amp; Networking</sub></td></tr>
-<tr><td align="center" valign="top" width="16%"><a href="16_accelerated_computing/README.md"><img src="assets/identity/crests/ACC-801.svg" width="84" alt="Crest of Parallel Computing &amp; Accelerators" /></a><br /><sub><code>ACC-801</code><br />Parallel Computing &amp; Accelerators</sub></td><td align="center" valign="top" width="16%"><a href="08_os_compilers_and_silicon/README.md"><img src="assets/identity/crests/SIL-701.svg" width="84" alt="Crest of Operating Systems &amp; Compilers" /></a><br /><sub><code>SIL-701</code><br />Operating Systems &amp; Compilers</sub></td><td align="center" valign="top" width="16%"><a href="09_theory_crypto_and_quantum/README.md"><img src="assets/identity/crests/THY-801.svg" width="84" alt="Crest of Theory of Computation &amp; Cryptography" /></a><br /><sub><code>THY-801</code><br />Theory of Computation &amp; Cryptography</sub></td><td align="center" valign="top" width="16%"><a href="10_stochastic_ml_rl_and_quant/README.md"><img src="assets/identity/crests/QNT-801.svg" width="84" alt="Crest of Probability, Machine Learning &amp; Quantitative Methods" /></a><br /><sub><code>QNT-801</code><br />Probability, Machine Learning &amp; Quantitative Methods</sub></td><td align="center" valign="top" width="16%"><a href="11_independent_research/README.md"><img src="assets/identity/crests/RES-901.svg" width="84" alt="Crest of Independent Research Project" /></a><br /><sub><code>RES-901</code><br />Independent Research Project</sub></td><td align="center" valign="top" width="16%"><a href="17_mandarin/README.md"><img src="assets/identity/crests/MAN-401.svg" width="84" alt="Crest of Mandarin" /></a><br /><sub><code>MAN-401</code><br />Mandarin</sub></td></tr>
+<tr><td align="center" valign="top" width="16%"><a href="04_piano_beginner/README.md"><img src="assets/identity/crests/MUS-101.svg" width="84" alt="Crest of Piano" /></a><br /><sub><code>MUS-101</code><br />Piano</sub></td><td align="center" valign="top" width="16%"><a href="01_cfa_level_1/README.md"><img src="assets/identity/crests/FIN-502.svg" width="84" alt="Crest of Finance &amp; Investment" /></a><br /><sub><code>FIN-502</code><br />Finance &amp; Investment</sub></td><td align="center" valign="top" width="16%"><a href="12_mathematics_foundation/README.md"><img src="assets/identity/crests/MTH-501.svg" width="84" alt="Crest of Probability, Linear Algebra &amp; Discrete Mathematics" /></a><br /><sub><code>MTH-501</code><br />Probability, Linear Algebra &amp; Discrete Mathematics</sub></td><td align="center" valign="top" width="16%"><a href="18_stochastic_calculus/README.md"><img src="assets/identity/crests/STO-601.svg" width="84" alt="Crest of Stochastic Calculus &amp; Quant Problem Solving" /></a><br /><sub><code>STO-601</code><br />Stochastic Calculus &amp; Quant Problem Solving</sub></td><td align="center" valign="top" width="16%"><a href="13_platform_engineering/README.md"><img src="assets/identity/crests/PLT-501.svg" width="84" alt="Crest of Platform Engineering" /></a><br /><sub><code>PLT-501</code><br />Platform Engineering</sub></td><td align="center" valign="top" width="16%"><a href="14_linux_systems/README.md"><img src="assets/identity/crests/LNX-601.svg" width="84" alt="Crest of Linux Systems &amp; the Hardware Boundary" /></a><br /><sub><code>LNX-601</code><br />Linux Systems &amp; the Hardware Boundary</sub></td></tr>
+<tr><td align="center" valign="top" width="16%"><a href="15_cluster_security_and_networking/README.md"><img src="assets/identity/crests/SEC-701.svg" width="84" alt="Crest of Cluster Security &amp; Networking" /></a><br /><sub><code>SEC-701</code><br />Cluster Security &amp; Networking</sub></td><td align="center" valign="top" width="16%"><a href="16_accelerated_computing/README.md"><img src="assets/identity/crests/ACC-801.svg" width="84" alt="Crest of Parallel Computing &amp; Accelerators" /></a><br /><sub><code>ACC-801</code><br />Parallel Computing &amp; Accelerators</sub></td><td align="center" valign="top" width="16%"><a href="08_os_compilers_and_silicon/README.md"><img src="assets/identity/crests/SIL-701.svg" width="84" alt="Crest of Operating Systems &amp; Compilers" /></a><br /><sub><code>SIL-701</code><br />Operating Systems &amp; Compilers</sub></td><td align="center" valign="top" width="16%"><a href="09_theory_crypto_and_quantum/README.md"><img src="assets/identity/crests/THY-801.svg" width="84" alt="Crest of Theory of Computation &amp; Cryptography" /></a><br /><sub><code>THY-801</code><br />Theory of Computation &amp; Cryptography</sub></td><td align="center" valign="top" width="16%"><a href="10_stochastic_ml_rl_and_quant/README.md"><img src="assets/identity/crests/QNT-801.svg" width="84" alt="Crest of Probability, Machine Learning &amp; Quantitative Methods" /></a><br /><sub><code>QNT-801</code><br />Probability, Machine Learning &amp; Quantitative Methods</sub></td><td align="center" valign="top" width="16%"><a href="11_independent_research/README.md"><img src="assets/identity/crests/RES-901.svg" width="84" alt="Crest of Independent Research Project" /></a><br /><sub><code>RES-901</code><br />Independent Research Project</sub></td></tr>
+<tr><td align="center" valign="top" width="16%"><a href="17_mandarin/README.md"><img src="assets/identity/crests/MAN-401.svg" width="84" alt="Crest of Mandarin" /></a><br /><sub><code>MAN-401</code><br />Mandarin</sub></td></tr>
 </table>
 
 Each crest carries the university star above one plain charge. The star in a crest is gold only once that course has its outside result.
@@ -71,11 +72,14 @@ Linux, Terraform, Kubernetes, cluster security and networking, and accelerators:
 | `SEC-701` | [Cluster Security & Networking](15_cluster_security_and_networking/README.md) | 9 | 0 / 270 | none | The Linux Foundation (remotely proctored exams), a public repository with an attack log and a recorded defence (A1R) | None yet |
 | `ACC-801` | [Parallel Computing & Accelerators](16_accelerated_computing/README.md) | 6 | 0 / 180 | none | Public repository with profiles, a fabric lab and a serving benchmark, and a recorded defence (B) | None yet |
 
-### Mathematics foundation (10 units, 300 hours)
+### Mathematics foundation (18 units, 540 hours)
+
+Probability, linear algebra and discrete mathematics in quarters 5 and 6, then stochastic calculus and the Green Book in quarter 10.
 
 | Code | Course | Units | Hours logged / planned | Latest mock score | Result decided by (tier) | Outside result |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
 | `MTH-501` | [Probability, Linear Algebra & Discrete Mathematics](12_mathematics_foundation/README.md) | 10 | 0 / 300 | none | Society of Actuaries (Exam P, test centre) and a recorded closed-book exam (A1) | None yet |
+| `STO-601` | [Stochastic Calculus & Quant Problem Solving](18_stochastic_calculus/README.md) | 8 | 0 / 240 | none | A past university final and a recorded whiteboard sitting (B) | None yet |
 
 ### Advanced electives (28 units, 840 hours)
 
@@ -98,7 +102,7 @@ Speaking and listening only, in quarters 7 to 9. No characters are read or writt
 
 ## Reading
 
-A source counts as read here only when each of its units has been passed twice with the book closed: once on a test form the public beacon picks, and again on the other form at least 7 days later. A sitting is 15 points, and 12 passes. 81 of the 370 listed sources are core reading, split into 225 units of 1,514 hours in all. 0 units passed closed-book, 0 passed again on the other form at least 7 days later, 0 due for that second sitting. The problem bank's hash is on the commitment register.
+A source counts as read here only when each of its units has been passed twice with the book closed: once on a test form the public beacon picks, and again on the other form at least 7 days later. A sitting is 15 points, and 12 passes. 83 of the 381 listed sources are core reading, split into 234 units of 1,604 hours in all. 0 units passed closed-book, 0 passed again on the other form at least 7 days later, 0 due for that second sitting. The problem bank's hash is on the commitment register.
 
 | Course | Core sources | Reference | Set aside | Units | Hours | Passed | Retained |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -111,6 +115,7 @@ A source counts as read here only when each of its units has been passed twice w
 | [`MUS-101`](reading/MUS-101/README.md) | 4 | 4 | 1 | 5 | 9 | 0 | 0 |
 | [`FIN-502`](reading/FIN-502/README.md) | 1 | 3 | 0 | 21 | 150 | 0 | 0 |
 | [`MTH-501`](reading/MTH-501/README.md) | 4 | 1 | 0 | 22 | 150 | 0 | 0 |
+| [`STO-601`](reading/STO-601/README.md) | 2 | 9 | 0 | 9 | 90 | 0 | 0 |
 | [`PLT-501`](reading/PLT-501/README.md) | 5 | 10 | 0 | 9 | 50 | 0 | 0 |
 | [`LNX-601`](reading/LNX-601/README.md) | 3 | 9 | 0 | 8 | 40 | 0 | 0 |
 | [`SEC-701`](reading/SEC-701/README.md) | 4 | 10 | 0 | 10 | 56 | 0 | 0 |
@@ -125,8 +130,8 @@ The sources, units and tests are in [`reading/`](reading/README.md); the order t
 
 ## How this compares
 
-- All 18 courses come to 4,785 planned hours, 89% of a three-year bachelor's degree of 180 credits (5,400 hours on the same scale).
-- By how the result is decided: 16% in tier A1, 14% in tier A1R, 6% in tier A2, 63% in tier B. Only tier A1 is sat in person under an identity check.
+- All 19 courses come to 5,025 planned hours, 93% of a three-year bachelor's degree of 180 credits (5,400 hours on the same scale).
+- By how the result is decided: 16% in tier A1, 14% in tier A1R, 6% in tier A2, 65% in tier B. Only tier A1 is sat in person under an identity check.
 - Failures on record: 0 of 0 registered exam sittings, and 0 failed plus 0 abandoned of 0 recorded defences.
 - An outside comparison with university and professional programmes scored the design 5 out of 10 on 2026-12-29, before the changes it led to.
 
@@ -145,7 +150,7 @@ Rank and XP are the game layer. They are computed from the ledger by `scripts/gy
 | Fellow | 5,000 | 1 |
 | Senior Fellow | 12,000 | 3 |
 | Master | 25,000 | 8 |
-| Laureate | 40,000 | 18 |
+| Laureate | 40,000 | 19 |
 
 XP per logged hour: 10 traced, 6 timed, 3 self-reported. 1 per card review, 20 per timed mock, 5 per published note, 300 per unit earned from an outside result. 15 per reading unit passed closed-book, 25 more when it is passed again on the other form, 10 per mixed set passed. Reading earns XP only for a unit passed, or passed again a week later, in a closed-book sitting that the tool timed, that outside clocks bracket, and whose answer key was registered beforehand. Pages read and sittings typed in afterwards earn none. Hours beyond the weekly cap earn no XP.
 
@@ -163,7 +168,7 @@ XP per logged hour: 10 traced, 6 timed, 3 self-reported. 1 per card review, 20 p
 | **B** | Public artifact anyone can run, watch or read, plus a recorded defence of it on material picked by a public random beacon, marked against a pass mark published beforehand. It shows the artifact works and that the student could handle unprepared material on camera. |
 | **C** | Self-reported log: hours, notes and practice scores recorded by the student. Workload only, never a result. |
 
-Each line of the session log carries the hash of the line before it, a public random value from the moment it was started, and timestamps signed by two outside authorities (1 of 1 lines so far). Pass bars, outside accounts and exam bookings are registered and timestamped before their outcome is known (29 of 29 register lines stamped, 0 exam bookings). That shows the record was written when it says and was not edited afterwards. It does not show that a logged session was spent studying, or that unsupervised work was unaided, which is why hours earn no units here. What this record can and cannot show: [`00_VERIFICATION.md`](00_VERIFICATION.md).
+Each line of the session log carries the hash of the line before it, a public random value from the moment it was started, and timestamps signed by two outside authorities (1 of 1 lines so far). Pass bars, outside accounts and exam bookings are registered and timestamped before their outcome is known (31 of 31 register lines stamped, 0 exam bookings). That shows the record was written when it says and was not edited afterwards. It does not show that a logged session was spent studying, or that unsupervised work was unaided, which is why hours earn no units here. What this record can and cannot show: [`00_VERIFICATION.md`](00_VERIFICATION.md).
 
 ```bash
 make verify-external

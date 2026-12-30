@@ -131,6 +131,7 @@ A test nobody can fail is not a test. Each defence is marked against the line be
 | `DBS-701` | The requested change compiles, and its named tests and the crash-recovery suite pass on camera inside the time limit. |
 | `GER-402` | Reading and listening: 60% or higher against the official answer key. Writing and speaking: two different AI models, run separately on the published rubric, both place the work at C2. |
 | `MAN-401` | Listening: 60% or higher (27 of 45) against the official answer key. Speaking: two different AI models, run separately on the published rubric, both place the conversation at B1 or above. |
+| `STO-601` | Theory: 70% or higher against the published solutions of the picked paper. Problems: at least 9 of the 12 picked problems right against the book's printed solutions inside 90 minutes, the reasoning spoken aloud. |
 | `FIN-501` | Every audit check in the workbook reads zero when the recording ends. |
 | `MUS-101` | The whole recital programme is played in one take with no restart. |
 | `SIL-701` | The change asked for in the picked lab passes that lab's published test suite on camera. |
@@ -154,14 +155,19 @@ A course with no line here needs one general defence if it is in tier A1R, A2 or
 | `SIL-701` | 1 general, 1 exam |
 | `THY-801` | 1 general, 1 exam |
 | `MTH-501` | 1 exam |
+| `STO-601` | 1 exam, 1 problems |
 
 ### Exam papers written by someone else
 
-Six courses include a past exam from a public university course. The list of papers per course is in [`ledger/defence_bank.json`](ledger/defence_bank.json) under `exam`; each is a paper whose solutions the course staff published. `defence-open --course DBS-701 --part exam` lets the beacon pick one. It is sat closed-book in one take and marked against the published solutions, and the marked script is published with the recording. The questions and the marking scheme come from an outside faculty, which removes the problem of a self-written question bank for these courses. Old papers are public, so the student may have seen one before; a list of several years limits that and does not remove it. The lists were checked on 2026-12-29 and two are thin: the database papers are MIT quizzes because no public database final with solutions was found, and theory of computation has two sample finals and one set of practice quizzes. The German lists hold three papers: the two Goethe-Institut C2 practice sets and the telc C2 practice test.
+Seven courses include a past exam from a public university course. The list of papers per course is in [`ledger/defence_bank.json`](ledger/defence_bank.json) under `exam`; each is a paper whose solutions the course staff published. `defence-open --course DBS-701 --part exam` lets the beacon pick one. It is sat closed-book in one take and marked against the published solutions, and the marked script is published with the recording. The questions and the marking scheme come from an outside faculty, which removes the problem of a self-written question bank for these courses. Old papers are public, so the student may have seen one before; a list of several years limits that and does not remove it. The lists were checked on 2026-12-29 and two are thin: the database papers are MIT quizzes because no public database final with solutions was found, and theory of computation has two sample finals and one set of practice quizzes. The four stochastic calculus finals are listed with solutions on Carnegie Mellon's course pages, but the site did not answer on 2026-12-30 and the files have not been opened. The German lists hold three papers: the two Goethe-Institut C2 practice sets and the telc C2 practice test.
 
 ### German without a certificate
 
 German has no certificate goal, so its defences are made as countable as that allows. Reading and listening are sat on a published C2 model paper with its official answer key, and 60% passes, the mark the Goethe-Institut uses per module. Writing and speaking are scored by two different AI models, each run separately on the criteria in [`03_deutsch_c2/05_exams/LEVEL_CHECKS.md`](03_deutsch_c2/05_exams/LEVEL_CHECKS.md); both must place the work at C2, and the prompts and full outputs are published. AI scoring of C2 writing and speaking has not been validated against trained raters. A proctored C2 exam would be stronger evidence, and the program has chosen not to use one.
+
+### Twelve problems from a known book
+
+The second defence of `STO-601` draws from a printed book that is studied during the course, so it shows command of a known set of more than 200 problems and says little about unseen ones. The past final covers the unseen part. The ten sets are fixed by a counting rule in the bank, and the beacon picks one when the recording starts, so preparing means preparing them all.
 
 ### Mandarin by ear
 

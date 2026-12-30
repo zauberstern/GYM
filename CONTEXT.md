@@ -1,6 +1,6 @@
 # 50_MASTERY_AND_LIFESTYLE: Zauberstern University
 
-Kartik's self-directed study program. Eighteen courses, a session log, a card scheduler and a generated public record. It is not an accredited institution and awards no degree; say so whenever the program is described to anyone.
+Kartik's self-directed study program. Nineteen courses, a session log, a card scheduler and a generated public record. It is not an accredited institution and awards no degree; say so whenever the program is described to anyone.
 
 This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages from `docs/`). Nothing private belongs in it.
 
@@ -31,6 +31,7 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 | 7 | `SIL-701`, `THY-801`, `QNT-801` | Advanced electives, quarters 6 to 8 | [`08_…`](08_os_compilers_and_silicon/README.md), [`09_…`](09_theory_crypto_and_quantum/README.md), [`10_…`](10_stochastic_ml_rl_and_quant/README.md) |
 | 7 | `ACC-801` | Parallel Computing & Accelerators (quarters 8 and 9) | [`16_accelerated_computing/`](16_accelerated_computing/README.md) |
 | 7 | `MAN-401` | Mandarin, speaking and listening only (quarters 7 to 9; separate from German, no characters) | [`17_mandarin/`](17_mandarin/README.md) |
+| 7 | `STO-601` | Stochastic Calculus & Quant Problem Solving (quarter 10; Shreve and Zhou's Green Book) | [`18_stochastic_calculus/`](18_stochastic_calculus/README.md) |
 | 8 | `RES-901` | Independent Research Project, quarters 8 and 9 | [`11_independent_research/`](11_independent_research/README.md) |
 
 ## Rules an agent must keep

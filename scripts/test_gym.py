@@ -274,7 +274,7 @@ Example inside code block (MUST be ignored):
         root = SCRIPTS_DIR.parent
         program = json.loads((root / "program.json").read_text(encoding="utf-8"))
         results = gym_telemetry.load_results()
-        self.assertEqual(len(program["courses"]), 18)
+        self.assertEqual(len(program["courses"]), 19)
         self.assertEqual(gym_audit.check_results(program, results), [])
         self.assertEqual(gym_audit.check_requirements_doc(program), [])
         self.assertEqual(gym_audit.check_workload(program), [])
@@ -542,6 +542,7 @@ Example inside code block (MUST be ignored):
         self.assertNotIn(heraldry.GOLD_LIGHT, dark, "no point of the seal may be gold without an outside result")
         self.assertIn(heraldry.GOLD_LIGHT, lit)
         self.assertIn(heraldry.GOLD_LIGHT, heraldry.seal_svg("X University", "Y", 2026, [False] * 8, [False] * 4, [False] * 364, hub_lit=True), "the centre lights for the foundation course")
+        self.assertIn(heraldry.GOLD_LIGHT, heraldry.seal_svg("X University", "Y", 2026, [False] * 8, [False] * 4, [False] * 364, halo_lit=True), "the ring lights for stochastic calculus")
         self.assertIn(heraldry.GOLD_LIGHT, heraldry.seal_svg("X University", "Y", 2026, [False] * 8, [False] * 4, [False] * 364, moon_lit=True), "the crescent lights for spoken Mandarin")
         self.assertNotIn("<text", dark, "text in images is drawn from outlines, never from a font the viewer may lack")
         for f in ("Fraunces72pt-Regular.ttf", "SourceSerif4-Regular.otf", "JetBrainsMono-Regular.ttf", "glyphs.json", "OFL-Fraunces.txt"):

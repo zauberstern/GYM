@@ -66,8 +66,8 @@ def render() -> str:
     macro("SiteUrl", p["site_url"])
     macro("TierRows", "".join(f"{k} & {tex(v)} \\\\\n" for k, v in p["evidence_tiers"].items()))
 
-    quarters = sorted({q for c in courses for q in c.get("quarters", {})})
-    scheduled = sorted([c for c in courses if c.get("quarters")], key=lambda c: (min(c["quarters"]), -c["quarters"][min(c["quarters"])]))
+    quarters = sorted({q for c in courses for q in c.get("quarters", {})}, key=lambda q: int(q[1:]))
+    scheduled = sorted([c for c in courses if c.get("quarters")], key=lambda c: min((int(q[1:]), -h) for q, h in c["quarters"].items()))
     macro("QuarterCount", str(len(quarters)))
     macro("QuarterHead", " & ".join(f"\\hd{{Q{q[1:]}}}" for q in quarters))
     rows = ""
@@ -155,7 +155,7 @@ def seal_tikz(p: dict) -> str:
         shapes.append(H.line([H.polar(c, c, 198 if i % 7 == 0 else 202, deg), H.polar(c, c, 212, deg)], H.GOLD, 1.2))
     shapes.append(H.circle(c, c, 192, stroke=H.GOLD, sw=1))
     shapes += H.star(c, c, 162)
-    shapes += H.hub(c, c, 17)
+    shapes += H.halo(c, c, 29, 5) + H.hub(c, c, 17)
     for deg in (45, 135, 225, 315):
         shapes += H.bolt(*H.polar(c, c, 176, deg), 8.5, deg)
     for deg in (45, 135, 225, 315):

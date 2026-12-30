@@ -206,6 +206,10 @@ def _charge(code: str, col: str):
                 s.append(rect(36 + 17.5 * k, 60 + 17.5 * r, 13, 13, fill=P))
         s += [line([(30, 66.5 + 17.5 * r), (36, 66.5 + 17.5 * r)], P, 2.6) for r in range(3)]
         s += [line([(84, 66.5 + 17.5 * r), (90, 66.5 + 17.5 * r)], P, 2.6) for r in range(3)]
+    elif code == "STO-601":  # one random path and the point it reaches
+        s.append(line([(31, 60), (31, 107), (92, 107)], P, 3))
+        s.append(line([(31, 92), (38, 84), (43, 95), (50, 78), (56, 87), (62, 71), (68, 82), (75, 67), (80, 74), (87, 63)], P, 4))
+        s.append(circle(87, 63, 5.5, fill=P))
     elif code == "MAN-401":  # a moon gate: a garden wall with a round way through
         s.append(poly([(26, 62), (34, 56), (86, 56), (94, 62), (94, 66), (26, 66)], fill=P))
         s.append(rect(32, 69, 56, 37, fill=P))
@@ -348,6 +352,13 @@ def hub(cx, cy, r, lit=True):
     return [circle(cx, cy, r, fill=MIDNIGHT, stroke=GOLD, sw=r * 0.09, op=0.75)]
 
 
+def halo(cx, cy, r, w, lit=True):
+    """The ring round the centre: stochastic calculus, built directly on the mathematics foundation."""
+    if lit:
+        return [circle(cx, cy, r, stroke=MIDNIGHT, sw=w * 1.6), circle(cx, cy, r, stroke=GOLD_LIGHT, sw=w)]
+    return [circle(cx, cy, r, stroke=MIDNIGHT, sw=w)] + [circle(cx, cy, r + k * w / 2, stroke=GOLD, sw=w * 0.2, op=0.75) for k in (-1, 1)]
+
+
 def bolt(cx, cy, r, deg, lit=True):
     """A square bolt on the inner ring: one platform course, the bedrock the star is fixed to."""
     pts = [polar(cx, cy, r, deg + 45 + 90 * k) for k in range(4)]
@@ -367,10 +378,11 @@ def moon(cx, cy, r, deg, lit=True):
 
 
 def seal_svg(name: str, place: str, year: int, core_lit=None, elective_lit=None, days=None, prefix: str = "s", size: int | None = None,
-             hub_lit=None, platform_lit=None, moon_lit=None) -> str:
+             hub_lit=None, platform_lit=None, moon_lit=None, halo_lit=None) -> str:
     """The round seal. With no record passed in, every point is lit (the ceremonial form).
 
-    core_lit: eight booleans in course order. elective_lit: four booleans. hub_lit: the foundation course.
+    core_lit: eight booleans in course order. elective_lit: four booleans. hub_lit: the mathematics foundation.
+    halo_lit: the stochastic calculus course, a ring round that centre.
     platform_lit: four booleans, one per platform course, drawn as bolts on the inner ring.
     moon_lit: the spoken-Mandarin course, a crescent beside the star.
     days: 364 booleans, oldest first; a True day is drawn as a full tick on the rim.
@@ -389,6 +401,7 @@ def seal_svg(name: str, place: str, year: int, core_lit=None, elective_lit=None,
     s.append(circle(c, c, 192, stroke=GOLD, sw=1))
     lit = None if core_lit is None else [bool(core_lit[POINT_ORDER[i]]) for i in range(8)]
     s += star(c, c, 162, lit=lit)
+    s += halo(c, c, 29, 5, True if core_lit is None else bool(halo_lit))
     s += hub(c, c, 17, True if core_lit is None else bool(hub_lit))
     for j, deg in enumerate((45, 135, 225, 315)):
         on = True if elective_lit is None else bool(elective_lit[j])

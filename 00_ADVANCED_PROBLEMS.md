@@ -166,6 +166,16 @@ One or two harder problems per course. Coursework covers the standard case; thes
 
 ---
 
+<a id="sto-601"></a>
+
+## `STO-601`: Stochastic Calculus & Quant Problem Solving
+
+### STO-ADV-01: What the Hedge Really Costs
+- **Problem Space:** The Black-Scholes price assumes a hedge that is adjusted continuously and for free. Nobody can trade that way.
+- **Task:** Simulate a sold at-the-money call hedged every day, every week and at random times, with and without trading costs. Plot the distribution of the final profit against the number of rebalances, derive the rate at which its standard deviation falls, and compare the two. Then let the realised volatility differ from the one the option was sold at, and show which term of Itô's formula explains the average profit.
+
+---
+
 <a id="res-901"></a>
 
 ## `RES-901`: Independent Research Project

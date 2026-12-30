@@ -215,6 +215,25 @@
       "sitting": "test_centre"
     },
     {
+      "code": "STO-601",
+      "title": "Stochastic Calculus & Quant Problem Solving",
+      "dir": "18_stochastic_calculus",
+      "group": "foundation",
+      "priority": 7,
+      "hours": 240,
+      "quarters": {
+        "Q10": 20
+      },
+      "examiner": "A past university final and a recorded whiteboard sitting",
+      "tier": "B",
+      "pass_bar": "Two recorded defences, each on material picked by the public beacon when the recording starts. Theory: a past university final in stochastic calculus, sat closed-book in one take inside its own time limit and marked at 70% or higher against the published solutions. Problems: 12 problems from Zhou's Green Book, two from each of its six problem chapters, solved aloud at a whiteboard in 90 minutes with no notes and no AI help, at least 9 of them right against the book's printed solutions",
+      "stretch": "A second picked set from the Green Book at 11 of 12, and a second past final at 80%",
+      "readiness": "The Regina 2009 midterm at 75%, timed and closed-book, and two practice sets of 12 Green Book problems at 9 or better",
+      "faculty": "finance",
+      "binding": "recording",
+      "sitting": "not_applicable"
+    },
+    {
       "code": "PLT-501",
       "title": "Platform Engineering",
       "dir": "13_platform_engineering",
@@ -467,7 +486,7 @@
       {
         "name": "Laureate",
         "min_xp": 40000,
-        "min_results": 18,
+        "min_results": 19,
         "pips": 5
       }
     ],
@@ -608,6 +627,10 @@
       "MAN-401": {
         "listening": 1,
         "speaking": 1
+      },
+      "STO-601": {
+        "exam": 1,
+        "problems": 1
       }
     },
     "pass_criteria": {
@@ -626,7 +649,8 @@
       "LNX-601": "The picked fault is found and repaired inside the time limit, the named check passes on screen, and the benchmark's p99 returns to within 10% of the published tuned figure.",
       "SEC-701": "The picked attack is run live and is both blocked and recorded: the admission, network or runtime control refuses it, and the matching alert or flow record is shown on screen.",
       "ACC-801": "The picked fabric fault is named with its evidence inside the time limit and the fabric passes its check after the fix, and the picked figure is rebuilt from the raw telemetry to within 5% of the published value.",
-      "MAN-401": "Listening: 60% or higher (27 of 45) against the official answer key. Speaking: two different AI models, run separately on the published rubric, both place the conversation at B1 or above."
+      "MAN-401": "Listening: 60% or higher (27 of 45) against the official answer key. Speaking: two different AI models, run separately on the published rubric, both place the conversation at B1 or above.",
+      "STO-601": "Theory: 70% or higher against the published solutions of the picked paper. Problems: at least 9 of the 12 picked problems right against the book's printed solutions inside 90 minutes, the reasoning spoken aloud."
     },
     "limit_minutes_exam": 240
   },
@@ -675,7 +699,8 @@
       "LNX-601": 40,
       "SEC-701": 56,
       "ACC-801": 40,
-      "MAN-401": 184
+      "MAN-401": 184,
+      "STO-601": 90
     }
   }
 }

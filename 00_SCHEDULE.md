@@ -15,31 +15,32 @@ The earlier version of this plan called for 100-hour weeks. That figure contradi
 
 ## Quarters
 
-Each quarter is 12 weeks: 11 weeks of study and one assessment week. Hours are per week. The program runs for nine quarters, a little over two years.
+Each quarter is 12 weeks: 11 weeks of study and one assessment week. Hours are per week. The program runs for ten quarters, a little over two years and three months.
 
-| Course | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Total |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `CLD-502` AWS | 5 | 10 |  |  |  |  |  |  |  | 180 |
-| `PLT-501` Terraform and Kubernetes | 16 | 4 |  |  |  |  |  |  |  | 240 |
-| `ALG-601` Algorithms | 7 | 7 |  | 11 |  |  |  |  |  | 300 |
-| `SYS-601` System design | 7 | 4.5 |  | 6 |  |  |  |  |  | 210 |
-| `GER-402` German | 8 | 9 | 8 | 10 | 10 | 10 | 10 | 10 |  | 900 |
-| `DBS-701` Databases |  | 4 | 10 | 11 |  |  |  |  |  | 300 |
-| `MUS-101` Piano | 1.25 | 1.25 | 1.25 |  |  |  |  |  |  | 45 |
-| `FIN-501` Excel modeling |  | 5 |  |  |  |  |  |  |  | 60 |
-| `FIN-502` Finance & Investment |  |  | 25 |  |  |  |  |  |  | 300 |
-| `LNX-601` Linux systems |  |  |  | 6.5 | 8.5 |  |  |  |  | 180 |
-| `MTH-501` Mathematics |  |  |  |  | 12.5 | 12.5 |  |  |  | 300 |
-| `SEC-701` Cluster security and networking |  |  |  |  | 12.5 | 10 |  |  |  | 270 |
-| `SIL-701` Systems and compilers |  |  |  |  |  | 12 | 8 |  |  | 240 |
-| `THY-801` Theory |  |  |  |  |  |  | 15 |  |  | 180 |
-| `QNT-801` Quantitative methods |  |  |  |  |  |  |  | 15 |  | 180 |
-| `ACC-801` Accelerators |  |  |  |  |  |  |  | 10 | 5 | 180 |
-| `RES-901` Research |  |  |  |  |  |  |  | 4 | 16 | 240 |
-| `MAN-401` Mandarin |  |  |  |  |  |  | 11.5 | 5.5 | 23 | 480 |
-| **Study hours per week** | **44.25** | **44.75** | **44.25** | **44.5** | **43.5** | **44.5** | **44.5** | **44.5** | **44** | **4,785** |
+| Course | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `CLD-502` AWS | 5 | 10 |  |  |  |  |  |  |  |  | 180 |
+| `PLT-501` Terraform and Kubernetes | 16 | 4 |  |  |  |  |  |  |  |  | 240 |
+| `ALG-601` Algorithms | 7 | 7 |  | 11 |  |  |  |  |  |  | 300 |
+| `SYS-601` System design | 7 | 4.5 |  | 6 |  |  |  |  |  |  | 210 |
+| `GER-402` German | 8 | 9 | 8 | 10 | 10 | 10 | 10 | 10 |  |  | 900 |
+| `DBS-701` Databases |  | 4 | 10 | 11 |  |  |  |  |  |  | 300 |
+| `MUS-101` Piano | 1.25 | 1.25 | 1.25 |  |  |  |  |  |  |  | 45 |
+| `FIN-501` Excel modeling |  | 5 |  |  |  |  |  |  |  |  | 60 |
+| `FIN-502` Finance & Investment |  |  | 25 |  |  |  |  |  |  |  | 300 |
+| `LNX-601` Linux systems |  |  |  | 6.5 | 8.5 |  |  |  |  |  | 180 |
+| `MTH-501` Mathematics |  |  |  |  | 12.5 | 12.5 |  |  |  |  | 300 |
+| `SEC-701` Cluster security and networking |  |  |  |  | 12.5 | 10 |  |  |  |  | 270 |
+| `SIL-701` Systems and compilers |  |  |  |  |  | 12 | 8 |  |  |  | 240 |
+| `THY-801` Theory |  |  |  |  |  |  | 15 |  |  |  | 180 |
+| `QNT-801` Quantitative methods |  |  |  |  |  |  |  | 15 |  |  | 180 |
+| `ACC-801` Accelerators |  |  |  |  |  |  |  | 10 | 5 |  | 180 |
+| `RES-901` Research |  |  |  |  |  |  |  | 4 | 16 |  | 240 |
+| `MAN-401` Mandarin |  |  |  |  |  |  | 11.5 | 5.5 | 23 |  | 480 |
+| `STO-601` Stochastic calculus |  |  |  |  |  |  |  |  |  | 20 | 240 |
+| **Study hours per week** | **44.25** | **44.75** | **44.25** | **44.5** | **43.5** | **44.5** | **44.5** | **44.5** | **44** | **20** | **5,025** |
 
-Every quarter now runs close to the cap. In quarters 1 to 6 that is the cost of adding the platform track without dropping anything: `PLT-501` takes 16 hours a week in quarter 1, `DBS-701` moves back a quarter to make room, and `CLD-502` is split so that SAA-C03 falls in week 3 and SAP-C02 at the end of quarter 2. In quarters 7 to 9 `MAN-401` takes the hours that were free. It is the first to give way if the research paper or the rented-hardware sprint of `ACC-801` needs more in quarter 9; Mandarin goes on after the program and its defences can wait.
+Quarters 1 to 9 run close to the cap. In quarters 1 to 6 that is the cost of adding the platform track without dropping anything: `PLT-501` takes 16 hours a week in quarter 1, `DBS-701` moves back a quarter to make room, and `CLD-502` is split so that SAA-C03 falls in week 3 and SAP-C02 at the end of quarter 2. In quarters 7 to 9 `MAN-401` takes the hours that were free. It is the first to give way if the research paper or the rented-hardware sprint of `ACC-801` needs more in quarter 9; Mandarin goes on after the program and its defences can wait. Quarter 10 holds `STO-601` alone at 20 hours a week, because no earlier quarter had room; the slack is there for anything that slipped.
 
 **The first twelve weeks.** The quarter table gives averages; inside quarter 1 the hours are front-loaded by exam. Weeks 1 to 3: `CLD-502` takes about 12 hours a week and SAA-C03 is sat in week 3. Weeks 4 and 5: `PLT-501` takes the freed hours and Terraform Associate is sat in week 5. Weeks 6 to 11: the cluster, the operator and CKA, which is sat in week 11 after both simulator sessions. A fail moves the next exam back; it does not move the cap.
 
@@ -60,6 +61,7 @@ Job applications and interviews run alongside (see `40_CAREER_WARROOM/` in the p
 | **7** | Operating systems exam paper and lab suites, theory exam paper and proof portfolio | Two practice C2 papers at 60%, Mandarin tone test at 90% |
 | **8** | Replication repository and leaderboard result, four German defences at C2, second comprehensive defence | Research proposal, the GPU kernel passing its reference test, the fabric lab with its six faults |
 | **9** | Research preprint and defence, the serving benchmark with its postmortem and the accelerator defence, two Mandarin defences | Artifact reproducing every figure from one command |
+| **10** | Stochastic calculus exam paper, the Green Book sitting | A timed midterm at 75%, two practice sets of 12 problems at 9 or better |
 
 ## Reading inside the quarters
 

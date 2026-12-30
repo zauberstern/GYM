@@ -1,6 +1,6 @@
 # What the library is missing
 
-Five sources for each of the 17 courses, in order of return on the time spent reading them: 35 books, 46 papers and 4 official guides, compiled on 2026-12-30. None of the 85 is on the reading registers today. `MAN-401` was added later the same day; its ten books are listed in [`17_mandarin/README.md`](../17_mandarin/README.md).
+Five sources for each of the 17 courses, in order of return on the time spent reading them: 35 books, 46 papers and 4 official guides, compiled on 2026-12-30. None of the 85 is on the reading registers today. `MAN-401` was added later the same day; its ten books are listed in [`17_mandarin/README.md`](../17_mandarin/README.md). `STO-601` followed; its books are in [`18_stochastic_calculus/README.md`](../18_stochastic_calculus/README.md).
 
 **How they were chosen.** Each course's pass bar was set against its register in [`literature/`](../literature/README.md), and a source earned its place by covering something the bar tests and the shelf lacks. After that came standing in its field, then brevity. Books and papers compete for the same five places, so some courses are mostly papers.
 

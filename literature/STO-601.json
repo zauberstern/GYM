@@ -1,0 +1,758 @@
+{
+  "course": "STO-601",
+  "note": "Shreve supplies the theory that a university final in stochastic calculus tests; the Green Book supplies the problems of the second defence. The problems in these units were written for this course and are not taken from either book.",
+  "sources": [
+    {
+      "id": "shreve2",
+      "title": "Stochastic Calculus for Finance II: Continuous-Time Models",
+      "authors": "Steven E. Shreve",
+      "kind": "book",
+      "tier": "core",
+      "why": "The standard first text for this subject in finance: it builds each tool and then prices something with it.",
+      "edition": "Springer, 2004, first edition",
+      "access": "To buy",
+      "checked": "memory",
+      "quarter": "Q10",
+      "feeds": [
+        "exam",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Brownian motion, quadratic variation and martingales",
+          "pointer": "Chapter 3 (Brownian motion): scaled random walks, the filtration, quadratic variation, the Markov property, first passage time and the reflection principle",
+          "book_exercises": "End-of-chapter exercises of Chapter 3",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "For a standard Brownian motion $W$ and times $s < t$, what are $Cov(W_s, W_t)$ and the distribution of $W_t - W_s$?",
+              "a": "$Cov(W_s, W_t) = s$, because $W_t = W_s + (W_t - W_s)$ and the increment is independent of $W_s$. The increment is normal with mean 0 and variance $t - s$."
+            },
+            {
+              "q": "What is the quadratic variation over $[0, T]$ of a Brownian path, and of a continuously differentiable function?",
+              "a": "$T$ for Brownian motion, with probability one. Zero for a continuously differentiable function. That difference is the whole reason Itô calculus has an extra term."
+            }
+          ],
+          "worked": {
+            "q": "$W$ is a standard Brownian motion and $W_1 = 2$ has been observed. Find $E[W_3^2 | F_1]$. Then find the correlation of $W_1$ and $W_4$.",
+            "steps": [
+              "Write $W_3 = W_1 + (W_3 - W_1)$. The increment is independent of $F_1$, has mean 0 and variance 2.",
+              "So $E[W_3^2 | F_1] = W_1^2 + 2 = 6$. The same step shows that $W_t^2 - t$ is a martingale.",
+              "$Cov(W_1, W_4) = 1$ and the standard deviations are 1 and 2, so the correlation is $1/2$."
+            ],
+            "answer": "$E[W_3^2 | F_1] = 6$; correlation $\\frac{1}{2}$."
+          },
+          "faded": {
+            "q": "Given $W_2 = -1$, find $E[W_5^2 | F_2]$. Then find the correlation of $W_2$ and $W_{18}$.",
+            "given": [
+              "$W_t^2 - t$ is a martingale, so $E[W_5^2 | F_2] = W_2^2 + (5 - 2)$."
+            ],
+            "todo": [
+              "Put in $W_2 = -1$.",
+              "Use $Cov(W_s, W_t) = s$ and divide by both standard deviations."
+            ],
+            "answer": "$E[W_5^2 | F_2] = 4$. Correlation: $2/\\sqrt{2 \\cdot 18} = \\frac{1}{3}$."
+          },
+          "form_a": [
+            {
+              "q": "Find the constant $c$ that makes $e^{2W_t - ct}$ a martingale. Use it to find $E[e^{2W_3} | F_1]$ when $W_1 = 0.5$.",
+              "a": "$E[e^{2(W_t - W_s)}] = e^{2(t-s)}$, so $c = 2$. Then $E[e^{2W_3} | F_1] = e^{2W_1 + 2 \\cdot 2} = e^{5} = 148.4$.",
+              "points": 5
+            },
+            {
+              "q": "Use the reflection principle to find the probability that a standard Brownian motion reaches the level 3 at some time in $[0, 4]$. Normal tables are allowed.",
+              "a": "$P(max_{t \\le 4} W_t \\ge 3) = 2P(W_4 \\ge 3) = 2(1 - \\Phi(1.5)) = 0.1336$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Show that $W_t^3 - 3tW_t$ is a martingale and use it to find $E[W_5^3 | F_2]$ when $W_2 = 1$.",
+              "a": "Expand $(W_s + D)^3$ with $D$ normal, mean 0, variance $t-s$: $E[W_t^3 | F_s] = W_s^3 + 3(t-s)W_s$, and subtracting $3tW_s$ leaves $W_s^3 - 3sW_s$. Hence $E[W_5^3 | F_2] = 1 + 3 \\cdot 3 \\cdot 1 = 10$.",
+              "points": 5
+            },
+            {
+              "q": "Find the probability that a standard Brownian motion falls to the level $-6$ at some time in $[0, 9]$, and the probability that it first does so after time 9. Normal tables are allowed.",
+              "a": "By symmetry and reflection, $2\\Phi(-6/3) = 2\\Phi(-2) = 0.0455$. After time 9: $1 - 0.0455 = 0.9545$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what quadratic variation measures and why it makes Brownian motion different from every path of ordinary calculus.",
+            "key_points": [
+              "Quadratic variation is the limit of the sum of squared increments as the partition is refined.",
+              "For a smooth function each squared increment is of order the step squared, so the sum tends to zero.",
+              "For Brownian motion each squared increment has mean equal to the step length, so the sum tends to the elapsed time.",
+              "The variance of that sum tends to zero, so the limit is a constant and not a random quantity.",
+              "Consequently Brownian paths are nowhere differentiable, and second-order terms survive in a Taylor expansion."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "The Itô integral and Itô's formula",
+          "pointer": "Chapter 4 (Stochastic calculus): the Itô integral for simple and general integrands, the Itô-Doeblin formula, multivariable calculus and the Black-Scholes-Merton equation",
+          "book_exercises": "End-of-chapter exercises of Chapter 4",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "State the two facts about an Itô integral that settle most exam questions: its mean and its variance.",
+              "a": "For a square-integrable adapted integrand, $E[\\int_0^T H_t dW_t] = 0$ and, by Itô's isometry, the variance is $E[\\int_0^T H_t^2 dt]$."
+            },
+            {
+              "q": "Why is the integrand of an Itô integral taken at the left end of each interval?",
+              "a": "So that the position is chosen before the next increment is seen. That keeps the integral a martingale; in trading terms, no one trades on a price that has not happened yet."
+            }
+          ],
+          "worked": {
+            "q": "Evaluate $\\int_0^T W_t dW_t$ and find its variance in two ways.",
+            "steps": [
+              "Apply Itô's formula to $f(x) = x^2$: $d(W_t^2) = 2W_t dW_t + dt$.",
+              "Integrate and rearrange: $\\int_0^T W_t dW_t = (W_T^2 - T)/2$.",
+              "Isometry: the variance is $\\int_0^T E[W_t^2] dt = \\int_0^T t dt = T^2/2$.",
+              "Check: $Var(W_T^2)/4 = 2T^2/4 = T^2/2$."
+            ],
+            "answer": "$\\frac{1}{2}(W_T^2 - T)$, with variance $\\frac{T^2}{2}$."
+          },
+          "faded": {
+            "q": "Find $d(tW_t^2)$ and use it to find $E[T W_T^2]$.",
+            "given": [
+              "With $f(t,x) = tx^2$: $f_t = x^2$, $f_x = 2tx$ and $f_{xx} = 2t$."
+            ],
+            "todo": [
+              "Put the three derivatives into Itô's formula.",
+              "Take expectations; the $dW$ part vanishes."
+            ],
+            "answer": "$d(tW_t^2) = (W_t^2 + t) dt + 2tW_t dW_t$. $E[TW_T^2] = \\int_0^T 2t dt = T^2$."
+          },
+          "form_a": [
+            {
+              "q": "Use Itô's formula on $W_t^4$ to find $E[W_t^4]$ for every $t$, and give its value at $t = 2$.",
+              "a": "$d(W^4) = 4W^3 dW + 6W^2 dt$. Taking expectations, $E[W_t^4] = 6\\int_0^t s ds = 3t^2$, which is 12 at $t = 2$.",
+              "points": 5
+            },
+            {
+              "q": "What is the distribution of $\\int_0^2 t^2 dW_t$? Find the probability that it exceeds 4. Normal tables are allowed.",
+              "a": "The integrand is deterministic, so the integral is normal with mean 0 and variance $\\int_0^2 t^4 dt = 6.4$. $P = 1 - \\Phi(4/2.530) = 1 - \\Phi(1.581) = 0.0569$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Find $d(W_t^3)$, and find the mean and the variance of $\\int_0^2 W_t^2 dW_t$.",
+              "a": "$d(W^3) = 3W^2 dW + 3W dt$. The integral has mean 0 and, by isometry, variance $\\int_0^2 3t^2 dt = 8$.",
+              "points": 5
+            },
+            {
+              "q": "What is the distribution of $\\int_0^1 (1-t) dW_t$? Find the probability that it is below $-1$. Normal tables are allowed.",
+              "a": "Normal with mean 0 and variance $\\int_0^1 (1-t)^2 dt = \\frac{1}{3}$. $P = \\Phi(-\\sqrt{3}) = \\Phi(-1.732) = 0.0416$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Derive Itô's formula for a smooth function of time and Brownian motion, and say where ordinary calculus would have stopped.",
+            "key_points": [
+              "Split the interval and Taylor-expand the function over each small step to second order.",
+              "The terms in $dt$ and $dW$ give the ordinary chain rule.",
+              "The squared increments of $W$ add up to elapsed time, so $dW dW = dt$ and the term $\\frac{1}{2} f_{xx} dt$ survives.",
+              "The terms in $dt dt$ and $dt dW$ vanish as the partition is refined.",
+              "Result: $df = (f_t + \\frac{1}{2} f_{xx}) dt + f_x dW$; ordinary calculus stops at first order and misses the $f_{xx}$ term."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Change of measure and risk-neutral pricing",
+          "pointer": "Chapter 5 (Risk-neutral pricing): Girsanov's theorem, the risk-neutral measure, the martingale representation theorem and the fundamental theorems of asset pricing",
+          "book_exercises": "End-of-chapter exercises of Chapter 5",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "What must be true of a random variable $Z$ before it can define a new probability measure by $Q(A) = E[Z 1_A]$?",
+              "a": "$Z$ must be non-negative (positive for the two measures to agree on which events are impossible) and have $E[Z] = 1$."
+            },
+            {
+              "q": "Which process must be a martingale under the risk-neutral measure, and what does that say about its drift?",
+              "a": "The discounted price of every traded asset, for a stock that pays no dividend $e^{-rt} S_t$. Under that measure the stock itself drifts at the risk-free rate $r$, whatever its real-world drift."
+            }
+          ],
+          "worked": {
+            "q": "$W$ is a Brownian motion under $P$. Take $\\theta = 0.5$ and $T = 4$. Write the density of the measure $Q$ under which $W_t + \\theta t$ is a Brownian motion, and find $Q(W_4 > 0)$. Normal tables are allowed.",
+            "steps": [
+              "Girsanov: $dQ/dP = e^{-\\theta W_T - \\theta^2 T/2} = e^{-0.5 W_4 - 0.5}$.",
+              "Under $Q$, $W_4 = B_4 - 2$ with $B$ a $Q$-Brownian motion, so $W_4$ is normal with mean $-2$ and standard deviation 2.",
+              "$Q(W_4 > 0) = 1 - \\Phi(1) = 0.1587$; under $P$ it was one half."
+            ],
+            "answer": "$dQ/dP = e^{-0.5W_4 - 0.5}$ and $Q(W_4 > 0) = 0.1587$."
+          },
+          "faded": {
+            "q": "A stock has real-world drift 0.11, volatility 0.20, and the risk-free rate is 0.03. Find the $\\theta$ of Girsanov's theorem and the probability that the stock ends the year above its starting price under each measure. Normal tables are allowed.",
+            "given": [
+              "$\\theta = (\\mu - r)/\\sigma = 0.40$.",
+              "$ln(S_1/S_0)$ is normal with standard deviation 0.20 and mean equal to the drift minus 0.02."
+            ],
+            "todo": [
+              "Work out the two means.",
+              "Divide each by 0.20 and look up $\\Phi$."
+            ],
+            "answer": "$\\theta = 0.40$. Real world: $\\Phi(0.45) = 0.674$. Risk neutral: $\\Phi(0.05) = 0.520$."
+          },
+          "form_a": [
+            {
+              "q": "A stock follows geometric Brownian motion with $S_0 = 10$ and $\\sigma = 0.30$; $r = 0.02$. Price the payoff $S_T^2$ at $T = 1$ by risk-neutral expectation.",
+              "a": "Under $Q$, $E[S_T^2] = S_0^2 e^{(2r + \\sigma^2)T}$. Discounting gives $S_0^2 e^{(r + \\sigma^2)T} = 100 e^{0.11} = 111.63$.",
+              "points": 5
+            },
+            {
+              "q": "With $S_0 = 50$, $\\sigma = 0.20$ and $r = 0.05$, a contract pays $ln(S_T/S_0)$ at $T = 2$. Find its price today and the number of shares that hedge it today.",
+              "a": "$V(t,S) = e^{-r(T-t)}(ln(S/S_0) + (r - \\sigma^2/2)(T-t))$. Today: $e^{-0.1} \\cdot 0.03 \\cdot 2 = 0.0543$. Hedge: $V_S = e^{-0.1}/50 = 0.0181$ shares.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A stock follows geometric Brownian motion with $S_0 = 20$ and $\\sigma = 0.25$; $r = 0.04$. Price the payoff $1/S_T$ at $T = 1$ by risk-neutral expectation.",
+              "a": "Under $Q$, $E[S_T^{-1}] = S_0^{-1} e^{(-r + \\sigma^2)T}$. Discounting gives $0.05 e^{-0.08 + 0.0625} = 0.05 e^{-0.0175} = 0.0491$.",
+              "points": 5
+            },
+            {
+              "q": "Take $\\theta = 0.3$ and $T = 9$. Write the density $Z = dQ/dP$ under which $W_t + \\theta t$ is a Brownian motion, find $Q(W_9 > 0)$, and find $E^P[Z^2]$. Normal tables are allowed.",
+              "a": "$Z = e^{-0.3W_9 - 0.405}$. Under $Q$, $W_9$ is normal with mean $-2.7$ and standard deviation 3, so $Q(W_9 > 0) = 1 - \\Phi(0.9) = 0.1841$. $E^P[Z^2] = e^{\\theta^2 T} = e^{0.81} = 2.248$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a derivative can be priced as a discounted expectation although nobody believes the probabilities being used.",
+            "key_points": [
+              "Girsanov's theorem changes the drift of the Brownian motion and leaves its volatility alone.",
+              "The new measure is chosen so that every discounted asset price is a martingale.",
+              "Martingale representation says any payoff in the model can be written as a starting value plus an integral against the driving Brownian motion.",
+              "That integral is a trading strategy, so the payoff can be replicated, and its price must be the cost of the replication.",
+              "The discounted expectation computes that cost; the measure is a device for it and makes no forecast."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Stochastic differential equations and their partial differential equations",
+          "pointer": "Chapter 6 (Connections with partial differential equations): stochastic differential equations, the Markov property, the Feynman-Kac theorem and interest rate models",
+          "book_exercises": "End-of-chapter exercises of Chapter 6",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "What does it mean for the solution of a stochastic differential equation to be Markov, and why does pricing depend on it?",
+              "a": "Given the present value, the past adds nothing to the forecast. A price is then a function of time and the current state alone, so it can satisfy a partial differential equation."
+            },
+            {
+              "q": "State the Feynman-Kac link for $dX = a dt + b dW$ and $u(t,x) = E[h(X_T) | X_t = x]$.",
+              "a": "$u$ solves $u_t + a u_x + \\frac{1}{2} b^2 u_{xx} = 0$ with $u(T,x) = h(x)$. Discounting at $r$ puts $ru$ on the right-hand side."
+            }
+          ],
+          "worked": {
+            "q": "An interest rate follows $dX = 2(0.05 - X) dt + 0.02 dW$ with $X_0 = 0.03$. Solve the equation and give the mean and the standard deviation of $X_1$.",
+            "steps": [
+              "Multiply by $e^{2t}$: $d(e^{2t} X) = 0.1 e^{2t} dt + 0.02 e^{2t} dW$.",
+              "Integrate: $X_t = 0.05 + (X_0 - 0.05)e^{-2t} + 0.02 \\int_0^t e^{-2(t-s)} dW_s$.",
+              "Mean at 1: $0.05 - 0.02 e^{-2} = 0.0473$.",
+              "Variance by isometry: $0.0004 (1 - e^{-4})/4 = 0.0000982$, so the standard deviation is 0.0099."
+            ],
+            "answer": "Mean 0.0473 and standard deviation 0.0099; the distribution is normal."
+          },
+          "faded": {
+            "q": "For $dX = -0.5X dt + 0.1 dW$, find the time for the expected value to halve and the standard deviation in the long run.",
+            "given": [
+              "$E[X_t] = X_0 e^{-0.5t}$ and $Var(X_t) = 0.01(1 - e^{-t})/1$."
+            ],
+            "todo": [
+              "Solve $e^{-0.5t} = \\frac{1}{2}$.",
+              "Let $t$ grow without bound in the variance."
+            ],
+            "answer": "Half-life $2 ln 2 = 1.386$. Long-run standard deviation $\\sqrt{0.01} = 0.1$."
+          },
+          "form_a": [
+            {
+              "q": "Solve $dX = 0.5(1 - X) dt + 0.4 dW$ with $X_0 = 2$. Give the mean and the variance of $X_2$ and the probability that $X_2 < 1$. Normal tables are allowed.",
+              "a": "$X_t = 1 + e^{-0.5t} + 0.4\\int_0^t e^{-0.5(t-s)} dW_s$. Mean $1 + e^{-1} = 1.368$; variance $0.16(1 - e^{-2}) = 0.1383$. $P = \\Phi(-0.3679/0.3719) = \\Phi(-0.989) = 0.161$.",
+              "points": 5
+            },
+            {
+              "q": "Use Feynman-Kac to solve $u_t + 2u_{xx} - 0.1u = 0$ with $u(1,x) = x^2$. Give $u(0,3)$.",
+              "a": "Here $\\frac{1}{2}\\sigma^2 = 2$, so $\\sigma = 2$ and $u(t,x) = e^{-0.1(1-t)}(x^2 + 4(1-t))$. $u(0,3) = 13e^{-0.1} = 11.76$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Solve $dX = -X dt + 0.6 dW$ with $X_0 = 1$. Give the mean and the variance of $X_1$ and the probability that $X_1 > 1$. Normal tables are allowed.",
+              "a": "$X_t = e^{-t} + 0.6\\int_0^t e^{-(t-s)} dW_s$. Mean $e^{-1} = 0.3679$; variance $0.18(1 - e^{-2}) = 0.1556$. $P = 1 - \\Phi(0.6321/0.3945) = 1 - \\Phi(1.602) = 0.0545$.",
+              "points": 5
+            },
+            {
+              "q": "Use Feynman-Kac to solve $u_t + \\frac{1}{2}u_{xx} - 0.1u = 0$ with $u(2,x) = e^x$. Give $u(0,0)$.",
+              "a": "$u(t,x) = e^{-0.1(2-t)} E[e^{x + W_{2-t}}] = e^{x + 0.4(2-t)}$. $u(0,0) = e^{0.8} = 2.226$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the bridge between a stochastic differential equation and a partial differential equation, and when each side is the better tool.",
+            "key_points": [
+              "Define the function as a conditional expectation of a payoff given the current state; the Markov property makes that a function of time and state.",
+              "As a process in time, that conditional expectation (discounted if needed) is a martingale.",
+              "Apply Itô's formula and set the drift to zero: what remains is the partial differential equation, with the payoff as its terminal condition.",
+              "The equation is solved well on a grid when there are few state variables or early exercise.",
+              "Simulation of the stochastic equation wins when there are many state variables or the payoff depends on the path."
+            ]
+          }
+        },
+        {
+          "id": "u05",
+          "title": "Barriers, maxima and path-dependent claims",
+          "pointer": "Chapter 7 (Exotic options): the maximum of Brownian motion with drift, knock-out barrier options, lookback options and Asian options",
+          "book_exercises": "End-of-chapter exercises of Chapter 7",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "An up-and-out call and an up-and-in call have the same strike, barrier and expiry. What is the value of holding both?",
+              "a": "The plain call: whatever the path does, exactly one of the two is alive at expiry. So the knock-in price is the plain price minus the knock-out price."
+            },
+            {
+              "q": "Why does the average price in an Asian option make it cheaper than the plain option on the same terms, as a rule?",
+              "a": "Averaging damps the variation of the underlying, so the effective volatility is lower and there is less chance of a large payoff."
+            }
+          ],
+          "worked": {
+            "q": "A stock at 100 has volatility 0.20 and the risk-free rate is 0.02, so the logarithm of the price has no drift under the risk-neutral measure. A contract pays 1 EUR at the end of one year if the stock has touched 120 by then. Price it. Normal tables are allowed.",
+            "steps": [
+              "Check the claim: the drift of $ln S$ is $r - \\sigma^2/2 = 0.02 - 0.02 = 0$.",
+              "Touching 120 means that a Brownian motion reaches $ln(1.2)/0.20 = 0.9116$ within one year.",
+              "Reflection: probability $2(1 - \\Phi(0.9116)) = 0.3620$.",
+              "Discount: $0.3620 e^{-0.02} = 0.3548$."
+            ],
+            "answer": "0.355 EUR."
+          },
+          "faded": {
+            "q": "The same contract on a stock at 50 with volatility 0.40, risk-free rate 0.08, a barrier at 40 below the price and three months to run. Price it. Normal tables are allowed.",
+            "given": [
+              "Again $r - \\sigma^2/2 = 0$, and the standard deviation over three months is $0.40\\sqrt{0.25} = 0.20$."
+            ],
+            "todo": [
+              "Turn the barrier into a number of standard deviations.",
+              "Reflect, then discount for three months."
+            ],
+            "answer": "$|ln(0.8)|/0.20 = 1.1157$; probability $2\\Phi(-1.1157) = 0.2645$; price $0.2645 e^{-0.02} = 0.259$ EUR."
+          },
+          "form_a": [
+            {
+              "q": "A stock at 80 has volatility 0.30 and $r = 0.045$. A contract pays 1 EUR at the end of one year if the stock has touched 100 by then. Show that the logarithm of the price has no risk-neutral drift, and price the contract. Normal tables are allowed.",
+              "a": "$0.045 - 0.09/2 = 0$. Distance $ln(1.25)/0.30 = 0.7438$. Probability $2(1 - \\Phi(0.7438)) = 0.4570$; price $0.4570 e^{-0.045} = 0.437$ EUR.",
+              "points": 5
+            },
+            {
+              "q": "A plain call costs 10.45 and the down-and-out call on the same terms costs 7.80. Find the arbitrage-free price of the down-and-in call. The market quotes it at 3.10: state the trade that locks in a profit and its size.",
+              "a": "Down-and-in: $10.45 - 7.80 = 2.65$. Buy the plain call and sell both barrier calls: receive $3.10 + 7.80 = 10.90$, pay 10.45, keep 0.45 now. At expiry the positions cancel on every path.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A stock at 60 has volatility 0.20 and $r = 0.02$. A contract pays 1 EUR at the end of four years if the stock has touched 45 by then. Show that the logarithm of the price has no risk-neutral drift, and price the contract. Normal tables are allowed.",
+              "a": "$0.02 - 0.04/2 = 0$. Distance $|ln(0.75)|/0.40 = 0.7192$. Probability $2\\Phi(-0.7192) = 0.4720$; price $0.4720 e^{-0.08} = 0.436$ EUR.",
+              "points": 5
+            },
+            {
+              "q": "A plain put costs 6.20 and the up-and-out put on the same terms costs 4.90. Find the arbitrage-free price of the up-and-in put. The market quotes it at 1.00: state the trade that locks in a profit and its size.",
+              "a": "Up-and-in: $6.20 - 4.90 = 1.30$. Buy both barrier puts for $1.00 + 4.90 = 5.90$ and sell the plain put for 6.20, keeping 0.30 now. At expiry the positions cancel on every path.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how the reflection principle prices a claim on the maximum, and how a drift is dealt with.",
+            "key_points": [
+              "For a driftless Brownian motion, each path that crosses a level and ends below it has a mirror image that ends above it with the same probability.",
+              "So the chance of reaching a level by a given time is twice the chance of ending above it.",
+              "That gives the distribution of the maximum, and jointly with the end point it gives knock-out prices.",
+              "With a drift the mirror image is no longer equally likely; Girsanov's theorem moves to a measure with no drift, and the density is carried along as a weight.",
+              "The result assumes continuous monitoring; a barrier checked once a day is crossed less often."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zhou",
+      "title": "A Practical Guide to Quantitative Finance Interviews",
+      "authors": "Xinfeng Zhou",
+      "kind": "book",
+      "tier": "core",
+      "why": "The Green Book. More than 200 interview problems with solutions, from brain teasers to numerical methods; the second defence draws on it.",
+      "edition": "Self-published, 2020, ISBN 9781735028804",
+      "access": "To buy",
+      "checked": "memory",
+      "quarter": "Q10",
+      "feeds": [
+        "problems",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Brain teasers, calculus and linear algebra",
+          "pointer": "Chapters 2 and 3 (brain teasers; calculus and linear algebra). Confirm the chapter numbers when the book arrives",
+          "book_exercises": "The printed problems of the chapter, each tried for at least ten minutes before the solution is read",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "Two opposite corner squares are cut from a chessboard. Can 31 dominoes cover what is left?",
+              "a": "No. Each domino covers one black and one white square, but opposite corners have the same colour, so 32 squares of one colour face 30 of the other."
+            },
+            {
+              "q": "Differentiate $x^x$ for $x > 0$ and find where it is smallest.",
+              "a": "Write $x^x = e^{x ln x}$, so the derivative is $x^x(ln x + 1)$, zero at $x = 1/e$, which is the minimum."
+            }
+          ],
+          "worked": {
+            "q": "You have two identical glass balls and a building of 45 floors. What is the smallest number of drops that always finds the highest safe floor?",
+            "steps": [
+              "Suppose $n$ drops suffice. If the first ball breaks on the first drop, the second must search every floor below it one by one, so the first drop is from floor $n$.",
+              "If it survives, $n-1$ drops are left, so go up $n-1$ floors, then $n-2$, and so on.",
+              "The floors covered are $n + (n-1) + ... + 1 = n(n+1)/2$, which must be at least 45.",
+              "$9 \\cdot 10/2 = 45$, so nine drops suffice, and eight cover only 36."
+            ],
+            "answer": "9 drops."
+          },
+          "faded": {
+            "q": "How many zeros does $125!$ end in?",
+            "given": [
+              "Each zero needs a factor 10; factors of 2 are plentiful, so count factors of 5."
+            ],
+            "todo": [
+              "Count the multiples of 5, then of 25, then of 125.",
+              "Add them."
+            ],
+            "answer": "$25 + 5 + 1 = 31$."
+          },
+          "form_a": [
+            {
+              "q": "How many zeros does $400!$ end in? And: 400 closed lockers are toggled by 400 people, person $k$ toggling every $k$-th locker. How many end open?",
+              "a": "Zeros: $80 + 16 + 3 = 99$. A locker ends open when it has an odd number of divisors, that is, when its number is a square: 20 lockers.",
+              "points": 5
+            },
+            {
+              "q": "The correlation of $X$ and $Y$ is 0.8 and that of $Y$ and $Z$ is 0.6. What values can the correlation of $X$ and $Z$ take?",
+              "a": "The correlation matrix must be positive semidefinite, which gives $0.8 \\cdot 0.6 \\pm \\sqrt{(1 - 0.64)(1 - 0.36)} = 0.48 \\pm 0.48$. The range is 0 to 0.96.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "How many zeros does $650!$ end in? And: 650 closed lockers are toggled by 650 people, person $k$ toggling every $k$-th locker. How many end open?",
+              "a": "Zeros: $130 + 26 + 5 + 1 = 162$. Lockers with square numbers end open: 25, since $25^2 = 625$ and $26^2 = 676$.",
+              "points": 5
+            },
+            {
+              "q": "The correlation of $X$ and $Y$ is 0.6 and that of $Y$ and $Z$ is also 0.6. What values can the correlation of $X$ and $Z$ take?",
+              "a": "$0.36 \\pm \\sqrt{0.64 \\cdot 0.64} = 0.36 \\pm 0.64$. The range is $-0.28$ to 1.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how you attack a problem you have never seen while someone watches.",
+            "key_points": [
+              "Restate the problem aloud and settle what is ambiguous before computing.",
+              "Solve the smallest case, then the next, and look for the pattern or the recursion.",
+              "Look for a quantity that never changes, a symmetry or a parity.",
+              "State a plan and a rough bound before the algebra, so that an error has something to collide with.",
+              "Check the answer against an extreme case, and say plainly when a step is a guess."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Probability at the whiteboard",
+          "pointer": "Chapter 4 (probability theory). Confirm the chapter number when the book arrives",
+          "book_exercises": "The printed problems of the chapter, each tried for at least ten minutes before the solution is read",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "A fair coin is tossed until two heads appear in a row. What is the expected number of tosses?",
+              "a": "6. With $a$ from the start and $b$ after one head: $a = 1 + b/2 + a/2$ and $b = 1 + a/2$, so $a = 6$."
+            },
+            {
+              "q": "What is the expected value of the largest of $n$ independent uniform numbers on $[0, 1]$?",
+              "a": "$\\frac{n}{n+1}$: the $n$ points cut the interval into $n+1$ gaps with equal expected length."
+            }
+          ],
+          "worked": {
+            "q": "A stick is broken at two independent uniform points. What is the probability that the three pieces form a triangle?",
+            "steps": [
+              "A triangle needs every piece shorter than one half.",
+              "Let the breaks be $x$ and $y$ in the unit square and take $x < y$: the conditions are $x < \\frac{1}{2}$, $y > \\frac{1}{2}$ and $y - x < \\frac{1}{2}$.",
+              "These cut a triangle of area $\\frac{1}{8}$ from the half square. The case $y < x$ adds the same."
+            ],
+            "answer": "$\\frac{1}{4}$."
+          },
+          "faded": {
+            "q": "How many rolls of a fair die does it take on average to see all six faces?",
+            "given": [
+              "After $k$ faces have been seen, the next roll shows a new one with probability $(6-k)/6$."
+            ],
+            "todo": [
+              "Write the expected wait for each new face.",
+              "Add the six waits."
+            ],
+            "answer": "$6(1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} + \\frac{1}{6}) = 14.7$."
+          },
+          "form_a": [
+            {
+              "q": "A fair coin is tossed until a pattern appears. Find the expected number of tosses for HHH and for HTH.",
+              "a": "HHH: $2 + 4 + 8 = 14$. HTH overlaps itself only in its last letter: $8 + 2 = 10$. Setting up the states and solving gives the same.",
+              "points": 5
+            },
+            {
+              "q": "Two points are chosen independently and uniformly on $[0, 1]$. Find the probability that they are closer than $\\frac{1}{4}$, and their expected distance.",
+              "a": "The complement is two triangles of side $\\frac{3}{4}$: $1 - \\frac{9}{16} = \\frac{7}{16}$. Expected distance $\\int_0^1 2d(1-d) dd = \\frac{1}{3}$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A fair die is rolled until a pattern appears. Find the expected number of rolls for two sixes in a row, and for a six followed at once by a five.",
+              "a": "Two sixes: $6 + 36 = 42$. Six then five has no overlap with itself: 36.",
+              "points": 5
+            },
+            {
+              "q": "Two people arrive independently and uniformly within the same hour and each waits ten minutes. Find the probability that they meet, and the expected time between their arrivals.",
+              "a": "They miss each other with probability $(\\frac{5}{6})^2$, so they meet with probability $\\frac{11}{36}$. The expected gap is one third of an hour, 20 minutes.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the three tools that solve most expectation problems, with an example of each.",
+            "key_points": [
+              "Linearity holds without independence, so a count is best written as a sum of indicator variables.",
+              "Conditioning on the first step turns an unknown expectation into an equation or a small system.",
+              "Symmetry replaces an integral when the parts are interchangeable, as with gaps between uniform points.",
+              "Each tool is matched to an example that it fits.",
+              "The answer is checked against a small case or a bound."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Random walks, Markov chains and optimal stopping",
+          "pointer": "Chapter 5 (stochastic process and stochastic calculus): Markov chains, martingales and random walks, dynamic programming. Confirm the chapter number when the book arrives",
+          "book_exercises": "The printed problems of the chapter, each tried for at least ten minutes before the solution is read",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "A fair game is played one euro at a time from a stake of $a$ until the stake reaches $a + b$ or zero. What is the probability of ruin?",
+              "a": "$\\frac{b}{a+b}$. The stake is a martingale, so $a = (a+b)(1-p)$, where $p$ is the probability of ruin."
+            },
+            {
+              "q": "Name a condition under which a martingale can be stopped and still has its starting mean, and an example that fails.",
+              "a": "A bounded stopping time is enough, or a stopped process that stays bounded. Doubling the stake until the first win fails: it always ends one ahead, but needs unlimited time and credit."
+            }
+          ],
+          "worked": {
+            "q": "You may roll a fair die up to three times and are paid the last roll in euros. You may stop after any roll. What is the game worth?",
+            "steps": [
+              "Work backwards. With one roll left the game is worth 3.5.",
+              "With two left, keep 4, 5 or 6 and otherwise roll on: $\\frac{15}{6} + \\frac{1}{2} \\cdot 3.5 = 4.25$.",
+              "With three left, keep only 5 or 6: $\\frac{11}{6} + \\frac{4}{6} \\cdot 4.25 = 4.667$."
+            ],
+            "answer": "$\\frac{14}{3} = 4.67$ euros."
+          },
+          "faded": {
+            "q": "A fair random walk starts at 0 and stops at $+3$ or $-7$. Find the probability that it stops at $+3$ and the expected number of steps.",
+            "given": [
+              "$S_n$ and $S_n^2 - n$ are martingales."
+            ],
+            "todo": [
+              "Use the first for the probability.",
+              "Use the second for the expected time."
+            ],
+            "answer": "$\\frac{7}{10}$, and $E[T] = E[S_T^2] = 0.7 \\cdot 9 + 0.3 \\cdot 49 = 21$."
+          },
+          "form_a": [
+            {
+              "q": "A walk steps up with probability 0.6 and down with probability 0.4. It starts at 2 and stops at 0 or 5. Find the probability that it stops at 5.",
+              "a": "$(\\frac{2}{3})^{S_n}$ is a martingale. $P = (1 - (\\frac{2}{3})^2)/(1 - (\\frac{2}{3})^5) = \\frac{135}{211} = 0.640$.",
+              "points": 5
+            },
+            {
+              "q": "You may roll a fair four-sided die up to three times and are paid the last roll. What is the game worth, and when do you stop?",
+              "a": "One roll: 2.5. Two: keep 3 or 4, $\\frac{7}{4} + \\frac{1}{2} \\cdot 2.5 = 3$. Three: keep 4 (a 3 is worth the same as rolling on), $\\frac{4}{4} + \\frac{3}{4} \\cdot 3 = 3.25$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A walk steps up with probability 0.4 and down with probability 0.6. It starts at 3 and stops at 0 or 6. Find the probability that it stops at 6.",
+              "a": "$1.5^{S_n}$ is a martingale. $P = (1.5^3 - 1)/(1.5^6 - 1) = 1/(1.5^3 + 1) = \\frac{8}{35} = 0.229$.",
+              "points": 5
+            },
+            {
+              "q": "You may roll a fair eight-sided die up to three times and are paid the last roll. What is the game worth, and when do you stop?",
+              "a": "One roll: 4.5. Two: keep 5 to 8, $\\frac{26}{8} + \\frac{1}{2} \\cdot 4.5 = 5.5$. Three: keep 6, 7 or 8 on the first roll, $\\frac{21}{8} + \\frac{5}{8} \\cdot 5.5 = 6.0625$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to recognise a problem that a martingale solves, and how to find the martingale.",
+            "key_points": [
+              "The question asks for an exit probability or an expected time of a process that stops at a boundary.",
+              "For a fair walk the position is a martingale, and the position squared minus time is another.",
+              "For a biased walk an exponential of the position is a martingale; its base is the ratio of the down and up probabilities.",
+              "Optional stopping equates the starting value with the expected value at the stop, once a condition for it has been checked.",
+              "If the choice of when to stop belongs to the player, use backward induction instead."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Options, hedging and simulation",
+          "pointer": "Chapters 6 and 7 (finance; algorithms and numerical methods). Confirm the chapter numbers when the book arrives",
+          "book_exercises": "The printed problems of the chapter, each tried for at least ten minutes before the solution is read",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "State put-call parity for European options on a stock without dividends, and the portfolio argument behind it.",
+              "a": "$c - p = S - Ke^{-rT}$. A call bought and a put sold pay $S_T - K$ in every case, which is also what a share financed by a loan of $Ke^{-rT}$ pays."
+            },
+            {
+              "q": "A stream of items of unknown length passes once. How do you keep one item chosen uniformly, using constant memory?",
+              "a": "Keep the first. Replace the kept item by the $k$-th with probability $1/k$. By induction, after $n$ items each has been kept with probability $1/n$."
+            }
+          ],
+          "worked": {
+            "q": "A delta-hedged option position has gamma 0.04 per share and loses 0.05 a day through time decay. The stock moves by 2 in a day. Find the day's profit and the move at which the day breaks even. Take the interest rate as zero.",
+            "steps": [
+              "The hedge removes the first-order term, so the profit is $\\frac{1}{2} \\Gamma (\\Delta S)^2$ plus the time decay.",
+              "$\\frac{1}{2} \\cdot 0.04 \\cdot 4 - 0.05 = 0.03$.",
+              "Break-even: $\\frac{1}{2} \\cdot 0.04 \\cdot m^2 = 0.05$, so $m = \\sqrt{2.5} = 1.58$."
+            ],
+            "answer": "Profit 0.03; the day breaks even at a move of 1.58 in either direction."
+          },
+          "faded": {
+            "q": "You estimate $\\pi$ from 10,000 random points in the unit square by counting those inside the quarter circle. What is the standard error?",
+            "given": [
+              "Each point is inside with probability $p = \\pi/4$, and the estimate is 4 times the observed share."
+            ],
+            "todo": [
+              "Find the standard deviation $\\sqrt{p(1-p)}$ of one point.",
+              "Multiply by 4 and divide by the square root of the number of points."
+            ],
+            "answer": "$4 \\cdot 0.4105/100 = 0.0164$."
+          },
+          "form_a": [
+            {
+              "q": "Estimate in your head, then exactly to two decimals from $c \\approx S\\sigma\\sqrt{T/(2\\pi)}$, the at-the-money call and straddle on a stock at 200 with volatility 0.25 and three months to run. Take the interest rate as zero.",
+              "a": "$0.4 \\cdot 200 \\cdot 0.25 \\cdot 0.5 = 10$. With $1/\\sqrt{2\\pi} = 0.3989$ the call is 9.97. At zero rates the put costs the same, so the straddle is 19.95.",
+              "points": 5
+            },
+            {
+              "q": "A delta-hedged position has gamma 0.02 and loses 0.10 a day through time decay. Find the break-even daily move and the profit on a move of 5. Take the interest rate as zero.",
+              "a": "$m = \\sqrt{2 \\cdot 0.10/0.02} = \\sqrt{10} = 3.16$. Profit: $\\frac{1}{2} \\cdot 0.02 \\cdot 25 - 0.10 = 0.15$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Estimate in your head, then exactly to two decimals from $c \\approx S\\sigma\\sqrt{T/(2\\pi)}$, the at-the-money call and straddle on a stock at 80 with volatility 0.40 and $T = \\frac{1}{16}$ of a year. Take the interest rate as zero.",
+              "a": "$0.4 \\cdot 80 \\cdot 0.40 \\cdot 0.25 = 3.2$. With 0.3989 the call is 3.19 and the straddle 6.38.",
+              "points": 5
+            },
+            {
+              "q": "A delta-hedged position has gamma 0.05 and loses 0.04 a day through time decay. Find the break-even daily move and the profit on a move of 1. Take the interest rate as zero.",
+              "a": "$m = \\sqrt{2 \\cdot 0.04/0.05} = \\sqrt{1.6} = 1.26$. Profit: $\\frac{1}{2} \\cdot 0.05 - 0.04 = -0.015$, a loss.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what a trader who buys an option and hedges it every day is really betting on.",
+            "key_points": [
+              "The hedge removes the direction of the stock, so the first-order term is gone.",
+              "What remains is gamma times half the squared move, which is never negative for a bought option.",
+              "Against it stands time decay, which is the price paid for that gamma.",
+              "Over the life of the option the position gains when realised volatility exceeds the volatility paid for, weighted by gamma along the path.",
+              "Discrete hedging and trading costs add noise and a drag that the continuous model leaves out."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shreve1",
+      "title": "Stochastic Calculus for Finance I: The Binomial Asset Pricing Model",
+      "authors": "Steven E. Shreve",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The same ideas in discrete time. Read first if risk-neutral pricing still feels like a trick."
+    },
+    {
+      "id": "steele",
+      "title": "Stochastic Calculus and Financial Applications",
+      "authors": "J. Michael Steele",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A second explanation, starting from random walks, for any week in which Shreve does not land."
+    },
+    {
+      "id": "oksendal",
+      "title": "Stochastic Differential Equations: An Introduction with Applications",
+      "authors": "Bernt Øksendal",
+      "kind": "book",
+      "tier": "reference",
+      "why": "For full proofs and for uses outside finance."
+    },
+    {
+      "id": "hull",
+      "title": "Options, Futures, and Other Derivatives",
+      "authors": "John C. Hull",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A core source of QNT-801, where two units are examined; here it is looked up for market conventions."
+    },
+    {
+      "id": "joshi",
+      "title": "Quant Job Interview Questions and Answers",
+      "authors": "Mark Joshi, Nick Denson and Andrew Downes",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Fresh problems for the whiteboard drills once the Green Book has been worked through."
+    },
+    {
+      "id": "crack",
+      "title": "Heard on the Street: Quantitative Questions from Wall Street Job Interviews",
+      "authors": "Timothy Falcon Crack",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A second pool of unseen problems for the drills."
+    },
+    {
+      "id": "kozdron",
+      "title": "Statistics 441: Stochastic Calculus with Applications to Finance, winter 2009",
+      "authors": "Michael Kozdron, University of Regina",
+      "kind": "course",
+      "tier": "reference",
+      "why": "The course page has lecture notes, and a midterm with solutions that serves as the readiness paper."
+    },
+    {
+      "id": "cmu",
+      "title": "46-944 and 21-420: stochastic calculus and continuous-time finance, course pages",
+      "authors": "Gautam Iyer, Carnegie Mellon University",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Source of past finals for the exam defence. The papers stay unopened until the beacon has picked one."
+    },
+    {
+      "id": "mit_15070",
+      "title": "15.070J Advanced Stochastic Processes, fall 2013",
+      "authors": "MIT OpenCourseWare",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Free lecture notes on martingales and Brownian motion at a more mathematical level."
+    }
+  ]
+}
