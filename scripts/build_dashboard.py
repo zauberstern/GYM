@@ -687,7 +687,7 @@ def render_home(stats: dict) -> str:
         f'<div class="house"><h3>{name}</h3><p>{line}</p></div><div class="set">{"".join(course(c) for c in stats["courses"] if c["group"] == group)}</div>'
         for group, name, line in HOUSES)
     ladder = "".join(
-        f'<li{" class=here" if r["name"] == st["rank"] else ""}>{e(r["name"])}{H.svg_doc(H.pips_shapes(r["pips"], y=11, step=24, r=9), 116, 22, f"{r['pips']} of 5 rank stars", size=116).strip()}</li>'
+        f'<li{" class=here" if r["name"] == st["rank"] else ""}>{e(r["name"])}{H.svg_doc(H.pips_shapes(r["pips"], y=11, step=24, r=9), 116, 22, str(r["pips"]) + " of 5 rank stars", size=116).strip()}</li>'
         for r in reversed(st["ranks"]))
     ribbons = "".join(
         f'<li{" class=won" if hn["earned"] else ""}>{H.svg_doc(H.ribbon_shapes(i, True, 1, 1, 46, 14), 48, 16, "Earned" if hn["earned"] else "Not yet earned", size=48).strip()}{e(hn["name"])}</li>'
