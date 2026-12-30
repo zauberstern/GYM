@@ -24,7 +24,7 @@ Full requirements, hours and pass bars: [`00_REQUIREMENTS.md`](00_REQUIREMENTS.m
 
 Every course folder has the same five parts.
 
-1. **Readings** (`01_readings/`). Books, papers and public course material. Reading guides list what to look for; they are outlines, not notes.
+1. **Readings** (`01_readings/`). Books, papers and public course material. Reading guides list what to look for; they are outlines, not notes. The sources that must be mastered are split into units in [`reading/`](reading/README.md), each with questions to try first, a worked and a faded problem, and a closed-book test that has to be passed twice, a week or more apart.
 2. **Lecture notes** (`02_lectures/`). One page per topic, written from memory after reading, with a diagram and a table of failure modes.
 3. **Sections** (`03_recitations/`). Timed, closed-book drills. Every miss goes into the course error log and becomes a review card.
 4. **Problem sets and projects** (`04_assignments/`). Things that run: labs, engines, models, recordings.

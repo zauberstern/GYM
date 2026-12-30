@@ -1,0 +1,1189 @@
+{
+  "course": "SIL-701",
+  "note": "The reading prepares one closed-book MIT 6.1810 final and supports the three lab repositories. Two operating-systems texts carry the exam; one kernel text, one compiler text and the TCP lab handouts carry the labs and the recorded change.",
+  "sources": [
+    {
+      "id": "ostep",
+      "title": "Operating Systems: Three Easy Pieces",
+      "authors": "Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau",
+      "kind": "book",
+      "tier": "core",
+      "why": "The textbook behind the scheduling, paging, concurrency and crash-consistency questions that operating-systems exams ask.",
+      "guide": "08_os_compilers_and_silicon/01_readings/digests/02_operating_systems_three_easy_pieces_remzi_h_arpaci_dusseau_etc.md",
+      "edition": "Arpaci-Dusseau Books, version 1.x (51 numbered chapters; numbers as in the local copy and at ostep.org)",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q5",
+      "feeds": [
+        "exam"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "CPU scheduling: FIFO, SJF, STCF, round robin and MLFQ",
+          "pointer": "Chapters 7 to 9 (scheduling introduction, multi-level feedback queue, proportional share)",
+          "book_exercises": "The simulation homework at the end of chapters 7 and 8, run with your own seeds",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Three jobs of lengths 100, 10 and 10 ms arrive at time 0 in that order. Give the average turnaround time under FIFO and under SJF.",
+              "a": "FIFO: completions 100, 110, 120, average 110 ms. SJF: completions 10, 20, 120, average 50 ms."
+            },
+            {
+              "q": "Round robin with a short quantum is compared with SJF on jobs that all arrive together. Which metric gets better, which gets worse, and why?",
+              "a": "Response time gets better because every job runs within one round. Turnaround gets worse because every job is stretched out to near the end of the schedule."
+            }
+          ],
+          "worked": {
+            "q": "Jobs A, B, C arrive at times 0, 2, 4 with lengths 7, 4, 1 ms. Trace STCF (pre-emptive shortest job first) and give each turnaround time and the average.",
+            "steps": [
+              "At 0 only A exists, so A runs from 0 to 2 and has 5 ms left.",
+              "At 2 B arrives with 4 ms, less than A's 5, so B pre-empts and runs from 2 to 4, leaving 2 ms.",
+              "At 4 C arrives with 1 ms, less than B's 2, so C runs from 4 to 5 and finishes.",
+              "B resumes from 5 to 7 and finishes. A runs from 7 to 12.",
+              "Turnaround is completion minus arrival: A $12-0=12$, B $7-2=5$, C $5-4=1$."
+            ],
+            "answer": "A 12 ms, B 5 ms, C 1 ms; average $18/3 = 6$ ms."
+          },
+          "faded": {
+            "q": "The same three jobs (arrivals 0, 2, 4; lengths 7, 4, 1 ms) are run under non-pre-emptive SJF. Give each turnaround time, the average turnaround and the average response time.",
+            "given": [
+              "A is the only job at time 0, and without pre-emption it runs to completion at 7."
+            ],
+            "todo": [
+              "At 7 choose the shorter of the waiting jobs B and C.",
+              "Compute completion minus arrival for each job.",
+              "Response time is first run minus arrival."
+            ],
+            "answer": "Order A, C, B with completions 7, 8, 12. Turnaround A 7, C 4, B 10, average 7 ms. Response A 0, C 3, B 6, average 3 ms."
+          },
+          "form_a": [
+            {
+              "q": "Jobs A, B, C, D arrive at times 0, 1, 3, 6 with lengths 8, 5, 2, 1 ms. Under STCF, give the completion time of each job and the average turnaround time.",
+              "a": "Schedule: A 0 to 1, B 1 to 3, C 3 to 5, B 5 to 6, D 6 to 7, B 7 to 9, A 9 to 16. Completions: C 5, D 7, B 9, A 16. Turnarounds 16, 8, 2, 1; average $27/4 = 6.75$ ms.",
+              "points": 5
+            },
+            {
+              "q": "Jobs A, B, C of lengths 5, 3, 8 ms all arrive at time 0 and are queued in that order. Under round robin with a 2 ms quantum and no switch cost, give each completion time and the average turnaround. How much worse is that average than SJF's?",
+              "a": "Slices: A 0-2, B 2-4, C 4-6, A 6-8, B 8-9, C 9-11, A 11-12, C 12-16. Completions B 9, A 12, C 16; average $37/3 \\approx 12.33$ ms. SJF gives 3, 8, 16, average 9 ms, so round robin is about 3.33 ms worse.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Jobs A, B, C, D arrive at times 0, 2, 3, 5 with lengths 9, 4, 1, 3 ms. Under STCF, give the completion time of each job and the average turnaround time.",
+              "a": "Schedule: A 0 to 2, B 2 to 3, C 3 to 4, B 4 to 7, D 7 to 10, A 10 to 17. Completions: C 4, B 7, D 10, A 17. Turnarounds 17, 5, 1, 5; average $28/4 = 7$ ms.",
+              "points": 5
+            },
+            {
+              "q": "Jobs A, B, C of lengths 6, 2, 7 ms all arrive at time 0 and are queued in that order. Under round robin with a 3 ms quantum and no switch cost, give each completion time and the average turnaround. How much worse is that average than SJF's?",
+              "a": "Slices: A 0-3, B 3-5, C 5-8, A 8-11, C 11-14, C 14-15. Completions B 5, A 11, C 15; average $31/3 \\approx 10.33$ ms. SJF gives 2, 8, 15, average $25/3 \\approx 8.33$ ms, so round robin is 2 ms worse.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how a multi-level feedback queue approximates SJF without knowing job lengths, and how it is protected against starvation and gaming.",
+            "key_points": [
+              "A new job enters the top queue, so it is treated as short until it proves otherwise.",
+              "A job that uses up its allotment at a level is moved down, so long CPU-bound jobs sink.",
+              "Jobs in a higher queue always run before lower ones, and jobs in the same queue share by round robin.",
+              "A periodic boost moves every job back to the top queue, which prevents starvation and lets a job that turned interactive recover.",
+              "Allotment is counted as total CPU time used at a level, not per quantum, so giving up the CPU just before the quantum ends does not keep a job on top."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Paging, TLBs and multi-level page tables",
+          "pointer": "Chapters 18 to 20 (paging introduction, TLBs, smaller tables)",
+          "book_exercises": "The simulation homework at the end of chapter 20",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A 32-bit address space uses 4 KiB pages and 4-byte page-table entries. How large is one linear page table?",
+              "a": "$2^{20}$ entries of 4 bytes each: 4 MiB per process."
+            },
+            {
+              "q": "What must happen to TLB contents on a context switch if entries carry no address-space identifier, and what does an identifier save?",
+              "a": "The TLB must be flushed, or the new process would use the old one's translations. An identifier lets entries of several processes coexist, so the switch does not cost a run of misses."
+            }
+          ],
+          "worked": {
+            "q": "A machine has 16-bit virtual addresses, 64-byte pages and 1-byte page-table entries (valid bit plus 7-bit frame number) in a two-level table whose tables each fill one page. Translate virtual address 0xABCD, given that directory entry 10 is valid with frame 0x33 and that entry 47 of the table in frame 0x33 is valid with frame 0x5A.",
+            "steps": [
+              "A 64-byte page gives a 6-bit offset, leaving a 10-bit page number.",
+              "A page holds 64 one-byte entries, so the lower level takes 6 bits and the directory takes the top 4 bits.",
+              "0xABCD is 1010 101111 001101 in binary: directory index 10, table index 47, offset 13.",
+              "Directory entry 10 points to frame 0x33; entry 47 there gives frame 0x5A.",
+              "Physical address is frame times 64 plus offset: $90 \\cdot 64 + 13 = 5773$."
+            ],
+            "answer": "Directory index 10, table index 47, offset 13; physical address 0x168D."
+          },
+          "faded": {
+            "q": "On the same machine translate virtual address 0x3E59, given that directory entry 3 is valid with frame 0x20 and entry 57 of the table in frame 0x20 is valid with frame 0x71. How many memory references does one translation cost on a TLB miss, not counting the final data access?",
+            "given": [
+              "The split is 4 bits of directory index, 6 bits of table index and 6 bits of offset."
+            ],
+            "todo": [
+              "Write 0x3E59 in binary and cut it 4, 6, 6.",
+              "Follow the two entries.",
+              "Compute frame times 64 plus offset."
+            ],
+            "answer": "Directory index 3, table index 57, offset 25; physical address $113 \\cdot 64 + 25 = 7257$, which is 0x1C59. A miss costs 2 memory references, one per level."
+          },
+          "form_a": [
+            {
+              "q": "A design has 48-bit virtual addresses, 16 KiB pages and 8-byte entries, and every table at every level must fit in one page. How many levels are needed, how many index bits does the top level use, how much page-table memory does a process that touches a single page need, and how large would a linear table be?",
+              "a": "Offset 14 bits, page number 34 bits, $2^{11}$ entries per page. $34 = 1 + 11 + 11 + 11$, so 4 levels with a 1-bit top level. One touched page needs one table per level: $4 \\cdot 16$ KiB $= 64$ KiB. A linear table would need $2^{34} \\cdot 8$ bytes $= 128$ GiB.",
+              "points": 5
+            },
+            {
+              "q": "A loop reads `int a[5000]` once in order. Elements are 4 bytes, pages are 4 KiB, and `a[0]` sits at page offset 3840. The TLB starts empty. Counting data accesses only, how many TLB misses occur and what is the hit rate? If the TLB holds only 4 entries with LRU replacement, how many misses does a second identical pass take?",
+              "a": "The first page holds $(4096-3840)/4 = 64$ elements; the other 4936 need 4 full pages of 1024 and one partial page, so 6 pages and 6 misses. Hit rate $4994/5000 = 99.88$ percent. With 4 entries the six pages cycle through and each has been evicted when it comes round again: 6 misses in the second pass.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A design has 40-bit virtual addresses, 8 KiB pages and 8-byte entries, and every table at every level must fit in one page. How many levels are needed, how many index bits does the top level use, how much page-table memory does a process that touches a single page need, and how large would a linear table be?",
+              "a": "Offset 13 bits, page number 27 bits, $2^{10}$ entries per page. $27 = 7 + 10 + 10$, so 3 levels with a 7-bit top level. One touched page needs $3 \\cdot 8$ KiB $= 24$ KiB. A linear table would need $2^{27} \\cdot 8$ bytes $= 1$ GiB.",
+              "points": 5
+            },
+            {
+              "q": "A loop reads `double d[3000]` once in order. Elements are 8 bytes, pages are 4 KiB, and `d[0]` sits at page offset 4000. The TLB starts empty. Counting data accesses only, how many TLB misses occur and what is the hit rate? If the TLB holds 8 entries with LRU replacement, how many misses does a second identical pass take?",
+              "a": "The first page holds $(4096-4000)/8 = 12$ elements; the other 2988 need 5 full pages of 512 and one partial page, so 7 pages and 7 misses. Hit rate $2993/3000 \\approx 99.77$ percent. Seven pages fit in 8 entries, so the second pass has 0 misses.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what a multi-level page table trades against a linear one, and where the TLB fits in.",
+            "key_points": [
+              "A linear table needs an entry for every virtual page, used or not, so its size follows the address-space size.",
+              "A multi-level table allocates lower-level tables only for regions in use, so its size follows the memory actually mapped.",
+              "The price is one extra memory reference per level on every TLB miss, and more complex lookup code or hardware.",
+              "The TLB caches recent page-number-to-frame translations, so most accesses skip the walk entirely.",
+              "TLB reach is entries times page size; a program that touches more pages than that in a tight loop pays for walks, which larger pages reduce."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Locks, condition variables and deadlock",
+          "pointer": "Chapters 28, 30, 31 and 32 (locks, condition variables, semaphores, common concurrency problems)",
+          "book_exercises": "The code homework at the end of chapter 30",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Under Mesa semantics, why must a thread re-test its condition in a `while` loop after `wait` returns?",
+              "a": "A signal only makes the waiter runnable. Before it reacquires the lock another thread can run and change the state, so the condition may be false again."
+            },
+            {
+              "q": "Thread A runs `wait(s1); print X; post(s2)`, thread B runs `wait(s2); print Y; post(s1)`, thread C runs `print Z`. Semaphore s1 starts at 1 and s2 at 0. List every possible output and the final values of s1 and s2.",
+              "a": "X must come before Y and Z is unconstrained: XYZ, XZY or ZXY. At the end s1 is 1 and s2 is 0."
+            }
+          ],
+          "worked": {
+            "q": "A job counter is shared by workers and submitters. Worker: `lock(m); if (jobs == 0) wait(cv, m); jobs = jobs - 1; unlock(m)`. Submitter: `lock(m); jobs = jobs + 1; signal(cv); unlock(m)`. Condition variables have Mesa semantics. With two workers W1, W2 and one submit call, give an interleaving that leaves `jobs` negative, and the fix.",
+            "steps": [
+              "W1 runs first, sees `jobs == 0` and waits, releasing m.",
+              "The submitter sets `jobs` to 1 and signals; W1 becomes runnable but does not yet hold m.",
+              "W2 arrives, takes m, sees `jobs == 1`, skips the wait, decrements to 0 and unlocks.",
+              "W1 now reacquires m and continues after `wait` without re-testing, and decrements to -1.",
+              "The test was true when the signal was sent but false when W1 ran, which is exactly what Mesa semantics allow."
+            ],
+            "answer": "Order W1 waits, submit, W2 takes the job, W1 resumes: `jobs` ends at -1. Fix: replace `if` by `while` so the condition is re-tested with the lock held."
+          },
+          "faded": {
+            "q": "The worker is changed to `if (jobs == 0) { lock(m); wait(cv, m); unlock(m); }` followed by `lock(m); jobs = jobs - 1; unlock(m)`. The submitter is unchanged. With one worker and one submit call, give an interleaving in which the worker sleeps forever although a job exists, and name the error.",
+            "given": [
+              "The test `jobs == 0` is made without holding m, so the submitter can run completely between the test and the `wait`."
+            ],
+            "todo": [
+              "Place the whole submit call in that gap and say what `signal` does when nobody waits.",
+              "State the value of `jobs` while the worker sleeps.",
+              "State the rule the code breaks."
+            ],
+            "answer": "Worker tests and sees 0; submitter sets `jobs` to 1 and signals with no waiter, so the signal is lost; worker then waits forever with `jobs == 1`. The condition must be tested with the same lock held that `wait` releases, and in a `while` loop."
+          },
+          "form_a": [
+            {
+              "q": "Worker: `lock(m); while (jobs == 0) wait(cv, m); jobs = jobs - 1; unlock(m)`. Submitter: `signal(cv); lock(m); jobs = jobs + 1; unlock(m)`. One worker, one submit call, Mesa semantics. Give an interleaving in which the worker never wakes, state the value of `jobs` at that point, and give the fix.",
+              "a": "Worker takes m and sees `jobs == 0`. Before the worker reaches `wait`, the submitter signals; nobody is waiting, so the signal is lost. The worker waits and releases m; the submitter then locks, sets `jobs` to 1 and unlocks. The worker sleeps with `jobs == 1`. Fix: signal after changing the state, with m held (lock, increment, signal, unlock).",
+              "points": 5
+            },
+            {
+              "q": "Three threads take two locks each, in this order: T1 takes A then B, T2 takes B then C, T3 takes C then A. Give an interleaving that deadlocks, name the deadlock condition that a lock order removes, and change the code of exactly one thread so that no deadlock is possible.",
+              "a": "T1 takes A, T2 takes B, T3 takes C; then T1 waits for B, T2 for C, T3 for A: a cycle. A total lock order removes circular wait. Change T3 to take A then C; every thread then acquires in the order A, B, C and no cycle can form.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Worker: `lock(m); while (jobs == 0) { unlock(m); block_until_signal(cv); lock(m); } jobs = jobs - 1; unlock(m)`. Submitter: `lock(m); jobs = jobs + 1; signal(cv); unlock(m)`. Here `block_until_signal` sleeps until the next signal on cv. One worker, one submit call. Give an interleaving in which the worker never wakes, state the value of `jobs`, and give the fix.",
+              "a": "Worker sees `jobs == 0` and unlocks m. Before it reaches `block_until_signal`, the submitter locks, sets `jobs` to 1, signals with no sleeper, and unlocks. The worker then blocks forever with `jobs == 1`. Fix: release the lock and go to sleep as one atomic step, which is what `wait(cv, m)` does.",
+              "points": 5
+            },
+            {
+              "q": "Lock acquisition orders are: T1 takes A then B, T2 takes B then C, T3 takes A then C. Can these three deadlock? A fourth thread T4 that takes C then A is added. Give the smallest set of threads that can now deadlock with an interleaving, and the one-thread change that removes every deadlock.",
+              "a": "T1 to T3 cannot deadlock: all acquire in the order A, B, C. With T4, threads T3 and T4 alone can deadlock: T3 takes A, T4 takes C, T3 waits for C, T4 waits for A. Change T4 to take A then C.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the four conditions that must hold for a deadlock and one practical way to break each.",
+            "key_points": [
+              "Mutual exclusion: threads hold resources exclusively; it is avoided with lock-free structures built on compare-and-swap.",
+              "Hold and wait: a thread holds one lock while waiting for another; it is avoided by taking all locks at once under one outer lock.",
+              "No pre-emption: a lock cannot be taken away; a trylock that releases what is held and retries breaks it, at the risk of livelock.",
+              "Circular wait: a cycle of threads each waiting for the next; a total or partial order on lock acquisition prevents it.",
+              "Lock ordering is the usual choice in kernels because it costs nothing at run time, but it must be followed by every code path."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "File-system layout and crash consistency",
+          "pointer": "Chapters 40 and 42 (file-system implementation, FSCK and journaling)",
+          "book_exercises": "The simulation homework at the end of chapters 40 and 42",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Appending one block to an existing file in a simple inode-based file system changes which three on-disk structures?",
+              "a": "The data bitmap, the file's inode, and the new data block itself."
+            },
+            {
+              "q": "In ordered journaling, what is ordered before what, and what does that order rule out?",
+              "a": "Data blocks are written to their final place before the metadata transaction commits. It rules out a committed inode that points to a block holding old, unrelated contents."
+            }
+          ],
+          "worked": {
+            "q": "A file system with ordered metadata journaling appends one block to a file in five steps: (1) write data block D to its final place, (2) write TxB, the inode I and the bitmap B to the journal, (3) write TxE, (4) checkpoint I and B to their home locations, (5) mark the transaction free. Describe the file after recovery if the machine crashes between steps 2 and 3, and if it crashes between steps 3 and 4.",
+            "steps": [
+              "Recovery scans the journal and replays only transactions that have both TxB and a matching TxE.",
+              "Crash between 2 and 3: no TxE, so the transaction is ignored. The old inode and old bitmap stand.",
+              "D has been written, but into a block the bitmap still calls free, so no structure refers to it.",
+              "Crash between 3 and 4: the transaction is complete, so recovery copies I and B to their home locations.",
+              "The replayed inode points to D, which was written in step 1, so the new block holds the right data."
+            ],
+            "answer": "Between 2 and 3: the append never happened and the file system is consistent. Between 3 and 4: the append is fully present after replay, with correct data."
+          },
+          "faded": {
+            "q": "The same append is done by a file system that journals metadata but writes D only after step 5, with no ordering rule. The machine crashes after step 4 and before D is written. Describe the file after recovery, and say whether the metadata is consistent.",
+            "given": [
+              "The transaction has TxB and TxE and has even been checkpointed, so the inode and bitmap on disk describe the longer file."
+            ],
+            "todo": [
+              "Ask what the block the inode now points to contains.",
+              "Decide whether a metadata checker would find anything wrong.",
+              "Name the journaling mode that prevents this."
+            ],
+            "answer": "The file has its new length and its last pointer refers to a block that still holds whatever was there before, possibly another file's old data. Metadata is consistent, so a checker finds nothing; only the contents are wrong. Ordered journaling, which writes D before the commit, prevents it."
+          },
+          "form_a": [
+            {
+              "q": "A file system has 4 KiB blocks and 4-byte block pointers; an inode has 12 direct pointers, one single-indirect and one double-indirect pointer. Give the maximum file size in bytes. For byte offset 50,000,000, give the file block number, the pointer path that reaches it with the index at each level, and the number of disk reads needed if only the inode is cached.",
+              "a": "Pointers per block 1024. Maximum $(12 + 1024 + 1024^2) \\cdot 4096 = 4{,}299{,}210{,}752$ bytes. Offset 50,000,000 is block 12207; minus the first 1036 blocks leaves 11171, so the double-indirect pointer, first-level index 10, second-level index 931. Three reads: the double-indirect block, the second-level block, the data block.",
+              "points": 5
+            },
+            {
+              "q": "An append adds 3 data blocks to a file and changes the inode and the data bitmap. Count the block writes, journal and checkpoint together and ignoring the journal superblock, under data journaling and under ordered journaling. Then state what the file looks like after recovery if, under data journaling, the crash comes just after TxE reaches disk and before any checkpoint write.",
+              "a": "Data journaling: journal TxB + 3 data + 2 metadata + TxE = 7, checkpoint 5, total 12. Ordered: 3 data in place, journal TxB + 2 metadata + TxE = 4, checkpoint 2, total 9. After the crash the transaction is complete in the journal, so recovery replays all 5 blocks and the whole append is present.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A file system has 4 KiB blocks and 8-byte block pointers; an inode has 10 direct pointers, one single-indirect and one double-indirect pointer. Give the maximum file size in bytes. For byte offset 9,000,000, give the file block number, the pointer path that reaches it with the index at each level, and the number of disk reads needed if only the inode is cached.",
+              "a": "Pointers per block 512. Maximum $(10 + 512 + 512^2) \\cdot 4096 = 1{,}075{,}879{,}936$ bytes. Offset 9,000,000 is block 2197; minus the first 522 blocks leaves 1675, so the double-indirect pointer, first-level index 3, second-level index 139. Three reads: the double-indirect block, the second-level block, the data block.",
+              "points": 5
+            },
+            {
+              "q": "An append adds 5 data blocks to a file and changes the inode, the data bitmap and one newly allocated indirect block. Count the block writes, journal and checkpoint together and ignoring the journal superblock, under data journaling and under ordered journaling. Then state what the file looks like after recovery if, under ordered journaling, the crash comes after the data blocks, TxB and the metadata are on disk and before TxE.",
+              "a": "Data journaling: journal TxB + 5 data + 3 metadata + TxE = 10, checkpoint 8, total 18. Ordered: 5 data in place, journal TxB + 3 metadata + TxE = 5, checkpoint 3, total 13. After the crash there is no TxE, so recovery skips the transaction: the file keeps its old length, and the 5 written blocks lie in space the bitmap still marks free.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a journal makes a multi-block update atomic and what recovery does after a crash.",
+            "key_points": [
+              "The update is first described in a log: a begin record, the new block contents, and an end record.",
+              "The end record is written only after everything before it is on disk, and it fits in one sector, so it is either there or not.",
+              "Only after the commit are the blocks copied to their home locations (the checkpoint).",
+              "Recovery replays every committed transaction and ignores incomplete ones, so the update is seen entirely or not at all.",
+              "Replay is safe to repeat because it writes whole block images, which gives the same result however often it is done."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "xv6_book",
+      "title": "xv6: a simple, Unix-like teaching operating system",
+      "authors": "Russ Cox, Frans Kaashoek and Robert Morris",
+      "kind": "book",
+      "tier": "core",
+      "why": "The text that MIT 6.1810 exams examine: every final asks about xv6's page tables, traps, locks and log.",
+      "edition": "RISC-V edition, 2024 revision (ten chapters: interfaces, organisation, page tables, traps, interrupts, locking, scheduling, file system, concurrency revisited, summary)",
+      "access": "Free online: pdos.csail.mit.edu/6.1810",
+      "checked": "memory",
+      "quarter": "Q5",
+      "feeds": [
+        "exam"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Sv39 page tables and the xv6 address space",
+          "pointer": "Chapters 2 and 3 (operating system organisation; page tables)",
+          "book_exercises": "The exercises at the end of chapter 3, and the walk in `kernel/vm.c` read line by line",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "How does Sv39 split a virtual address, and where is the physical page number in a 64-bit page-table entry?",
+              "a": "Bits 38 to 30, 29 to 21 and 20 to 12 are three 9-bit indices and bits 11 to 0 are the offset. In the entry, bits 9 to 0 are flags and the 44-bit physical page number starts at bit 10."
+            },
+            {
+              "q": "xv6 maps the trampoline at MAXVA minus one page, with MAXVA equal to $2^{38}$. Give the three Sv39 indices of that address.",
+              "a": "The address is 0x3FFFFFF000: level-2 index 255, level-1 index 511, level-0 index 511."
+            }
+          ],
+          "worked": {
+            "q": "Walk virtual address 0x123456ABC through an Sv39 table. Give the three indices and the offset. The level-0 entry found is 0x21FC8C5F: give the physical address and the flags that are set.",
+            "steps": [
+              "Offset is the low 12 bits: 0xABC.",
+              "Shift right by 12 to get the page number 0x123456, then take 9 bits at a time: level-0 index $= 86$, level-1 index $= 282$, level-2 index $= 4$.",
+              "The entry's page number is the entry shifted right by 10: 0x21FC8C5F >> 10 = 0x87F23.",
+              "Physical address is page number times 4096 plus offset: 0x87F23ABC.",
+              "The low byte of the entry is 0x5F, binary 0101 1111: V, R, W, X, U and A are set; G and D are clear."
+            ],
+            "answer": "Indices 4, 282, 86 (level 2, 1, 0), offset 0xABC; physical address 0x87F23ABC; flags V R W X U A."
+          },
+          "faded": {
+            "q": "Walk virtual address 0x3A5B6C7D8E. This time the level-1 entry is itself a leaf (a 2 MiB superpage) with value 0x218800D7. Give the level-2 and level-1 indices, the physical address, and the condition on the entry's page number that makes it a legal superpage.",
+            "given": [
+              "With a level-1 leaf the low 21 bits of the virtual address are the offset inside the superpage."
+            ],
+            "todo": [
+              "Compute the level-2 and level-1 indices.",
+              "Extract the page number from the entry and check its low 9 bits.",
+              "Add the 21-bit offset."
+            ],
+            "answer": "Level-2 index 233, level-1 index 219. Page number 0x86200, whose low 9 bits are zero as required. Offset 0xC7D8E, physical address 0x862C7D8E."
+          },
+          "form_a": [
+            {
+              "q": "Walk virtual address 0x258A3C7F10 through Sv39: give the three indices and the offset. The level-0 entry is 0x20A4D0D7. Give the physical address, list the flags, and say whether a store from user mode succeeds.",
+              "a": "Indices 150, 81, 455 (level 2, 1, 0), offset 0xF10. Page number 0x82934, physical address 0x82934F10. Low byte 0xD7: V, R, W, U, A, D set, X clear. A user store succeeds, since V, W and U are set.",
+              "points": 5
+            },
+            {
+              "q": "An xv6 user page table maps 20 MiB of user memory starting at virtual address 0, plus the trampoline and trapframe pages in the two highest pages below MAXVA. How many page-table pages does it use in total, and how many bytes is that?",
+              "a": "5120 user pages need $5120/512 = 10$ level-0 tables under one level-1 table. The top two pages share one level-0 table under a second level-1 table (root index 255). With the root: $10 + 1 + 1 + 1 + 1 = 14$ pages, 57,344 bytes.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Walk virtual address 0x1FC0DEF00D through Sv39: give the three indices and the offset. The level-0 entry is 0x2187BC1B. Give the physical address, list the flags, and say whether a store from user mode succeeds.",
+              "a": "Indices 127, 6, 495 (level 2, 1, 0), offset 0x00D. Page number 0x861EF, physical address 0x861EF00D. Low byte 0x1B: V, R, X, U set; W, A, D clear. A user store raises a store page fault because W is clear.",
+              "points": 5
+            },
+            {
+              "q": "An xv6 user page table maps 1 GiB plus 6 MiB of user memory starting at virtual address 0, plus the trampoline and trapframe pages in the two highest pages below MAXVA. How many page-table pages does it use in total, and how many bytes is that?",
+              "a": "263,680 user pages need 515 level-0 tables, which span two level-1 tables (root indices 0 and 1). The top two pages need one more level-1 and one more level-0 table. With the root: $515 + 2 + 2 + 1 = 520$ pages, 2,129,920 bytes.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how the xv6 kernel and a user process each see memory, and why the trampoline page is mapped in both.",
+            "key_points": [
+              "The kernel page table maps RAM and devices at virtual addresses equal to their physical addresses, so the kernel can use physical addresses directly.",
+              "Each process has its own page table, with user memory from address 0 upward and the U flag set on user pages.",
+              "The trampoline is mapped at the same top virtual address in every user table and in the kernel table, without the U flag.",
+              "Trap entry and exit code must switch `satp` while it is running, and it keeps running only because its own address means the same in both tables.",
+              "Each kernel stack has an unmapped guard page below it, so an overflow faults instead of overwriting other memory."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Traps, system calls and page faults",
+          "pointer": "Chapter 4 (traps and system calls, including page-fault exceptions) and chapter 5 (interrupts and device drivers)",
+          "book_exercises": "Trace one `write` call through `uservec`, `usertrap`, `syscall` and `userret` in the source",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "On a trap from user mode, which register receives the old program counter and which the cause, and what does the hardware not do?",
+              "a": "`sepc` gets the old pc and `scause` the cause. The hardware does not switch page tables, does not switch stacks and saves no general registers; the kernel's trampoline code does all three."
+            },
+            {
+              "q": "Why does the kernel add 4 to the saved pc after a system call but not after a page fault it has repaired?",
+              "a": "`ecall` has done its job, so execution continues with the next instruction. A faulting load or store has not happened yet and must be executed again."
+            }
+          ],
+          "worked": {
+            "q": "A kernel has copy-on-write fork with per-frame reference counts. On a write fault it copies the frame if the count is above 1 and otherwise just restores write permission. A parent with 40 writable pages forks. The child writes 5 distinct pages. Then the parent writes 3 of those same 5 pages and 2 other pages. Count the page faults, the frame copies, the frames in use at the end, and the frames still shared.",
+            "steps": [
+              "After fork all 40 frames have count 2 and are read-only in both tables.",
+              "Each of the child's 5 writes faults; count is 2, so each copies. The 5 originals drop to count 1.",
+              "The parent's 3 writes to those pages fault, but the count is 1, so the handler only sets the write bit: no copy.",
+              "The parent's 2 other writes fault with count 2 and copy.",
+              "Faults $5 + 3 + 2 = 10$, copies $5 + 2 = 7$, frames $40 + 7 = 47$, still shared $40 - 5 - 2 = 33$."
+            ],
+            "answer": "10 faults, 7 copies, 47 frames in use, 33 frames still shared by both."
+          },
+          "faded": {
+            "q": "Same kernel. A parent with 64 writable pages forks. The parent writes 10 distinct pages. The child then writes 4 of those 10 and 6 other pages, and exits. Count the faults and copies up to the exit, the frames in use just before and just after the exit, and say whether the parent's next write to a page neither process has written causes a copy.",
+            "given": [
+              "A write to a page whose frame count is 2 copies; a write to a frame with count 1 only restores the write bit."
+            ],
+            "todo": [
+              "Count the parent's faults and copies.",
+              "For the child, split its 10 writes by the count of the frame at that moment.",
+              "On exit, free every frame whose count drops to 0."
+            ],
+            "answer": "20 faults and 16 copies (10 by the parent, 6 by the child). 80 frames before the exit and 64 after. The parent's next write faults, because its entry is still read-only, but the count is now 1, so there is no copy."
+          },
+          "form_a": [
+            {
+              "q": "Copy-on-write kernel as above (copy if the frame count is above 1, otherwise restore write permission). Parent P has 30 writable pages and forks C1, then forks C2. C1 writes pages 0 to 5. C2 then writes pages 0 to 3 and pages 6 and 7. P then writes pages 0 to 5. Give the total number of write faults, the total number of frame copies, and the number of frames in use at the end.",
+              "a": "18 faults (6 each). C1: 6 copies, counts 3 to 2. C2: pages 0 to 3 have count 2 and pages 6, 7 have count 3, so 6 copies. P: pages 0 to 3 now have count 1, no copy; pages 4 and 5 have count 2, so 2 copies. Total 14 copies, $30 + 14 = 44$ frames.",
+              "points": 5
+            },
+            {
+              "q": "A user process on xv6 with lazy allocation executes `ecall` at pc 0x1F4C. Later, at pc 0x2A10, it stores to address 0x5123, which lies below the process size but has no page yet. For each trap give `scause`, what the kernel does, and the pc at which the process resumes.",
+              "a": "`ecall`: `scause` 8 (environment call from user mode); the kernel runs the system call, puts the result in the saved `a0`, and resumes at 0x1F50. Store: `scause` 15 (store page fault) with `stval` 0x5123; the kernel allocates a zeroed page, maps it at 0x5000, and resumes at 0x2A10 so the store runs again.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Copy-on-write kernel as above (copy if the frame count is above 1, otherwise restore write permission). Parent P has 50 writable pages and forks C1. C1 writes pages 0 to 7 and then itself forks C2. C2 writes pages 0 to 4 and pages 8 to 10. P then writes pages 0 to 7. Give the total number of write faults, the total number of frame copies, and the number of frames in use at the end.",
+              "a": "24 faults (8 each). C1: 8 copies, leaving P's originals at count 1. After the second fork C1's 8 copies have count 2 and the other 42 frames count 3. C2: 5 copies of pages 0 to 4 and 3 copies of pages 8 to 10. P: its 8 originals have count 1, no copy. Total 16 copies, $50 + 16 = 66$ frames.",
+              "points": 5
+            },
+            {
+              "q": "A user process on xv6 with lazy allocation executes `ecall` at pc 0x0B38. Later, at pc 0x3C04, it loads from address 0x9FF8, which lies below the process size but has no page yet. For each trap give `scause`, what the kernel does, and the pc at which the process resumes.",
+              "a": "`ecall`: `scause` 8 (environment call from user mode); the kernel runs the system call, puts the result in the saved `a0`, and resumes at 0x0B3C. Load: `scause` 13 (load page fault) with `stval` 0x9FF8; the kernel allocates a zeroed page, maps it at 0x9000, and resumes at 0x3C04 so the load runs again.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the path of a system call in xv6 from the user's `ecall` to the return to user space.",
+            "key_points": [
+              "`ecall` raises the privilege level, saves the pc in `sepc`, sets `scause` and jumps to the address in `stvec`, which points into the trampoline.",
+              "`uservec` saves all user registers in the process's trapframe, loads the kernel stack pointer and kernel page table, and jumps to `usertrap`.",
+              "`usertrap` points `stvec` at the kernel's own vector, saves `sepc` in the trapframe, adds 4 to it and calls `syscall`, which dispatches on register `a7`.",
+              "The return value is written to the saved `a0` in the trapframe, not to the live register.",
+              "`usertrapret` and `userret` restore `stvec`, `sepc`, the user page table and the registers, and `sret` returns to user mode."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Spinlocks, scheduling, sleep and wakeup",
+          "pointer": "Chapters 6, 7 and 9 (locking; scheduling; concurrency revisited)",
+          "book_exercises": "The exercises at the end of chapters 6 and 7 that ask you to remove or move a lock and predict the failure",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Why does xv6 turn interrupts off whenever a CPU holds a spinlock?",
+              "a": "If an interrupt handler on the same CPU tried to take the same lock it would spin forever, because the holder cannot run until the handler returns."
+            },
+            {
+              "q": "A CPU has interrupts enabled and runs `acquire(&a); acquire(&b); release(&a); release(&b)`. Give the nesting depth kept by `push_off` after each call and say when interrupts are enabled again.",
+              "a": "Depth 1, 2, 1, 0. Interrupts come back on only at the last release, when the depth reaches 0 and they were on before the first acquire."
+            }
+          ],
+          "worked": {
+            "q": "A counting semaphore is written for xv6 as: down: `while (s->count == 0) sleep_nolock(s); acquire(&s->lk); s->count -= 1; release(&s->lk)` and up: `acquire(&s->lk); s->count += 1; wakeup(s); release(&s->lk)`, where `sleep_nolock(chan)` marks the process sleeping on chan and yields. Two CPUs run one down and one up. Give an interleaving that loses the wakeup, and the fix.",
+            "steps": [
+              "CPU 1 in down tests `s->count == 0`, finds it true, and has not yet called `sleep_nolock`.",
+              "CPU 2 runs up completely: count becomes 1 and `wakeup(s)` scans the process table, finding nobody asleep on s.",
+              "CPU 1 now marks itself sleeping on s and yields.",
+              "No further wakeup is coming, so the process sleeps although count is 1.",
+              "The cause is that the test and the transition to sleeping are not atomic with respect to up."
+            ],
+            "answer": "Test in down, whole of up, then sleep: lost wakeup. Fix: hold `s->lk` around the loop and call `sleep(s, &s->lk)`, which releases the lock only after taking the process lock that `wakeup` also needs."
+          },
+          "faded": {
+            "q": "A second attempt at down: `acquire(&s->lk); while (s->count == 0) { release(&s->lk); sleep_nolock(s); acquire(&s->lk); } s->count -= 1; release(&s->lk)`. The up code is unchanged. Is the wakeup still lost? Give the interleaving or the reason it cannot happen.",
+            "given": [
+              "Between `release(&s->lk)` and the moment `sleep_nolock` marks the process as sleeping, no lock is held."
+            ],
+            "todo": [
+              "Place the whole of up in that gap.",
+              "Say what `wakeup` finds.",
+              "State what `sleep(chan, lk)` does differently."
+            ],
+            "answer": "Yes. Down sees count 0 and releases the lock; up runs fully, sets count to 1 and wakes nobody; down then sleeps forever. `sleep(chan, lk)` acquires the process lock before releasing lk, and `wakeup` must take that process lock to inspect the process, so it cannot run in the gap."
+          },
+          "form_a": [
+            {
+              "q": "A kernel function is `move(src, dst): acquire(&src->lk); acquire(&dst->lk); transfer one item; release(&dst->lk); release(&src->lk)` with xv6 spinlocks. CPU 1 calls `move(X, Y)` while CPU 2 calls `move(Y, X)`. Give the failing interleaving, say what each CPU does from then on, and give a fix. What happens in xv6 if a caller passes the same list as both arguments?",
+              "a": "CPU 1 takes X's lock, CPU 2 takes Y's lock, then each spins for the other's lock forever with interrupts off, so neither CPU does anything else again. Fix: always acquire the two locks in a fixed order, for example lower address first. With src equal to dst the second acquire finds the lock already held by this CPU and xv6 panics.",
+              "points": 5
+            },
+            {
+              "q": "A waiter runs `acquire(&lk); while (done == 0) sleep(&done, &lk); release(&lk)` using the real xv6 `sleep`. The other side runs `done = 1; wakeup(&done)` without taking `lk`. Give an interleaving on two CPUs in which the waiter sleeps forever, and the fix.",
+              "a": "The waiter holds lk, tests `done == 0` and finds it true. Before it enters `sleep`, the other CPU sets done to 1 and calls `wakeup`, which sees the waiter still running and wakes nobody. The waiter then sleeps and nothing wakes it. Fix: the waker must hold lk while it changes done and calls wakeup, so that it cannot run between the waiter's test and its sleep.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A kernel uses a spinlock whose `acquire` does not turn interrupts off. `read_ticks()` runs `acquire(&tlk); t = ticks; release(&tlk)` in a system call, and the timer interrupt handler runs `acquire(&tlk); ticks += 1; release(&tlk)`. Give a failing sequence that needs only one CPU, say what that CPU does from then on, and give the fix xv6 uses. Would a fixed lock order help?",
+              "a": "The system call takes tlk; a timer interrupt arrives on the same CPU before the release; the handler spins on tlk, and the holder can never run to release it, so the CPU spins forever. xv6's acquire turns interrupts off (`push_off`) and its release turns them on again when no lock is held. Lock ordering does not help: only one lock is involved.",
+              "points": 5
+            },
+            {
+              "q": "A receiver runs `acquire(&q.lk); if (q.n == 0) sleep(&q, &q.lk); q.n -= 1; item = q.buf[q.n]; release(&q.lk)` and a sender runs `acquire(&q.lk); q.buf[q.n] = x; q.n += 1; wakeup(&q); release(&q.lk)`, using the real xv6 `sleep` and `wakeup`. Two receivers are asleep and one item is sent. Give the interleaving that goes wrong, the value of `q.n` afterwards, and the fix.",
+              "a": "`wakeup` makes every process sleeping on the channel runnable, so both receivers wake. The first to reacquire the lock takes the item and sets `q.n` to 0. The second returns from `sleep`, does not test again, sets `q.n` to -1 and reads `q.buf[-1]`. Fix: `while (q.n == 0)` in place of `if`.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why xv6's `sleep` takes a lock as its second argument and how that prevents a lost wakeup.",
+            "key_points": [
+              "The caller holds the condition lock while it tests the condition, so a waker that also takes that lock cannot change the condition during the test.",
+              "`sleep` acquires the process's own lock before it releases the condition lock.",
+              "`wakeup` must acquire each process's lock to look at its state and channel, so it cannot examine the sleeper until the sleeper is fully marked as sleeping.",
+              "The process lock is released by the scheduler only after the switch away from the process is complete.",
+              "After waking, `sleep` reacquires the condition lock, and the caller tests the condition again in a loop because another process may have got there first."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "The xv6 file system and its log",
+          "pointer": "Chapter 8 (file system: buffer cache, logging, block allocator, inodes, directories, path names)",
+          "book_exercises": "Read `kernel/log.c` and `bmap` in `kernel/fs.c` next to the chapter",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Which single disk write commits a transaction in the xv6 log?",
+              "a": "The write of the log header block with a non-zero block count. Before it the transaction does not exist after a crash; after it recovery will install every logged block."
+            },
+            {
+              "q": "The xv6 inode has 12 direct block numbers and one singly indirect block, with 1024-byte blocks and 4-byte block numbers. What is the largest file, in blocks and in bytes?",
+              "a": "$12 + 256 = 268$ blocks, which is 274,432 bytes."
+            }
+          ],
+          "worked": {
+            "q": "In standard xv6 (1024-byte blocks, 12 direct block numbers, one singly indirect block of 256 numbers), which block does `bmap` return for byte offset 150,000 of a file, by what path, and which byte inside that block is it?",
+            "steps": [
+              "File block number is the offset divided by the block size: 150000 div 1024 = 146.",
+              "146 is at least 12, so it is not a direct block; subtract 12 to get 134.",
+              "134 is below 256, so the block number is entry 134 of the indirect block.",
+              "The byte within the block is $150000 - 146 \\cdot 1024 = 496$."
+            ],
+            "answer": "File block 146, reached through the indirect block at entry 134; byte 496 of that block."
+          },
+          "faded": {
+            "q": "A system call's transaction has modified 5 distinct blocks when it commits. List the disk writes the xv6 log performs, in order and with counts. Then say what recovery does if the machine crashes after the 7th of those writes.",
+            "given": [
+              "Commit first copies each modified block from the cache into the log area: 5 writes.",
+              "The 6th write is the header block with count 5: this is the commit point."
+            ],
+            "todo": [
+              "Count the writes that install the blocks at their home locations.",
+              "Add the write that erases the transaction.",
+              "Locate the 7th write in that sequence and apply the recovery rule."
+            ],
+            "answer": "5 log writes, 1 header write, 5 installs, 1 header write with count 0: 12 writes. After the 7th, the header is committed and one block is installed. Recovery reads count 5, copies all 5 logged blocks to their home locations again, and clears the header; the system call's effect is complete."
+          },
+          "form_a": [
+            {
+              "q": "An xv6 inode is changed to 11 direct block numbers, one singly indirect and one doubly indirect block (1024-byte blocks, 256 numbers per block). Give the maximum file size in blocks. For byte offset 20,000,000 give the file block number and the two indices used inside the doubly indirect tree.",
+              "a": "$11 + 256 + 256^2 = 65{,}803$ blocks. Offset 20,000,000 is file block 19531; minus the first 267 leaves 19264, so index 75 in the doubly indirect block and index 64 in the second-level block.",
+              "points": 5
+            },
+            {
+              "q": "An xv6 transaction with 4 modified blocks commits. Number the disk writes of the commit from 1. Describe the state after recovery if the crash comes right after write 4, and if it comes right after write 7. Why is it harmless that recovery repeats installs that had already been done?",
+              "a": "Writes 1 to 4 copy the blocks to the log, 5 is the header with count 4, 6 to 9 install, 10 clears the header. After write 4 the header still says 0: recovery does nothing and the operation has not happened at all. After write 7 the header says 4: recovery installs all 4 blocks, repeating two, and clears the header. Installing writes complete block images, so doing it twice gives the same result.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "An xv6 inode is changed to 10 direct block numbers, two singly indirect blocks and one doubly indirect block (1024-byte blocks, 256 numbers per block). Give the maximum file size in blocks. For byte offset 40,000,000 give the file block number and the two indices used inside the doubly indirect tree.",
+              "a": "$10 + 2 \\cdot 256 + 256^2 = 66{,}058$ blocks. Offset 40,000,000 is file block 39062; minus the first 522 leaves 38540, so index 150 in the doubly indirect block and index 140 in the second-level block.",
+              "points": 5
+            },
+            {
+              "q": "An xv6 transaction with 6 modified blocks commits. Number the disk writes of the commit from 1. Describe the state after recovery if the crash comes right after write 6, and if it comes right after write 13. Why is it harmless that recovery repeats installs that had already been done?",
+              "a": "Writes 1 to 6 copy the blocks to the log, 7 is the header with count 6, 8 to 13 install, 14 clears the header. After write 6 the header still says 0: recovery does nothing and the operation has not happened at all. After write 13 every block is installed but the header still says 6: recovery installs all 6 again and clears the header. Installing writes complete block images, so doing it twice gives the same result.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how the xv6 log lets several system calls share one transaction and still gives each of them all-or-nothing behaviour.",
+            "key_points": [
+              "A system call brackets its file-system work with `begin_op` and `end_op`, and writes blocks with `log_write` in place of a direct disk write.",
+              "`log_write` only records the block number and pins the buffer in the cache; nothing reaches the disk yet.",
+              "`begin_op` waits if the log is committing or if the reserved space of all running operations might not fit in the log.",
+              "The commit runs when the last outstanding operation calls `end_op`, so all operations in the group become durable together (group commit).",
+              "A block written several times in one transaction takes one log slot (absorption), and large writes are split into several transactions to fit the fixed log size."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rcore_book",
+      "title": "rCore-Tutorial-Book-v3",
+      "authors": "Yifan Wu and the rCore-OS community (Tsinghua University)",
+      "kind": "book",
+      "tier": "core",
+      "why": "The step-by-step text for the Rust kernel whose chapter tests are the first third of the pass bar.",
+      "edition": "Third version, online edition (chapters 0 to 9), in Chinese",
+      "access": "Free online: rcore-os.cn/rCore-Tutorial-Book-v3",
+      "checked": "memory",
+      "quarter": "Q5",
+      "feeds": [
+        "artifact",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Trap contexts, task switching, stride scheduling and address spaces in rCore",
+          "pointer": "Chapters 2 to 5 (batch system and traps; multiprogramming and time sharing; address spaces; processes)",
+          "book_exercises": "The programming exercises at the end of chapters 3 to 5 are the graded labs themselves",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "A task switch written as an ordinary function call saves `ra`, `sp` and `s0` to `s11`. How many bytes is that on RV64, and why are the other registers not saved?",
+              "a": "14 registers of 8 bytes: 112 bytes. The switch is called like a function, so the compiler has already saved any caller-saved register it still needs on the stack of the calling task."
+            },
+            {
+              "q": "What are the three fields of `satp` under Sv39, and what value selects Sv39?",
+              "a": "MODE in bits 63 to 60, ASID in bits 59 to 44 and the root table's physical page number in bits 43 to 0. MODE 8 selects Sv39."
+            }
+          ],
+          "worked": {
+            "q": "A stride scheduler uses BIG_STRIDE 120. Tasks A, B, C have priorities 2, 3, 5 and all strides start at 0. The task with the smallest stride runs for one slice and then adds its pass, BIG_STRIDE divided by priority; ties go to the earlier letter. Give the order of the first 10 slices and the number of slices each task received.",
+            "steps": [
+              "Passes are $120/2 = 60$, $120/3 = 40$ and $120/5 = 24$.",
+              "All strides are 0, so A runs (60), then B (40), then C (24).",
+              "C is smallest at 24 and runs again (48); B at 40 runs (80); C at 48 runs (72).",
+              "A at 60 runs (120); C at 72 runs (96); B at 80 runs (120); C at 96 runs (120).",
+              "After 10 slices all strides are 120, and the counts are A 2, B 3, C 5."
+            ],
+            "answer": "A B C C B C A C B C; A 2, B 3, C 5 slices, in proportion to the priorities."
+          },
+          "faded": {
+            "q": "Same scheduler with BIG_STRIDE 60 and priorities A 1, B 2, C 3. Give the order of the first 6 slices and the number each task received.",
+            "given": [
+              "Passes are 60, 30 and 20, and ties go to the earlier letter."
+            ],
+            "todo": [
+              "Run the first three slices from the all-zero tie.",
+              "Continue picking the smallest stride until 6 slices are done.",
+              "Count the slices per task."
+            ],
+            "answer": "A B C C B C; A 1, B 2, C 3."
+          },
+          "form_a": [
+            {
+              "q": "A stride scheduler uses BIG_STRIDE 180; tasks A, B, C have priorities 3, 4, 6 and strides start at 0. The smallest stride runs and adds BIG_STRIDE divided by its priority; ties go to the earlier letter. Give the order of the first 8 slices, the three strides after them, and the task that runs 9th.",
+              "a": "Passes 60, 45, 30. Order A B C C B A C B. Strides then: A 120, B 135, C 90. C runs 9th.",
+              "points": 5
+            },
+            {
+              "q": "rCore places each application's trap context in the page at virtual address 0xFFFFFFFFFFFFE000. Give its three Sv39 indices and say why this 64-bit address is legal under Sv39. Then give the `satp` value that activates a root page table in physical page 0x81234 with ASID 0.",
+              "a": "Indices 511, 511, 510 (level 2, 1, 0). It is legal because bits 63 to 39 all equal bit 38, which is 1. `satp` is 0x8000000000081234: MODE 8 in the top four bits and the page number in the low bits.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A stride scheduler uses BIG_STRIDE 210; tasks A, B, C have priorities 2, 5, 7 and strides start at 0. The smallest stride runs and adds BIG_STRIDE divided by its priority; ties go to the earlier letter. Give the order of the first 8 slices, the three strides after them, and the task that runs 9th.",
+              "a": "Passes 105, 42, 30. Order A B C C B C B C. Strides then: A 105, B 126, C 120. A runs 9th.",
+              "points": 5
+            },
+            {
+              "q": "Give the three Sv39 indices of virtual address 0xFFFFFFC000000000 and say whether it is a legal Sv39 address. Is 0x0000004000000000 legal? Then give the `satp` value that activates a root page table in physical page 0x80A3F with ASID 5.",
+              "a": "Indices 256, 0, 0 (level 2, 1, 0). It is legal: bits 63 to 39 are all 1 and equal bit 38. 0x0000004000000000 is not legal, because bit 38 is 1 while bits 63 to 39 are 0. `satp` is 0x8000500000080A3F.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what happens in rCore, from chapter 4 onward, between a user program's `ecall` and the first line of the Rust trap handler, and why the trap context is not kept on the kernel stack as in chapter 2.",
+            "key_points": [
+              "`stvec` points at the trampoline page, which is mapped at the same top virtual address in the kernel's and in every application's address space.",
+              "On entry the CPU is still using the application's page table, so the kernel stack is not reachable; the registers are therefore saved in a trap-context page mapped in the application's own space.",
+              "`sscratch` holds the address of that trap context and is swapped with `sp` to get a place to save registers without losing any.",
+              "The trap context also stores the kernel `satp`, the kernel stack pointer and the handler's address, which the entry code loads before it switches page tables and jumps.",
+              "The jump to the handler must be an indirect jump to an absolute address, because the trampoline code runs at a different address from where it was linked."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eac",
+      "title": "Engineering a Compiler",
+      "authors": "Keith D. Cooper and Linda Torczon",
+      "kind": "book",
+      "tier": "core",
+      "why": "Covers the liveness analysis, SSA construction and graph-colouring allocation that the later minidecaf stages and a requested change in them require.",
+      "edition": "Morgan Kaufmann, 2011, second edition",
+      "access": "To buy or borrow",
+      "checked": "memory",
+      "quarter": "Q6",
+      "feeds": [
+        "artifact",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Live variables and iterative data-flow analysis",
+          "pointer": "Chapter 8, section 8.6.1 (live information), and chapter 9, section 9.2 (iterative data-flow analysis)",
+          "book_exercises": "The chapter 9 exercises on live-variable sets, done on your own control-flow graphs",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "State the equation for LiveOut of a block in terms of its successors.",
+              "a": "LiveOut(n) is the union over successors m of UEVar(m) together with LiveOut(m) minus VarKill(m)."
+            },
+            {
+              "q": "Liveness is a backward problem. In what order should blocks be visited so that the iteration converges in few passes?",
+              "a": "In reverse postorder of the reversed graph, which in practice means visiting a block after its successors where possible (postorder of the forward graph)."
+            }
+          ],
+          "worked": {
+            "q": "Compute LiveOut for every block. B0: `a = 1; b = 2`, then B1. B1: `c = a + b; if c < 10 goto B2 else B3`. B2: `a = c * 2; b = b + 1; goto B1`. B3: `d = a + c; return d`.",
+            "steps": [
+              "UEVar (used before any definition in the block) and VarKill: B0 has none and kills a, b; B1 uses a, b and kills c; B2 uses c, b and kills a, b; B3 uses a, c and kills d.",
+              "B3 has no successor, so LiveOut(B3) is empty and what B3 needs on entry is a, c.",
+              "B2's only successor is B1. Start with LiveOut(B2) = UEVar(B1) = a, b; what B2 needs on entry is then b, c.",
+              "LiveOut(B1) is the union of what B2 and B3 need on entry: a, b, c. So B1 needs a, b on entry, which confirms LiveOut(B2).",
+              "LiveOut(B0) is what B1 needs on entry: a, b. A second pass changes nothing."
+            ],
+            "answer": "LiveOut: B0 = a, b; B1 = a, b, c; B2 = a, b; B3 = empty."
+          },
+          "faded": {
+            "q": "Change the program: B2 becomes `a = c * 2; goto B1` and B3 becomes `return c`. B0 and B1 are as before. Compute LiveOut for every block and say which variable is no longer live out of B1.",
+            "given": [
+              "UEVar and VarKill: B0 none, kills a, b; B1 uses a, b, kills c; B2 uses c, kills a; B3 uses c, kills nothing."
+            ],
+            "todo": [
+              "Compute what B3 and B2 need on entry.",
+              "Take the union for LiveOut(B1).",
+              "Iterate until nothing changes."
+            ],
+            "answer": "LiveOut: B0 = a, b; B1 = b, c; B2 = a, b; B3 = empty. The variable a is no longer live out of B1, because B2 overwrites it and B3 does not read it."
+          },
+          "form_a": [
+            {
+              "q": "Parameters are p and k. B0: `i = 0; s = 0; n = p`, then B1. B1: `if i < n goto B2 else B5`. B2: `t = i * i; if t < k goto B3 else B4`. B3: `s = s + t`, then B4. B4: `i = i + 1; goto B1`. B5: `return s`. Give LiveOut of B2 and of B4, and the set of names live on entry to B0.",
+              "a": "LiveOut(B2) = i, k, n, s, t. LiveOut(B4) = i, k, n, s. Live on entry to B0: k and p, which are exactly the parameters, so no variable is used before it is set.",
+              "points": 5
+            },
+            {
+              "q": "Straight-line code, with only f live at the end: (1) `a = x + 1` (2) `b = a * 2` (3) `c = a + x` (4) `d = b - 3` (5) `b = c * c` (6) `e = d + 1` (7) `f = b + c`. Using liveness, list the statements that dead-code elimination removes, in the order in which they become removable, and the statements that remain.",
+              "a": "Statement 6 goes first, since e is never read. Then 4, since d was read only by 6. Then 2, since that value of b was read only by 4 and b is redefined at 5. Statements 1, 3, 5, 7 remain.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "The only parameter is q. B0: `x = q; y = 0; m = 0`, then B1. B1: `if x > 0 goto B2 else B5`. B2: `r = x % 2; if r == 0 goto B3 else B4`. B3: `y = y + x; x = x - 1; goto B1`. B4: `x = x - 1; m = r; goto B1`. B5: `return y + m + z`. Give LiveOut of B2, the set live on entry to B4, and the set live on entry to B0. What does the last set reveal?",
+              "a": "LiveOut(B2) = m, r, x, y, z. Live on entry to B4 = r, x, y, z (m is overwritten there before any read). Live on entry to B0 = q, z. Since z is not a parameter, it is read without ever being assigned.",
+              "points": 5
+            },
+            {
+              "q": "Straight-line code, with only t live at the end: (1) `p = u + 4` (2) `q = p * u` (3) `r = p - 1` (4) `p = q + q` (5) `s = r * 2` (6) `t = p + q` (7) `q = s + 1`. Using liveness, list the statements that dead-code elimination removes, in the order in which they become removable, and the statements that remain.",
+              "a": "Statement 7 goes first, since that value of q is never read. Then 5, since s was read only by 7. Then 3, since r was read only by 5. Statements 1, 2, 4, 6 remain.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why the iterative live-variable algorithm terminates and why its result does not depend on the order in which blocks are visited.",
+            "key_points": [
+              "Every LiveOut set starts empty and each update can only add names, never remove one.",
+              "The sets are subsets of a finite set of names, so they can grow only a bounded number of times.",
+              "The algorithm stops when a full pass changes no set, which must therefore happen.",
+              "The equations are monotone over a finite lattice of sets, so there is one least fixed point and every visiting order reaches it.",
+              "Order changes only the number of passes: for a backward problem, visiting successors before predecessors reaches the fixed point fastest."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Dominance and construction of SSA form",
+          "pointer": "Chapter 5, section 5.4.2 (static single-assignment form), and chapter 9, sections 9.2.1 and 9.3 (dominance; building SSA)",
+          "book_exercises": "The chapter 9 exercises on dominance frontiers and phi placement, done on your own graphs",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "Define the dominance frontier of a block n.",
+              "a": "The set of blocks m such that n dominates a predecessor of m but does not strictly dominate m: the first blocks where n's dominance ends."
+            },
+            {
+              "q": "A variable is assigned in block B. Why can a phi function be needed in blocks that are not in the dominance frontier of B?",
+              "a": "A phi function is itself a new assignment, so the dominance frontier of every block that receives a phi must be added in turn (the iterated dominance frontier)."
+            }
+          ],
+          "worked": {
+            "q": "A control-flow graph has edges B0 to B1; B1 to B2 and B3; B2 to B4; B3 to B4; B4 to B1 and B5. Give the immediate dominator of each block and the dominance frontier of each block. Variable x is assigned in B0 and B2: which blocks need a phi function for x in minimal SSA?",
+            "steps": [
+              "Every path to B2, B3 and B4 passes through B1, and neither B2 nor B3 is on every path to B4. So the immediate dominator of B1 is B0, of B2, B3 and B4 it is B1, and of B5 it is B4.",
+              "Join points are B4 (predecessors B2, B3) and B1 (predecessors B0, B4).",
+              "For B4: walk up from each predecessor until reaching B4's immediate dominator B1. B2 and B3 each get B4 in their frontier.",
+              "For B1: walk up from B4 until reaching B0. B4 and then B1 itself get B1 in their frontier; B0 is the immediate dominator, so the walk from B0 adds nothing.",
+              "Frontiers: B1 has B1, B2 has B4, B3 has B4, B4 has B1, the others are empty.",
+              "x is assigned in B0 (empty frontier) and B2 (frontier B4), so B4 gets a phi; that phi is an assignment in B4, whose frontier is B1, so B1 gets one; B1's frontier adds nothing new."
+            ],
+            "answer": "Immediate dominators: B1 from B0; B2, B3, B4 from B1; B5 from B4. Frontiers: B1: B1; B2: B4; B3: B4; B4: B1. Phi functions for x in B4 and B1."
+          },
+          "faded": {
+            "q": "A control-flow graph has edges B0 to B1; B1 to B2 and B5; B2 to B3 and B4; B3 to B4; B4 to B1. Give the dominance frontier of each block. Variable x is assigned in B0 and B3, variable y in B0 and B4. Which blocks need a phi function for x, and which for y?",
+            "given": [
+              "Immediate dominators: B1 from B0; B2 and B5 from B1; B3 and B4 from B2.",
+              "Join points are B1 (predecessors B0, B4) and B4 (predecessors B2, B3)."
+            ],
+            "todo": [
+              "Walk up from each predecessor of each join point to that join point's immediate dominator.",
+              "Collect the frontier sets.",
+              "Iterate the frontier for each variable's assignment blocks."
+            ],
+            "answer": "Frontiers: B1: B1; B2: B1; B3: B4; B4: B1; B0 and B5 empty. x needs phi functions in B4 and B1; y needs one in B1 only."
+          },
+          "form_a": [
+            {
+              "q": "A control-flow graph has edges B0 to B1; B1 to B2 and B3; B2 to B4; B3 to B4 and B5; B4 to B6; B5 to B6; B6 to B1 and B7. Give the immediate dominator of B4, B5 and B6, and the dominance frontier of every block that has a non-empty one.",
+              "a": "Immediate dominators: B4 from B1, B5 from B3, B6 from B1. Frontiers: B1: B1; B2: B4; B3: B4 and B6; B4: B6; B5: B6; B6: B1.",
+              "points": 5
+            },
+            {
+              "q": "In the graph of the previous problem (edges B0 to B1; B1 to B2 and B3; B2 to B4; B3 to B4 and B5; B4 to B6; B5 to B6; B6 to B1 and B7), variable v is assigned in B0 and B5, and variable w in B0 and B2. Which blocks need a phi function for v and which for w in minimal SSA? How many operands does the phi in B1 have?",
+              "a": "v: B6 (frontier of B5), then B1 (frontier of B6): B6 and B1. w: B4 (frontier of B2), then B6, then B1: B4, B6 and B1. A phi has one operand per predecessor, and B1 has predecessors B0 and B6, so 2.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A control-flow graph has edges B0 to B1 and B2; B1 to B3; B2 to B3 and B4; B3 to B5; B4 to B5; B5 to B6 and B2. Give the immediate dominator of B3, B4 and B5, and the dominance frontier of every block that has a non-empty one.",
+              "a": "Immediate dominators: B3 from B0, B4 from B2, B5 from B0. Frontiers: B1: B3; B2: B3 and B5; B3: B5; B4: B5; B5: B2.",
+              "points": 5
+            },
+            {
+              "q": "In the graph of the previous problem (edges B0 to B1 and B2; B1 to B3; B2 to B3 and B4; B3 to B5; B4 to B5; B5 to B6 and B2), variable v is assigned in B0 and B4, and variable w in B0 and B1. Which blocks need a phi function for v and which for w in minimal SSA? How many operands does the phi in B2 have?",
+              "a": "v: B5 (frontier of B4), then B2 (frontier of B5), then B3 (frontier of B2): B2, B3 and B5. w: B3 (frontier of B1), then B5, then B2: also B2, B3 and B5. B2 has predecessors B0 and B5, so its phi has 2 operands.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what the renaming pass does after phi functions have been placed, and how SSA form is turned back into executable code.",
+            "key_points": [
+              "Renaming walks the dominator tree and keeps, for each variable, a stack of the current SSA name.",
+              "Each definition, including a phi, creates a fresh name and pushes it; each use is rewritten to the name on top of the stack.",
+              "After a block is processed, the phi operands in each successor that correspond to this block are filled in with the current names.",
+              "On leaving a block the names it pushed are popped, so siblings in the dominator tree see the names of their common dominator.",
+              "To leave SSA, each phi is replaced by copies at the end of each predecessor; critical edges must be split first, or copies would run on paths they do not belong to."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Register allocation by graph colouring",
+          "pointer": "Chapter 13 (register allocation), the sections on global allocation: live ranges, spill costs, the interference graph, top-down and bottom-up colouring, coalescing",
+          "book_exercises": "The chapter 13 exercises on building and colouring interference graphs",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "When do two live ranges interfere?",
+              "a": "When one is live at a point where the other is defined, so that both hold values needed at the same time and cannot share a register."
+            },
+            {
+              "q": "In a bottom-up colouring allocator with k registers, why can a node with fewer than k neighbours be removed from the graph and coloured last?",
+              "a": "Whatever colours its neighbours finally receive, they use at most k - 1 of them, so one colour is always left."
+            }
+          ],
+          "worked": {
+            "q": "Straight-line code, with only f live at the end: (1) `a = 1` (2) `b = 2` (3) `c = a + b` (4) `d = a + c` (5) `e = b + d` (6) `f = c + e`. Build the interference graph and give the smallest number of registers that colours it.",
+            "steps": [
+              "Work backward. Live after 6: f. After 5: c, e. After 4: b, c, d. After 3: a, b, c. After 2: a, b. After 1: a.",
+              "At each definition, add an edge from the defined name to every other name live just after it.",
+              "Statement 2 gives a-b. Statement 3 gives c-a and c-b. Statement 4 gives d-b and d-c. Statement 5 gives e-c. Statements 1 and 6 give nothing.",
+              "a, b, c form a triangle, so at least 3 registers are needed.",
+              "Three suffice: a in r1, b in r2, c in r3, d in r1, e in r1 or r2, f in any."
+            ],
+            "answer": "Edges a-b, a-c, b-c, b-d, c-d, c-e; 3 registers."
+          },
+          "faded": {
+            "q": "Straight-line code, with only f live at the end: (1) `a = 5` (2) `b = a + 1` (3) `c = a * 2` (4) `d = b + c` (5) `e = a + d` (6) `f = e + c`. Build the interference graph and give the smallest number of registers that colours it.",
+            "given": [
+              "Live after 6: f. After 5: c, e. After 4: a, c, d. After 3: a, b, c. After 2: a, b. After 1: a."
+            ],
+            "todo": [
+              "At each definition, connect the defined name to the other names live just after it.",
+              "Find the largest set of mutually connected names.",
+              "Give a colouring with that many registers."
+            ],
+            "answer": "Edges a-b, a-c, a-d, b-c, c-d, c-e; 3 registers (for example a r1, b r2, c r3, d r2, e r1, f r1)."
+          },
+          "form_a": [
+            {
+              "q": "Straight-line code, with only g live at the end: (1) `a = 1` (2) `b = 2` (3) `c = a + 3` (4) `d = a + b` (5) `e = c + d` (6) `f = b + e` (7) `g = f + c`. List the edges of the interference graph and give the smallest number of registers that colours it, with a reason for the lower bound.",
+              "a": "Edges a-b, a-c, b-c, b-d, b-e, c-d, c-e, c-f: 8 edges. Three registers: a, b, c are mutually connected, so fewer cannot work, and a r1, b r2, c r3, d r1, e r1, f r1, g any is a valid colouring.",
+              "points": 5
+            },
+            {
+              "q": "An interference graph is the cycle p-q, q-r, r-s, s-p, with spill costs p 10, q 8, r 4, s 6, and k = 2 registers. Chaitin's allocator spills the node with the smallest cost divided by degree whenever no node has degree below k. Briggs's optimistic allocator pushes that node on the stack and decides at colouring time. Which nodes does each allocator spill?",
+              "a": "All four nodes have degree 2, so simplification is stuck at once. Cost over degree: p 5, q 4, r 2, s 3, so r is chosen. Chaitin spills r; the rest is a path and colours. Briggs pushes r, colours s, p, q, and finds that r's neighbours q and s have the same colour, so r gets the other one: no spill.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Straight-line code, with v and s live at the end: (1) `p = 7` (2) `q = p + 1` (3) `r = p * 2` (4) `s = q + 5` (5) `t = q + r` (6) `u = s + t` (7) `v = u + r`. List the edges of the interference graph and give the smallest number of registers that colours it, with a reason for the lower bound.",
+              "a": "Edges p-q, q-r, q-s, r-s, r-t, r-u, s-t, s-u, s-v: 9 edges. Three registers: q, r, s are mutually connected, so fewer cannot work, and p r1, q r2, r r1, s r3, t r2, u r2, v r1 is a valid colouring.",
+              "points": 5
+            },
+            {
+              "q": "An interference graph has nodes a, b, c, d that are all mutually connected, and a node e connected to a, b and c. Spill costs are a 20, b 6, c 16, d 9, e 3, and k = 3 registers. Chaitin's allocator spills the node with the smallest cost divided by current degree whenever no node has degree below k. Briggs's optimistic allocator pushes that node on the stack and decides at colouring time. Which nodes does each allocator spill?",
+              "a": "Degrees a 4, b 4, c 4, d 3, e 3: stuck. Ratios 5, 1.5, 4, 3, 1, so e is chosen. Then all of a, b, c, d have degree 3: ratios 6.67, 2, 5.33, 3, so b is chosen; a, c, d then simplify. Chaitin spills e and b. Briggs colours a, c, d with three colours, finds none left for b and spills it, then gives e the colour of d, since b holds no register: only b is spilled.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the phases of a Chaitin-Briggs graph-colouring register allocator and what happens after a spill.",
+            "key_points": [
+              "Liveness analysis yields live ranges, and the interference graph gets an edge wherever one range is live at a definition of another.",
+              "Simplify repeatedly removes a node with fewer than k neighbours and pushes it on a stack.",
+              "When every remaining node has at least k neighbours, a spill candidate is chosen by estimated cost over degree; Briggs pushes it optimistically where Chaitin spills at once.",
+              "Select pops the stack and gives each node a colour not used by its already coloured neighbours; a node with no colour left is spilled.",
+              "A spilled range is rewritten with a load before each use and a store after each definition, which creates short new ranges, and the whole process is run again."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cs144_labs",
+      "title": "CS144 Introduction to Computer Networking: lab checkpoint handouts",
+      "authors": "Keith Winstein and the Stanford CS144 staff",
+      "kind": "course",
+      "tier": "core",
+      "why": "The specification of the user-space TCP stack whose test suite is part of the pass bar.",
+      "edition": "Checkpoints 0 to 7 as published for the Minnow code base (2023 onward)",
+      "access": "Free online: cs144.stanford.edu",
+      "checked": "memory",
+      "quarter": "Q6",
+      "feeds": [
+        "artifact",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Reassembly, 32-bit sequence numbers, the receive window and the retransmission timer",
+          "pointer": "Checkpoints 0 to 3 of the lab handouts (byte stream; reassembler; wrapping integers and the TCP receiver; the TCP sender)",
+          "book_exercises": "The handouts' own test suites are the exercises",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "Why do SYN and FIN each occupy one sequence number although they carry no data?",
+              "a": "So that each can be acknowledged and retransmitted unambiguously, like a byte of data: an acknowledgement number one past the SYN or the FIN shows that it arrived."
+            },
+            {
+              "q": "A sender's initial retransmission timeout is 1000 ms and it doubles after each timeout while the window is non-zero. A segment sent at time 0 is never acknowledged. When are the first three retransmissions sent?",
+              "a": "At 1000 ms, 3000 ms and 7000 ms (waits of 1000, 2000 and 4000 ms)."
+            }
+          ],
+          "worked": {
+            "q": "A connection's initial sequence number is 4,294,967,000. What 32-bit sequence number does absolute sequence number 500 have? The receiver later sees 32-bit sequence number 204 while its checkpoint (the last absolute number it reassembled) is $2^{32} + 100$. Which absolute sequence number is meant, and which stream index?",
+            "steps": [
+              "Wrapping adds the initial number modulo $2^{32}$: $(4294967000 + 500) \\bmod 2^{32} = 204$.",
+              "Unwrapping first finds the offset: $(204 - 4294967000) \\bmod 2^{32} = 500$.",
+              "Candidates are $500 + j \\cdot 2^{32}$ for $j = 0, 1, 2, \\ldots$: 500, 4,294,967,796, 8,589,935,092.",
+              "The checkpoint is 4,294,967,396. The distances are about $4.29 \\cdot 10^9$, 400 and about $4.29 \\cdot 10^9$, so the middle candidate is nearest.",
+              "Absolute number 0 is the SYN, so the stream index is one less."
+            ],
+            "answer": "Wrapped value 204. Absolute sequence number 4,294,967,796; stream index 4,294,967,795."
+          },
+          "faded": {
+            "q": "The initial sequence number is 4,294,966,296. The receiver sees 32-bit sequence number 1000 with checkpoint $3 \\cdot 2^{32} - 500$. Which absolute sequence number and which stream index are meant?",
+            "given": [
+              "The offset is $(1000 - 4294966296) \\bmod 2^{32} = 2000$."
+            ],
+            "todo": [
+              "List the candidates $2000 + j \\cdot 2^{32}$ on either side of the checkpoint.",
+              "Choose the one nearest to 12,884,901,388.",
+              "Subtract one for the SYN."
+            ],
+            "answer": "Absolute sequence number $3 \\cdot 2^{32} + 2000 = 12{,}884{,}903{,}888$ (distance 2500); stream index 12,884,903,887."
+          },
+          "form_a": [
+            {
+              "q": "The initial sequence number is 3,000,000,000. The receiver sees 32-bit sequence number 2,999,999,000 with checkpoint 4,294,960,000. Give the absolute sequence number and the stream index.",
+              "a": "Offset $(2999999000 - 3000000000) \\bmod 2^{32} = 4{,}294{,}966{,}296$. That candidate is 6296 from the checkpoint; the next one up is $2^{32}$ further. Absolute sequence number 4,294,966,296; stream index 4,294,966,295.",
+              "points": 5
+            },
+            {
+              "q": "A TCP receiver has initial sequence number 4,294,967,290 and a byte-stream capacity of 20. Events in order: (1) SYN alone; (2) a segment with stream bytes 0 to 7; (3) a segment with stream bytes 12 to 17; (4) the application reads 5 bytes; (5) a segment with stream bytes 8 to 11; (6) a segment with stream bytes 22 to 29. Give the 32-bit acknowledgement number and the window size after events 2, 4, 5 and 6, and say which bytes of the last segment are kept.",
+              "a": "After 2: ackno 3, window 12. After 4: ackno 3, window 17. After 5: bytes up to 17 are assembled, so ackno is $(4294967290 + 19) \\bmod 2^{32} = 13$ and 13 bytes are buffered, window 7. Event 6: the first unacceptable index is $18 + 7 = 25$, so bytes 22 to 24 are kept and 25 to 29 dropped; ackno 13, window 7.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "The initial sequence number is 4,294,967,246. The receiver sees 32-bit sequence number 100 with checkpoint 6,000,000,000. Give the absolute sequence number and the stream index.",
+              "a": "Offset $(100 - 4294967246) \\bmod 2^{32} = 150$. Candidates 150, 4,294,967,446 and 8,589,934,742 lie about $6.0 \\cdot 10^9$, $1.71 \\cdot 10^9$ and $2.59 \\cdot 10^9$ from the checkpoint. Absolute sequence number 4,294,967,446; stream index 4,294,967,445.",
+              "points": 5
+            },
+            {
+              "q": "A TCP receiver has initial sequence number 4,294,967,293 and a byte-stream capacity of 16. Events in order: (1) SYN carrying stream bytes 0 to 4; (2) a segment with stream bytes 12 to 19; (3) the application reads 2 bytes; (4) a segment with stream bytes 5 to 11; (5) a segment with stream bytes 16 and 17 and FIN. Give the 32-bit acknowledgement number and the window size after events 1, 3, 4 and 5, and say which bytes of the segment in event 2 are kept.",
+              "a": "After 1: ackno 3, window 11. Event 2: the first unacceptable index is $5 + 11 = 16$, so bytes 12 to 15 are kept and 16 to 19 dropped. After 3: ackno 3, window 13. After 4: bytes up to 15 are assembled, ackno $(4294967293 + 17) \\bmod 2^{32} = 14$, 14 bytes buffered, window 2. After 5: the stream is complete at 18 bytes and the FIN counts as one, so ackno 17; 16 bytes buffered, window 0.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how the TCP sender in the lab decides what to send and when to retransmit.",
+            "key_points": [
+              "It fills the receiver's advertised window: it may send bytes up to the last acknowledgement number plus the window size, and keeps every unacknowledged segment in order.",
+              "A window of zero is treated as one, so that a probe segment eventually provokes an acknowledgement that reveals a reopened window.",
+              "One timer covers the oldest outstanding segment; when it expires that segment alone is sent again.",
+              "On a timeout with a non-zero window the timeout value doubles and a count of consecutive retransmissions rises; too many means the connection is given up.",
+              "An acknowledgement of new data resets the timeout to its initial value, clears the count, and restarts the timer if anything is still outstanding."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mit_6s081",
+      "title": "MIT 6.1810 (formerly 6.S081) Operating System Engineering: lectures, xv6 labs and past exams",
+      "authors": "Frans Kaashoek, Robert Morris and course staff",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Source of the registered final papers and of the xv6 labs; lectures are watched only where a book unit leaves a gap."
+    },
+    {
+      "id": "rcore_code",
+      "title": "rCore-Tutorial-Code (LearningOS)",
+      "authors": "rCore-OS and LearningOS contributors",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Reference code and test harness for each rCore chapter; consulted while doing the labs, not read as a text."
+    },
+    {
+      "id": "ucore",
+      "title": "uCore OS lab",
+      "authors": "Tsinghua University operating systems course staff",
+      "kind": "course",
+      "tier": "out",
+      "why": "The older C teaching kernel for x86; it duplicates the rCore labs and is not part of the pass bar."
+    },
+    {
+      "id": "minidecaf_tutorial",
+      "title": "MiniDecaf tutorial",
+      "authors": "Tsinghua University compiler course staff (decaf-lang)",
+      "kind": "course",
+      "tier": "reference",
+      "why": "The stage-by-stage lab instructions for the compiler; read as each stage is built, with no separate mastery test."
+    },
+    {
+      "id": "decaf_2019",
+      "title": "decaf-2019",
+      "authors": "Mingkuan Xu",
+      "kind": "course",
+      "tier": "out",
+      "why": "A finished solution repository for an older version of the compiler lab; reading it would defeat the lab."
+    },
+    {
+      "id": "dragon_book",
+      "title": "Compilers: Principles, Techniques, and Tools",
+      "authors": "Alfred V. Aho, Monica S. Lam, Ravi Sethi and Jeffrey D. Ullman",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Second reference for parsing theory and data-flow frameworks when Cooper and Torczon is too brief."
+    },
+    {
+      "id": "mit_6035",
+      "title": "MIT 6.035 Computer Language Engineering",
+      "authors": "Martin Rinard, Saman Amarasinghe and course staff",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Lecture notes on code generation and optimisation, consulted for a second explanation of a compiler stage."
+    },
+    {
+      "id": "thu_tcp_lab_docs",
+      "title": "TCP-Lab-Docs (thu-cs-lab)",
+      "authors": "Tsinghua University computer networks course staff",
+      "kind": "course",
+      "tier": "reference",
+      "why": "A second description of TCP state handling, consulted when a CS144 checkpoint test fails for an unclear reason."
+    },
+    {
+      "id": "thu_hardware_labs",
+      "title": "thinpad_top, tanlabs and HPC-Lab-Docs (thu-cs-lab)",
+      "authors": "Tsinghua University computer organisation, networking and HPC course staff",
+      "kind": "course",
+      "tier": "out",
+      "why": "FPGA processor, router hardware and parallel-computing labs; none of them is in the pass bar."
+    },
+    {
+      "id": "hennessy_patterson",
+      "title": "Computer Architecture: A Quantitative Approach",
+      "authors": "John L. Hennessy and David A. Patterson",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Looked up for caches, TLB hardware and pipelining when an operating-systems unit depends on them."
+    },
+    {
+      "id": "stanford_cs144_lectures",
+      "title": "Stanford CS144 lecture videos and notes",
+      "authors": "Nick McKeown, Philip Levis and Keith Winstein",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Background on TCP and IP behind the checkpoint handouts; watched only for the topic a checkpoint needs."
+    },
+    {
+      "id": "cmu_15418",
+      "title": "CMU 15-418 Parallel Computer Architecture and Programming",
+      "authors": "Kayvon Fatahalian, Todd Mowry and course staff",
+      "kind": "course",
+      "tier": "out",
+      "why": "Parallel programming and SIMD are outside the pass bar and the stretch goal."
+    },
+    {
+      "id": "rekcarc",
+      "title": "REKCARC-TSC-UHT",
+      "authors": "PKUanonym and contributors",
+      "kind": "course",
+      "tier": "out",
+      "why": "An archive of past Tsinghua course materials; nothing in it is assessed here."
+    },
+    {
+      "id": "iiisthu",
+      "title": "iiisthu course repositories",
+      "authors": "Institute for Interdisciplinary Information Sciences, Tsinghua University",
+      "kind": "course",
+      "tier": "out",
+      "why": "Named in the course table as a pointer only; no specific material from it serves the pass bar."
+    },
+    {
+      "id": "gregg",
+      "title": "Systems Performance: Enterprise and the Cloud",
+      "authors": "Brendan Gregg",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Method and tools for the profiling assignment and the stretch benchmark write-up; the kernel labs and the exam do not depend on it.",
+      "guide": "08_os_compilers_and_silicon/01_readings/digests/03_systems_performance_brendan_gregg.md"
+    },
+    {
+      "id": "williams",
+      "title": "C++ Concurrency in Action",
+      "authors": "Anthony Williams",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Memory-order rules and lock-free queue design for the stretch ring buffer; not needed for the pass bar.",
+      "guide": "08_os_compilers_and_silicon/01_readings/digests/01_c_concurrency_in_action_anthony_williams.md"
+    }
+  ]
+}

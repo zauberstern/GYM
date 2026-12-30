@@ -123,6 +123,23 @@ def render() -> str:
         ("One published note", x["per_note"]),
         ("One unit earned from an outside result", x["per_unit_earned"]),
     )))
+    # Reading: the source register's totals, for volumes 6 and 7.
+    import gym_literature as L
+    lr = p["literature_rule"]
+    summ = L.summary(p)
+    macro("ReadingUnits", str(summ["units"]))
+    macro("ReadingCore", str(summ["core"]))
+    macro("ReadingSources", str(summ["sources"]))
+    macro("ReadingHours", f"{summ['hours']:g}")
+    macro("SittingMax", str(L.sitting_max(lr)))
+    macro("SittingPass", str(L.pass_points(lr)))
+    macro("RetestGap", str(lr["retest_gap_days"]))
+    macro("PassPct", str(lr["pass_pct"]))
+    macro("PointsPerProblem", str(lr["points_per_problem"]))
+    macro("ReadingRows", "".join(
+        f"\\code{{{c['code']}}} & {tex(c['title'])} & {summ['courses'][c['code']]['core']} & {summ['courses'][c['code']]['reference']} & "
+        f"{summ['courses'][c['code']]['out']} & {summ['courses'][c['code']]['units']} & {summ['courses'][c['code']]['hours']:g} of {c['hours']} \\\\\n"
+        for c in courses if c["code"] in summ["courses"]))
     return "\n".join(out) + "\n"
 
 

@@ -19,6 +19,14 @@ Every reference in this file was checked against OpenAlex on 2026-12-29; the DOI
 | 9 | **Short rests in motor practice** | In early skill learning, gains appeared during 10-second rests between 10-second practice bouts (Bönstrup et al., 2019). This is one lab task with a keyboard sequence | Piano sessions alternate short repetitions with short pauses | Weekly recording compared with the previous week |
 | 10 | **Four strands for language** | A balanced course gives roughly equal time to meaning-focused input, meaning-focused output, language-focused study and fluency practice (Nation, 2007). This is a design principle, not an experimental result | `GER-402` weekly plan splits time four ways | Mock exam section scores: reading, listening, writing, speaking |
 | 11 | **If-then plans** | Deciding in advance when and where to act raises follow-through (Gollwitzer & Sheeran, 2006) | Monday plan names the session and the time, not just the goal | Planned versus logged sessions per week |
+| 12 | **A stated criterion before moving on** | Courses that require a set mastery level on each unit before the next one raised final exam scores in a meta-analysis of 108 studies, with larger effects on locally written tests than on standardised ones (Kulik, Kulik & Bangert-Drowns, 1990). Slavin (1987) found little effect on standardised measures, so the gain may be narrower than the headline figure | Every reading unit in [`reading/`](reading/README.md) has a closed-book test with a pass mark of 80%; `make reading` shows which units are open | Units passed against units planned for the quarter; mock and outside results for courses with many units passed |
+| 13 | **Worked example, then a faded one, then alone** | Studying worked examples beats solving the same problems for novices (Sweller & Cooper, 1985); removing steps one at a time works better than switching straight to full problems (Renkl & Atkinson, 2003; Atkinson, Renkl & Merrill, 2003). The benefit shrinks and can reverse as skill grows (Kalyuga et al., 2003) | Each unit carries one worked problem, one with the last steps left out, then two test forms with no help | First-sitting scores. If they are above 90% across a source, skip its worked problems |
+| 14 | **Questions before the reading** | Trying to answer questions before reading a passage improved later recall of the answers, even when the first attempt was wrong (Richland, Kornell & Kao, 2009) | Two questions head every unit and are answered before the book is opened; both become review cards | Recall of those cards at first review |
+| 15 | **A second test, later, on new problems** | Retention depends on the gap between sessions, and the best gap is a fraction of the time the knowledge must last (Cepeda et al., 2008). Practice on a test transfers less well to new questions than to the same ones (Pan & Rickard, 2018), so a re-test on the same items overstates what was kept | A unit is "retained" only after a second sitting at least 7 days later on the other form; `make mixed` draws problems across all passed units | Second-sitting scores against first-sitting scores |
+| 16 | **A prediction before each test** | Learners who judge their own answers too generously stop studying too early (Dunlosky & Rawson, 2012) | `make sit` asks for an expected score before it shows the problems, and the report compares the two | Mean gap between predicted and actual marks |
+| 17 | **Three passes over a paper** | Keshav (2007) describes reading a paper in three passes of rising depth. This is practitioner advice, not an experiment | Paper units in `SYS-601`, `DBS-701`, `THY-801`, `QNT-801` and `RES-901` ask for the passes in that order | The unit's closed-book test |
+
+Three cautions apply to the reading tests. Closed-book and open-book practice tests gave similar results a week later in one study (Agarwal et al., 2008), so the closed book here is as much about an honest measurement as about learning. Feedback after a test matters (Butler & Roediger, 2008), which is why every sitting is marked against its key at once. And points and badges have small average effects on learning and can displace interest in the task itself (Sailer & Homner, 2020; Deci, Koestner & Ryan, 1999), so XP is paid for verified sittings only and never for pages or minutes.
 
 ## Why hours are not the measure
 
@@ -73,6 +81,35 @@ The earlier version of this file made claims that the sources do not support. Th
 18. Szpunar, K. K., Khan, N. Y., & Schacter, D. L. (2013). Interpolated memory tests reduce mind wandering and improve learning of online lectures. *PNAS*. doi:10.1073/pnas.1221764110
 19. Watson, N. F., et al. (2015). Recommended amount of sleep for a healthy adult. *Sleep*. doi:10.5665/sleep.4716
 20. Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *KDD '22*. doi:10.1145/3534678.3539081
+
+### References for the reading methods
+
+These were checked by DOI against Crossref and OpenAlex on 2026-12-30, which confirms that each paper exists as cited. The one-line findings above are written from memory of the papers and were not re-read for this change.
+
+21. Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: a meta-analysis of practice testing. *Review of Educational Research*. doi:10.3102/0034654316689306
+22. Agarwal, P. K., Karpicke, J. D., Kang, S. H. K., Roediger, H. L., & McDermott, K. B. (2008). Examining the testing effect with open- and closed-book tests. *Applied Cognitive Psychology*. doi:10.1002/acp.1391
+23. Atkinson, R. K., Renkl, A., & Merrill, M. M. (2003). Transitioning from studying examples to solving problems. *Journal of Educational Psychology*. doi:10.1037/0022-0663.95.4.774
+24. Barnett, S. M., & Ceci, S. J. (2002). When and where do we apply what we learn? *Psychological Bulletin*. doi:10.1037/0033-2909.128.4.612
+25. Brunmair, M., & Richter, T. (2019). Similarity matters: a meta-analysis of interleaved learning and its moderators. *Psychological Bulletin*. doi:10.1037/bul0000209
+26. Butler, A. C., & Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. *Memory & Cognition*. doi:10.3758/MC.36.3.604
+27. Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: a temporal ridgeline of optimal retention. *Psychological Science*. doi:10.1111/j.1467-9280.2008.02209.x
+28. Chi, M. T. H., Bassok, M., Lewis, M. W., Reimann, P., & Glaser, R. (1989). Self-explanations: how students study and use examples in learning to solve problems. *Cognitive Science*. doi:10.1207/s15516709cog1302_1
+29. Deci, E. L., Koestner, R., & Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. *Psychological Bulletin*. doi:10.1037/0033-2909.125.6.627
+30. Dunlosky, J., & Rawson, K. A. (2012). Overconfidence produces underachievement. *Learning and Instruction*. doi:10.1016/j.learninstruc.2011.08.003
+31. Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*. doi:10.1207/S15326985EP3801_4
+32. Karpicke, J. D., & Blunt, J. R. (2011). Retrieval practice produces more learning than elaborative studying with concept mapping. *Science*. doi:10.1126/science.1199327
+33. Keshav, S. (2007). How to read a paper. *ACM SIGCOMM Computer Communication Review*. doi:10.1145/1273445.1273458
+34. Kornell, N., & Bjork, R. A. (2008). Learning concepts and categories: is spacing the "enemy of induction"? *Psychological Science*. doi:10.1111/j.1467-9280.2008.02127.x
+35. Kulik, C.-L. C., Kulik, J. A., & Bangert-Drowns, R. L. (1990). Effectiveness of mastery learning programs: a meta-analysis. *Review of Educational Research*. doi:10.3102/00346543060002265
+36. McDaniel, M. A., Howard, D. C., & Einstein, G. O. (2009). The read-recite-review study strategy. *Psychological Science*. doi:10.1111/j.1467-9280.2009.02325.x
+37. Pan, S. C., & Rickard, T. C. (2018). Transfer of test-enhanced learning: meta-analytic review and synthesis. *Psychological Bulletin*. doi:10.1037/bul0000151
+38. Rawson, K. A., Dunlosky, J., & Sciartelli, S. M. (2013). The power of successive relearning. *Educational Psychology Review*. doi:10.1007/s10648-013-9240-4
+39. Renkl, A., & Atkinson, R. K. (2003). Structuring the transition from example study to problem solving in cognitive skill acquisition. *Educational Psychologist*. doi:10.1207/S15326985EP3801_3
+40. Richland, L. E., Kornell, N., & Kao, L. S. (2009). The pretesting effect: do unsuccessful retrieval attempts enhance learning? *Journal of Experimental Psychology: Applied*. doi:10.1037/a0016496
+41. Rowland, C. A. (2014). The effect of testing versus restudy on retention: a meta-analytic review of the testing effect. *Psychological Bulletin*. doi:10.1037/a0037559
+42. Sailer, M., & Homner, L. (2020). The gamification of learning: a meta-analysis. *Educational Psychology Review*. doi:10.1007/s10648-019-09498-w
+43. Slavin, R. E. (1987). Mastery learning reconsidered. *Review of Educational Research*. doi:10.3102/00346543057002175
+44. Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*. doi:10.1207/s1532690xci0201_3
 
 ## Public work
 

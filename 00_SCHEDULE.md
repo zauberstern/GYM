@@ -53,6 +53,12 @@ Job applications and interviews run alongside (see `40_CAREER_WARROOM/` in the p
 | **7** | Replication repository and leaderboard result | Research proposal, artifact skeleton reproducing its first figure |
 | **8** | Research preprint and defence, four German defences at C2, second comprehensive defence | Two practice C2 papers at 60% before the German defences |
 
+## Reading inside the quarters
+
+Every core source is placed in a quarter and its units in a teaching week: [`reading/PLAN.md`](reading/PLAN.md). The hours are part of each course's weekly hours above, not on top of them, and no unit is planned for assessment week. `make week` lists the units planned for the current week that are still unread and the second sittings that have come due.
+
+A unit takes its stated hours, which include the two questions before reading, the worked and faded problems and the sitting itself. A sitting is deep work; a second sitting is usually 30 to 40 minutes.
+
 ## A normal day
 
 Six days a week. Times are a default and can shift; the block lengths are what matter.

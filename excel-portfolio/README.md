@@ -52,6 +52,10 @@ node scripts/build/build_all.js
 
 See `docs/cases/` for evidence trails and `docs/resources/00-INDEX.md` for the technique scorecard.
 
+## Reading
+
+Reading units and tests: [`reading/FIN-501/`](../reading/FIN-501/README.md). Each core source is split into units with a closed-book test; `make reading` shows which are open.
+
 ## Explicitly deferred
 
 - Heston characteristic-function pricing

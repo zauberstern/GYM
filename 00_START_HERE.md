@@ -34,6 +34,12 @@ make score COURSE=CLD-502 SCORE=46 MAX=65 SOURCE="Tutorials Dojo SAA set 1"
 # today's due cards
 make review
 
+# a reading unit: read it from reading/, then sit its closed-book test (the tool times it and logs it)
+make sit UNIT=CLD-502/saa_guide/u01
+
+# which units are open, passed, or due for their second sitting
+make reading
+
 # the week so far against the plan
 make week
 ```

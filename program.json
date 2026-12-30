@@ -312,7 +312,7 @@
     }
   },
   "standing": {
-    "rule": "XP and rank are computed from the ledger by scripts/gym_telemetry.py; nothing is typed in. XP rewards logged work, weighted by how it was recorded. Rank needs XP and linked outside results, so no amount of logging alone can raise rank past Scholar. Neither XP nor rank is evidence of anything: the evidence is the outside results.",
+    "rule": "XP and rank are computed from the ledger by scripts/gym_telemetry.py; nothing is typed in. XP rewards logged work, weighted by how it was recorded, and reading only when a unit is passed closed-book in a sitting the tool timed; pages and chapters read earn nothing. Rank needs XP and linked outside results, so no amount of logging alone can raise rank past Scholar. Neither XP nor rank is evidence of anything: the evidence is the outside results.",
     "xp": {
       "per_hour": {
         "traced": 10,
@@ -323,6 +323,10 @@
       "per_timed_mock": 20,
       "per_note": 5,
       "per_unit_earned": 300,
+      "per_unit_passed": 15,
+      "per_unit_retained": 25,
+      "per_mixed_set": 10,
+      "reading_rule": "Reading earns XP only for a unit passed, or passed again a week later, in a closed-book sitting that the tool timed, that outside clocks bracket, and whose answer key was registered beforehand. Pages read and sittings typed in afterwards earn none.",
       "over_cap": "Hours beyond the weekly cap earn no XP."
     },
     "xp_per_level": 500,
@@ -424,6 +428,36 @@
         "id": "all_twelve",
         "name": "Every Star",
         "for": "Outside results for every course"
+      },
+      {
+        "id": "closed_book",
+        "name": "Closed Book",
+        "for": "The first reading unit passed in a timed, closed-book sitting"
+      },
+      {
+        "id": "came_back",
+        "name": "Came Back",
+        "for": "The first unit passed again on the other form a week or more later"
+      },
+      {
+        "id": "mixed_bag",
+        "name": "Mixed Bag",
+        "for": "The first interleaved set across passed units at 80% or higher"
+      },
+      {
+        "id": "well_judged",
+        "name": "Well Judged",
+        "for": "20 or more sittings with predicted scores within 10 points of the marks on average"
+      },
+      {
+        "id": "cover_to_cover",
+        "name": "Cover to Cover",
+        "for": "Every unit of one core source retained"
+      },
+      {
+        "id": "full_shelf",
+        "name": "Full Shelf",
+        "for": "Every unit of every core source of one course retained"
       }
     ]
   },
@@ -496,5 +530,30 @@
     "score_as_designed": 5,
     "score_out_of": 10,
     "note": "A benchmark against university and professional programmes in Russia, China, the United States and Singapore scored the design before these changes. The scores are judgements from published evidence, not measurements."
+  },
+  "literature_rule": {
+    "rule": "Every book, paper and public course a course names is listed in literature/ with a tier. A core source is worked through unit by unit; a reference source is consulted and no mastery is claimed for it; a source marked out is not part of the course. A unit is passed by a timed, closed-book sitting of one form of its problem set, picked by the public beacon, self-marked against the answer key at the pass mark below. It is retained when the other form is passed again after the gap below. These are self-marked checks (evidence tier C): they order the reading and feed the review deck, and they never earn units.",
+    "pass_pct": 80,
+    "retest_gap_days": 7,
+    "problems_per_form": 2,
+    "points_per_problem": 5,
+    "explain_points": 5,
+    "mixed_set_size": 6,
+    "max_share_of_course_hours": 0.5,
+    "reading_hours": {
+      "ALG-601": 70,
+      "SYS-601": 70,
+      "CLD-502": 60,
+      "GER-402": 300,
+      "DBS-701": 80,
+      "FIN-501": 15,
+      "MUS-101": 9,
+      "FIN-502": 150,
+      "MTH-501": 150,
+      "SIL-701": 60,
+      "THY-801": 70,
+      "QNT-801": 60,
+      "RES-901": 50
+    }
   }
 }

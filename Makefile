@@ -1,9 +1,10 @@
-.PHONY: audit test verify verify-external anchor trace replays dashboard report week sync review due log live score pdfs register booking outcome
+.PHONY: audit test verify verify-external anchor trace replays dashboard report week sync review due log live score pdfs register booking outcome reading reading-next reading-build sit sat mixed viva syllabus
 
 # Check everything a reader would want checked. Needs only Python 3.11+.
 audit:
 	python3 scripts/test_gym.py
 	python3 scripts/gym_audit.py
+	python3 scripts/build_reading.py --verify
 	python3 scripts/build_dashboard.py --verify
 
 test:
@@ -33,6 +34,7 @@ outcome:
 	python3 scripts/gym_commit.py outcome --index $(INDEX) --result $(RESULT) --score "$(SCORE)"
 
 dashboard:
+	python3 scripts/build_reading.py
 	python3 scripts/build_dashboard.py
 
 report:
@@ -76,3 +78,36 @@ score:
 pdfs:
 	$(MAKE) -C handbook all
 	python3 scripts/build_dashboard.py
+
+# Reading: every core source is split into units, and each unit has a closed-book test.
+# Where each source stands, and what is due.
+reading:
+	python3 scripts/gym_reading.py status
+
+reading-next:
+	python3 scripts/gym_reading.py next
+
+# Rebuild reading/ and the two problem-set volumes from literature/*.json.
+reading-build:
+	python3 scripts/build_reading.py
+
+# make sit UNIT=DBS-701/petrov/u01          (prints the form the beacon picked; close the book first)
+sit:
+	python3 scripts/gym_reading.py sit $(UNIT)
+
+# A sitting done on paper, typed in afterwards. It is self-reported and earns no XP.
+# make sat UNIT=DBS-701/petrov/u01 FORM=A SCORE=13 MINUTES=40 PREDICTED=70 MISSED=a2,explain
+sat:
+	python3 scripts/gym_reading.py log $(UNIT) --form $(FORM) --score $(SCORE) --minutes $(MINUTES) --predicted $(PREDICTED) --missed "$(MISSED)"
+
+# make mixed COURSE=DBS-701                 (six problems drawn across the units already passed)
+mixed:
+	python3 scripts/gym_reading.py mixed $(COURSE)
+
+# make viva COURSE=DBS-701                  (questions for the recorded defence, drawn from the units)
+viva:
+	python3 scripts/gym_reading.py viva $(COURSE)
+
+# Put the hash of the problem bank on the commitment register. Run once after the bank changes.
+syllabus:
+	python3 scripts/gym_commit.py syllabus

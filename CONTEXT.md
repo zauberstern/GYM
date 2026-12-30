@@ -9,7 +9,8 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 - [`00_START_HERE.md`](00_START_HERE.md): the first week, and the rule against changing the system during the first 14 days
 - [`program.json`](program.json): the single source for course names, hours, units, pass bars and weekly hours. Change numbers here and nowhere else
 - [`00_REQUIREMENTS.md`](00_REQUIREMENTS.md), [`00_SCHEDULE.md`](00_SCHEDULE.md), [`00_METHODS.md`](00_METHODS.md), [`00_VERIFICATION.md`](00_VERIFICATION.md), [`00_STUDY_RECORD.md`](00_STUDY_RECORD.md), [`00_PROGRAM.md`](00_PROGRAM.md)
-- [`handbook/`](handbook/): the same content as five PDFs ([program guide](handbook/01_program_guide.pdf), [study record](handbook/02_study_record.pdf), [assessment guide](handbook/03_assessment_guide.pdf), [methods and verification](handbook/04_methods_and_verification.pdf), [advanced courses](handbook/05_advanced_courses.pdf))
+- [`handbook/`](handbook/): seven PDFs ([program guide](handbook/01_program_guide.pdf), [study record](handbook/02_study_record.pdf), [assessment guide](handbook/03_assessment_guide.pdf), [methods and verification](handbook/04_methods_and_verification.pdf), [advanced courses](handbook/05_advanced_courses.pdf), [problem sets](handbook/06_problem_sets.pdf), [answer keys](handbook/07_answer_keys.pdf))
+- [`literature/`](literature/README.md): the source register, one JSON file per course. Every book, paper and course the program names is listed there as core, reference or set aside; each core source is split into units with original problems and keys. [`reading/`](reading/README.md) is generated from it
 
 ## Courses, in priority order
 
@@ -31,11 +32,12 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 
 1. **Units come only from outside results.** A course is marked `passed` in [`ledger/external_proofs.json`](ledger/external_proofs.json) only with a public https link and a date. Never mark one on the strength of logged hours, a mock score or an AI-run mock interview.
 2. **Never write to the session log by hand.** Use `make log`, `make live`, `make score`, `make review` or `scripts/gym_watch.py`. Never log a session the student did not do.
-3. **Generated files are not edited.** `README.md`, `docs/index.html`, `assets/status/`, `assets/identity/` and `handbook/courses.tex` are built by scripts. Run `make dashboard` (and `make pdfs` after changing `program.json` or the handbook).
+3. **Generated files are not edited.** `README.md`, `docs/index.html`, `assets/status/`, `assets/identity/`, `handbook/courses.tex`, `handbook/reading_sets.tex`, `handbook/reading_keys.tex` and everything under `reading/` are built by scripts. To change a reading unit or a problem, edit `literature/CODE.json` and run `make reading-build`. Run `make dashboard` (and `make pdfs` after changing `program.json` or the handbook).
 4. **A changed pass bar is registered first.** Run `python3 scripts/gym_commit.py target`, then edit `program.json` and the matching row in `00_REQUIREMENTS.md`, and add a line to the change log in `00_STUDY_RECORD.md`. Every exam is registered with `make booking` before it is sat and closed with `make outcome`, pass or fail.
 5. **Solo by design.** One person and AI tools. Never propose a pass bar that needs another person to say yes (examiners, interviewers, readers, maintainers, reviewers). Tier A2 and B courses are passed with recorded defences, each closed with a verdict against the pass mark in `program.json` (`defence_rule.pass_criteria`): `python3 scripts/gym_commit.py defence-open --course CODE`, then `defence-close --verdict pass|fail --score "..."`. A failed defence is registered and published like a passed one. Never lower a pass mark or a bar to fit a result. German has no certificate goal; the target is C2 in all four skills.
 5a. **Workload limits are part of the plan.** 45 hours a week, 4 hours of deep work a day. Do not propose schedules that exceed them.
 6. **Ceremony, plainly.** The arms, seal, crests, ranks, XP and honours are wanted features (see `00_IDENTITY.md`). They are computed from the ledger; never award or adjust them by hand, and never present them as evidence. No invented Latin or Greek and no faculty personas. Cite real courses and books by their real names.
+6a. **Reading is mastered, not logged.** A unit counts only after a closed-book sitting at 80% (`make sit UNIT=...`), and as retained only after a second sitting on the other form at least 7 days later. Never record a sitting the student did not sit, never show the answer key before a sitting, and never reproduce a textbook's exercises or solutions in `literature/`: write original problems and point to exercise numbers in the named edition. After changing any problem or key, run `make syllabus` so the new set is on the commitment register before it is sat. Reading hours sit inside each course's existing budget (`literature_rule.reading_hours` in `program.json`).
 7. **House checks.** No em dashes in tracked text files, no private names, no third-party PDFs or books. `make audit` enforces these.
 
 ## Commands
@@ -44,6 +46,10 @@ This folder is its own git repository (`zauberstern/GYM`, public, GitHub Pages f
 make audit       # tests, log verification, record audit, generated pages up to date
 make week        # this week's logged hours against the plan
 make review      # spaced review of due cards
+make reading     # every core source: units passed, retained and due
+make sit UNIT=DBS-701/petrov/u01   # a timed closed-book sitting; the beacon picks the form
+make mixed COURSE=DBS-701          # six problems drawn across the units already passed
+make reading-build                 # rebuild reading/ and the problem-set volumes from literature/
 make log COURSE=CLD-502 MINUTES=50 ARTIFACT="VPC lab 3"
 make score COURSE=CLD-502 SCORE=47 MAX=65 SOURCE="Practice exam 1"
 make dashboard   # rebuild README.md, docs/index.html and status images

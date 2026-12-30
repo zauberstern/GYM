@@ -1,0 +1,1102 @@
+{
+ "course": "ALG-601",
+ "note": "The reading gives the proofs and the hand-traced algorithms behind the contest rating, and rehearses the written style of the MIT finals. Practice on the judge is counted outside these 70 hours.",
+ "sources": [
+  {
+   "id": "cp4_book1",
+   "title": "Competitive Programming 4: Book 1",
+   "authors": "Steven Halim, Felix Halim, Suhendry Effendy",
+   "kind": "book",
+   "tier": "core",
+   "why": "The contest core: sizing, the hand-written data structures, the four paradigms and the graph algorithms that Codeforces problems up to rating 1600 are built from.",
+   "guide": "07_algorithmic_thinker/01_readings/digests/01_competitive_programming_4_book_1_steven_halim_felix_halim_suhendry_e.md",
+   "edition": "Fourth edition, Book 1 (Chapters 1 to 4), published by the authors through Lulu, 2020",
+   "access": "Local file, not tracked",
+   "checked": "toc_local",
+   "quarter": "Q1",
+   "feeds": [
+    "outside",
+    "general",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Sizing a solution, and the three structures written by hand: union-find, Fenwick tree, segment tree",
+     "pointer": "Chapter 1, Sections 1.3 and 1.4; Chapter 2, Sections 2.2 to 2.4",
+     "book_exercises": "The written exercises of Section 2.4; solutions to the non-starred ones are in Section 2.5",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "A judge allows about $10^8$ simple operations in the time limit and $n = 2 \\cdot 10^5$. Which of $O(n^2)$, $O(n\\sqrt{n})$ and $O(n \\log^2 n)$ fit? Give the three operation counts.",
+       "a": "$n^2 = 4 \\cdot 10^{10}$ does not fit. $n\\sqrt{n} \\approx 8.9 \\cdot 10^7$ fits, but only just. $n \\log_2^2 n \\approx 6.2 \\cdot 10^7$ fits."
+      },
+      {
+       "q": "Why is a Fenwick tree indexed from 1 and not from 0?",
+       "a": "The loops move by the lowest set bit, `i & -i`. For index 0 that value is 0, so an update starting at 0 would never advance and the loop would not end."
+      }
+     ],
+     "worked": {
+      "q": "A Fenwick tree is built over $a = [3, 1, 4, 1, 5, 9, 2, 6]$ with indices 1 to 8. Give the stored array `ft[1..8]`, and say which cells the prefix query for indices 1 to 7 reads and what it returns.",
+      "steps": [
+       "Cell $i$ stores the sum of the $i \\,\\&\\, (-i)$ elements that end at index $i$.",
+       "Odd cells store one element: `ft[1] = 3`, `ft[3] = 4`, `ft[5] = 5`, `ft[7] = 2`.",
+       "`ft[2] = 3 + 1 = 4`, `ft[6] = 5 + 9 = 14`, `ft[4] = 3 + 1 + 4 + 1 = 9`, `ft[8] = 31` (the whole array).",
+       "The query starts at 7 and strips the lowest set bit each time: $7 \\to 6 \\to 4 \\to 0$.",
+       "It adds `ft[7] + ft[6] + ft[4]` $= 2 + 14 + 9 = 25$."
+      ],
+      "answer": "`ft = [3, 4, 4, 9, 5, 14, 2, 31]`. The query reads cells 7, 6 and 4 and returns 25."
+     },
+     "faded": {
+      "q": "On the same tree (`ft = [3, 4, 4, 9, 5, 14, 2, 31]`), add 5 to the element at index 3. Which cells change and to what? Then compute the sum of indices 3 to 5 from two prefix queries.",
+      "given": [
+       "An update starts at its index and adds the lowest set bit each time: $3 \\to 4 \\to 8$."
+      ],
+      "todo": [
+       "Add 5 to each of the three cells on that path.",
+       "Compute the prefix query for 5 (cells 5 and 4) and for 2 (cell 2), then subtract."
+      ],
+      "answer": "Cells 3, 4 and 8 become 9, 14 and 36. Prefix(5) $= 5 + 14 = 19$, prefix(2) $= 4$, so the range sum is 15."
+     },
+     "form_a": [
+      {
+       "q": "A union-find structure holds elements 0 to 7, each alone at first, with all ranks 0. `union(x, y)` computes `rx = find(x)` and `ry = find(y)`; if `rank[rx] < rank[ry]` it sets `parent[rx] = ry`, otherwise it sets `parent[ry] = rx` and, when the two ranks were equal, adds 1 to `rank[rx]`. `find` uses full path compression. Run `union(0,1)`, `union(2,3)`, `union(1,3)`, `union(4,5)`, `union(6,7)`, `union(5,7)`, `union(3,7)`, `find(7)`. Give the parent array after `union(3,7)`, the parent array after `find(7)`, and the rank of the final root.",
+       "a": "After `union(3,7)`: `[0, 0, 0, 0, 0, 4, 4, 4]` (the call compresses 3 to 0 and 7 to 4, then hangs 4 under 0). After `find(7)`: `[0, 0, 0, 0, 0, 4, 4, 0]`. The root 0 has rank 3. One set remains.",
+       "points": 5
+      },
+      {
+       "q": "An array of $n = 2 \\cdot 10^5$ integers receives $q = 2 \\cdot 10^5$ operations of two kinds: add $v$ to every element in positions $l$ to $r$, and report the current value at position $i$. Choose the simplest structure that fits in one second, say how each operation maps onto it, and give the bound per operation.",
+       "a": "A Fenwick tree over the difference array. A range add is two point updates: $+v$ at $l$ and $-v$ at $r + 1$. The value at $i$ is the prefix sum up to $i$ plus the initial value. Both cost $O(\\log n)$, about 18 steps, so the total is near $7 \\cdot 10^6$ steps. A lazy segment tree also works but is more code than the task needs.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A union-find structure holds elements 0 to 7, each alone at first, with all ranks 0. `union(x, y)` computes `rx = find(x)` and `ry = find(y)`; if `rank[rx] < rank[ry]` it sets `parent[rx] = ry`, otherwise it sets `parent[ry] = rx` and, when the two ranks were equal, adds 1 to `rank[rx]`. `find` uses full path compression. Run `union(1,2)`, `union(3,4)`, `union(5,6)`, `union(2,4)`, `union(6,7)`, `union(4,7)`, `find(6)`. Give the parent array after `union(4,7)`, the parent array after `find(6)`, the number of sets, and the rank of the root of the large set.",
+       "a": "After `union(4,7)`: `[0, 1, 1, 1, 1, 1, 5, 5]` (the call compresses 4 to 1 and 7 to 5, then hangs 5 under 1). After `find(6)`: `[0, 1, 1, 1, 1, 1, 1, 5]`. Two sets remain: element 0 alone and the other seven. The root 1 has rank 2.",
+       "points": 5
+      },
+      {
+       "q": "An array of $n = 2 \\cdot 10^5$ non-negative integers receives $q = 2 \\cdot 10^5$ operations of two kinds: add $v \\ge 0$ to the element at position $i$, and report the smallest position $p$ whose prefix sum is at least $k$. Choose a structure that fits in one second, say how the second operation is carried out, and give the bound per operation.",
+       "a": "A Fenwick tree. Because all values are non-negative the prefix sums are non-decreasing, so the position can be found by descending the tree: walk the powers of two from the largest down, and step forward by $2^j$ whenever the cell at the new position keeps the running sum below $k$; the answer is the final position plus 1. Both operations cost $O(\\log n)$. A binary search that calls the prefix query costs $O(\\log^2 n)$, which also fits.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why a Fenwick tree answers a prefix-sum query and performs a point update in $O(\\log n)$ time.",
+      "key_points": [
+       "Cell $i$ covers the block of length $i \\,\\&\\, (-i)$ that ends at $i$.",
+       "A query strips the lowest set bit each step, so the blocks it reads are disjoint and together cover exactly positions 1 to $i$.",
+       "An index has at most $\\lfloor \\log_2 n \\rfloor + 1$ set bits, so a query reads that many cells at most.",
+       "An update adds the lowest set bit each step, which visits exactly the cells whose block contains the index.",
+       "Each such step at least doubles the lowest set bit, so an update also touches $O(\\log n)$ cells."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Complete search, divide and conquer, and binary search on the answer",
+     "pointer": "Chapter 3, Sections 3.2 and 3.3",
+     "book_exercises": "The written exercises of Sections 3.2 and 3.3; solutions to the non-starred ones are in Section 3.6",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "An algorithm visits every subset of $n$ items and does $O(n)$ work for each. What is the largest $n$ for which $n \\cdot 2^n$ stays below $10^8$?",
+       "a": "$n = 22$: $22 \\cdot 2^{22} \\approx 9.2 \\cdot 10^7$, while $23 \\cdot 2^{23} \\approx 1.9 \\cdot 10^8$."
+      },
+      {
+       "q": "What property must the yes/no test have before a binary search on the answer is valid, and what breaks if it does not hold?",
+       "a": "It must be monotone: once it is true for a value it is true for every larger value (or every smaller one). Without that, halving the range can discard the true boundary."
+      }
+     ],
+     "worked": {
+      "q": "Split $[4, 9, 3, 7, 6, 2, 8]$ into at most 3 contiguous parts so that the largest part sum is as small as possible. Use a binary search on the answer and show every probe.",
+      "steps": [
+       "Test for a cap $c$: scan left to right and start a new part whenever adding the next element would exceed $c$; the cap is feasible if at most 3 parts are used. The test is monotone in $c$.",
+       "The answer lies between the largest element, 9, and the total, 39. Keep the invariant: `hi` is feasible, everything below `lo` is infeasible.",
+       "Probe 24: 2 parts, feasible, so `hi = 24`. Probe 16: 3 parts, feasible, so `hi = 16`.",
+       "Probe 12: 5 parts, infeasible, so `lo = 13`. Probe 14: 4 parts, so `lo = 15`. Probe 15: 4 parts, so `lo = 16`.",
+       "`lo = hi = 16`, reached by the split $[4, 9, 3]$, $[7, 6, 2]$, $[8]$ with sums 16, 15 and 8."
+      ],
+      "answer": "16."
+     },
+     "faded": {
+      "q": "Same array $[4, 9, 3, 7, 6, 2, 8]$, now with at most 4 parts. Find the smallest possible largest part sum and give a split that reaches it.",
+      "given": [
+       "The first three probes are the same as before: 24 (2 parts), 16 (3 parts), 12 (5 parts), which leaves `lo = 13`, `hi = 16`."
+      ],
+      "todo": [
+       "Probe 14 and count the parts; it now passes because 4 parts are allowed.",
+       "Probe 13, then read off the split the greedy test produced."
+      ],
+      "answer": "13, with the split $[4, 9]$, $[3, 7]$, $[6, 2]$, $[8]$ (sums 13, 10, 8, 8)."
+     },
+     "form_a": [
+      {
+       "q": "Five ropes have lengths 47, 85, 62, 110 and 39. You must cut at least 9 pieces of one common integer length $L$, and leftovers are thrown away. Find the largest possible $L$, state the monotone test you search on, and show that $L + 1$ fails.",
+       "a": "Test: the number of pieces $\\sum \\lfloor \\ell_i / L \\rfloor$ is at least 9; it can only fall as $L$ grows. $L = 31$ gives $1 + 2 + 2 + 3 + 1 = 9$ pieces. $L = 32$ gives $1 + 2 + 1 + 3 + 1 = 8$. The answer is 31.",
+       "points": 5
+      },
+      {
+       "q": "For $a = [2, 3, 5, 5, 5, 8, 13, 21, 34]$ (indices 0 to 8) a search for the first index with $a[i] \\ge 5$ starts with `lo = 0`, `hi = 9` and repeats: `mid = (lo + hi) // 2`; if `a[mid] < 5` then `lo = mid + 1`, otherwise `hi = mid`. List the pairs (`lo`, `hi`) after each step and state the loop invariant.",
+       "a": "(0, 4), then (0, 2), then (2, 2); the result is index 2. Invariant: every index below `lo` holds a value less than 5, and every index from `hi` upward holds a value of at least 5 (index 9 counts as plus infinity).",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Seven stalls stand at positions 1, 4, 9, 15, 22, 30 and 31 on a line. Place 4 items in distinct stalls so that the smallest distance between two items is as large as possible. Give that distance, state the monotone test you search on, and show that the next larger distance fails.",
+       "a": "Test: placing greedily from the left, always taking the first stall at least $d$ beyond the last one used, fits at least 4 items; it can only get harder as $d$ grows. $d = 8$ works with stalls 1, 9, 22, 30. $d = 9$ fits only 3 items (1, 15, 30). The answer is 8.",
+       "points": 5
+      },
+      {
+       "q": "For $a = [1, 4, 4, 6, 6, 6, 9, 12, 15, 20]$ (indices 0 to 9) a search for the first index with $a[i] > 6$ starts with `lo = 0`, `hi = 10` and repeats: `mid = (lo + hi) // 2`; if `a[mid] <= 6` then `lo = mid + 1`, otherwise `hi = mid`. List the pairs (`lo`, `hi`) after each step and state the loop invariant.",
+       "a": "(6, 10), then (6, 8), then (6, 7), then (6, 6); the result is index 6. Invariant: every index below `lo` holds a value of at most 6, and every index from `hi` upward holds a value greater than 6 (index 10 counts as plus infinity).",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain when binary search on the answer applies and how you argue that it returns the optimum.",
+      "key_points": [
+       "The optimisation problem is turned into a decision problem: is a value $x$ achievable?",
+       "The decision must be monotone in $x$, so the answers form a block of no followed by a block of yes (or the reverse).",
+       "The loop keeps an invariant: one end is known feasible, the other side is known infeasible.",
+       "Each probe halves the range, so the cost is the cost of one test times $\\log$ of the range.",
+       "The test itself needs its own proof, usually a greedy argument that it finds a witness whenever one exists."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Greedy choices with exchange arguments, and dynamic programming",
+     "pointer": "Chapter 3, Sections 3.4 and 3.5",
+     "book_exercises": "The written exercises of Sections 3.4 and 3.5; solutions to the non-starred ones are in Section 3.6",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "With coins of value 1, 3 and 4, name an amount for which always taking the largest coin first is not optimal, and give both coin counts.",
+       "a": "Amount 6: largest-first uses $4 + 1 + 1$, three coins; the optimum is $3 + 3$, two coins."
+      },
+      {
+       "q": "Give the state and the transition of the $O(n^2)$ dynamic program for the longest strictly increasing subsequence.",
+       "a": "State: $L(i)$ is the length of the longest increasing subsequence that ends at index $i$. Transition: $L(i) = 1 + \\max \\{ L(j) : j < i, a_j < a_i \\}$, or 1 if there is no such $j$. The answer is the largest $L(i)$."
+      }
+     ],
+     "worked": {
+      "q": "Ten half-open intervals are given: $[2,5)$, $[1,3)$, $[4,8)$, $[6,7)$, $[3,6)$, $[7,10)$, $[9,11)$, $[5,9)$, $[10,13)$, $[8,12)$. Choose the largest set of pairwise disjoint intervals and say why the rule you use is optimal.",
+      "steps": [
+       "Rule: repeatedly take the interval that finishes first among those that start no earlier than the last finish taken.",
+       "Sorted by finish: $[1,3)$, $[2,5)$, $[3,6)$, $[6,7)$, $[4,8)$, $[5,9)$, $[7,10)$, $[9,11)$, $[8,12)$, $[10,13)$.",
+       "Take $[1,3)$; skip $[2,5)$; take $[3,6)$; take $[6,7)$; skip $[4,8)$ and $[5,9)$; take $[7,10)$; skip $[9,11)$ and $[8,12)$; take $[10,13)$.",
+       "Exchange argument: in any optimal set, the first interval can be replaced by the earliest-finishing interval without creating an overlap, and the same holds for the rest by induction, so the greedy set is as large as any other."
+      ],
+      "answer": "Five intervals: $[1,3)$, $[3,6)$, $[6,7)$, $[7,10)$, $[10,13)$."
+     },
+     "faded": {
+      "q": "Four items have weights 3, 4, 5, 2 and values 30, 50, 60, 15. The knapsack holds weight 9 and each item may be used once. Find the best value and the items that reach it.",
+      "given": [
+       "Let $K(i, c)$ be the best value using the first $i$ items with capacity $c$; then $K(i, c) = \\max(K(i-1, c),\\; v_i + K(i-1, c - w_i))$ when $w_i \\le c$.",
+       "After the first two items the row for capacities 0 to 9 is 0, 0, 0, 30, 50, 50, 50, 80, 80, 80."
+      ],
+      "todo": [
+       "Fill the row for the third item (weight 5, value 60).",
+       "Fill the row for the fourth item (weight 2, value 15) and read the last cell.",
+       "Trace back which items were taken."
+      ],
+      "answer": "110, from the items of weight 4 and 5. The third row is 0, 0, 0, 30, 50, 60, 60, 80, 90, 110 and the fourth item does not improve the last cell."
+     },
+     "form_a": [
+      {
+       "q": "Run the $O(n \\log n)$ method for the longest strictly increasing subsequence on $[7, 3, 8, 4, 6, 10, 5, 9, 12, 11]$: keep an array whose entry $k$ is the smallest possible last value of an increasing subsequence of length $k + 1$, and for each new value replace the first entry that is greater than or equal to it, or append. Give the final array and the answer.",
+       "a": "Final array `[3, 4, 5, 9, 11]`; the length is 5 (for example 3, 4, 6, 9, 12). The array is not itself a subsequence of the input: 5 comes after 6 in the input.",
+       "points": 5
+      },
+      {
+       "q": "Five jobs with processing times 6, 2, 9, 4 and 3 run one after another on one machine, starting at time 0. Find the order that minimises the sum of the five completion times, give that sum, and prove the rule with an exchange argument.",
+       "a": "Shortest first: 2, 3, 4, 6, 9 with completion times 2, 5, 9, 15, 24 and sum 55. Proof: take any order with two adjacent jobs where the longer one, of length $p$, runs just before the shorter one, of length $q < p$. Swapping them leaves every other completion time unchanged, leaves the later completion of the pair unchanged, and lowers the earlier one by $p - q$. So an order with such a pair is not optimal, and an order without one is sorted.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Run the $O(n \\log n)$ method for the longest non-decreasing subsequence (equal neighbours allowed) on $[5, 2, 5, 3, 3, 7, 4, 4, 8, 6]$: keep an array whose entry $k$ is the smallest possible last value of such a subsequence of length $k + 1$, and for each new value replace the first entry that is strictly greater than it, or append. Give the final array and the answer, and say what the answer would be if the subsequence had to be strictly increasing.",
+       "a": "Final array `[2, 3, 3, 4, 4, 6]`; the length is 6 (2, 3, 3, 4, 4, then 8 or 6). With strict increase the answer is 4 (for example 2, 3, 4, 8).",
+       "points": 5
+      },
+      {
+       "q": "Five jobs run one after another on one machine from time 0. Their (length, deadline) pairs are (3, 4), (2, 9), (4, 6), (1, 12) and (5, 13). The lateness of a job is its completion time minus its deadline. Find an order that minimises the largest lateness, give that value, and prove the rule with an exchange argument.",
+       "a": "Earliest deadline first: (3, 4), (4, 6), (2, 9), (1, 12), (5, 13) with completion times 3, 7, 9, 10, 15 and lateness $-1, 1, 0, -2, 2$. The largest lateness is 2. Proof: take adjacent jobs $i$ then $j$ with $d_i > d_j$, and let $C$ be the time at which $j$ finishes. After the swap $j$ finishes earlier, and $i$ finishes at $C$ with lateness $C - d_i < C - d_j$, which was the lateness of $j$ before. No other job moves, so the largest lateness does not grow; removing all such pairs gives the deadline order.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how an exchange argument proves a greedy algorithm optimal, using interval scheduling by earliest finish time as the example.",
+      "key_points": [
+       "Start from an arbitrary optimal solution and compare it with the greedy one at the first place where they differ.",
+       "Show that the optimal solution's choice there can be swapped for the greedy choice and the result is still feasible.",
+       "Show that the swap does not make the solution worse (here: the count stays the same).",
+       "For intervals: the greedy interval finishes no later than the one it replaces, so it cannot collide with what follows.",
+       "Repeat, or use induction, until the optimal solution has become the greedy one; so greedy is optimal."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "Depth-first search, strongly connected components and minimum spanning trees",
+     "pointer": "Chapter 4, Sections 4.2 and 4.3",
+     "book_exercises": "The written exercises of Sections 4.2 and 4.3; solutions to the non-starred ones are in Section 4.7",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "What does the order in which a depth-first search finishes vertices tell you about a directed acyclic graph?",
+       "a": "Reversed, it is a topological order: for every edge from $u$ to $v$, $v$ finishes before $u$."
+      },
+      {
+       "q": "State the cut property for minimum spanning trees.",
+       "a": "For any split of the vertices into two non-empty sides, a lightest edge that crosses the split belongs to some minimum spanning tree (to every one, if that edge is strictly lightest)."
+      }
+     ],
+     "worked": {
+      "q": "A directed graph on vertices 0 to 7 has the edges $0 \\to 1$, $1 \\to 2$, $2 \\to 0$, $2 \\to 3$, $3 \\to 4$, $4 \\to 5$, $5 \\to 3$, $5 \\to 6$, $6 \\to 7$. Find its strongly connected components with the two-pass method.",
+      "steps": [
+       "First pass: depth-first search from 0, visiting neighbours in increasing order. The vertices finish in the order 7, 6, 5, 4, 3, 2, 1, 0.",
+       "Second pass: on the graph with every edge reversed, start searches in decreasing finishing time: 0 first.",
+       "From 0 the reversed edges reach 2 and then 1: component $\\{0, 1, 2\\}$.",
+       "Next unvisited is 3: the reversed edges reach 5 and 4 (the edge to 2 leads to a visited vertex): component $\\{3, 4, 5\\}$.",
+       "Then 6 alone and 7 alone."
+      ],
+      "answer": "Four components: $\\{0, 1, 2\\}$, $\\{3, 4, 5\\}$, $\\{6\\}$, $\\{7\\}$."
+     },
+     "faded": {
+      "q": "A directed graph on vertices 0 to 7 has the edges $0 \\to 1$, $1 \\to 2$, $2 \\to 3$, $3 \\to 1$, $3 \\to 4$, $4 \\to 5$, $5 \\to 6$, $6 \\to 4$, $0 \\to 7$, $7 \\to 0$. Find its strongly connected components.",
+      "given": [
+       "A first depth-first search from 0, visiting neighbours in increasing order, finishes the vertices in the order 6, 5, 4, 3, 2, 1, 7, 0."
+      ],
+      "todo": [
+       "Reverse every edge.",
+       "Start searches in decreasing finishing time (0, then the first unvisited vertex in the order 7, 1, 2, 3, 4, 5, 6) and record what each search reaches."
+      ],
+      "answer": "Three components: $\\{0, 7\\}$, $\\{1, 2, 3\\}$, $\\{4, 5, 6\\}$."
+     },
+     "form_a": [
+      {
+       "q": "An undirected graph on vertices A to G has the weighted edges AB 7, AD 1, BD 4, BC 3, BE 9, CE 8, DE 2, DF 11, EF 6, EG 5, FG 10, CG 12. Run Kruskal's algorithm. List the accepted edges in order, name the first rejected edge with the reason, and give the total weight.",
+       "a": "Accepted: AD 1, DE 2, BC 3, BD 4, EG 5, EF 6. Total 21. The first rejected edge is AB 7, because A and B are already joined through D.",
+       "points": 5
+      },
+      {
+       "q": "Prove: if all edge weights of a connected graph are distinct, its minimum spanning tree is unique.",
+       "a": "Suppose there are two different minimum spanning trees $T_1$ and $T_2$. Let $e$ be the lightest edge that lies in exactly one of them, say in $T_1$. Adding $e$ to $T_2$ closes a cycle, and that cycle has an edge $f$ not in $T_1$, because $T_1$ has no cycle. Then $f$ lies in exactly one tree too, so $w(f) > w(e)$ by the choice of $e$ and distinctness. Replacing $f$ by $e$ in $T_2$ gives a lighter spanning tree, a contradiction.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "An undirected graph on vertices A to G has the weighted edges AB 6, AC 3, BC 1, BD 8, CD 5, CE 9, DE 2, DF 4, EF 7, AG 11, FG 10, EG 12. Run Kruskal's algorithm. List the accepted edges in order, name the first rejected edge with the reason, and give the total weight.",
+       "a": "Accepted: BC 1, DE 2, AC 3, DF 4, CD 5, FG 10. Total 25. The first rejected edge is AB 6, because A and B are already joined through C.",
+       "points": 5
+      },
+      {
+       "q": "Prove: in a connected graph with distinct edge weights, the heaviest edge of any cycle belongs to no minimum spanning tree.",
+       "a": "Let $e$ be the heaviest edge of a cycle $C$ and suppose a minimum spanning tree $T$ contains it. Removing $e$ splits $T$ into two parts. The rest of $C$ is a path between the endpoints of $e$, so some edge $f$ of $C$ other than $e$ joins the two parts. $w(f) < w(e)$, so $T$ with $e$ replaced by $f$ is a lighter spanning tree, a contradiction.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why Kruskal's algorithm returns a minimum spanning tree and what it costs.",
+      "key_points": [
+       "Edges are considered in non-decreasing weight; an edge is kept exactly when its endpoints lie in different components.",
+       "When an edge is kept, take the cut between the component of one endpoint and the rest: no lighter edge crosses it, or it would have been kept earlier and merged them.",
+       "By the cut property that edge is safe, so the kept edges always extend to a minimum spanning tree.",
+       "A rejected edge would close a cycle, so nothing needed is thrown away, and the result is connected and has $V - 1$ edges.",
+       "Sorting costs $O(E \\log E)$; the union-find tests cost almost constant time each, so sorting dominates."
+      ]
+     }
+    },
+    {
+     "id": "u05",
+     "title": "Shortest paths and graphs with special structure",
+     "pointer": "Chapter 4, Sections 4.4 to 4.6",
+     "book_exercises": "The written exercises of Sections 4.4 to 4.6; solutions to the non-starred ones are in Section 4.7",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Give a three-vertex example on which Dijkstra's algorithm, in the version that never reopens a finished vertex, returns a wrong distance because of one negative edge.",
+       "a": "Edges $s \\to a$ with weight 2, $s \\to b$ with weight 3, $b \\to a$ with weight $-2$. The vertex $a$ is finished at distance 2, but the true distance is $3 - 2 = 1$."
+      },
+      {
+       "q": "A graph has 400 vertices and you need the distance between every pair. Is the cubic all-pairs algorithm fast enough at $10^8$ simple operations?",
+       "a": "Yes: $400^3 = 6.4 \\cdot 10^7$."
+      }
+     ],
+     "worked": {
+      "q": "A directed graph has the edges $S \\to A$ 7, $S \\to B$ 2, $B \\to A$ 3, $A \\to C$ 1, $B \\to C$ 8, $B \\to D$ 5, $C \\to D$ 2, $C \\to T$ 9, $D \\to T$ 4. Run Dijkstra's algorithm from $S$. Give the order in which vertices are finished and their distances.",
+      "steps": [
+       "Start: $S = 0$. Relax its edges: $A = 7$, $B = 2$.",
+       "Finish $B$ (2). Relax: $A = 5$, $C = 10$, $D = 7$.",
+       "Finish $A$ (5). Relax: $C = 6$.",
+       "Finish $C$ (6). Relax: $D$ stays 7 (8 is not better), $T = 15$.",
+       "Finish $D$ (7). Relax: $T = 11$. Finish $T$ (11)."
+      ],
+      "answer": "Order $S, B, A, C, D, T$ with distances 0, 2, 5, 6, 7, 11."
+     },
+     "faded": {
+      "q": "A directed graph has the edges, in this fixed order, $C \\to D$ 2, $B \\to C$ $-4$, $A \\to B$ 6, $S \\to A$ 3, $S \\to B$ 10, $A \\to D$ 9, $D \\to T$ 1, $C \\to T$ 5. Run Bellman-Ford from $S$, relaxing the edges in the listed order in every pass. Give the distances after each pass and say how many passes change something.",
+      "given": [
+       "After pass 1: $A = 3$, $B = 10$, $C = \\infty$, $D = 12$, $T = 13$. $C$ is still unreached because $B \\to C$ is examined before $B$ gets a value.",
+       "After pass 2: $A = 3$, $B = 9$, $C = 6$, $D = 12$, $T = 11$."
+      ],
+      "todo": [
+       "Run pass 3 and pass 4 in the same edge order.",
+       "Run one more pass and check that nothing changes, which also shows there is no negative cycle."
+      ],
+      "answer": "Pass 3: $B = 9$, $C = 5$, $D = 8$, $T = 9$. Pass 4: $D = 7$, $T = 8$. Pass 5 changes nothing. Four passes change something; the final distances are $A = 3$, $B = 9$, $C = 5$, $D = 7$, $T = 8$."
+     },
+     "form_a": [
+      {
+       "q": "An undirected graph has the edges SA 4, SB 9, AB 3, AC 10, BC 2, BD 8, CD 5, CE 12, DE 1, SE 20. Run Dijkstra's algorithm from S. Give the order in which vertices are finished, their distances, and the edge by which each vertex is reached in the shortest-path tree.",
+       "a": "Order S, A, B, C, D, E with distances 0, 4, 7, 9, 14, 15. Tree edges: SA, AB, BC, CD, DE.",
+       "points": 5
+      },
+      {
+       "q": "A directed acyclic graph has the edges $S \\to A$ 3, $S \\to B$ 2, $A \\to B$ 4, $A \\to C$ 6, $B \\to C$ 1, $B \\to D$ 7, $C \\to D$ 2, $C \\to T$ 8, $D \\to T$ 5. Count the distinct paths from $S$ to $T$ and find the weight of the heaviest one. Name the order in which you process the vertices.",
+       "a": "Process in topological order $S, A, B, C, D, T$. Path counts: $A$ 1, $B$ 2, $C$ 3, $D$ 5, $T$ 8. Heaviest path weights: $A$ 3, $B$ 7, $C$ 9, $D$ 14, $T$ 19. So 8 paths, and the heaviest weighs 19 ($S, A, B, D, T$).",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "An undirected graph has the edges SA 6, SB 1, AB 3, AC 7, BD 11, AD 5, CD 2, CE 4, DE 8, BC 12. Run Dijkstra's algorithm from S. Give the order in which vertices are finished, their distances, and the edge by which each vertex is reached in the shortest-path tree.",
+       "a": "Order S, B, A, D, C, E with distances 0, 1, 4, 9, 11, 15. Tree edges: SB, BA, AD, AC, CE.",
+       "points": 5
+      },
+      {
+       "q": "A directed acyclic graph has the edges $S \\to A$ 5, $S \\to B$ 3, $S \\to C$ 1, $A \\to C$ 2, $B \\to C$ 6, $A \\to D$ 9, $C \\to D$ 4, $C \\to E$ 3, $D \\to E$ 2, $D \\to T$ 1, $E \\to T$ 7. Count the distinct paths from $S$ to $T$ and find the weight of the heaviest one. Name the order in which you process the vertices.",
+       "a": "Process in topological order $S, A, B, C, D, E, T$. Path counts: $A$ 1, $B$ 1, $C$ 3, $D$ 4, $E$ 7, $T$ 11. Heaviest path weights: $A$ 5, $B$ 3, $C$ 9, $D$ 14, $E$ 16, $T$ 23. So 11 paths, and the heaviest weighs 23 ($S, A, D, E, T$).",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why Dijkstra's algorithm is correct when all weights are non-negative, and point to the step of the proof that a negative edge breaks.",
+      "key_points": [
+       "Claim: when a vertex is taken from the queue, its tentative distance is its true distance.",
+       "Suppose not, and look at a true shortest path to it: let $y$ be the first vertex on that path that is not yet finished.",
+       "The predecessor of $y$ is finished and correct, so $y$ already carries its true distance after that relaxation.",
+       "Because the rest of the path has non-negative weight, the true distance of $y$ is no larger than that of the vertex taken, so $y$ would have been taken first or the tentative value is already optimal.",
+       "With a negative edge the rest of the path can lower the total, so that comparison fails and a finished vertex may still improve."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cp4_book2",
+   "title": "Competitive Programming 4: Book 2",
+   "authors": "Steven Halim, Felix Halim, Suhendry Effendy",
+   "kind": "book",
+   "tier": "core",
+   "why": "Mathematics, strings and network flow at the level of a Division 2 problem D; geometry (Chapter 7) and the rare topics (Chapter 9) are left for look-up.",
+   "guide": "07_algorithmic_thinker/01_readings/digests/02_competitive_programming_4_book_2_steven_halim_felix_halim_suhendry_e.md",
+   "edition": "Fourth edition, Book 2 (Chapters 5 to 9), published by the authors through Lulu, 2020",
+   "access": "Local file, not tracked",
+   "checked": "toc_local",
+   "quarter": "Q2",
+   "feeds": [
+    "outside",
+    "general"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Number theory and counting: modular inverses, divisor functions, binomial coefficients",
+     "pointer": "Chapter 5, Sections 5.3 and 5.4, with Section 5.8 on matrix power",
+     "book_exercises": "The written exercises of Sections 5.3 and 5.4; solutions to the non-starred ones are in Section 5.9",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Compute $3^{200} \\bmod 13$ without a calculator.",
+       "a": "$3^3 = 27 \\equiv 1 \\pmod{13}$, and $200 = 3 \\cdot 66 + 2$, so $3^{200} \\equiv 3^2 = 9$."
+      },
+      {
+       "q": "What does the sieve of Eratosthenes cost for all primes up to $n$, and does $n = 10^7$ fit in a second?",
+       "a": "$O(n \\log \\log n)$ time and $O(n)$ memory. For $n = 10^7$ that is a few times $10^7$ steps, which fits."
+      }
+     ],
+     "worked": {
+      "q": "Find the inverse of 43 modulo 1000 with the extended Euclidean algorithm.",
+      "steps": [
+       "$1000 = 23 \\cdot 43 + 11$, $43 = 3 \\cdot 11 + 10$, $11 = 1 \\cdot 10 + 1$. The greatest common divisor is 1, so an inverse exists.",
+       "Back-substitute: $1 = 11 - 10 = 11 - (43 - 3 \\cdot 11) = 4 \\cdot 11 - 43$.",
+       "$= 4 \\cdot (1000 - 23 \\cdot 43) - 43 = 4 \\cdot 1000 - 93 \\cdot 43$.",
+       "So $43 \\cdot (-93) \\equiv 1$, and $-93 \\equiv 907 \\pmod{1000}$. Check: $43 \\cdot 907 = 39001$."
+      ],
+      "answer": "907."
+     },
+     "faded": {
+      "q": "Find all $x$ with $0 \\le x < 91$ and $21x \\equiv 14 \\pmod{91}$.",
+      "given": [
+       "$\\gcd(21, 91) = 7$ and 7 divides 14, so there are exactly 7 solutions modulo 91."
+      ],
+      "todo": [
+       "Divide the congruence by 7 to get one modulo 13.",
+       "Invert 3 modulo 13 and solve.",
+       "List the 7 lifts modulo 91."
+      ],
+      "answer": "$3x \\equiv 2 \\pmod{13}$ gives $x \\equiv 5$ (since $3 \\cdot 9 = 27 \\equiv 1$ and $9 \\cdot 2 = 18 \\equiv 5$). Solutions: 5, 18, 31, 44, 57, 70, 83."
+     },
+     "form_a": [
+      {
+       "q": "For $N = 7560$ give the prime factorisation, the number of positive divisors, and Euler's function $\\varphi(N)$.",
+       "a": "$7560 = 2^3 \\cdot 3^3 \\cdot 5 \\cdot 7$. Divisors: $4 \\cdot 4 \\cdot 2 \\cdot 2 = 64$. $\\varphi(N) = 7560 \\cdot \\frac{1}{2} \\cdot \\frac{2}{3} \\cdot \\frac{4}{5} \\cdot \\frac{6}{7} = 1728$.",
+       "points": 5
+      },
+      {
+       "q": "A path on the integer grid goes from $(0,0)$ to $(6,5)$ in unit steps right or up. How many such paths avoid the point $(3,2)$? Show the count as a difference of products of binomial coefficients.",
+       "a": "All paths: $\\binom{11}{5} = 462$. Paths through $(3,2)$: $\\binom{5}{2} \\cdot \\binom{6}{3} = 10 \\cdot 20 = 200$. Answer: 262.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "For $N = 9900$ give the prime factorisation, the number of positive divisors, and Euler's function $\\varphi(N)$.",
+       "a": "$9900 = 2^2 \\cdot 3^2 \\cdot 5^2 \\cdot 11$. Divisors: $3 \\cdot 3 \\cdot 3 \\cdot 2 = 54$. $\\varphi(N) = 9900 \\cdot \\frac{1}{2} \\cdot \\frac{2}{3} \\cdot \\frac{4}{5} \\cdot \\frac{10}{11} = 2400$.",
+       "points": 5
+      },
+      {
+       "q": "A path on the integer grid goes from $(0,0)$ to $(7,4)$ in unit steps right or up. How many such paths avoid the point $(2,3)$? Show the count as a difference of products of binomial coefficients.",
+       "a": "All paths: $\\binom{11}{4} = 330$. Paths through $(2,3)$: $\\binom{5}{2} \\cdot \\binom{6}{1} = 10 \\cdot 6 = 60$. Answer: 270.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how to answer many queries for $\\binom{n}{r} \\bmod p$ with $n$ up to $10^6$ and $p = 10^9 + 7$.",
+      "key_points": [
+       "Precompute the factorials modulo $p$ up to the largest $n$ in $O(n)$.",
+       "Compute the inverse of the largest factorial once by Fermat's little theorem, as its power $p - 2$, in $O(\\log p)$.",
+       "Fill the other inverse factorials downward with one multiplication each.",
+       "Each query is then three table lookups and two multiplications: $n! \\cdot (r!)^{-1} \\cdot ((n-r)!)^{-1}$.",
+       "This needs $p$ prime and larger than $n$, so that no factorial is divisible by $p$."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "String matching: the prefix function, hashing and suffix arrays",
+     "pointer": "Chapter 6, Sections 6.4 to 6.6",
+     "book_exercises": "The written exercises of Sections 6.4 to 6.6; solutions to the non-starred ones are in Section 6.8",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Give a text of length $n$ and a pattern of length $m$ on which the naive matcher does about $n \\cdot m$ character comparisons.",
+       "a": "Text: $n$ copies of the letter a. Pattern: $m - 1$ copies of a followed by b. Every alignment matches $m - 1$ characters before it fails."
+      },
+      {
+       "q": "With prefix hashes $h$ of a string under base $b$, where $h[i]$ is the hash of the first $i$ characters, how do you get the hash of the characters at positions $l$ to $r - 1$ in constant time?",
+       "a": "$h[r] - h[l] \\cdot b^{\\,r-l}$, reduced modulo the modulus, with the powers of $b$ precomputed."
+      }
+     ],
+     "worked": {
+      "q": "Compute the prefix function of the string abacabab: for each position $i$ (from 0), the length of the longest proper prefix of the first $i + 1$ characters that is also a suffix of them.",
+      "steps": [
+       "Positions 0 and 1: 0 and 0 (b does not match a).",
+       "Position 2 (a): matches the first character, value 1. Position 3 (c): c against b fails, fall back to 0, c against a fails, value 0.",
+       "Positions 4, 5, 6 (a, b, a): each extends the previous border, values 1, 2, 3.",
+       "Position 7 (b): the border aba would need c next; fall back to the border of aba, which has length 1; the character after it is b, which matches, value 2."
+      ],
+      "answer": "`[0, 0, 1, 0, 1, 2, 3, 2]`."
+     },
+     "faded": {
+      "q": "Compute the prefix function of the pattern aabaaab, then use it to find every position (from 0) at which the pattern starts in the text aabaabaaabaaab.",
+      "given": [
+       "The prefix function of aabaaab is `[0, 1, 0, 1, 2, 2, 3]`."
+      ],
+      "todo": [
+       "Scan the text once, keeping the length of the longest pattern prefix that ends at the current text position, and fall back through the prefix function on a mismatch.",
+       "Report a match whenever that length reaches 7, then fall back to 3 and continue."
+      ],
+      "answer": "The pattern starts at positions 3 and 7. The two occurrences overlap in the three characters aab."
+     },
+     "form_a": [
+      {
+       "q": "Compute the prefix function of abcabcabca. From it, give the smallest $p$ such that every character equals the one $p$ places later, and say whether the string is a whole number of copies of its first $p$ characters.",
+       "a": "`[0, 0, 0, 1, 2, 3, 4, 5, 6, 7]`. The smallest period is $10 - 7 = 3$. Since 3 does not divide 10, the string is not a whole number of copies of abc; it is three copies and one extra a.",
+       "points": 5
+      },
+      {
+       "q": "For the string senses give the suffix array (starting positions from 0 in sorted order of the suffixes), the array of longest common prefixes of neighbouring suffixes, and from these the number of distinct non-empty substrings.",
+       "a": "Suffix array `[1, 4, 2, 5, 0, 3]` (enses, es, nses, s, senses, ses). Common prefixes of neighbours: `[1, 0, 0, 1, 2]`. Distinct substrings: $\\frac{6 \\cdot 7}{2} - (1 + 0 + 0 + 1 + 2) = 21 - 4 = 17$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Compute the prefix function of abaababaab. From it, give the smallest $p$ such that every character equals the one $p$ places later, and say whether the string is a whole number of copies of its first $p$ characters.",
+       "a": "`[0, 0, 1, 1, 2, 3, 2, 3, 4, 5]`. The smallest period is $10 - 5 = 5$. Since 5 divides 10, the string is exactly two copies of abaab.",
+       "points": 5
+      },
+      {
+       "q": "For the string cocoon give the suffix array (starting positions from 0 in sorted order of the suffixes), the array of longest common prefixes of neighbouring suffixes, and from these the number of distinct non-empty substrings.",
+       "a": "Suffix array `[0, 2, 5, 1, 4, 3]` (cocoon, coon, n, ocoon, on, oon). Common prefixes of neighbours: `[2, 0, 0, 1, 1]`. Distinct substrings: $\\frac{6 \\cdot 7}{2} - (2 + 0 + 0 + 1 + 1) = 21 - 4 = 17$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why matching with the prefix function takes $O(n + m)$ time even though a single text character can cause several fallbacks.",
+      "key_points": [
+       "The scan keeps one number: the length $k$ of the longest pattern prefix that ends at the current text position.",
+       "Each text character raises $k$ by at most 1.",
+       "Each fallback lowers $k$ by at least 1, and $k$ never goes below 0.",
+       "So the total number of fallbacks over the whole scan is at most the total number of increases, which is at most $n$.",
+       "The same argument on the pattern alone bounds the cost of building the prefix function by $O(m)$."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Network flow, minimum cuts and bipartite matching",
+     "pointer": "Chapter 8, Sections 8.4 and 8.5",
+     "book_exercises": "The written exercises of Sections 8.4 and 8.5; solutions to the non-starred ones are in Section 8.8",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "State the max-flow min-cut theorem.",
+       "a": "In any network the largest value of a flow from the source to the sink equals the smallest total capacity of the edges leaving a set that contains the source and not the sink."
+      },
+      {
+       "q": "A bipartite graph has 500 vertices on each side and $10^5$ edges. Is the simple augmenting-path matching algorithm, at $O(V \\cdot E)$, fast enough for $10^8$ simple operations?",
+       "a": "Yes: $500 \\cdot 10^5 = 5 \\cdot 10^7$ in the worst case, and it rarely gets near that. Hopcroft-Karp at $O(E \\sqrt{V})$ is only needed for larger inputs."
+      }
+     ],
+     "worked": {
+      "q": "A network has the directed edges with capacities $s \\to a$ 10, $s \\to b$ 8, $a \\to b$ 3, $a \\to c$ 6, $b \\to d$ 7, $c \\to b$ 2, $c \\to t$ 9, $d \\to c$ 4, $d \\to t$ 5. Find a maximum flow from $s$ to $t$ and a minimum cut.",
+      "steps": [
+       "Augment along $s, a, c, t$ by 6 (limited by $a \\to c$).",
+       "Augment along $s, b, d, t$ by 5 (limited by $d \\to t$).",
+       "Augment along $s, b, d, c, t$ by 2 (limited by what is left on $b \\to d$). Total 13.",
+       "In the residual graph $s$ still reaches $a$ (4 left) and $b$ (1 left, and via $a \\to b$), but $a \\to c$ and $b \\to d$ are full, so nothing else is reachable.",
+       "The cut $\\{s, a, b\\}$ has leaving edges $a \\to c$ 6 and $b \\to d$ 7, capacity 13, equal to the flow, so both are optimal."
+      ],
+      "answer": "Maximum flow 13; minimum cut $\\{s, a, b\\}$ against $\\{c, d, t\\}$."
+     },
+     "faded": {
+      "q": "In the same network lower the capacity of $b \\to d$ from 7 to 3. Find the new maximum flow and a minimum cut.",
+      "given": [
+       "Augment along $s, a, c, t$ by 6 as before."
+      ],
+      "todo": [
+       "Augment along $s, b, d, t$ by as much as $b \\to d$ now allows.",
+       "Find the vertices still reachable from $s$ in the residual graph and add up the capacities leaving that set."
+      ],
+      "answer": "Maximum flow 9. The reachable set is again $\\{s, a, b\\}$; the edges leaving it are $a \\to c$ 6 and $b \\to d$ 3."
+     },
+     "form_a": [
+      {
+       "q": "A network has the directed edges with capacities $s \\to a$ 7, $s \\to b$ 9, $a \\to c$ 4, $a \\to d$ 5, $b \\to a$ 2, $b \\to d$ 3, $c \\to t$ 8, $d \\to c$ 3, $d \\to t$ 6. Give the value of a maximum flow, the set of vertices reachable from $s$ in the final residual graph, and the edges of the corresponding minimum cut with their capacities.",
+       "a": "Maximum flow 12. Reachable set $\\{s, b\\}$. Cut edges: $s \\to a$ 7, $b \\to a$ 2, $b \\to d$ 3, total 12.",
+       "points": 5
+      },
+      {
+       "q": "Six tasks must each be given to one machine. Task 1, task 2 and task 3 can only run on machine 1; task 4 on machine 1 or 2; task 5 on machine 2 or 3; task 6 only on machine 3. Each machine takes at most 2 tasks. Describe a flow network that decides whether all tasks can be placed, give the largest number that can, and name a set of tasks that proves the shortfall.",
+       "a": "Source to each task with capacity 1; task to each allowed machine with capacity 1; each machine to the sink with capacity 2. All tasks fit exactly when the maximum flow is 6. Here it is 5: tasks 1, 2 and 3 all need machine 1, which takes only 2.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A network has the directed edges with capacities $s \\to a$ 6, $s \\to b$ 5, $s \\to c$ 4, $a \\to d$ 3, $a \\to b$ 2, $b \\to d$ 4, $b \\to e$ 2, $c \\to e$ 5, $d \\to t$ 8, $e \\to t$ 4, $e \\to d$ 1. Give the value of a maximum flow, the set of vertices reachable from $s$ in the final residual graph, and the edges of the corresponding minimum cut with their capacities.",
+       "a": "Maximum flow 12. Reachable set $\\{s, a, b, c, e\\}$. Cut edges: $a \\to d$ 3, $b \\to d$ 4, $e \\to d$ 1, $e \\to t$ 4, total 12.",
+       "points": 5
+      },
+      {
+       "q": "A directed graph has the edges $s \\to a$, $s \\to b$, $s \\to f$, $a \\to c$, $a \\to f$, $b \\to c$, $f \\to c$, $c \\to d$, $c \\to e$, $d \\to t$, $e \\to t$, $f \\to t$. Describe flow networks that give the largest number of $s$ to $t$ paths sharing no edge, and the largest number sharing no vertex other than $s$ and $t$. Give both numbers.",
+       "a": "Edge-disjoint: give every edge capacity 1; the maximum flow is the answer, here 3 (through $a, c, d$; through $b, c, e$; through $f$). Vertex-disjoint: also split every inner vertex into an in-copy and an out-copy joined by an edge of capacity 1; the answer is 2, because every path passes through $c$ or $f$, and the paths $s, f, t$ and $s, b, c, d, t$ share no inner vertex.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the residual graph needs reverse edges, and why a flow is maximum once the sink is unreachable in it.",
+      "key_points": [
+       "A reverse edge with capacity equal to the current flow lets a later augmenting path cancel flow that an earlier path placed badly.",
+       "Without reverse edges a greedy choice of paths can get stuck below the maximum.",
+       "When the sink is unreachable, let $S$ be the set of vertices reachable from the source in the residual graph.",
+       "Every edge leaving $S$ is full and every edge entering $S$ carries no flow, otherwise the residual graph would extend $S$.",
+       "So the flow value equals the capacity of that cut, and no flow can exceed any cut."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mit_6006",
+   "title": "6.006 Introduction to Algorithms (lecture notes, recitations, quizzes)",
+   "authors": "Erik Demaine, Jason Ku, Justin Solomon",
+   "kind": "course",
+   "tier": "core",
+   "why": "Two of the three registered exam papers are 6.006 finals; the notes set the style of answer those papers are marked against.",
+   "edition": "MIT OpenCourseWare, Spring 2020",
+   "access": "Free online: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+   "checked": "toc_web",
+   "quarter": "Q4",
+   "feeds": [
+    "exam"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Sorting bounds, hashing, and heaps as priority queues",
+     "pointer": "Lectures 1 to 8: introduction, data structures, sorting, hashing, linear sorting, binary trees (two parts, with AVL), binary heaps",
+     "book_exercises": "The problem sets of the same term that cover these lectures, and Quiz 1, with the published solutions",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Why does every comparison sort need $\\Omega(n \\log n)$ comparisons in the worst case?",
+       "a": "Its decision tree must have at least $n!$ leaves, one per input order, and a binary tree with $n!$ leaves has height at least $\\log_2 n! = \\Theta(n \\log n)$."
+      },
+      {
+       "q": "A dynamic array doubles its capacity when full. Why is appending still $O(1)$ amortised?",
+       "a": "The copies made over $n$ appends total less than $2n$ (a geometric sum), so the average cost per append is constant."
+      }
+     ],
+     "worked": {
+      "q": "Sort $n$ integers, each in the range from 0 to $n^3 - 1$, in $O(n)$ time.",
+      "steps": [
+       "Counting sort alone needs $\\Theta(n + u)$ with $u = n^3$, which is too slow.",
+       "Write each key in base $n$: it has 3 digits, each between 0 and $n - 1$.",
+       "Run a stable counting sort on the lowest digit, then the middle one, then the highest.",
+       "Each pass costs $\\Theta(n + n)$, and stability keeps the order set by earlier passes among equal digits."
+      ],
+      "answer": "Radix sort in base $n$ with 3 stable counting-sort passes: $\\Theta(3 \\cdot 2n) = \\Theta(n)$."
+     },
+     "faded": {
+      "q": "You are given $n$ records $(a, b)$ with $0 \\le a < n$ and $0 \\le b < n^2$. Sort them by $a$, breaking ties by $b$, in $O(n)$ time.",
+      "given": [
+       "Sorting by the least significant part first and using stable passes gives lexicographic order."
+      ],
+      "todo": [
+       "Split $b$ into two base-$n$ digits.",
+       "Decide the order of the three stable counting-sort passes.",
+       "Add up the cost."
+      ],
+      "answer": "Three stable counting-sort passes: low digit of $b$, high digit of $b$, then $a$. Each pass is $\\Theta(n)$, so the total is $\\Theta(n)$."
+     },
+     "form_a": [
+      {
+       "q": "Give tight bounds for $T(n) = 4T(n/2) + n^2$ and for $T(n) = T(n/3) + T(2n/3) + n$, each with one line of justification.",
+       "a": "First: $\\Theta(n^2 \\log n)$, because $n^{\\log_2 4} = n^2$ matches the added work, so each of the $\\log n$ levels costs $n^2$. Second: $\\Theta(n \\log n)$, because every level of the recursion tree sums to at most $n$, the shallowest leaf is at depth $\\log_3 n$ and the deepest at depth $\\log_{3/2} n$.",
+       "points": 5
+      },
+      {
+       "q": "Build a max-heap from the array $[3, 9, 2, 7, 5, 8, 1, 6, 4]$ with the linear-time method (sift down from the last parent back to the root, swapping with the larger child). Give the array after the build and the array after one delete-max.",
+       "a": "After the build: `[9, 7, 8, 6, 5, 2, 1, 3, 4]`. After delete-max (move the last element to the root and sift down): `[8, 7, 4, 6, 5, 2, 1, 3]`.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Give tight bounds for $T(n) = 2T(n/4) + \\sqrt{n}$ and for $T(n) = T(n/5) + T(7n/10) + n$, each with one line of justification.",
+       "a": "First: $\\Theta(\\sqrt{n} \\log n)$, because $n^{\\log_4 2} = \\sqrt{n}$ matches the added work, so each of the $\\log n$ levels costs $\\sqrt{n}$. Second: $\\Theta(n)$, because the two parts sum to $9n/10$, so the level costs form a decreasing geometric series dominated by the root.",
+       "points": 5
+      },
+      {
+       "q": "Build a max-heap from the array $[4, 1, 7, 3, 8, 2, 9, 5, 6]$ with the linear-time method (sift down from the last parent back to the root, swapping with the larger child). Give the array after the build and the array after one delete-max.",
+       "a": "After the build: `[9, 8, 7, 6, 1, 2, 4, 5, 3]`. After delete-max (move the last element to the root and sift down): `[8, 6, 7, 5, 1, 2, 4, 3]`.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why a hash table with chaining and a hash function drawn from a universal family gives expected constant-time operations.",
+      "key_points": [
+       "Universal means: for any two different keys, the chance that they collide is at most $1/m$ over the choice of function.",
+       "The expected number of other keys in the chain of a given key is therefore at most $n/m$, by linearity of expectation.",
+       "Keeping $m = \\Theta(n)$ makes that a constant, so search, insert and delete cost expected $O(1)$.",
+       "The table is rebuilt at double size when it fills, which costs $O(1)$ amortised per insert.",
+       "The bound is an expectation over the random function for any fixed input; a single operation can still take $\\Theta(n)$ in the worst case."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Graph search and the four shortest-path settings",
+     "pointer": "Lectures 9 to 14: breadth-first search, depth-first search, weighted shortest paths, Bellman-Ford, Dijkstra, Johnson",
+     "book_exercises": "The problem sets of the same term that cover these lectures, and Quiz 2, with the published solutions",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "Name the single-source shortest-path algorithm and its running time for each case: unweighted graph; acyclic graph with any weights; non-negative weights; general weights.",
+       "a": "Breadth-first search, $O(V + E)$. Relaxation in topological order, $O(V + E)$. Dijkstra, $O(V \\log V + E)$ with a Fibonacci heap or $O((V + E) \\log V)$ with a binary heap. Bellman-Ford, $O(V \\cdot E)$."
+      },
+      {
+       "q": "In Johnson's algorithm each edge weight $w(u, v)$ is replaced by $w(u, v) + h(u) - h(v)$. Why does this not change which paths are shortest?",
+       "a": "Along any path from $s$ to $t$ the potentials telescope, so every such path changes by the same amount $h(s) - h(t)$. The ranking of paths between a fixed pair is unchanged."
+      }
+     ],
+     "worked": {
+      "q": "A directed graph has the edges $a \\to b$ 3, $b \\to c$ $-2$, $c \\to d$ 2, $a \\to c$ 4, $d \\to b$ 1. Compute the potentials Johnson's algorithm uses and the reweighted edges.",
+      "steps": [
+       "Add a new vertex with a zero-weight edge to every vertex and compute shortest distances from it; these are the potentials $h$.",
+       "$h(a) = 0$ and $h(b) = 0$ (no negative path ends there: the cycle $b, c, d$ has weight $1$). $h(c) = -2$ through $b \\to c$. $h(d) = \\min(0, -2 + 2) = 0$.",
+       "New weight of $u \\to v$: $w + h(u) - h(v)$.",
+       "$a \\to b$: $3 + 0 - 0 = 3$. $b \\to c$: $-2 + 0 + 2 = 0$. $c \\to d$: $2 - 2 - 0 = 0$. $a \\to c$: $4 + 0 + 2 = 6$. $d \\to b$: $1 + 0 - 0 = 1$."
+      ],
+      "answer": "$h = (0, 0, -2, 0)$ for $a, b, c, d$. Reweighted: $a \\to b$ 3, $b \\to c$ 0, $c \\to d$ 0, $a \\to c$ 6, $d \\to b$ 1, all non-negative."
+     },
+     "faded": {
+      "q": "A directed graph has the edges $a \\to b$ $-1$, $b \\to c$ $-3$, $a \\to c$ 2, $c \\to d$ 5, $d \\to a$ 6, $d \\to b$ 4. Compute the Johnson potentials and the reweighted edges, then recover the true distance from $a$ to $d$ from the reweighted one.",
+      "given": [
+       "Potentials are shortest distances from an added vertex that has a zero-weight edge to every vertex: $h(a) = 0$, $h(b) = -1$."
+      ],
+      "todo": [
+       "Compute $h(c)$ and $h(d)$.",
+       "Reweight all six edges with $w + h(u) - h(v)$ and check that none is negative.",
+       "Find the reweighted distance from $a$ to $d$ and undo the shift with $\\delta(a, d) = \\delta'(a, d) - h(a) + h(d)$."
+      ],
+      "answer": "$h = (0, -1, -4, 0)$. Reweighted: $a \\to b$ 0, $b \\to c$ 0, $a \\to c$ 6, $c \\to d$ 1, $d \\to a$ 6, $d \\to b$ 5. Reweighted distance from $a$ to $d$ is 1, and the true distance is $1 - 0 + 0 = 1$ (the path $a, b, c, d$ with $-1 - 3 + 5$)."
+     },
+     "form_a": [
+      {
+       "q": "An undirected graph has the edges $sa$ 2, $ab$ 1, $bc$ 3, $ct$ 2, which are toll roads, and $sb$ 9, $ac$ 12, $bt$ 14, $sc$ 15, which are free. Find the weight of the lightest route from $s$ to $t$ that uses at most 2 toll roads. Describe the graph you run Dijkstra on, with its number of vertices in terms of $V$ and the limit $k$.",
+       "a": "Make $k + 1$ copies of every vertex; copy $j$ means $j$ toll roads used so far. A free edge joins the same level in both directions; a toll edge leads from level $j$ to level $j + 1$. That is $(k + 1) V$ vertices and at most $(k + 1) \\cdot 2E$ directed edges, here 15 vertices. The answer is the smallest distance to any copy of $t$: 14, by $s, b, c, t$ ($9 + 3 + 2$). The unrestricted shortest route weighs 8 but uses 4 toll roads.",
+       "points": 5
+      },
+      {
+       "q": "A directed graph has the edges $s \\to a$ 4, $s \\to b$ 2, $a \\to c$ 3, $c \\to d$ $-6$, $d \\to a$ 1, $d \\to e$ 5, $b \\to f$ 7, $f \\to e$ 1, $b \\to g$ $-5$, $g \\to f$ 3, $f \\to b$ 2. Give the shortest-path weight $\\delta(s, v)$ for every vertex, writing $-\\infty$ where no finite minimum exists.",
+       "a": "The cycle $a, c, d$ weighs $3 - 6 + 1 = -2$ and is reachable, so $a$, $c$, $d$ and $e$ (reached from $d$) are $-\\infty$. The cycle $b, g, f$ weighs $-5 + 3 + 2 = 0$ and does no harm. $\\delta(s, b) = 2$, $\\delta(s, g) = -3$, $\\delta(s, f) = 0$, $\\delta(s, s) = 0$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "An undirected graph has the edges $sa$ 3, $at$ 4, $sb$ 1, $bc$ 1, $ct$ 2, $ac$ 2, $bt$ 9. Find the weight of the lightest walk from $s$ to $t$ that uses an even number of edges. Describe the graph you run Dijkstra on, with its number of vertices and edges in terms of $V$ and $E$.",
+       "a": "Make two copies of every vertex, one for an even and one for an odd number of edges used. Every edge $uv$ of weight $w$ becomes four directed edges: from each copy of $u$ to the other copy of $v$, and the same from $v$ to $u$. That is $2V$ vertices and $4E$ directed edges. The answer is the distance from the even copy of $s$ to the even copy of $t$: 7, by $s, a, t$. The unrestricted shortest route $s, b, c, t$ weighs 4 but has 3 edges.",
+       "points": 5
+      },
+      {
+       "q": "A directed graph has the edges $s \\to a$ 1, $a \\to b$ 5, $b \\to c$ $-4$, $c \\to b$ 2, $s \\to d$ 6, $d \\to e$ $-2$, $e \\to f$ 3, $f \\to d$ $-1$, $f \\to g$ 2, $c \\to g$ 1, $g \\to a$ 8. Give the shortest-path weight $\\delta(s, v)$ for every vertex, writing $-\\infty$ where no finite minimum exists.",
+       "a": "The cycle $b, c$ weighs $-4 + 2 = -2$ and is reachable, so $b$, $c$, $g$ (reached from $c$) and $a$ (reached from $g$) are $-\\infty$. The cycle $d, e, f$ weighs $-2 + 3 - 1 = 0$ and does no harm, and nothing leads from the negative cycle into it. $\\delta(s, d) = 6$, $\\delta(s, e) = 4$, $\\delta(s, f) = 7$, $\\delta(s, s) = 0$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why one pass of edge relaxations in topological order computes all shortest paths from a source in a directed acyclic graph, even with negative weights.",
+      "key_points": [
+       "Relaxing an edge never lowers an estimate below the true distance, so estimates are always upper bounds.",
+       "In a topological order every edge goes from an earlier vertex to a later one.",
+       "Induction: when a vertex is processed, all its predecessors have already been processed with correct distances and have relaxed their edges into it.",
+       "A shortest path to the vertex ends with one of those edges, so its estimate is already exact.",
+       "Each vertex and each edge is handled once, so the cost is $O(V + E)$; no cycle means no need for repeated passes."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Dynamic programming by subproblem design, and what hardness means",
+     "pointer": "Lectures 15 to 19: dynamic programming in four parts (recursive algorithms, subproblems, all-pairs paths and parenthesisation, pseudopolynomial time), then complexity",
+     "book_exercises": "The problem sets of the same term that cover these lectures, and Quiz 3, with the published solutions",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "The course organises a dynamic program in six parts. Name them.",
+       "a": "Subproblems, the relation between them, a topological order of that relation, base cases, the original problem, and the running time."
+      },
+      {
+       "q": "The subset-sum algorithm that runs in $O(n \\cdot S)$ does not show that subset sum is solvable in polynomial time. Why not?",
+       "a": "The input stores $S$ in about $\\log_2 S$ bits, so $S$ can be exponential in the input length. The bound is pseudopolynomial: polynomial in the value, not in the size."
+      }
+     ],
+     "worked": {
+      "q": "Eight tiles in a row have values $[5, 9, 4, 7, 8, 3, 6, 10]$ (positions 0 to 7). You may take any tiles, but two taken tiles must be at least 3 positions apart. Find the largest total, setting out the six parts.",
+      "steps": [
+       "Subproblem: $x(i)$ is the best total using tiles $i$ to 7.",
+       "Relation: $x(i) = \\max(x(i+1),\\; a_i + x(i+3))$: skip tile $i$, or take it and jump three ahead.",
+       "Order: decreasing $i$. Base: $x(i) = 0$ for $i \\ge 8$. Original: $x(0)$. Time: 8 subproblems, constant work each, $O(n)$.",
+       "$x(7) = 10$, $x(6) = 10$, $x(5) = 10$, $x(4) = \\max(10, 8 + 10) = 18$, $x(3) = \\max(18, 7 + 10) = 18$, $x(2) = \\max(18, 4 + 10) = 18$, $x(1) = \\max(18, 9 + 18) = 27$, $x(0) = \\max(27, 5 + 18) = 27$."
+      ],
+      "answer": "27, from the tiles at positions 1, 4 and 7 ($9 + 8 + 10$)."
+     },
+     "faded": {
+      "q": "Seven tiles in a row have values $[6, 2, 7, 5, 4, 9, 8]$. You may take any tiles, but never three tiles in consecutive positions. Find the largest total and the tiles that reach it.",
+      "given": [
+       "Subproblem: $x(i, j)$ is the best total from tiles $i$ onward, given that exactly $j$ tiles immediately before $i$ were taken, with $j$ in 0, 1, 2.",
+       "Relation: $x(i, j) = \\max(x(i+1, 0),\\; a_i + x(i+1, j+1))$, where the second option is allowed only if $j < 2$."
+      ],
+      "todo": [
+       "State the base case, the original problem and the running time.",
+       "Fill the table from the last tile back to the first.",
+       "Read off which tiles were taken."
+      ],
+      "answer": "Base: $x(7, j) = 0$. Original: $x(0, 0)$. Time: $3n$ subproblems, $O(n)$. The answer is 35, from positions 0, 2, 3, 5, 6 ($6 + 7 + 5 + 9 + 8$), which leaves out the 2 and the 4."
+     },
+     "form_a": [
+      {
+       "q": "Compute the edit distance between GRAPH and GIRAFFE, where inserting, deleting or replacing one letter each costs 1. State the subproblem, the relation and the running time for strings of lengths $m$ and $n$.",
+       "a": "Subproblem: $d(i, j)$ is the distance between the first $i$ letters of one word and the first $j$ of the other. Relation: $d(i, j) = \\min(d(i-1, j) + 1,\\; d(i, j-1) + 1,\\; d(i-1, j-1) + [\\,s_i \\ne t_j\\,])$, with $d(i, 0) = i$ and $d(0, j) = j$. Time $O(mn)$. The distance is 4: insert I, replace P by F, replace H by F, insert E.",
+       "points": 5
+      },
+      {
+       "q": "You are given positive integers $a_1, \\dots, a_n$ with sum $\\Sigma$ and a target $T \\le \\Sigma$. Reduce this subset-sum instance to an instance of Partition (split a set into two parts of equal sum) and prove both directions.",
+       "a": "Add two numbers: $x = 2\\Sigma - T$ and $y = \\Sigma + T$. The new total is $4\\Sigma$, so each side of a partition sums to $2\\Sigma$. Since $x + y = 3\\Sigma > 2\\Sigma$, they lie on different sides. The side with $x$ contains original numbers summing to $2\\Sigma - x = T$. Conversely a subset summing to $T$, together with $x$, sums to $2\\Sigma$ and its complement does too. The construction is polynomial.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Compute the edit distance between PIVOT and POINT, where inserting, deleting or replacing one letter each costs 1. State the subproblem, the relation and the running time for strings of lengths $m$ and $n$.",
+       "a": "Subproblem: $d(i, j)$ is the distance between the first $i$ letters of one word and the first $j$ of the other. Relation: $d(i, j) = \\min(d(i-1, j) + 1,\\; d(i, j-1) + 1,\\; d(i-1, j-1) + [\\,s_i \\ne t_j\\,])$, with $d(i, 0) = i$ and $d(0, j) = j$. Time $O(mn)$. The distance is 3: for example replace I by O, V by I and O by N.",
+       "points": 5
+      },
+      {
+       "q": "Reduce Partition (can positive integers $a_1, \\dots, a_n$ with sum $\\Sigma$ be split into two parts of equal sum?) to the decision version of 0/1 knapsack (is there a set of items of total weight at most $W$ and total value at least $V$?), prove both directions, and say why the $O(nW)$ knapsack algorithm does not make Partition polynomial.",
+       "a": "If $\\Sigma$ is odd answer no. Otherwise make one item per number with weight and value both $a_i$, and set $W = V = \\Sigma / 2$. A chosen set has weight at most $\\Sigma/2$ and value at least $\\Sigma/2$ exactly when its sum is $\\Sigma/2$, which is exactly a partition. The direction shows knapsack is at least as hard as Partition. The $O(nW)$ algorithm is pseudopolynomial: $W$ can be exponential in the number of input bits.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the running time of a memoised recursive algorithm is the sum, over all subproblems, of the work done in each one outside its recursive calls.",
+      "key_points": [
+       "With memoisation each subproblem is computed once; later calls are table lookups.",
+       "A lookup costs constant time and is charged to the caller as part of its own work.",
+       "So the total is the number of subproblems times the non-recursive work of each, or the sum when the work differs.",
+       "This needs the dependency graph of subproblems to be acyclic, otherwise the recursion would not end.",
+       "A bottom-up loop in topological order does the same work without the recursion stack."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mit_6046j",
+   "title": "6.046J Design and Analysis of Algorithms (lecture notes and recitations)",
+   "authors": "Erik Demaine, Srini Devadas, Nancy Lynch",
+   "kind": "course",
+   "tier": "core",
+   "why": "The third registered exam paper is the 6.046J final; these lectures cover what it adds to 6.006 and to the contest reading.",
+   "edition": "MIT OpenCourseWare, Spring 2015",
+   "access": "Free online: https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+   "checked": "toc_web",
+   "quarter": "Q4",
+   "feeds": [
+    "exam"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Amortised analysis and randomised data structures",
+     "pointer": "Lectures 5 to 8: amortised analysis; randomisation with matrix-product checking and quicksort; skip lists; universal and perfect hashing",
+     "book_exercises": "",
+     "hours": 3,
+     "pre": [
+      {
+       "q": "Name the three standard ways to carry out an amortised analysis.",
+       "a": "The aggregate method (bound the total and divide), the accounting method (overcharge cheap operations and bank the credit), and the potential method (a function of the state whose change is added to the real cost)."
+      },
+      {
+       "q": "About how many comparisons does randomised quicksort make on $n$ distinct keys in expectation?",
+       "a": "About $2 n \\ln n$, which is roughly $1.39\\, n \\log_2 n$."
+      }
+     ],
+     "worked": {
+      "q": "A binary counter starts at 0 and is incremented 100 times. How many bit flips happen in total, and what does the potential method give as the amortised cost of one increment?",
+      "steps": [
+       "Bit $i$ flips once every $2^i$ increments, so it flips $\\lfloor 100 / 2^i \\rfloor$ times.",
+       "Total: $100 + 50 + 25 + 12 + 6 + 3 + 1 = 197$.",
+       "Potential: $\\Phi$ is the number of 1 bits. An increment that clears $t$ trailing ones flips $t + 1$ bits and changes $\\Phi$ by $1 - t$.",
+       "Amortised cost: $(t + 1) + (1 - t) = 2$, and $\\Phi$ starts at 0 and is never negative, so the total is at most $2 \\cdot 100 = 200$."
+      ],
+      "answer": "197 flips in total; amortised cost 2 per increment."
+     },
+     "faded": {
+      "q": "A queue is built from two stacks: enqueue pushes onto the first; dequeue pops from the second, and when the second is empty it first moves every element across (one pop and one push each). Each push and each pop costs 1. Find the total cost of 5 enqueues, 2 dequeues, 2 enqueues, 5 dequeues, and the amortised costs given by a potential function.",
+      "given": [
+       "Take $\\Phi$ to be twice the number of elements in the first stack."
+      ],
+      "todo": [
+       "Work out the amortised cost of an enqueue: real cost plus change in $\\Phi$.",
+       "Work out the amortised cost of a dequeue with and without a transfer.",
+       "Count the real cost of the given sequence by following each element."
+      ],
+      "answer": "Enqueue: $1 + 2 = 3$. Dequeue: 1 (a transfer of $k$ elements costs $2k$ and lowers $\\Phi$ by $2k$). Every element is pushed, moved (2) and popped once, so the 7 elements cost $7 \\cdot 4 = 28$, which equals the amortised total $7 \\cdot 3 + 7 \\cdot 1$."
+     },
+     "form_a": [
+      {
+       "q": "A table starts with capacity 1. An insert into a full table first allocates a table of twice the capacity and copies every element (cost 1 per copy); the insert itself costs 1. Find the exact total cost of 1000 inserts and prove a bound of the form $c \\cdot n$ for $n$ inserts with the smallest integer $c$ that the aggregate argument gives.",
+       "a": "Copies happen at sizes 1, 2, 4, up to 512: $1023$ in total, so the cost is $1000 + 1023 = 2023$. In general the copies are the powers of two below $n$, which sum to less than $2n$, so the total is below $3n$: amortised cost 3.",
+       "points": 5
+      },
+      {
+       "q": "300 keys are stored with a hash function drawn from a universal family into a table of $300^2 = 90000$ slots. Bound the expected number of colliding pairs and the probability that there is at least one collision.",
+       "a": "There are $\\binom{300}{2} = 44850$ pairs, each colliding with probability at most $1/90000$, so the expected number is at most $44850 / 90000 \\approx 0.498$. By Markov's inequality the probability of at least one collision is at most 0.498, below one half, so two tries are enough on average to find a collision-free function.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A table starts with capacity 1. An insert into a full table first allocates a table of three times the capacity and copies every element (cost 1 per copy); the insert itself costs 1. Find the exact total cost of 1000 inserts and prove a bound of the form $c \\cdot n$ for $n$ inserts with the smallest $c$ that the aggregate argument gives.",
+       "a": "Copies happen at sizes 1, 3, 9, 27, 81, 243, 729: $1093$ in total, so the cost is $1000 + 1093 = 2093$. In general the copies are the powers of three below $n$; if the largest is $3^{k-1} < n$ their sum is $(3^k - 1)/2 < 3n/2$, so the total is below $2.5\\,n$: amortised cost $5/2$.",
+       "points": 5
+      },
+      {
+       "q": "200 keys are stored with a hash function drawn from a universal family into a table of 1000 slots with chaining. Bound the expected number of colliding pairs, and the expected number of other keys that share a slot with one fixed key.",
+       "a": "There are $\\binom{200}{2} = 19900$ pairs, each colliding with probability at most $1/1000$, so the expected number of colliding pairs is at most 19.9. For a fixed key the other 199 keys each collide with it with probability at most $1/1000$, so the expectation is at most 0.199.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the potential method of amortised analysis and what a potential function must satisfy.",
+      "key_points": [
+       "A potential $\\Phi$ assigns a number to every state of the data structure.",
+       "The amortised cost of an operation is its real cost plus the change in $\\Phi$ that it causes.",
+       "Summed over a sequence, the changes telescope: total amortised cost equals total real cost plus final $\\Phi$ minus initial $\\Phi$.",
+       "If $\\Phi$ never drops below its initial value, the amortised total is an upper bound on the real total.",
+       "A good $\\Phi$ is large just before an expensive operation, so that the drop pays for it."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Reductions and approximation algorithms",
+     "pointer": "Lectures 16 and 17: P, NP, NP-completeness and reductions; approximation algorithms",
+     "book_exercises": "",
+     "hours": 2,
+     "pre": [
+      {
+       "q": "To prove that a problem $X$ is NP-hard, in which direction must the reduction go?",
+       "a": "From a problem already known to be NP-hard to $X$: every instance of the known problem is turned, in polynomial time, into an instance of $X$ with the same answer."
+      },
+      {
+       "q": "What does it mean for an algorithm to be a 2-approximation for a minimisation problem?",
+       "a": "On every input it runs in polynomial time and returns a feasible solution whose cost is at most twice the optimum."
+      }
+     ],
+     "worked": {
+      "q": "Run the matching-based approximation for vertex cover on the graph with edges, in this order, 1-2, 2-3, 3-4, 4-5, 2-5, 5-6, 3-6, 6-7: scan the edges, and whenever neither endpoint is in the cover yet, add both. Compare the result with an optimal cover.",
+      "steps": [
+       "Edge 1-2: neither endpoint covered, add 1 and 2.",
+       "Edge 2-3 is covered. Edge 3-4: add 3 and 4.",
+       "Edges 4-5 and 2-5 are covered. Edge 5-6: add 5 and 6. The remaining edges are covered.",
+       "The three chosen edges share no endpoint, so any cover needs at least 3 vertices; $\\{2, 4, 6\\}$ covers every edge."
+      ],
+      "answer": "The algorithm returns $\\{1, 2, 3, 4, 5, 6\\}$, size 6; the optimum is 3, so the ratio is exactly 2 here."
+     },
+     "faded": {
+      "q": "Run the same algorithm on the graph with edges, in this order, 1-2, 2-3, 1-3, 3-4, 4-5, 5-6, 4-6, 6-7. Give the cover it returns, the size of an optimal cover, and the reason the optimum cannot be smaller.",
+      "given": [
+       "Edge 1-2: add 1 and 2. Edges 2-3 and 1-3 are then covered."
+      ],
+      "todo": [
+       "Continue the scan from edge 3-4.",
+       "Find a smallest cover by looking at the two triangles 1, 2, 3 and 4, 5, 6.",
+       "State the lower bound."
+      ],
+      "answer": "Returned cover: $\\{1, 2, 3, 4, 5, 6\\}$, size 6. Optimum 4, for example $\\{1, 3, 4, 6\\}$: each triangle needs two of its vertices, and the triangles share none."
+     },
+     "form_a": [
+      {
+       "q": "Run the matching-based vertex-cover approximation on the graph with edges, in this order, a-b, a-c, a-d, b-e, c-f, d-g, e-f, f-g: scan the edges and add both endpoints whenever neither is covered. Give the cover it returns and the size of an optimal cover with one example.",
+       "a": "It picks a-b, then c-f, then d-g, and returns $\\{a, b, c, f, d, g\\}$, size 6. The optimum is 4, for example $\\{a, b, d, f\\}$; 3 is impossible: a cover without $a$ must contain $b$, $c$ and $d$ and still needs a vertex for e-f, and a cover with $a$ needs three more vertices for the edges b-e, c-f and d-g, which share no endpoint.",
+       "points": 5
+      },
+      {
+       "q": "The universe is the integers 1 to 12. The sets are $S_1 = \\{1, \\dots, 6\\}$, $S_2 = \\{7, \\dots, 12\\}$, $S_3 = \\{1, 2, 3, 7, 8, 9, 10\\}$, $S_4 = \\{4, 5, 11, 12\\}$, $S_5 = \\{3, 9, 12\\}$, $S_6 = \\{2, 5, 11\\}$. Run the greedy set-cover algorithm (always take the set that covers the most uncovered elements). List the sets in the order chosen with the number of new elements each covers, and compare with the optimum.",
+       "a": "Greedy takes $S_3$ (7 new), then $S_4$ (4 new), then $S_1$ (1 new, the element 6): three sets. The optimum is two sets, $S_1$ and $S_2$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Run the matching-based vertex-cover approximation on the graph with edges, in this order, 1-2, 1-3, 1-4, 1-5, 2-6, 3-6, 4-7, 5-7, 6-7: scan the edges and add both endpoints whenever neither is covered. Give the cover it returns and the size of an optimal cover with one example.",
+       "a": "It picks 1-2, then 3-6, then 4-7, and returns $\\{1, 2, 3, 6, 4, 7\\}$, size 6. The optimum is 3: $\\{1, 6, 7\\}$. Fewer is impossible because the three picked edges share no endpoint.",
+       "points": 5
+      },
+      {
+       "q": "The universe is the integers 1 to 10. The sets are $S_1 = \\{1, 2, 3, 6, 7, 8\\}$, $S_2 = \\{1, 2, 3, 4, 5\\}$, $S_3 = \\{4, 9, 10\\}$, $S_4 = \\{6, 7, 8, 9, 10\\}$, $S_5 = \\{2, 7, 9\\}$, $S_6 = \\{3, 6\\}$. Run the greedy set-cover algorithm (always take the set that covers the most uncovered elements). List the sets in the order chosen with the number of new elements each covers, and compare with the optimum.",
+       "a": "Greedy takes $S_1$ (6 new), then $S_3$ (3 new), then $S_2$ (1 new, the element 5): three sets. The optimum is two sets, $S_2$ and $S_4$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why adding both endpoints of every edge of a maximal matching gives a vertex cover at most twice the optimum.",
+      "key_points": [
+       "The chosen edges form a matching: no two share an endpoint.",
+       "It is maximal, so every other edge touches a chosen edge; hence the endpoints cover all edges.",
+       "Any vertex cover must contain at least one endpoint of each matching edge, and these are different vertices for different edges.",
+       "So the optimum is at least the number of matching edges.",
+       "The algorithm returns exactly twice that number, hence at most twice the optimum."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kleinberg_tardos",
+   "title": "Algorithm Design",
+   "authors": "Jon Kleinberg, Éva Tardos",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Looked up for full proofs of greedy exchange arguments, flow reductions and NP-hardness when a unit's proof is too brief."
+  },
+  {
+   "id": "laaksonen",
+   "title": "Competitive Programmer's Handbook",
+   "authors": "Antti Laaksonen",
+   "kind": "book",
+   "tier": "reference",
+   "why": "A free, short second explanation of any contest topic; it repeats the two core books, so it gets no units."
+  },
+  {
+   "id": "cses",
+   "title": "CSES Problem Set",
+   "authors": "Antti Laaksonen, University of Helsinki",
+   "kind": "course",
+   "tier": "reference",
+   "why": "The problem bank for practice after each unit; it is practice, and its hours sit outside the reading budget."
+  },
+  {
+   "id": "itmo_edu",
+   "title": "Codeforces EDU: ITMO Academy pilot course",
+   "authors": "ITMO University",
+   "kind": "course",
+   "tier": "reference",
+   "why": "Step-by-step problem ladders for binary search, two pointers, union-find and segment trees, used as drills beside units 1 and 2 of Book 1."
+  },
+  {
+   "id": "cp_algorithms",
+   "title": "Algorithms for Competitive Programming (cp-algorithms.com, translated from e-maxx.ru)",
+   "authors": "cp-algorithms contributors",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Look-up for an implementation detail of a single algorithm; most of its content is past the 1600 bar."
+  },
+  {
+   "id": "la_rocca",
+   "title": "Advanced Algorithms and Data Structures",
+   "authors": "Marcello La Rocca",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Consulted for the Bloom filter and sketch projects in the assignments folder; the local copy belongs to SYS-601 and nothing in the pass bar depends on it."
+  },
+  {
+   "id": "hackerrank",
+   "title": "HackerRank practice problems and timed assessments",
+   "authors": "HackerRank",
+   "kind": "course",
+   "tier": "reference",
+   "why": "One source of unseen problems for the timed 90-minute readiness sets; there is nothing to read."
+  },
+  {
+   "id": "epi_python",
+   "title": "Elements of Programming Interviews in Python",
+   "authors": "Adnan Aziz, Tsung-Hsien Lee, Amit Prakash",
+   "kind": "book",
+   "tier": "out",
+   "why": "Interview calibration only; neither the rating, the exam paper nor the defence is prepared by it, and the local copy belongs to SYS-601."
+  },
+  {
+   "id": "atcoder",
+   "title": "AtCoder Regular and Grand Contests",
+   "authors": "AtCoder Inc.",
+   "kind": "course",
+   "tier": "out",
+   "why": "Named only for the advanced phase that starts after the 1600 bar is met, so it is not part of this course's pass bar."
+  }
+ ]
+}

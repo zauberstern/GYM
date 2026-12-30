@@ -117,7 +117,7 @@ def effective_evidence(b: dict) -> str:
     return ev
 
 
-def compute_standing(program: dict, events: list[dict], per: dict[str, dict], reviews: list[dict], total_hours: float) -> dict:
+def compute_standing(program: dict, events: list[dict], per: dict[str, dict], reviews: list[dict], total_hours: float, reading: dict | None = None) -> dict:
     """XP, level, rank and honours. Everything here is derived from the ledger; none of it is evidence."""
     cfg = program["standing"]
     xp_cfg = cfg["xp"]
@@ -168,6 +168,10 @@ def compute_standing(program: dict, events: list[dict], per: dict[str, dict], re
         "notes": notes * xp_cfg["per_note"],
         "outside_results": round(units_earned * xp_cfg["per_unit_earned"]),
     }
+    rd = reading or {}
+    # Reading earns XP for verified sittings only: never for pages, and never for a sitting typed in afterwards.
+    parts["reading"] = (rd.get("passed_verified", 0) * xp_cfg.get("per_unit_passed", 0) + rd.get("retained_verified", 0) * xp_cfg.get("per_unit_retained", 0)
+                        + rd.get("mixed_passed", 0) * xp_cfg.get("per_mixed_set", 0))
     xp = sum(parts.values())
 
     rank_i = 0
@@ -222,6 +226,12 @@ def compute_standing(program: dict, events: list[dict], per: dict[str, dict], re
         "examined": result_dates[0] if result_dates else "",
         "core_complete": result_dates[-1] if core_codes and all(is_passed(p["result"]) for p in core_codes) else "",
         "all_twelve": result_dates[-1] if len(passed) == len(per) else "",
+        "closed_book": rd.get("first_pass", ""),
+        "came_back": rd.get("first_retained", ""),
+        "mixed_bag": rd.get("first_mixed", ""),
+        "well_judged": "yes" if (rd.get("calibration") or {}).get("n", 0) >= 20 and (rd["calibration"]["abs_gap_pts"] or 99) <= 10 else "",
+        "cover_to_cover": "yes" if rd.get("source_complete") else "",
+        "full_shelf": "yes" if rd.get("course_complete") else "",
     }
     honours = [{**h, "earned": bool(earned.get(h["id"])), "when": earned.get(h["id"], "")} for h in cfg["honours"]]
 
@@ -362,6 +372,12 @@ def compute_stats() -> dict:
             "passed": sum(1 for p in cs if is_passed(p["result"])),
         }
 
+    import gym_commit
+    import gym_reading
+    reading = gym_reading.overview(program, chain, gym_commit.read_register())
+    for p in per.values():
+        p["reading"] = {k: v for k, v in reading["courses"].get(p["code"], {}).items()} or {"sources": [], "core": 0, "reference": 0, "out": 0, "units": 0, "hours": 0, "passed": 0, "retained": 0, "complete": False}
+
     core, adv, found = group_totals("core"), group_totals("advanced"), group_totals("foundation")
     total_h = sum(by_evidence.values())
 
@@ -387,7 +403,8 @@ def compute_stats() -> dict:
     return {
         "program": {k: program[k] for k in ("name", "short_name", "kind", "disclaimer", "student", "city", "repo_url", "site_url", "motto", "motto_english", "founded")},
         "faculties": program["faculties"],
-        "standing": compute_standing(program, events, per, reviews, total_h),
+        "standing": compute_standing(program, events, per, reviews, total_h, reading),
+        "reading": reading,
         "unit_rule": program["unit_rule"],
         "caps": caps,
         "evidence_tiers": program["evidence_tiers"],
@@ -437,6 +454,19 @@ def compute_stats() -> dict:
     }
 
 
+def reading_this_week(s: dict) -> list[dict]:
+    """Units the reading plan places in the current quarter up to the current week that have no passing sitting yet."""
+    import gym_reading
+    w = s["week"]
+    if w["number"] is None:
+        return []
+    program = json.loads(PROGRAM_PATH.read_text(encoding="utf-8"))
+    week_in_q = (w["number"] - 1) % s["caps"]["quarter_weeks"] + 1
+    states = s["reading"]["states"]
+    return [r for r in gym_reading.plan(gym_reading.L.load_all(program), program)
+            if r["quarter"] == f"Q{w['quarter']}" and r["week"] <= week_in_q and states[r["key"]]["state"] in ("new", "attempted")]
+
+
 def print_week(s: dict) -> None:
     w = s["week"]
     if w["number"] is None:
@@ -449,6 +479,13 @@ def print_week(s: dict) -> None:
     print(f"  {'total':<9} {w['plan_total']:>7.2f}h {w['logged_total']:>7.1f}h   spread across courses: {w['spread']:.2f}")
     if w["logged_total"] > s["caps"]["weekly_hours_cap"]:
         print("  Over the weekly cap. Take the rest day.")
+    rows = reading_this_week(s)
+    if rows:
+        print("  Reading planned up to this week and not yet passed:")
+        for r in rows[:12]:
+            print(f"    {r['key']:<32} week {r['week']:<2} {r['hours']:g} h  {r['title']}")
+    if s["reading"]["due"]:
+        print(f"  Second sittings now due: {s['reading']['due']} (make reading)")
 
 
 def print_report(s: dict) -> None:
@@ -466,6 +503,8 @@ def print_report(s: dict) -> None:
     else:
         tail = "" if cal["enough"] else f" (only {cal['n']} reviews; too few to judge)"
         print(f"Cards: {s['cards']['reviewed']} of {s['cards']['total']} reviewed, {s['cards']['retained']} retained. Recall predicted {cal['predicted_pct']}%, measured {cal['measured_pct']}%{tail}")
+    rd = s["reading"]
+    print(f"Reading: {rd['passed']} of {rd['units']} units passed closed-book, {rd['retained']} retained a week later, {rd['due']} due for a second sitting ({rd['core']} core sources of {rd['sources']} listed)")
     print()
     print_week(s)
 

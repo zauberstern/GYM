@@ -1,0 +1,363 @@
+{
+  "course": "MUS-101",
+  "note": "The reading here is scores and one scale syllabus. Each unit pairs a notation or theory question that has one right answer with a recorded playing task that states exactly what counts as done, so that the daily sessions lead to the single-take recital recording.",
+  "sources": [
+    {
+      "id": "mikrokosmos1",
+      "title": "Mikrokosmos, Volume 1 (numbers 1 to 36)",
+      "authors": "Béla Bartók",
+      "kind": "score",
+      "tier": "core",
+      "why": "The graded two-hand pieces of the first phase: unison playing, then independent hands in imitation and canon, and the source of the study piece in the recital programme.",
+      "edition": "Boosey and Hawkes, definitive edition, 1987",
+      "access": "To buy or borrow",
+      "checked": "memory",
+      "quarter": "Q1",
+      "feeds": ["artifact", "readiness"],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Reading the staff, counting, and two hands in unison",
+          "pointer": "Numbers 1 to 21: the unison melodies and the first pieces in parallel and contrary motion",
+          "book_exercises": "The exercises printed in the appendix of the volume that belong to numbers 1 to 21",
+          "hours": 2,
+          "pre": [
+            {"q": "Which line of the treble staff does the G clef curl around, and which note does that fix?", "a": "The second line from the bottom. It is the G above middle C."},
+            {"q": "How many quarter-note beats does a dotted half note last, and why?", "a": "Three. A dot adds half of the note's value: 2 beats plus 1 beat."}
+          ],
+          "worked": {
+            "q": "A bar of 4/4 holds, in order: a quarter note, two eighth notes and a half note. Count the bar aloud in eighths and say on which count each note begins.",
+            "steps": [
+              "Count the bar as 1 and 2 and 3 and 4 and: eight eighths.",
+              "The quarter note takes two eighths, so it begins on 1 and lasts through the and of 1.",
+              "The two eighth notes begin on 2 and on the and of 2.",
+              "The half note takes four eighths: it begins on 3 and is held through 4 and its and.",
+              "Check the total: 1 + 0.5 + 0.5 + 2 = 4 beats."
+            ],
+            "answer": "Notes begin on 1, on 2, on the and of 2, and on 3. Nothing new is played on 4."
+          },
+          "faded": {
+            "q": "A bar of 3/4 holds, in order: a dotted quarter note, an eighth note and a quarter note. Count the bar aloud in eighths and say on which count each note begins.",
+            "given": [
+              "Count the bar as 1 and 2 and 3 and: six eighths.",
+              "The dotted quarter note takes three eighths, so it begins on 1 and lasts through 2."
+            ],
+            "todo": [
+              "Place the eighth note on the next free eighth.",
+              "Place the quarter note after it and check that the bar adds up to 3 beats."
+            ],
+            "answer": "The dotted quarter begins on 1, the eighth on the and of 2, the quarter on 3. Total 1.5 + 0.5 + 1 = 3 beats."
+          },
+          "form_a": [
+            {"q": "A bar of 4/4 holds, in order: a dotted quarter note, an eighth note, two eighth notes and a quarter note. Say on which count each of the five notes begins when you count 1 and 2 and 3 and 4 and. Then name the notes in the four spaces of the treble staff from the bottom up.", "a": "Rhythm (3 points): the notes begin on 1, on the and of 2, on 3, on the and of 3, and on 4. Total 1.5 + 0.5 + 0.5 + 0.5 + 1 = 4 beats. Spaces (2 points): F, A, C, E.", "points": 5},
+            {"q": "Performance task. Choose one piece from numbers 7 to 15 that you have not recorded before. Record it hands together with the metronome sounding at 68 on the beat of its time signature. State what counts as done.", "a": "Done when one unedited file holds three complete takes in a row, each with every note and rhythm as printed, both hands sounding exactly together, no stop, no restart and no added pause, with the metronome click audible throughout. A slip in any take resets the count to zero. 5 points for all three clean takes, 3 points for two clean takes in a row, otherwise 0.", "points": 5}
+          ],
+          "form_b": [
+            {"q": "A bar of 4/4 holds, in order: a quarter note, a dotted quarter note, an eighth note and a quarter note. Say on which count each of the four notes begins when you count 1 and 2 and 3 and 4 and. Then name the notes on the five lines of the bass staff from the bottom up.", "a": "Rhythm (3 points): the notes begin on 1, on 2, on the and of 3, and on 4. Total 1 + 1.5 + 0.5 + 1 = 4 beats. Lines (2 points): G, B, D, F, A.", "points": 5},
+            {"q": "Performance task. Choose one piece from numbers 16 to 21 that you have not recorded before. Record it hands together with the metronome sounding at 68 on the beat of its time signature. State what counts as done.", "a": "Done when one unedited file holds three complete takes in a row, each with every note and rhythm as printed, both hands sounding exactly together, no stop, no restart and no added pause, with the metronome click audible throughout. A slip in any take resets the count to zero. 5 points for all three clean takes, 3 points for two clean takes in a row, otherwise 0.", "points": 5}
+          ],
+          "explain": {
+            "prompt": "Explain what playing a melody in unison with both hands an octave apart demands, and how you check it in a recording.",
+            "key_points": [
+              "Both hands play the same note names at the same time, one octave apart.",
+              "The fingering is mirrored, not copied: where the right thumb plays the lowest note of a five-finger position, the left hand plays it with the fifth finger.",
+              "The two notes must start together; a split attack is heard as a double note.",
+              "Both hands hold each note for its full value and release together, so rests and long notes are counted, not guessed.",
+              "The check is the recording against the metronome: listen with eyes off the hands for split attacks, uneven loudness between the hands and notes that drift off the click."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Independent hands: imitation, canon and the modes",
+          "pointer": "Numbers 22 to 36: imitation and inversion, the canons, and the pieces in the Dorian and Phrygian modes",
+          "book_exercises": "The exercises printed in the appendix of the volume that belong to numbers 22 to 36",
+          "hours": 2,
+          "pre": [
+            {"q": "What is a canon, in one sentence?", "a": "A piece in which a second voice repeats the first voice's melody exactly, starting later, either at the same pitch or at a fixed interval above or below."},
+            {"q": "What does it mean to invert a melody, and what stays the same when you do?", "a": "Every step or leap keeps its size and reverses its direction: up a third becomes down a third. The rhythm and the starting note stay the same."}
+          ],
+          "worked": {
+            "q": "The leading voice of a canon plays A, B, C, B, A, moving by step. Write the notes of the following voice for a canon at the lower fifth.",
+            "steps": [
+              "A canon at the lower fifth moves every note down a perfect fifth, which is seven half steps.",
+              "A perfect fifth below A is D.",
+              "A perfect fifth below B is E, and a perfect fifth below C is F.",
+              "Keep the order and the rhythm of the leader; only the starting time and the pitch level change."
+            ],
+            "answer": "D, E, F, E, D, entering after the leader."
+          },
+          "faded": {
+            "q": "A melody on white keys starts on C and goes up: C, D, E, G. Write its inversion starting on the same C, using white keys only.",
+            "given": [
+              "An inversion keeps the size of every step and reverses its direction.",
+              "The first step is up a second from C to D, so the inversion goes down a second from C to B."
+            ],
+            "todo": [
+              "Reverse the second step, D up to E.",
+              "Reverse the third step, E up to G, which is a third."
+            ],
+            "answer": "C, B, A, F."
+          },
+          "form_a": [
+            {"q": "The leading voice of a canon plays G, A, B, A, G. Write the following voice for a canon at the lower fifth. Then write the notes of the Dorian mode starting on D and say between which scale degrees its half steps lie.", "a": "Follower (2 points): C, D, E, D, C. Mode (3 points): D, E, F, G, A, B, C, D, with half steps between degrees 2 and 3 and between degrees 6 and 7.", "points": 5},
+            {"q": "Performance task. Choose one piece from numbers 22 to 29 that you have not recorded before. Record it hands together with the metronome sounding at 68 on the beat of its time signature. State what counts as done.", "a": "Done when one unedited file holds three complete takes in a row, each with every note, rest and rhythm as printed in both hands, every entry of the second voice landing on its click and not late, no stop and no restart, with the metronome audible throughout. A slip in any take resets the count to zero. 5 points for all three clean takes, 3 points for two clean takes in a row, otherwise 0.", "points": 5}
+          ],
+          "form_b": [
+            {"q": "The leading voice of a canon plays C, D, E, D, C. Write the following voice for a canon at the upper fifth. Then write the notes of the Phrygian mode starting on E and say between which scale degrees its half steps lie.", "a": "Follower (2 points): G, A, B, A, G. Mode (3 points): E, F, G, A, B, C, D, E, with half steps between degrees 1 and 2 and between degrees 5 and 6.", "points": 5},
+            {"q": "Performance task. Choose one piece from numbers 30 to 36 that you have not recorded before. Record it hands together with the metronome sounding at 68 on the beat of its time signature. State what counts as done.", "a": "Done when one unedited file holds three complete takes in a row, each with every note, rest and rhythm as printed in both hands, every entry of the second voice landing on its click and not late, no stop and no restart, with the metronome audible throughout. A slip in any take resets the count to zero. 5 points for all three clean takes, 3 points for two clean takes in a row, otherwise 0.", "points": 5}
+          ],
+          "explain": {
+            "prompt": "Explain why a two-voice canon is harder to play than a unison melody, and how you practise one until it is clean.",
+            "key_points": [
+              "The hands play the same melody at different times, so at any moment they are doing different things.",
+              "Each hand keeps its own phrasing, note lengths and rests; the common fault is one hand copying the other's rhythm.",
+              "Practise each hand alone first, counting aloud, until it is correct without looking at the other staff.",
+              "Join the hands well under tempo with the metronome and loop only the bar where one hand first follows the other by mistake.",
+              "Judge it from a recording: the following voice must be as clear and as steady as the leading voice."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "abrsm_scales_g1",
+      "title": "Piano Scales & Arpeggios, ABRSM Grade 1",
+      "authors": "ABRSM",
+      "kind": "standard",
+      "tier": "core",
+      "why": "Fixes the scale and arpeggio list, the fingerings and the key signatures behind the second phase and the Grade 1 stretch goal.",
+      "edition": "ABRSM, edition for the piano syllabus from 2021",
+      "access": "To buy or borrow",
+      "checked": "memory",
+      "quarter": "Q2",
+      "feeds": ["readiness"],
+      "units": [
+        {
+          "id": "u01",
+          "title": "One-octave scales, arpeggios and their key signatures",
+          "pointer": "The whole Grade 1 list: the one-octave major and minor scales, the contrary-motion scale and the arpeggios, with the printed fingering",
+          "book_exercises": "Every scale and arpeggio in the Grade 1 list, hands separately, with the printed fingering",
+          "hours": 2,
+          "pre": [
+            {"q": "Give the right-hand and left-hand fingering for a C major scale going up one octave.", "a": "Right hand 1 2 3 1 2 3 4 5. Left hand 5 4 3 2 1 3 2 1."},
+            {"q": "Which sharps or flats are in the key signatures of G major and of F major?", "a": "G major has one sharp, F sharp. F major has one flat, B flat."}
+          ],
+          "worked": {
+            "q": "Write the notes of G major going up one octave with the right-hand fingering under each note, and say where the thumb passes under.",
+            "steps": [
+              "A major scale follows whole, whole, half, whole, whole, whole, half steps. From G that gives G, A, B, C, D, E, F sharp, G.",
+              "The key signature is therefore one sharp, F sharp.",
+              "The right hand uses the same pattern as C major: 1 2 3, then 1 2 3 4 5.",
+              "Match them: G 1, A 2, B 3, C 1, D 2, E 3, F sharp 4, G 5.",
+              "The thumb passes under the third finger after B and lands on C."
+            ],
+            "answer": "G 1, A 2, B 3, C 1, D 2, E 3, F sharp 4, G 5. The thumb passes under after B onto C."
+          },
+          "faded": {
+            "q": "Write the notes of F major going up one octave with the right-hand fingering, and say why this fingering differs from the one for C major.",
+            "given": [
+              "From F the major pattern gives F, G, A, B flat, C, D, E, F, so the key signature is one flat.",
+              "With the C major fingering the thumb would land on B flat, a black key, which twists the hand."
+            ],
+            "todo": [
+              "Put the fourth finger on B flat and move the thumb crossing one note later.",
+              "Write the full fingering and check that it ends on the fourth finger."
+            ],
+            "answer": "F 1, G 2, A 3, B flat 4, C 1, D 2, E 3, F 4. The thumb passes under the fourth finger onto C, so that it never plays the black key."
+          },
+          "form_a": [
+            {"q": "Write the notes of D major going up one octave with the left-hand fingering under each note. Say which finger crosses over the thumb and onto which note, and give the key signature.", "a": "D 5, E 4, F sharp 3, G 2, A 1, B 3, C sharp 2, D 1 (3 points). The third finger crosses over the thumb onto B (1 point). Two sharps, F sharp and C sharp (1 point).", "points": 5},
+            {"q": "Performance task. Play G major, one octave up and down, right hand alone and then left hand alone, followed by the C major arpeggio, one octave up and down, in each hand alone (right hand 1 2 3 5, left hand 5 4 2 1 going up). Metronome at 60, two notes to each click for the scales and one note to each click for the arpeggio. State what counts as done.", "a": "Done when one unedited file holds the whole sequence three times in a row with the stated fingering, every note right, even in time with the click, no accent on the thumb, no stop and no restart. A slip resets the count to zero. 5 points for three clean rounds, 3 points for two clean rounds in a row, otherwise 0.", "points": 5}
+          ],
+          "form_b": [
+            {"q": "Write the notes of F major going up one octave with the left-hand fingering under each note. Say which finger crosses over the thumb and onto which note, and give the key signature.", "a": "F 5, G 4, A 3, B flat 2, C 1, D 3, E 2, F 1 (3 points). The third finger crosses over the thumb onto D (1 point). One flat, B flat (1 point).", "points": 5},
+            {"q": "Performance task. Play F major, one octave up and down, right hand alone and then left hand alone, followed by the C major scale in contrary motion, hands together, both thumbs starting on middle C, one octave out and back. Metronome at 60, two notes to each click. State what counts as done.", "a": "Done when one unedited file holds the whole sequence three times in a row with the standard fingering (F major right hand 1 2 3 4 1 2 3 4, left hand 5 4 3 2 1 3 2 1; contrary motion 1 2 3 1 2 3 4 5 in both hands going out), every note right, even in time with the click, the hands exactly together in the contrary-motion scale, no stop and no restart. A slip resets the count to zero. 5 points for three clean rounds, 3 points for two clean rounds in a row, otherwise 0.", "points": 5}
+          ],
+          "explain": {
+            "prompt": "Explain how the thumb passes under the hand in a one-octave scale, and what you hear when it is done badly.",
+            "key_points": [
+              "The thumb starts to travel under the palm as soon as it has played, so that it is already over its next key when needed.",
+              "The wrist stays level and the elbow does not swing out; the hand moves sideways along the keys.",
+              "The thumb note is played no louder than its neighbours; a bump on every fourth or fifth note is the usual fault.",
+              "The notes stay connected across the crossing; a gap or a late note there means the thumb moved too late.",
+              "Coming back, the third or fourth finger crosses over the thumb in the same quiet way, and the left hand mirrors all of this."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "petzold_minuet",
+      "title": "Minuet in G major, BWV Anh. 114, from the Notebook for Anna Magdalena Bach (1725)",
+      "authors": "Christian Petzold",
+      "kind": "score",
+      "tier": "core",
+      "why": "The second piece of the recital programme: a two-voice dance in triple time in which the right-hand melody must sound above the left hand.",
+      "edition": "Any urtext edition of the Notebook for Anna Magdalena Bach, for example the one from G. Henle Verlag",
+      "access": "Free online: https://imslp.org (public-domain editions; the urtext is to buy or borrow)",
+      "checked": "memory",
+      "quarter": "Q2",
+      "feeds": ["artifact", "general"],
+      "units": [
+        {
+          "id": "u01",
+          "title": "The first section of the Minuet, hands together at tempo",
+          "pointer": "Bars 1 to 16, the first repeated section",
+          "book_exercises": "",
+          "hours": 1.5,
+          "pre": [
+            {"q": "The first section of the Minuet is 16 bars of 3/4. How long does it last at a metronome mark of quarter = 76, played once without the repeat?", "a": "16 bars of 3 beats are 48 beats. 48 / 76 minutes is about 37.9 seconds."},
+            {"q": "Name the notes of the three primary triads of G major: the chords on the first, fourth and fifth degrees.", "a": "I is G, B, D. IV is C, E, G. V is D, F sharp, A."}
+          ],
+          "worked": {
+            "q": "In G major, write a right-hand chord progression I, IV, V, I that starts from G, B, D in root position and moves each voice as little as possible.",
+            "steps": [
+              "The chords are I = G, B, D; IV = C, E, G; V = D, F sharp, A.",
+              "From I to IV the note G is common, so keep it at the bottom and move B up to C and D up to E: G, C, E.",
+              "From IV to V there is no common note; move every voice down one step to the nearest chord notes: F sharp, A, D.",
+              "From V to I the note D is common, so keep it on top and move F sharp up to G and A up to B: G, B, D."
+            ],
+            "answer": "G B D, then G C E, then F sharp A D, then G B D."
+          },
+          "faded": {
+            "q": "Do the same in C major: a right-hand progression I, IV, V, I that starts from C, E, G in root position and moves each voice as little as possible.",
+            "given": [
+              "The chords are I = C, E, G; IV = F, A, C; V = G, B, D.",
+              "From I to IV keep the common note C at the bottom and move the other two voices up one step: C, F, A."
+            ],
+            "todo": [
+              "Move from IV to V by taking every voice down one step.",
+              "Move from V to I by keeping the common note and taking the other two voices up one step."
+            ],
+            "answer": "C E G, then C F A, then B D G, then C E G."
+          },
+          "form_a": [
+            {"q": "In D major, name the notes of the chords I, IV and V. Then write a right-hand progression I, IV, V, I that starts from D, F sharp, A in root position and moves each voice as little as possible.", "a": "Chords (2 points): I = D, F sharp, A; IV = G, B, D; V = A, C sharp, E. Progression (3 points): D F sharp A, then D G B, then C sharp E A, then D F sharp A.", "points": 5},
+            {"q": "Performance task. Record bars 1 to 16 of the Minuet, hands together, once through without the repeat, with the metronome sounding at quarter = 76. State what counts as done.", "a": "Done when one unedited file holds three complete takes in a row, each with every note and rhythm as printed, in time with the click from the first bar to the last, no stop, no restart and no slowing at a hard bar. A slip in any take resets the count to zero. 5 points for all three clean takes, 3 points for two clean takes in a row, otherwise 0.", "points": 5}
+          ],
+          "form_b": [
+            {"q": "In F major, name the notes of the chords I, IV and V. Then write a right-hand progression I, IV, V, I that starts from F, A, C in root position and moves each voice as little as possible.", "a": "Chords (2 points): I = F, A, C; IV = B flat, D, F; V = C, E, G. Progression (3 points): F A C, then F B flat D, then E G C, then F A C.", "points": 5},
+            {"q": "Performance task. Record bars 1 to 16 of the Minuet with the repeat, hands together, without a metronome: count one bar at quarter = 76 aloud, switch the click off and play. The right hand is to sound clearly louder than the left. State what counts as done, including the time check.", "a": "Done when one unedited file holds three complete takes in a row, each with every note and rhythm as printed, no stop and no restart, the melody audibly above the left hand, and a length that fits the tempo: 32 bars are 96 beats, which is 75.8 seconds at 76, so each take must last between 72 and 80 seconds. A slip or a take outside that window resets the count to zero. 5 points for all three, 3 points for two in a row, otherwise 0.", "points": 5}
+          ],
+          "explain": {
+            "prompt": "Explain how you make the right-hand melody of the Minuet sound above the left hand, and how you verify that you have done it.",
+            "key_points": [
+              "The right hand plays with more weight and a deeper key stroke at about mezzo forte; the left hand stays close to the keys and plays piano.",
+              "Each hand is first practised alone at its own loudness so that the level is a habit before the hands meet.",
+              "Hands together, the difference is exaggerated at a slow tempo and only then brought to tempo.",
+              "The three-beat dance pulse stays: a slight lean on beat 1 and lighter beats 2 and 3 in both hands.",
+              "The check is a recording heard without watching the hands; a second test is to swap the balance, left hand above right, without losing the pulse."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "satie_gymnopedie1",
+      "title": "Gymnopédie No. 1",
+      "authors": "Erik Satie",
+      "kind": "score",
+      "tier": "core",
+      "why": "The third piece of the recital programme: slow triple time with a leaping left hand, a quiet melody above it and a pedal change in every bar.",
+      "edition": "Any urtext edition of the Gymnopédies, for example the one from G. Henle Verlag; first published in 1888",
+      "access": "Free online: https://imslp.org (public-domain editions; the urtext is to buy or borrow)",
+      "checked": "memory",
+      "quarter": "Q3",
+      "feeds": ["artifact", "general"],
+      "units": [
+        {
+          "id": "u01",
+          "title": "The opening of the Gymnopédie with clean pedal changes",
+          "pointer": "Bars 1 to 16: the four bars of accompaniment alone and the first entry of the melody",
+          "book_exercises": "",
+          "hours": 1.5,
+          "pre": [
+            {"q": "The piece is headed Lent et douloureux. What does that ask for?", "a": "Slow and sorrowful (literally slow and painful): a slow, steady tempo and a restrained, quiet tone."},
+            {"q": "The opening 16 bars are in 3/4. How long do they last at quarter = 72?", "a": "16 bars of 3 beats are 48 beats. 48 / 72 minutes is 40 seconds."}
+          ],
+          "worked": {
+            "q": "The left hand plays a low bass note on beat 1 and a chord higher up on beat 2, and the harmony changes at every bar line. Describe, beat by beat, what the right foot does over two bars so that the bass note keeps sounding and the harmonies do not blur.",
+            "steps": [
+              "Bar 1, beat 1: play the bass note, then press the pedal just after the note has sounded, while the finger still holds the key.",
+              "Bar 1, beats 2 and 3: the hand leaves the bass note to play the chord; the pedal stays down and holds the bass.",
+              "Bar 2, beat 1: lift the pedal fully at the same instant as the new bass note is struck, so the old harmony is cut off as the new note begins.",
+              "Still on beat 1 of bar 2: press the pedal again straight after the strike, before the finger leaves the new bass note.",
+              "Bar 2, beats 2 and 3: as in bar 1, the pedal holds while the hand plays the chord."
+            ],
+            "answer": "The foot goes up exactly with each new bass note and down again just after it: the pedal changes after the strike, not before it and not on it."
+          },
+          "faded": {
+            "q": "In your recording of the opening bars you hear the old chord still ringing for a moment under each new bass note. In another take there is a short dry gap before each new bass note. Name the fault in each take and the correction.",
+            "given": [
+              "A blur means the old harmony was still held by the pedal after the new note had sounded."
+            ],
+            "todo": [
+              "Say what the foot did wrong in the blurred take and how to correct it.",
+              "Say what the foot did wrong in the take with gaps and how to correct it."
+            ],
+            "answer": "Blur: the pedal came up too late or not all the way; lift it fully at the instant the new bass note is struck. Gap: the pedal came up too early, before the new note; keep it down until the new note sounds and press it again while the finger still holds that note."
+          },
+          "form_a": [
+            {"q": "The key signature of the piece has two sharps. Name them, and name the four notes of the major seventh chord built on G within that key signature. Then say how many seconds one bar of 3/4 lasts at quarter = 72.", "a": "The sharps are F sharp and C sharp (1 point). The chord is G, B, D, F sharp (3 points). One bar is 3 beats, which is 3 / 72 minutes = 2.5 seconds (1 point).", "points": 5},
+            {"q": "Performance task. Record bars 1 to 16 of the Gymnopédie, hands together with the pedal, with the metronome sounding at quarter = 72. State what counts as done.", "a": "Done when one unedited file holds three complete takes in a row, each with every note as printed, in time with the click, the pedal changed once in every bar with no blur across a bar line and no dry gap, no stop and no restart. A slip in any take resets the count to zero. 5 points for all three clean takes, 3 points for two clean takes in a row, otherwise 0.", "points": 5}
+          ],
+          "form_b": [
+            {"q": "The key signature of the piece has two sharps. Name the four notes of the major seventh chord built on D within that key signature and say which of them the key signature sharpens. Then say how many seconds four bars of 3/4 last at quarter = 72.", "a": "The chord is D, F sharp, A, C sharp (3 points). The key signature sharpens the F and the C (1 point). Four bars are 12 beats, which is 12 / 72 minutes = 10 seconds (1 point).", "points": 5},
+            {"q": "Performance task. Record bars 1 to 16 of the Gymnopédie, hands together with the pedal and without a metronome: count one bar at quarter = 72 aloud, switch the click off and play, with the melody clearly louder than the left hand. State what counts as done, including the time check.", "a": "Done when one unedited file holds three complete takes in a row, each with every note as printed, the pedal changed once in every bar with no blur and no dry gap, the melody audibly above the accompaniment, no stop and no restart, and a length that fits the tempo: 48 beats are 40 seconds at 72, so each take must last between 38 and 42 seconds. A slip or a take outside that window resets the count to zero. 5 points for all three, 3 points for two in a row, otherwise 0.", "points": 5}
+          ],
+          "explain": {
+            "prompt": "Explain syncopated pedalling: what the foot does in relation to the hands, and why it is done that way.",
+            "key_points": [
+              "The pedal is pressed just after a note or chord is struck, not together with it.",
+              "At a change of harmony the foot comes up at the instant the new notes are struck and goes down again immediately after.",
+              "Lifting with the new strike clears the old harmony; pressing after it catches only the new one.",
+              "This joins the harmonies without a gap even when the hand has to leave the keys to leap, as the left hand does here.",
+              "Pressing the pedal on the beat with the hands, or before it, either catches the old harmony and blurs or leaves a dry hole."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "abrsm_piano_syllabus",
+      "title": "Piano Practical Grades Syllabus, Grade 1",
+      "authors": "ABRSM",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "Sets the pieces, sight-reading and aural tests of the Grade 1 exam, which is the stretch goal and not the pass bar."
+    },
+    {
+      "id": "harris_sight_reading",
+      "title": "Improve Your Sight-reading! Piano, Grade 1",
+      "authors": "Paul Harris",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A graded sight-reading primer for the four new bars read in each daily warm-up; the course asks for a primer without naming one, so this title is a suggestion."
+    },
+    {
+      "id": "bonstrup_2019",
+      "title": "A Rapid Form of Offline Consolidation in Skill Learning",
+      "authors": "Marlene Bönstrup, Iñaki Iturrate, Ryan Thompson, Gabriel Cruciani, Nitzan Censor, Leonardo G. Cohen",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Current Biology, 2019. The study behind the ten-second rests in the daily drill; it justifies the practice method and is not examined."
+    },
+    {
+      "id": "buch_2021",
+      "title": "Consolidation of human skill linked to waking hippocampo-neocortical replay",
+      "authors": "Ethan R. Buch, Leonardo Claudino, Romain Quentin, Marlene Bönstrup, Leonardo G. Cohen",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Cell Reports, 2021. The source of the replay claim in the daily drill; background for the practice method and not examined."
+    },
+    {
+      "id": "bach_invention1",
+      "title": "Invention No. 1 in C major, BWV 772",
+      "authors": "Johann Sebastian Bach",
+      "kind": "score",
+      "tier": "out",
+      "why": "Named only as an alternative in the harder problems; it is well above the level of the recital programme and not part of the pass bar."
+    }
+  ]
+}

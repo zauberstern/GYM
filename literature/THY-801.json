@@ -1,0 +1,1130 @@
+{
+ "course": "THY-801",
+ "note": "The reading prepares the closed-book theory of computation paper through Sipser, the picked-proof defence through the interactive proof chapter of Arora and Barak, and the problem sets and the Rust Schnorr and Ring-LWE implementation through Boneh and Shoup. Game theory and quantum texts are kept for consultation when a problem set needs them.",
+ "sources": [
+  {
+   "id": "sipser",
+   "title": "Introduction to the Theory of Computation",
+   "authors": "Michael Sipser",
+   "kind": "book",
+   "tier": "core",
+   "why": "The text MIT 18.404J follows; its chapters are the syllabus of the exam paper the beacon picks.",
+   "edition": "Cengage Learning, 2013, third edition",
+   "access": "To buy or borrow",
+   "checked": "memory",
+   "quarter": "Q6",
+   "feeds": [
+    "exam",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Finite automata, regular expressions and the pumping lemma",
+     "pointer": "Chapter 1 (finite automata, nondeterminism, regular expressions, nonregular languages)",
+     "book_exercises": "Chapter 1 exercises on building DFAs and NFAs, and the problems on the pumping lemma",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Does nondeterminism let a finite automaton recognise more languages than a DFA can? What does it change?",
+       "a": "No. Every NFA with $n$ states has an equivalent DFA with at most $2^n$ states (subset construction). Nondeterminism can make the machine exponentially smaller, not more powerful."
+      },
+      {
+       "q": "What can the pumping lemma for regular languages prove, and what can it never prove?",
+       "a": "It can prove that a language is not regular, by exhibiting a long string that cannot be pumped. It can never prove that a language is regular, because some nonregular languages satisfy the pumping property."
+      }
+     ],
+     "worked": {
+      "q": "Design a DFA over $\\{0,1\\}$ that accepts exactly the binary strings whose value is divisible by 3 (most significant bit first; the empty string counts as 0). Show that no DFA with fewer states exists.",
+      "steps": [
+       "Keep the remainder of the value read so far: states $r_0, r_1, r_2$, start state and only accept state $r_0$.",
+       "Reading bit $b$ in state $r_i$ doubles the value and adds $b$, so move to $r_{(2i+b) \\bmod 3}$.",
+       "Transitions: $r_0$ on 0 to $r_0$, on 1 to $r_1$; $r_1$ on 0 to $r_2$, on 1 to $r_0$; $r_2$ on 0 to $r_1$, on 1 to $r_2$.",
+       "Lower bound: the strings empty, 1 and 10 are pairwise distinguishable. Empty is accepted and the other two are not; appending 1 to 1 gives 11 (value 3, accepted) while appending 1 to 10 gives 101 (value 5, rejected).",
+       "Three pairwise distinguishable strings force at least three states."
+      ],
+      "answer": "Three states $r_0, r_1, r_2$ with transition $r_i \\to r_{(2i+b) \\bmod 3}$; it is minimal."
+     },
+     "faded": {
+      "q": "Use the same remainder idea for divisibility by 5. Give the transition rule, then trace the input 110111 and say whether it is accepted.",
+      "given": [
+       "States $r_0, \\dots, r_4$, start and accept state $r_0$, and reading bit $b$ in $r_i$ leads to $r_{(2i+b) \\bmod 5}$."
+      ],
+      "todo": [
+       "Apply the rule to each of the six bits in turn and write down the state after each bit.",
+       "Compare the final state with the accept state and check against the value of the string."
+      ],
+      "answer": "States visited after each bit: $r_1, r_3, r_1, r_3, r_2, r_0$. The string is accepted; its value is 55, which is divisible by 5."
+     },
+     "form_a": [
+      {
+       "q": "Give a DFA over $\\{a,b\\}$ for the strings that contain $aba$ as a substring. State how many states the minimal DFA has and give the sequence of states on input $abbaba$.",
+       "a": "Four states. $q_0$ (no progress): $a \\to q_1$, $b \\to q_0$. $q_1$ (seen $a$): $a \\to q_1$, $b \\to q_2$. $q_2$ (seen $ab$): $a \\to q_3$, $b \\to q_0$. $q_3$ (accept): loops on both letters. Run on $abbaba$: $q_1, q_2, q_0, q_1, q_2, q_3$, accepted. Minimal because the empty string, $a$, $ab$ and $aba$ are pairwise distinguishable (by the suffixes $ba$, $a$ and the empty suffix).",
+       "points": 5
+      },
+      {
+       "q": "Prove that $L = \\{a^i b^j : i > j \\ge 0\\}$ is not regular. List the key steps.",
+       "a": "(1) Assume $L$ is regular with pumping length $p$. (2) Choose $s = a^{p+1} b^p \\in L$, $|s| \\ge p$. (3) For any split $s = xyz$ with $|xy| \\le p$ and $|y| \\ge 1$, $y = a^k$ with $k \\ge 1$. (4) Pump down: $xz = a^{p+1-k} b^p$ has $p+1-k \\le p$ letters $a$, so $xz \\notin L$. (5) Contradiction, so $L$ is not regular. Pumping up does not work here; a marker checks that $i = 0$ is used.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Give a DFA over $\\{a,b\\}$ for the strings that contain $abb$ as a substring. State how many states the minimal DFA has and give the sequence of states on input $ababab$.",
+       "a": "Four states. $q_0$: $a \\to q_1$, $b \\to q_0$. $q_1$ (seen $a$): $a \\to q_1$, $b \\to q_2$. $q_2$ (seen $ab$): $a \\to q_1$, $b \\to q_3$. $q_3$ (accept): loops on both letters. Run on $ababab$: $q_1, q_2, q_1, q_2, q_1, q_2$, rejected. Minimal because the empty string, $a$, $ab$ and $abb$ are pairwise distinguishable (by the suffixes $bb$, $b$ and the empty suffix).",
+       "points": 5
+      },
+      {
+       "q": "Prove that $L = \\{a^i b^j : 0 \\le i < j\\}$ is not regular. List the key steps.",
+       "a": "(1) Assume $L$ is regular with pumping length $p$. (2) Choose $s = a^p b^{p+1} \\in L$. (3) For any split $s = xyz$ with $|xy| \\le p$ and $|y| \\ge 1$, $y = a^k$ with $k \\ge 1$. (4) Pump up: $xy^2z = a^{p+k} b^{p+1}$ has $p+k \\ge p+1$ letters $a$, so it is not in $L$. (5) Contradiction, so $L$ is not regular. Pumping down does not work here; a marker checks that $i \\ge 2$ is used.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book how the subset construction turns an NFA into a DFA, why the result is correct, and what it costs.",
+      "key_points": [
+       "Each DFA state is a set of NFA states: the set of all states the NFA could be in after the input read so far.",
+       "The start state is the set reachable from the NFA start state by empty moves alone.",
+       "The transition on a letter takes the union of the NFA moves from every state in the set, then closes under empty moves.",
+       "A set is accepting exactly when it contains an accepting NFA state, so the DFA accepts iff some NFA computation accepts.",
+       "An NFA with $n$ states gives at most $2^n$ DFA states, and for some languages this blow-up cannot be avoided."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Context-free grammars, pushdown automata and the pumping lemma for context-free languages",
+     "pointer": "Chapter 2 (context-free grammars, pushdown automata, non-context-free languages)",
+     "book_exercises": "Chapter 2 exercises on writing grammars, and the problems on the pumping lemma for context-free languages",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "What can a pushdown automaton remember that a finite automaton cannot, and what is the limit of that memory?",
+       "a": "An unbounded stack, so it can match one count against another, as in $a^n b^n$. Access is last-in first-out only, so it cannot compare three counts, as in $a^n b^n c^n$."
+      },
+      {
+       "q": "Under which of union, concatenation, star, intersection and complement are the context-free languages closed?",
+       "a": "Closed under union, concatenation and star. Not closed under intersection or complement. The intersection of a context-free language with a regular language is context-free."
+      }
+     ],
+     "worked": {
+      "q": "Give a context-free grammar for $L = \\{a^i b^j c^k : i = j$ or $j = k\\}$ and show that your grammar is ambiguous.",
+      "steps": [
+       "Split into the two cases: $S \\to XC \\mid AY$.",
+       "Case $i = j$: $X \\to aXb \\mid \\varepsilon$ and $C \\to cC \\mid \\varepsilon$.",
+       "Case $j = k$: $A \\to aA \\mid \\varepsilon$ and $Y \\to bYc \\mid \\varepsilon$.",
+       "The string $abc$ satisfies both cases, so it has one leftmost derivation starting with $S \\Rightarrow XC$ and another starting with $S \\Rightarrow AY$.",
+       "Two leftmost derivations of the same string mean the grammar is ambiguous."
+      ],
+      "answer": "$S \\to XC \\mid AY$, $X \\to aXb \\mid \\varepsilon$, $C \\to cC \\mid \\varepsilon$, $A \\to aA \\mid \\varepsilon$, $Y \\to bYc \\mid \\varepsilon$; the string $abc$ has two leftmost derivations."
+     },
+     "faded": {
+      "q": "Give a context-free grammar for $\\{a^i b^j : i \\le j \\le 2i\\}$ and derive $aabbb$ with it.",
+      "given": [
+       "Each $a$ must be paired with either one or two letters $b$, and the pairing can be nested from the outside in."
+      ],
+      "todo": [
+       "Write one rule that adds an $a$ with one $b$, one that adds an $a$ with two, and a rule that stops.",
+       "Derive $aabbb$ by using each of the two growing rules once."
+      ],
+      "answer": "$S \\to aSb \\mid aSbb \\mid \\varepsilon$. Derivation: $S \\Rightarrow aSb \\Rightarrow aaSbbb \\Rightarrow aabbb$."
+     },
+     "form_a": [
+      {
+       "q": "Give a context-free grammar for $\\{a^i b^j c^k : k = i + j\\}$ and a derivation of $aabccc$.",
+       "a": "$S \\to aSc \\mid T$, $T \\to bTc \\mid \\varepsilon$. Derivation: $S \\Rightarrow aSc \\Rightarrow aaScc \\Rightarrow aaTcc \\Rightarrow aabTccc \\Rightarrow aabccc$.",
+       "points": 5
+      },
+      {
+       "q": "Prove that $L = \\{a^n b^n c^m : m \\ge n \\ge 0\\}$ is not context-free. List the key steps, including the case split.",
+       "a": "(1) Assume pumping length $p$ and take $s = a^p b^p c^p$. (2) In any split $s = uvxyz$ with $|vxy| \\le p$ and $|vy| \\ge 1$, the part $vxy$ cannot contain both an $a$ and a $c$. (3) Case $vxy$ has no $c$: pump up to $uv^2xy^2z$. Either the letters fall out of order, or the counts of $a$ and $b$ differ, or both grew to more than $p$ while there are still $p$ letters $c$; in each case the string is not in $L$. (4) Case $vxy$ has no $a$: if $v$ or $y$ contains a $b$, pumping changes the number of $b$ but not of $a$; otherwise $v$ and $y$ are all $c$ and pumping down leaves fewer than $p$ letters $c$. (5) Every case leaves $L$, a contradiction.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Give a context-free grammar for $\\{a^i b^j c^k : j = i + k\\}$ and a derivation of $abbbcc$.",
+       "a": "$S \\to XY$, $X \\to aXb \\mid \\varepsilon$, $Y \\to bYc \\mid \\varepsilon$. Derivation: $S \\Rightarrow XY \\Rightarrow aXbY \\Rightarrow abY \\Rightarrow abbYc \\Rightarrow abbbYcc \\Rightarrow abbbcc$.",
+       "points": 5
+      },
+      {
+       "q": "Prove that $L = \\{a^m b^n c^n : 0 \\le m \\le n\\}$ is not context-free. List the key steps, including the case split.",
+       "a": "(1) Assume pumping length $p$ and take $s = a^p b^p c^p$. (2) In any split $s = uvxyz$ with $|vxy| \\le p$ and $|vy| \\ge 1$, the part $vxy$ cannot contain both an $a$ and a $c$. (3) Case $vxy$ has no $a$: pump down to $uxz$. Either the counts of $b$ and $c$ differ, or both dropped below $p$ while there are still $p$ letters $a$; in each case the string is not in $L$. (4) Case $vxy$ has no $c$: if $v$ or $y$ contains a $b$, pumping changes the number of $b$ but not of $c$; otherwise $v$ and $y$ are all $a$ and pumping up gives more than $p$ letters $a$. (5) Every case leaves $L$, a contradiction.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book why the pumping lemma for context-free languages holds: where the two pumped pieces come from and where the bound on $|vxy|$ comes from.",
+      "key_points": [
+       "A long enough string has a parse tree so tall that some root-to-leaf path is longer than the number of variables.",
+       "By the pigeonhole principle a variable $R$ repeats on that path.",
+       "The subtree under the upper $R$ can be replaced by the subtree under the lower $R$ (pump down) or the other way round repeatedly (pump up), which gives the pieces $v$ and $y$.",
+       "Choosing the repetition among the lowest variables on the path bounds the height of the upper subtree, which gives $|vxy| \\le p$.",
+       "Taking a smallest parse tree for the string guarantees that $v$ and $y$ are not both empty."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Turing machines, decidable languages and diagonalization",
+     "pointer": "Chapter 3 (Turing machines and their variants) and Chapter 4 (decidable languages, undecidability of the acceptance problem)",
+     "book_exercises": "Chapter 3 exercises on machine descriptions; Chapter 4 problems on decidability of questions about DFAs and grammars",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "What is the difference between a Turing machine that recognises a language and one that decides it?",
+       "a": "A recogniser accepts every string in the language but may loop forever on strings outside it. A decider halts on every input, accepting the members and rejecting the rest."
+      },
+      {
+       "q": "Why is the acceptance problem decidable for DFAs but not for Turing machines?",
+       "a": "Simulating a DFA on $w$ always ends after $|w|$ steps. Simulating a Turing machine may never end, and the diagonal argument shows that no other method can decide acceptance either."
+      }
+     ],
+     "worked": {
+      "q": "Show that $SUB = \\{\\langle A, B \\rangle : A, B$ are DFAs and $L(A) \\subseteq L(B)\\}$ is decidable.",
+      "steps": [
+       "$L(A) \\subseteq L(B)$ holds exactly when $L(A) \\cap \\overline{L(B)}$ is empty.",
+       "Build a DFA $C$ for that intersection: swap accepting and non-accepting states of $B$, then take the product automaton with $A$.",
+       "Test emptiness of $C$: mark the start state, repeatedly mark states reachable from marked states, and see whether an accept state is marked.",
+       "Accept if no accept state of $C$ is marked, otherwise reject. Every stage is a finite computation, so the machine always halts."
+      ],
+      "answer": "Decidable: build the product DFA for $L(A) \\cap \\overline{L(B)}$ and run the emptiness test for DFAs."
+     },
+     "faded": {
+      "q": "Show that $INF = \\{\\langle A \\rangle : A$ is a DFA and $L(A)$ is infinite$\\}$ is decidable.",
+      "given": [
+       "If $A$ has $n$ states, $L(A)$ is infinite exactly when $A$ accepts some string of length at least $n$ and less than $2n$."
+      ],
+      "todo": [
+       "Justify the fact in one line each way with the pumping lemma.",
+       "Turn the fact into a procedure that halts."
+      ],
+      "answer": "Decidable. A string of length at least $n$ can be pumped up, giving infinitely many members; conversely an infinite language has a member of length at least $n$, and pumping down a shortest such member puts its length below $2n$. Procedure: simulate $A$ on every string of length $n$ to $2n-1$ and accept iff one is accepted."
+     },
+     "form_a": [
+      {
+       "q": "Decidable or undecidable, with justification: $\\{\\langle G \\rangle : G$ is a context-free grammar over $\\{0,1\\}$ that generates at least one string of length exactly 5$\\}$.",
+       "a": "Decidable. There are only $2^5 = 32$ candidate strings. For each, run the decider for the acceptance problem of context-free grammars (convert $G$ to Chomsky normal form and try all derivations of $2 \\cdot 5 - 1 = 9$ steps, or use the dynamic programming parser). Accept iff some string is generated. Each call halts, so the whole procedure halts.",
+       "points": 5
+      },
+      {
+       "q": "Let $D = \\{\\langle M \\rangle : M$ is a Turing machine that does not accept $\\langle M \\rangle\\}$. Prove that $D$ is not Turing-recognisable. List the key steps.",
+       "a": "(1) Suppose a machine $R$ recognises $D$. (2) Ask whether $R$ accepts $\\langle R \\rangle$. (3) If it does, then $\\langle R \\rangle \\in L(R) = D$, so by the definition of $D$ the machine $R$ does not accept $\\langle R \\rangle$. (4) If it does not, then $\\langle R \\rangle \\in D = L(R)$, so $R$ accepts $\\langle R \\rangle$. (5) Both cases contradict themselves, so no such $R$ exists.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Decidable or undecidable, with justification: $\\{\\langle A, k \\rangle : A$ is a DFA that accepts exactly $k$ strings$\\}$.",
+       "a": "Decidable. First decide whether $L(A)$ is infinite (does $A$ with $n$ states accept a string of length $n$ to $2n-1$); if so, reject. Otherwise every accepted string is shorter than $n$, so simulate $A$ on all strings of length less than $n$, count the accepted ones and accept iff the count equals $k$. All steps are finite.",
+       "points": 5
+      },
+      {
+       "q": "Prove that the complement of $A_{TM} = \\{\\langle M, w \\rangle : M$ accepts $w\\}$ is not Turing-recognisable, using that $A_{TM}$ is undecidable. List the key steps.",
+       "a": "(1) $A_{TM}$ is recognisable: the universal machine simulates $M$ on $w$ and accepts if $M$ does. (2) Suppose the complement were recognisable too, by a machine $R'$. (3) Run the two recognisers in parallel on $\\langle M, w \\rangle$, one step each in turn. (4) Every input is in exactly one of the two languages, so one of them accepts after finitely many steps; answer accordingly. (5) That would be a decider for $A_{TM}$, contradicting its undecidability.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book why $A_{TM}$ is undecidable, using the diagonal argument.",
+      "key_points": [
+       "Assume a decider $H$ that accepts $\\langle M, w \\rangle$ if $M$ accepts $w$ and rejects otherwise.",
+       "Build $D$: on input $\\langle M \\rangle$, run $H$ on $\\langle M, \\langle M \\rangle \\rangle$ and output the opposite answer.",
+       "$D$ is a decider because $H$ is.",
+       "Run $D$ on its own description: $D$ accepts $\\langle D \\rangle$ exactly when $D$ does not accept $\\langle D \\rangle$.",
+       "The contradiction shows $H$ cannot exist; this is diagonalization over the table of machines against descriptions."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "Reducibility and undecidable problems",
+     "pointer": "Chapter 5 (undecidable problems from language theory, mapping reducibility) and Section 6.1 (the recursion theorem), read lightly",
+     "book_exercises": "Chapter 5 problems that ask for a reduction or a classification of a language about Turing machines",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Suppose $A \\le_m B$. What follows if $B$ is decidable, and what follows if $A$ is undecidable?",
+       "a": "If $B$ is decidable then $A$ is decidable. If $A$ is undecidable then $B$ is undecidable. The same holds with recognisable in place of decidable."
+      },
+      {
+       "q": "What does Rice's theorem say about properties of the language of a Turing machine?",
+       "a": "Every nontrivial property of the language recognised by a machine (one that holds for some recognisable languages and fails for others, and depends only on the language) is undecidable."
+      }
+     ],
+     "worked": {
+      "q": "Show that $L = \\{\\langle M \\rangle : M$ accepts the string 101$\\}$ is undecidable, and say whether it is recognisable.",
+      "steps": [
+       "Reduce from $A_{TM}$, so the direction is $A_{TM} \\le_m L$.",
+       "Given $\\langle M, w \\rangle$, build $M'$: on any input $x$, ignore $x$, run $M$ on $w$, and accept if $M$ accepts.",
+       "The map from $\\langle M, w \\rangle$ to $\\langle M' \\rangle$ is computable: it only writes a description.",
+       "If $M$ accepts $w$ then $M'$ accepts every input, in particular 101. If $M$ does not accept $w$ then $M'$ accepts nothing.",
+       "So $\\langle M, w \\rangle \\in A_{TM}$ iff $\\langle M' \\rangle \\in L$, and $L$ is undecidable. It is recognisable: simulate $M$ on 101."
+      ],
+      "answer": "Undecidable by $A_{TM} \\le_m L$; recognisable by direct simulation."
+     },
+     "faded": {
+      "q": "Classify $TWO = \\{\\langle M \\rangle : L(M)$ contains at least two strings$\\}$ as decidable, recognisable but undecidable, or not recognisable.",
+      "given": [
+       "The machine $M'$ that ignores its input and runs $M$ on $w$ has language $\\Sigma^*$ if $M$ accepts $w$ and the empty language otherwise."
+      ],
+      "todo": [
+       "State the reduction and its direction, and check both directions of correctness.",
+       "Give a recogniser for $TWO$ that cannot get stuck on one looping simulation."
+      ],
+      "answer": "Recognisable but undecidable. $A_{TM} \\le_m TWO$ through $M'$: $\\Sigma^*$ has at least two strings and the empty language has none. Recogniser: for $t = 1, 2, \\dots$ run $M$ for $t$ steps on each of the first $t$ strings and accept once two different strings have been accepted."
+     },
+     "form_a": [
+      {
+       "q": "Decidable or undecidable, with justification: $\\{\\langle M \\rangle : M$ halts within 100 steps on every input$\\}$.",
+       "a": "Decidable. In 100 steps the head can read only the first 100 tape cells, so the behaviour on a long input is the same as on its prefix of length 100. Simulate $M$ for 100 steps on every string of length at most 100 (finitely many) and accept iff all of them halt. Rice's theorem does not apply: the property is about the machine's running time, not about its language.",
+       "points": 5
+      },
+      {
+       "q": "Give a mapping reduction that proves $ALL = \\{\\langle M \\rangle : L(M) = \\Sigma^*\\}$ undecidable. State the direction, the construction and both directions of correctness.",
+       "a": "Direction: $A_{TM} \\le_m ALL$. Construction: from $\\langle M, w \\rangle$ build $M'$ that on input $x$ ignores $x$, runs $M$ on $w$ and accepts if $M$ accepts. If $M$ accepts $w$, then $L(M') = \\Sigma^*$, so $\\langle M' \\rangle \\in ALL$. If $M$ does not accept $w$, then $L(M')$ is empty, so $\\langle M' \\rangle \\notin ALL$. The map is computable, and $A_{TM}$ is undecidable, so $ALL$ is undecidable.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Decidable or undecidable, with justification: $\\{\\langle M, w \\rangle : M$ on input $w$ never moves its head beyond the first $|w| + 3$ tape cells$\\}$.",
+       "a": "Decidable. While the head stays inside the first $n + 3$ cells, with $n = |w|$, there are at most $|Q| \\cdot (n+3) \\cdot |\\Gamma|^{n+3}$ configurations. Simulate $M$ on $w$: reject if the head leaves the region; accept if $M$ halts inside it; accept if the number of steps exceeds the bound, because then a configuration has repeated and $M$ loops inside the region forever. Rice's theorem does not apply: the property is not a property of $L(M)$.",
+       "points": 5
+      },
+      {
+       "q": "Give a mapping reduction that proves $ONE = \\{\\langle M \\rangle : L(M)$ contains exactly one string$\\}$ undecidable. State the direction, the construction and both directions of correctness.",
+       "a": "Direction: $A_{TM} \\le_m ONE$. Construction: from $\\langle M, w \\rangle$ build $M'$ that on input $x$ rejects if $x \\ne 0$, and otherwise runs $M$ on $w$ and accepts if $M$ accepts. If $M$ accepts $w$, then $L(M') = \\{0\\}$, exactly one string. If $M$ does not accept $w$, then $L(M')$ is empty. The map is computable, and $A_{TM}$ is undecidable, so $ONE$ is undecidable.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book what a mapping reduction is and why its direction matters when you prove a problem undecidable.",
+      "key_points": [
+       "$A \\le_m B$ means there is a computable function $f$ with $x \\in A$ iff $f(x) \\in B$ for every $x$.",
+       "The function must halt on every input and it only transforms the instance; it does not solve it.",
+       "A decider for $B$ composed with $f$ would decide $A$, so $A$ is no harder than $B$.",
+       "To prove $B$ undecidable you reduce a known undecidable problem to $B$, never $B$ to the known problem.",
+       "Both directions of the iff must be checked: members map to members and non-members map to non-members."
+      ]
+     }
+    },
+    {
+     "id": "u05",
+     "title": "Time complexity, NP and NP-completeness",
+     "pointer": "Chapter 7 (measuring complexity, P, NP, NP-completeness, the Cook-Levin theorem, further NP-complete problems)",
+     "book_exercises": "Chapter 7 exercises on membership in P and NP, and the problems that ask for an NP-completeness proof",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "Define NP in terms of verifiers.",
+       "a": "A language is in NP if there is a polynomial-time verifier $V$ such that $x$ is in the language exactly when some certificate $c$ of length polynomial in $|x|$ makes $V$ accept $\\langle x, c \\rangle$."
+      },
+      {
+       "q": "To prove a new problem $B$ NP-hard, in which direction must the polynomial-time reduction go?",
+       "a": "From a known NP-complete problem $A$ to $B$, that is $A \\le_p B$. Reducing $B$ to $A$ only shows that $B$ is no harder than $A$."
+      }
+     ],
+     "worked": {
+      "q": "Apply the standard reduction from 3SAT to CLIQUE to $\\varphi = (x \\lor y \\lor \\lnot z) \\land (\\lnot x \\lor \\lnot y \\lor z) \\land (x \\lor \\lnot y \\lor z)$. Give the number of nodes, the number of edges, the target $k$, and a clique that comes from a satisfying assignment.",
+      "steps": [
+       "One node per literal occurrence: 3 clauses of 3 literals give 9 nodes, and $k = 3$.",
+       "Join two nodes iff they lie in different clauses and are not contradictory ($x$ against $\\lnot x$).",
+       "There are $3 \\cdot 9 = 27$ pairs of nodes in different clauses.",
+       "Contradictory pairs: clauses 1 and 2 give 3 (on $x$, $y$, $z$), clauses 1 and 3 give 2 (on $y$, $z$), clauses 2 and 3 give 1 (on $x$): 6 in total.",
+       "Edges: $27 - 6 = 21$.",
+       "The assignment $x = 1, y = 0, z = 0$ satisfies $\\varphi$; pick the true literals $x$ in clause 1, $\\lnot y$ in clause 2 and $x$ in clause 3."
+      ],
+      "answer": "9 nodes, 21 edges, $k = 3$; one clique is $x$ (clause 1), $\\lnot y$ (clause 2), $x$ (clause 3)."
+     },
+     "faded": {
+      "q": "Apply the standard reduction from 3SAT to VERTEX-COVER to the same formula $\\varphi$ (3 variables, 3 clauses). Give the number of nodes, the number of edges and the target $k$.",
+      "given": [
+       "Each variable becomes two nodes joined by an edge; each clause becomes a triangle; each triangle node is joined to the variable node with the same label."
+      ],
+      "todo": [
+       "Count nodes and edges for $m$ variables and $l$ clauses.",
+       "State $k$ and say which nodes a satisfying assignment puts into the cover."
+      ],
+      "answer": "Nodes $2m + 3l = 15$, edges $m + 3l + 3l = 21$, $k = m + 2l = 9$. The cover takes the true literal of each variable gadget and, in each triangle, the two nodes other than one chosen true literal."
+     },
+     "form_a": [
+      {
+       "q": "Apply the reduction from 3SAT to CLIQUE to $\\varphi = (x \\lor y \\lor \\lnot z) \\land (\\lnot x \\lor y \\lor z) \\land (x \\lor \\lnot y \\lor z) \\land (\\lnot x \\lor \\lnot y \\lor \\lnot z)$. Give the number of nodes, the number of edges, $k$, and a clique that comes from a satisfying assignment.",
+       "a": "12 nodes and $k = 4$. Pairs in different clauses: $6 \\cdot 9 = 54$. Each of the 6 pairs of clauses differs in the sign of exactly two variables, so there are 12 contradictory pairs and $54 - 12 = 42$ edges. A satisfying assignment is $x = y = z = 0$; a clique is $\\lnot z$ (clause 1), $\\lnot x$ (clause 2), $\\lnot y$ (clause 3), $\\lnot x$ (clause 4). Other correct cliques exist; a marker checks that the four literals are pairwise consistent and one comes from each clause.",
+       "points": 5
+      },
+      {
+       "q": "Let $CI = \\{\\langle G, k \\rangle : G$ has a clique of size $k$ and an independent set of size $k\\}$. Prove that $CI$ is NP-complete. State the direction of the reduction and the correctness steps.",
+       "a": "(1) In NP: the certificate is the two vertex sets; check sizes, all edges present in the first and none in the second. (2) Hardness by $CLIQUE \\le_p CI$. (3) Map $\\langle G, k \\rangle$ with $k \\ge 2$ to $\\langle G', k \\rangle$ where $G'$ is $G$ plus $k$ new isolated vertices (instances with $k \\le 1$ are solved directly and mapped to a fixed yes or no instance). (4) $G'$ always has an independent set of size $k$, the new vertices. (5) A clique of size $k \\ge 2$ cannot use an isolated vertex, so $G'$ has a $k$-clique iff $G$ has one. The map takes polynomial time.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Apply the reduction from 3SAT to CLIQUE to $\\varphi = (w \\lor x \\lor \\lnot y) \\land (\\lnot w \\lor y \\lor z) \\land (\\lnot x \\lor \\lnot z \\lor w)$. Give the number of nodes, the number of edges, $k$, and a clique that comes from a satisfying assignment.",
+       "a": "9 nodes and $k = 3$. Pairs in different clauses: 27. Contradictory pairs: clauses 1 and 2 give 2 (on $w$, $y$), clauses 1 and 3 give 1 (on $x$), clauses 2 and 3 give 2 (on $w$, $z$): 5 in total, so $27 - 5 = 22$ edges. A satisfying assignment is $w = 1, y = 1$ with $x, z$ arbitrary; a clique is $w$ (clause 1), $y$ (clause 2), $w$ (clause 3). Other correct cliques exist; a marker checks that the three literals are pairwise consistent and one comes from each clause.",
+       "points": 5
+      },
+      {
+       "q": "Let $VI = \\{\\langle G, k \\rangle : G$ has a vertex cover of size at most $k$ and an independent set of size at least $k\\}$. Prove that $VI$ is NP-complete. State the direction of the reduction and the correctness steps.",
+       "a": "(1) In NP: the certificate is the two vertex sets; check sizes, that every edge has an endpoint in the first and that no edge lies inside the second. (2) Hardness by $VERTEX\\,COVER \\le_p VI$. (3) Map $\\langle G, k \\rangle$ to $\\langle G', k \\rangle$ where $G'$ is $G$ plus $k$ new isolated vertices. (4) $G'$ always has an independent set of size $k$, the new vertices. (5) Isolated vertices touch no edge, so a set covers all edges of $G'$ iff its part inside $G$ covers all edges of $G$; hence $G'$ has a cover of size at most $k$ iff $G$ has one. The map takes polynomial time.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book the idea of the proof of the Cook-Levin theorem: how an accepting computation of a nondeterministic polynomial-time machine becomes a satisfiable formula.",
+      "key_points": [
+       "An accepting computation on an input of length $n$ is written as a tableau of $n^k$ rows by $n^k$ cells, one configuration per row.",
+       "There is a Boolean variable for each cell and each possible symbol, saying that the cell holds that symbol.",
+       "One part of the formula says every cell holds exactly one symbol, one says the first row is the start configuration on the input, and one says some cell holds the accept state.",
+       "The move part says every window of 2 by 3 cells is one that the transition function allows, which forces each row to follow legally from the one above.",
+       "The formula has polynomial size, is built in polynomial time, and is satisfiable iff the machine has an accepting computation on the input."
+      ]
+     }
+    },
+    {
+     "id": "u06",
+     "title": "Space complexity: Savitch, PSPACE-completeness, L and NL",
+     "pointer": "Chapter 8 (Savitch's theorem, PSPACE, PSPACE-completeness of TQBF, L and NL, NL-completeness, NL equals coNL)",
+     "book_exercises": "Chapter 8 problems on membership in PSPACE and NL and on PSPACE-completeness of games",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "Why is SAT solvable in linear space although no polynomial-time algorithm for it is known?",
+       "a": "Space can be reused: try the assignments one after another, keeping only the current assignment, and erase the work between tries. Time cannot be reused, and there are $2^n$ assignments."
+      },
+      {
+       "q": "State Savitch's theorem and one consequence.",
+       "a": "For $f(n) \\ge \\log n$, every language decided nondeterministically in space $f(n)$ is decided deterministically in space $f(n)^2$. Consequences: NPSPACE equals PSPACE, and NL is contained in deterministic space $\\log^2 n$."
+      }
+     ],
+     "worked": {
+      "q": "The recursive reachability procedure behind Savitch's theorem asks whether $v$ is reachable from $u$ in at most $t$ steps by trying every midpoint $w$ and recursing twice with $t/2$. For a graph with $n = 1024$ nodes and $t = 1024$, give the recursion depth, the space used, and the order of the number of calls.",
+      "steps": [
+       "Each level halves $t$, so from 1024 down to 1 there are $\\log_2 1024 = 10$ levels.",
+       "A stack frame holds $u$, $v$ and the current midpoint $w$: three node names of 10 bits each, about 30 bits plus a small counter.",
+       "Space is depth times frame size: about $10 \\cdot 30 = 300$ bits, which is $O(\\log^2 n)$.",
+       "Each level multiplies the number of calls by about $2n$, so the running time is about $(2n)^{\\log_2 n}$, here $2048^{10} = 2^{110}$ calls.",
+       "The procedure saves space by spending time: breadth-first search would use 1024 bits and polynomial time."
+      ],
+      "answer": "Depth 10, about 300 bits of stack, and on the order of $2^{110}$ calls."
+     },
+     "faded": {
+      "q": "Decide whether $\\forall x \\, \\exists y \\, \\forall z \\, [(x \\lor y) \\land (\\lnot y \\lor z \\lor \\lnot x)]$ is true, and say how much space the recursive evaluation of a quantified formula with $m$ variables needs.",
+      "given": [
+       "The formula is true iff the player who picks $y$ has a reply to each value of $x$ that makes the matrix true for both values of $z$."
+      ],
+      "todo": [
+       "Find the reply $y$ for $x = 0$ and for $x = 1$ and check both values of $z$.",
+       "Count the recursion depth and the size of one frame."
+      ],
+      "answer": "True. For $x = 0$ choose $y = 1$ (the second clause holds through $\\lnot x$); for $x = 1$ choose $y = 0$ (the second clause holds through $\\lnot y$). The recursion has depth $m$ and stores one bit per level plus the formula, so it uses linear space."
+     },
+     "form_a": [
+      {
+       "q": "Decide whether $\\exists x \\, \\forall y \\, \\exists z \\, [(x \\lor \\lnot y \\lor z) \\land (\\lnot x \\lor y \\lor \\lnot z) \\land (y \\lor z)]$ is true. Justify with the winning choices.",
+       "a": "True. Choose $x = 0$; then the second clause holds and the rest is $(\\lnot y \\lor z) \\land (y \\lor z)$, which $z = 1$ satisfies for both values of $y$. (The choice $x = 1$ fails: for $y = 0$ the second clause forces $z = 0$ and the third clause forces $z = 1$.)",
+       "points": 5
+      },
+      {
+       "q": "Show that $CYCLE = \\{\\langle G \\rangle : G$ is a directed graph that contains a directed cycle$\\}$ is in NL. State what the machine stores.",
+       "a": "Guess a start node $v$. Then repeatedly guess an edge out of the current node and follow it, counting steps; accept if the walk returns to $v$ after at least one step, reject when the counter exceeds the number of nodes $n$. The machine stores $v$, the current node and the counter, each of $O(\\log n)$ bits, so it runs in nondeterministic logarithmic space. An accepting branch exists iff some cycle exists.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Decide whether $\\forall x \\, \\exists y \\, \\forall z \\, [(x \\lor y \\lor z) \\land (\\lnot x \\lor \\lnot y \\lor z) \\land (\\lnot y \\lor \\lnot z)]$ is true. Justify with the winning choices.",
+       "a": "False. Take $x = 0$. If $y = 1$, the third clause fails for $z = 1$. If $y = 0$, the first clause fails for $z = 0$. So no reply $y$ works for $x = 0$. (For $x = 1$ the reply $y = 0$ would work, but the universal player moves first.)",
+       "points": 5
+      },
+      {
+       "q": "Show that $SC = \\{\\langle G \\rangle : G$ is a strongly connected directed graph$\\}$ is in NL. State what the machine stores.",
+       "a": "Loop deterministically over all ordered pairs $(u, v)$ of nodes. For each pair, guess a path from $u$ one edge at a time, counting steps; if $v$ is not reached within $n$ steps, reject; otherwise go on to the next pair. Accept after the last pair. The machine stores $u$, $v$, the current node and a counter, each of $O(\\log n)$ bits. An accepting branch exists iff every pair is connected by a path.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book why PSPACE is contained in EXPTIME and why NL is contained in P.",
+      "key_points": [
+       "A configuration is the state, the head positions and the contents of the work tape.",
+       "A machine that uses space $f(n)$ has at most $2^{O(f(n))}$ configurations when $f(n) \\ge \\log n$.",
+       "A deterministic machine that halts never repeats a configuration, so its running time is at most the number of configurations.",
+       "For polynomial $f$ this gives time $2^{n^{O(1)}}$, so PSPACE is contained in EXPTIME.",
+       "For a nondeterministic machine with logarithmic space the configuration graph has polynomially many nodes, and acceptance is reachability in that graph, which takes polynomial time; so NL is contained in P."
+      ]
+     }
+    },
+    {
+     "id": "u07",
+     "title": "Hierarchy theorems, relativization and probabilistic algorithms",
+     "pointer": "Chapter 9, the sections on the hierarchy theorems and on relativization; Chapter 10, the section on probabilistic algorithms (BPP)",
+     "book_exercises": "Chapter 9 problems on which class separations follow from the hierarchy theorems",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "In one sentence each, what do the space and time hierarchy theorems prove?",
+       "a": "Space: for space constructible $f$, some language is decidable in space $O(f(n))$ but not in space $o(f(n))$. Time: for time constructible $t$, some language is decidable in time $O(t(n))$ but not in time $o(t(n)/\\log t(n))$."
+      },
+      {
+       "q": "Why can the error bound $1/3$ in the definition of BPP be replaced by $2^{-n}$ without changing the class?",
+       "a": "Run the algorithm polynomially many times independently and take the majority answer. By a Chernoff bound the probability that the majority is wrong falls exponentially in the number of runs."
+      }
+     ],
+     "worked": {
+      "q": "Does the time hierarchy theorem separate $TIME(2^n)$ from $TIME(2^{2n})$? Does it separate $TIME(2^n)$ from $TIME(n 2^n)$?",
+      "steps": [
+       "The theorem separates $TIME(s(n))$ from $TIME(t(n))$ when $s(n) = o(t(n)/\\log t(n))$.",
+       "First pair: $t(n)/\\log t(n) = 2^{2n}/(2n)$, and $2^n \\cdot 2n / 2^{2n} = 2n/2^n \\to 0$, so the condition holds.",
+       "Second pair: $t(n)/\\log t(n) = n 2^n/(n + \\log n)$, which is about $2^n$, so $2^n$ is not little-o of it.",
+       "So the theorem in this form says nothing about the second pair."
+      ],
+      "answer": "$TIME(2^n) \\subsetneq TIME(2^{2n})$ follows; for $TIME(n 2^n)$ the theorem as stated gives no separation."
+     },
+     "faded": {
+      "q": "Does the time hierarchy theorem separate $TIME(n^2)$ from $TIME(n^2 \\log^2 n)$? From $TIME(n^2 \\log n)$?",
+      "given": [
+       "For $t(n) = n^2 \\log^2 n$, $\\log t(n)$ is about $2 \\log n$, so $t(n)/\\log t(n)$ is about $\\frac{1}{2} n^2 \\log n$."
+      ],
+      "todo": [
+       "Compare $n^2$ with that bound.",
+       "Repeat the calculation for $t(n) = n^2 \\log n$."
+      ],
+      "answer": "Yes for $n^2 \\log^2 n$, since $n^2 = o(n^2 \\log n)$. No conclusion for $n^2 \\log n$: there $t(n)/\\log t(n)$ is about $\\frac{1}{2} n^2$, and $n^2$ is not little-o of it."
+     },
+     "form_a": [
+      {
+       "q": "For each pair say whether the containment is known to be strict or is open, and name the theorem: (a) $TIME(n^2) \\subseteq TIME(n^4)$; (b) $L \\subseteq PSPACE$; (c) $P \\subseteq PSPACE$; (d) $PSPACE \\subseteq EXPSPACE$.",
+       "a": "(a) Strict, time hierarchy theorem ($n^2 = o(n^4/\\log n)$). (b) Strict, space hierarchy theorem ($\\log n = o(n)$). (c) Open. (d) Strict, space hierarchy theorem.",
+       "points": 5
+      },
+      {
+       "q": "A probabilistic algorithm gives the wrong answer with probability $1/4$ on each independent run. What is the probability that the majority of 5 runs is wrong? Give an exact fraction.",
+       "a": "The majority is wrong when at least 3 runs are wrong: $\\binom{5}{3}(1/4)^3(3/4)^2 + \\binom{5}{4}(1/4)^4(3/4) + (1/4)^5 = (90 + 15 + 1)/1024 = 53/512 \\approx 0.104$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "For each pair say whether the containment is known to be strict or is open, and name the theorem: (a) $SPACE(n) \\subseteq SPACE(n \\log n)$; (b) $NL \\subseteq PSPACE$; (c) $NP \\subseteq PSPACE$; (d) $P \\subseteq EXPTIME$.",
+       "a": "(a) Strict, space hierarchy theorem. (b) Strict: Savitch's theorem puts NL inside $SPACE(\\log^2 n)$, and the space hierarchy theorem separates that from $SPACE(n)$. (c) Open. (d) Strict, time hierarchy theorem.",
+       "points": 5
+      },
+      {
+       "q": "A probabilistic algorithm gives the wrong answer with probability $1/3$ on each independent run. What is the probability that the majority of 5 runs is wrong? Give an exact fraction.",
+       "a": "The majority is wrong when at least 3 runs are wrong: $\\binom{5}{3}(1/3)^3(2/3)^2 + \\binom{5}{4}(1/3)^4(2/3) + (1/3)^5 = (40 + 10 + 1)/243 = 17/81 \\approx 0.210$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book how the proof of the space hierarchy theorem builds a language that needs space $f(n)$.",
+      "key_points": [
+       "A machine $D$ first marks off $f(n)$ tape cells, which is possible because $f$ is space constructible.",
+       "On an input of the form $\\langle M \\rangle 10^*$ it simulates $M$ on that same input inside the marked space.",
+       "If the simulation tries to leave the marked space, or runs for more than $2^{f(n)}$ steps, $D$ rejects, so $D$ always halts.",
+       "Otherwise $D$ gives the opposite answer to $M$, so $D$ differs from every machine it can simulate to the end.",
+       "The padding $10^*$ is needed because a machine using $o(f(n))$ space fits inside the bound only for long enough inputs, and the simulation costs a constant factor."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "arora_barak",
+   "title": "Computational Complexity: A Modern Approach",
+   "authors": "Sanjeev Arora and Boaz Barak",
+   "kind": "book",
+   "tier": "core",
+   "why": "Its chapter on interactive proofs gives the sum-check protocol and IP = PSPACE, the proof most likely to be picked for the recorded defence and the subject of the first problem sets.",
+   "edition": "Cambridge University Press, 2009, first edition (the authors' draft on the book's site has the same chapter 8)",
+   "access": "Free online: https://theory.cs.princeton.edu/complexity/",
+   "checked": "memory",
+   "quarter": "Q6",
+   "feeds": [
+    "general",
+    "artifact"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Interactive proofs: definitions, private coins and public coins",
+     "pointer": "Chapter 8, the opening sections: interactive proofs with a deterministic verifier, the class IP, the protocol for graph nonisomorphism, public coins and AM, the set lower bound protocol",
+     "book_exercises": "",
+     "hours": 4,
+     "pre": [
+      {
+       "q": "Why does an interactive proof with a deterministic verifier recognise nothing beyond NP?",
+       "a": "The prover can predict every question of a deterministic verifier, so the whole transcript can be written down in advance as a certificate and checked in polynomial time."
+      },
+      {
+       "q": "State completeness and soundness for the class IP.",
+       "a": "Completeness: for $x$ in the language some prover makes the verifier accept with probability at least $2/3$. Soundness: for $x$ outside the language no prover, however powerful, makes the verifier accept with probability above $1/3$."
+      }
+     ],
+     "worked": {
+      "q": "In the private-coin protocol for graph nonisomorphism the verifier picks a secret bit $b$, sends a random relabelling $H$ of $G_b$, and accepts if the prover returns $b$. With $G_0$ the cycle 1-2-3-4-1 and $G_1$ the path 1-2-3-4 with the extra edge 1-3, the verifier sends $H$ with edges 1-3, 3-2, 2-4, 4-1. What does the honest prover answer, and why can it always answer correctly here?",
+      "steps": [
+       "$G_0$ has degree sequence 2, 2, 2, 2; $G_1$ has degrees 2, 2, 3, 1, so the graphs are not isomorphic.",
+       "$H$ is the cycle 1-3-2-4-1: every node has degree 2.",
+       "So $H$ is isomorphic to $G_0$ and not to $G_1$; the prover answers $b = 0$.",
+       "Whenever the two graphs are not isomorphic, $H$ is isomorphic to exactly one of them, and an unbounded prover can find which."
+      ],
+      "answer": "The prover answers 0; completeness is perfect because a relabelling of $G_b$ is isomorphic to only one of two nonisomorphic graphs."
+     },
+     "faded": {
+      "q": "Suppose the two graphs in the protocol are in fact isomorphic. How many independent rounds make the chance that a cheating prover passes all of them fall below $10^{-6}$?",
+      "given": [
+       "When the graphs are isomorphic, $H$ has the same distribution for $b = 0$ and $b = 1$, so the prover's answer is independent of $b$."
+      ],
+      "todo": [
+       "State the success probability for one round.",
+       "Find the smallest $k$ with that probability to the power $k$ below $10^{-6}$."
+      ],
+      "answer": "One round succeeds with probability exactly $1/2$. $2^{-19} \\approx 1.9 \\cdot 10^{-6}$ and $2^{-20} \\approx 9.5 \\cdot 10^{-7}$, so 20 rounds."
+     },
+     "form_a": [
+      {
+       "q": "The graph nonisomorphism protocol is run for 7 independent rounds on two graphs that are isomorphic. What is the largest probability with which any prover passes all rounds, and why can no strategy beat it? How many rounds push it to at most $0.001$?",
+       "a": "$2^{-7} = 1/128$. A random relabelling of $G_0$ and a random relabelling of $G_1$ have the same distribution when the graphs are isomorphic, so the message carries no information about $b$ and any answer is right with probability exactly $1/2$ per round. $2^{-10} = 1/1024 \\le 0.001$ while $2^{-9} > 0.001$, so 10 rounds.",
+       "points": 5
+      },
+      {
+       "q": "In the set lower bound protocol the prover claims $|S| \\ge K$ with $K = 100$. The verifier hashes into $\\{0,1\\}^k$ with $2^{k-2} < K \\le 2^{k-1}$ using a pairwise independent hash function and a random target $y$. Find $k$ and $p = K/2^k$, and give the bounds on the acceptance probability when $|S| \\ge K$ and when $|S| \\le K/2$.",
+       "a": "$k = 8$, since $64 < 100 \\le 128$. $p = 100/256 \\approx 0.391$. If $|S| \\ge K$ the target has a preimage in $S$ with probability at least $\\frac{3}{4} p \\approx 0.293$ (inclusion and exclusion with pairwise independence). If $|S| \\le K/2$ the probability is at most $p/2 \\approx 0.195$ (union bound). The gap is then amplified by repetition.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "In the protocol for quadratic nonresiduosity modulo the prime 23, the claim is that $a = 5$ is not a square. The verifier picks $r = 7$ and a secret bit, and sends $15$, which is either $r^2$ or $a r^2$ modulo 23. What does the honest prover answer and why? If $a$ were a square, what is the largest probability of passing 8 independent rounds?",
+       "a": "The squares modulo 23 are 1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18. The number 15 is not among them, so it must be $a r^2$ (indeed $5 \\cdot 49 = 245 \\equiv 15$) and the prover answers that the bit was 1. If $a$ were a square, both kinds of message would be uniformly random squares, so each answer is right with probability $1/2$ and 8 rounds pass with probability $2^{-8} = 1/256$.",
+       "points": 5
+      },
+      {
+       "q": "In the set lower bound protocol the prover claims $|S| \\ge K$ with $K = 1000$. The verifier hashes into $\\{0,1\\}^k$ with $2^{k-2} < K \\le 2^{k-1}$ using a pairwise independent hash function and a random target $y$. Find $k$ and $p = K/2^k$, and give the bounds on the acceptance probability when $|S| \\ge K$ and when $|S| \\le K/2$.",
+       "a": "$k = 11$, since $512 < 1000 \\le 1024$. $p = 1000/2048 \\approx 0.488$. If $|S| \\ge K$ the acceptance probability is at least $\\frac{3}{4} p \\approx 0.366$. If $|S| \\le K/2$ it is at most $p/2 \\approx 0.244$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book why the private-coin protocol for graph nonisomorphism convinces the verifier, and what changes when the coins must be public.",
+      "key_points": [
+       "The verifier hides a bit $b$ and sends a random relabelling of $G_b$.",
+       "If the graphs are not isomorphic, an all-powerful prover can tell which graph the message came from, so it always answers correctly.",
+       "If they are isomorphic, the message has the same distribution for both bits, so any prover is right with probability one half per round.",
+       "With public coins the prover sees the randomness, so hiding a bit is impossible and this protocol breaks.",
+       "The public-coin version instead has the prover show that a set built from the two graphs is large, using a random hash function and the set lower bound protocol."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "The sum-check protocol and IP = PSPACE",
+     "pointer": "Chapter 8, the section proving IP = PSPACE: arithmetization, the sum-check protocol, and the protocol for TQBF",
+     "book_exercises": "",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "What is arithmetization of a Boolean formula?",
+       "a": "Replacing the formula by a polynomial that agrees with it on 0 and 1: $x \\land y$ becomes $xy$, $\\lnot x$ becomes $1 - x$, and $x \\lor y$ becomes $1 - (1-x)(1-y)$. The polynomial can then be evaluated at any field element."
+      },
+      {
+       "q": "Why is it useful for an interactive proof that two different polynomials of degree at most $d$ over a field agree on at most $d$ points?",
+       "a": "If a cheating prover sends a polynomial different from the true one, a random evaluation point exposes the difference except with probability at most $d$ divided by the field size."
+      }
+     ],
+     "worked": {
+      "q": "Run the sum-check protocol over $\\mathbb{F}_{13}$ for $g(x_1, x_2, x_3) = x_1 x_2 + 2 x_3$ summed over $\\{0,1\\}^3$, with the verifier's random points $r_1 = 3$, $r_2 = 5$, $r_3 = 7$. Give every message and every check.",
+      "steps": [
+       "Claimed sum: $x_1 x_2$ contributes 2 and $2x_3$ contributes $2 \\cdot 4 = 8$, so the claim is 10.",
+       "Round 1: $s_1(X) = \\sum_{x_2, x_3} (X x_2 + 2 x_3) = 2X + 4$. Check: $s_1(0) + s_1(1) = 4 + 6 = 10$.",
+       "The verifier sends $r_1 = 3$; the new claim is $s_1(3) = 10$.",
+       "Round 2: $s_2(X) = \\sum_{x_3} (3X + 2x_3) = 6X + 2$. Check: $s_2(0) + s_2(1) = 2 + 8 = 10$. New claim $s_2(5) = 32 \\bmod 13 = 6$.",
+       "Round 3: $s_3(X) = 15 + 2X = 2 + 2X$. Check: $s_3(0) + s_3(1) = 2 + 4 = 6$. New claim $s_3(7) = 16 \\bmod 13 = 3$.",
+       "Final check: the verifier evaluates $g(3, 5, 7) = 15 + 14 = 29 \\bmod 13 = 3$ itself, which matches."
+      ],
+      "answer": "Sum 10; messages $2X + 4$, $6X + 2$, $2X + 2$; intermediate claims 10, 6, 3; the final evaluation $g(3,5,7) = 3$ matches and the verifier accepts."
+     },
+     "faded": {
+      "q": "Arithmetize $\\varphi = (x_1 \\lor \\lnot x_2) \\land (x_2 \\lor x_3)$, give the number of satisfying assignments, and give the prover's first sum-check message for that count.",
+      "given": [
+       "$P(x_1, x_2, x_3) = (1 - (1 - x_1) x_2)(1 - (1 - x_2)(1 - x_3))$."
+      ],
+      "todo": [
+       "Sum $P$ over $x_2, x_3 \\in \\{0,1\\}$ with $x_1$ left as the variable $X$.",
+       "Check that the message at 0 plus the message at 1 gives the count."
+      ],
+      "answer": "For $x_2 = 0$ the polynomial is $x_3$, which sums to 1; for $x_2 = 1$ it is $X$, counted twice. So $s_1(X) = 1 + 2X$, and $s_1(0) + s_1(1) = 1 + 3 = 4$ satisfying assignments."
+     },
+     "form_a": [
+      {
+       "q": "Run the sum-check protocol over $\\mathbb{F}_{11}$ for $g(x_1, x_2, x_3) = 2 x_1 x_2 + x_2 x_3 + 3 x_1$ summed over $\\{0,1\\}^3$, with random points $r_1 = 4$, $r_2 = 6$, $r_3 = 9$. Give the claimed sum, the three messages, the claim after each round and the final check.",
+       "a": "Sum 7. $s_1(X) = 5X + 1$ (check $1 + 6 = 7$); claim $s_1(4) = 21 \\bmod 11 = 10$. $s_2(X) = 6X + 2$ (check $2 + 8 = 10$); claim $s_2(6) = 38 \\bmod 11 = 5$. $s_3(X) = 6X + 5$ (check $5 + 0 = 5$); claim $s_3(9) = 59 \\bmod 11 = 4$. Final check: $g(4, 6, 9) = 48 + 54 + 12 = 114 \\bmod 11 = 4$, accept.",
+       "points": 5
+      },
+      {
+       "q": "A sum-check instance has $n = 20$ variables and degree at most $d = 3$ in each variable. Bound the probability that a prover with a false claim is accepted over a field of size $p$, name the two facts the bound rests on, and find the smallest prime $p$ that makes the bound at most 1 percent.",
+       "a": "At most $nd/p = 60/p$. Facts: in the first round where the prover's polynomial differs from the true one, the two agree at the random point with probability at most $d/p$ (a nonzero polynomial of degree $d$ has at most $d$ roots); a union bound over the $n$ rounds gives $nd/p$. $60/p \\le 0.01$ needs $p \\ge 6000$; the smallest such prime is 6007.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Run the sum-check protocol over $\\mathbb{F}_{17}$ for $g(x_1, x_2, x_3) = x_1 x_3 + 3 x_2 + x_1 x_2 x_3$ summed over $\\{0,1\\}^3$, with random points $r_1 = 5$, $r_2 = 2$, $r_3 = 11$. Give the claimed sum, the three messages, the claim after each round and the final check.",
+       "a": "Sum 15. $s_1(X) = 3X + 6$ (check $6 + 9 = 15$); claim $s_1(5) = 21 \\bmod 17 = 4$. $s_2(X) = 11X + 5$ (check $5 + 16 = 21 \\equiv 4$); claim $s_2(2) = 27 \\bmod 17 = 10$. $s_3(X) = 15X + 6$ (check $6 + 21 = 27 \\equiv 10$); claim $s_3(11) = 171 \\bmod 17 = 1$. Final check: $g(5, 2, 11) = 55 + 6 + 110 = 171 \\bmod 17 = 1$, accept.",
+       "points": 5
+      },
+      {
+       "q": "A sum-check instance has $n = 50$ variables and degree at most $d = 2$ in each variable. Bound the probability that a prover with a false claim is accepted over a field of size $p$, name the two facts the bound rests on, and find the smallest prime $p$ that makes the bound at most $0.001$.",
+       "a": "At most $nd/p = 100/p$. Facts: two different polynomials of degree at most $d$ agree at a random point with probability at most $d/p$, so a false claim survives a round only with that probability; a union bound over the $n$ rounds gives $nd/p$. $100/p \\le 0.001$ needs $p \\ge 100000$; the smallest such prime is 100003.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book the outline of the proof that TQBF has an interactive proof, including why plain arithmetization is not enough.",
+      "key_points": [
+       "Arithmetize the matrix, and turn each existential quantifier into a sum over 0 and 1 and each universal quantifier into a product over 0 and 1; the formula is true iff the resulting number is nonzero.",
+       "Each product can double the degree, so after many quantifiers the polynomials a prover would have to send have exponential degree.",
+       "A linearization operator on a variable replaces the polynomial by one of degree 1 in that variable that agrees with it on 0 and 1; inserting these before each quantifier keeps every degree small.",
+       "The protocol removes one operator per round: the prover sends a low-degree univariate polynomial, the verifier checks it against the current claim and replaces the variable by a random field element.",
+       "Soundness follows from the root bound and a union bound over the rounds; the other inclusion holds because an optimal prover strategy can be computed in polynomial space."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "boneh_shoup",
+   "title": "A Graduate Course in Applied Cryptography",
+   "authors": "Dan Boneh and Victor Shoup",
+   "kind": "book",
+   "tier": "core",
+   "why": "Gives the security games, the Schnorr protocol, the Fiat-Shamir transform and the lattice chapter that the cryptography problem sets and the Rust implementation are built on.",
+   "edition": "Version 0.6, January 2023",
+   "access": "Free online: https://toc.cryptobook.us/",
+   "checked": "toc_web",
+   "quarter": "Q6",
+   "feeds": [
+    "artifact",
+    "general"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Security games, advantage and the hybrid argument",
+     "pointer": "Chapter 2 (semantic security and attack games), Chapter 3 (the sections on pseudo-random generators and on composing them with a hybrid argument), Chapter 5 (the definition of security against chosen plaintext attack)",
+     "book_exercises": "",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "What is the advantage of an adversary in a two-experiment attack game, and when is a scheme called secure?",
+       "a": "The absolute difference between the probabilities that the adversary outputs 1 in experiment 0 and in experiment 1. The scheme is secure if every efficient adversary has negligible advantage."
+      },
+      {
+       "q": "Why can an encryption scheme with a deterministic encryption algorithm never be secure against chosen plaintext attack?",
+       "a": "The adversary asks for the encryption of $m_0$, then submits the challenge pair $(m_0, m_1)$ and compares the challenge ciphertext with the one it already has. It wins with advantage 1."
+      }
+     ],
+     "worked": {
+      "q": "Let $G$ be a pseudo-random generator for which every efficient distinguisher has advantage at most $\\epsilon$. Define $G'(s_1, \\dots, s_n) = G(s_1) \\| \\dots \\| G(s_n)$ with independent seeds. Outline the proof that $G'$ is secure with advantage at most $n \\epsilon$, and evaluate the bound for $n = 2^{10}$ and $\\epsilon = 2^{-80}$.",
+      "steps": [
+       "Define hybrids $H_0, \\dots, H_n$: in $H_j$ the first $j$ blocks are truly random and the remaining blocks are $G(s_i)$.",
+       "$H_0$ is the real output of $G'$ and $H_n$ is a truly random string.",
+       "Adjacent hybrids differ only in block $j$. From a distinguisher $A$ for $G'$ build $B$ against $G$: put the challenge in block $j$, fill earlier blocks with random strings and later blocks with $G$ on fresh seeds, and output what $A$ outputs.",
+       "$B$ has advantage $|p_{j-1} - p_j|$, where $p_j$ is the probability that $A$ outputs 1 on $H_j$, so each gap is at most $\\epsilon$.",
+       "By the triangle inequality $|p_0 - p_n| \\le \\sum_j |p_{j-1} - p_j| \\le n \\epsilon$.",
+       "Numbers: $2^{10} \\cdot 2^{-80} = 2^{-70}$."
+      ],
+      "answer": "Advantage at most $n \\epsilon$, here $2^{-70}$."
+     },
+     "faded": {
+      "q": "Let $G(s) = s \\| (s_1 \\land s_2)$ map 4-bit seeds to 5 bits. Distinguisher $A$ outputs 1 iff the last bit is 1; distinguisher $B$ outputs 1 iff the last bit equals the AND of the first two bits. Compute both advantages.",
+      "given": [
+       "On a truly random 5-bit string, the last bit is 1 with probability $1/2$, and it equals the AND of the first two bits with probability $1/2$."
+      ],
+      "todo": [
+       "Compute the probability that each distinguisher outputs 1 on an output of $G$.",
+       "Subtract."
+      ],
+      "answer": "On $G$ the last bit is 1 with probability $1/4$, so $A$ has advantage $|1/4 - 1/2| = 1/4$. $B$ outputs 1 with probability 1 on $G$, so its advantage is $1/2$."
+     },
+     "form_a": [
+      {
+       "q": "A public-key encryption scheme is semantically secure for a single message with advantage at most $\\epsilon$. Outline the hybrid argument showing that an adversary who submits $Q$ challenge pairs has advantage at most $Q \\epsilon$, say where the public key is needed, and evaluate the bound for $Q = 2^{20}$ and $\\epsilon = 2^{-100}$.",
+       "a": "(1) Hybrid $H_j$: the first $j$ pairs are answered with an encryption of the right-hand message, the rest with the left-hand message; $H_0$ and $H_Q$ are the two experiments. (2) Adjacent hybrids differ only in the answer to query $j$. (3) The reduction forwards query $j$ to its own single-message challenger and answers all other queries by encrypting the appropriate message itself; this is possible because it holds the public key. (4) Its advantage equals the gap between $H_{j-1}$ and $H_j$, so each gap is at most $\\epsilon$. (5) Triangle inequality: at most $Q \\epsilon = 2^{20} \\cdot 2^{-100} = 2^{-80}$.",
+       "points": 5
+      },
+      {
+       "q": "A cipher on messages in $\\mathbb{Z}_5$ encrypts $m$ as $c = (m + k) \\bmod 5$ with $k$ uniform in $\\{0, 1, 2, 3\\}$. The adversary submits $m_0 = 0$, $m_1 = 1$ and outputs 1 iff $c = 4$. Compute its advantage and show that no adversary with these two messages does better.",
+       "a": "For $m_0$ the ciphertext is uniform on $\\{0,1,2,3\\}$, so $c = 4$ never happens. For $m_1$ it is uniform on $\\{1,2,3,4\\}$, so $c = 4$ has probability $1/4$. Advantage $1/4$. No adversary does better because the advantage is at most the statistical distance of the two ciphertext distributions, which is $\\frac{1}{2}(1/4 + 0 + 0 + 0 + 1/4) = 1/4$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Let $G$ map $k$ bits to $2k$ bits with distinguishing advantage at most $\\epsilon$. Define $G_2(s)$: compute $(a, b) = G(s)$ and output $G(a) \\| G(b)$. Outline the hybrid argument that bounds the advantage against $G_2$, and evaluate the bound for $\\epsilon = 2^{-90}$.",
+       "a": "(1) $H_0$: the real output $G(a) \\| G(b)$ with $(a, b) = G(s)$. (2) $H_1$: $a$ and $b$ are truly random; a distinguisher between $H_0$ and $H_1$ gives a distinguisher for $G$ that applies $G$ to both halves of its challenge. (3) $H_2$: the first half is truly random and the second is $G(b)$; the reduction embeds its challenge as the first half and computes $G(b)$ itself. (4) $H_3$: both halves are truly random; the reduction embeds its challenge as the second half. (5) Three steps of at most $\\epsilon$ each give at most $3 \\epsilon = 3 \\cdot 2^{-90}$.",
+       "points": 5
+      },
+      {
+       "q": "A cipher on messages in $\\mathbb{Z}_7$ encrypts $m$ as $c = (m + k) \\bmod 7$ with $k$ uniform in $\\{0, 1, 2\\}$. The adversary submits $m_0 = 0$, $m_1 = 2$ and outputs 1 iff $c \\in \\{3, 4\\}$. Compute its advantage and show that no adversary with these two messages does better.",
+       "a": "For $m_0$ the ciphertext is uniform on $\\{0,1,2\\}$, so the adversary never outputs 1. For $m_1$ it is uniform on $\\{2,3,4\\}$, so it outputs 1 with probability $2/3$. Advantage $2/3$. No adversary does better because the statistical distance of the two distributions is $\\frac{1}{2}(1/3 + 1/3 + 0 + 1/3 + 1/3) = 2/3$: they overlap only at $c = 2$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book the structure of a hybrid argument and why the security loss equals the number of hybrids.",
+      "key_points": [
+       "The two experiments to be compared are joined by a chain of intermediate experiments, the hybrids.",
+       "Neighbouring hybrids differ in exactly one place where a single use of the underlying assumption applies.",
+       "For each neighbouring pair a reduction embeds its own challenge at that place and simulates everything else by itself.",
+       "The reduction must be efficient and must be able to produce the rest of the experiment without the secret it is attacking.",
+       "The triangle inequality adds the gaps, so the total advantage is at most the number of hybrids times the advantage against the assumption."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Schnorr identification: completeness, special soundness and honest-verifier zero knowledge",
+     "pointer": "Chapter 10 (the sections on cyclic groups and the discrete logarithm assumption) and Chapter 19 (the sections on Schnorr's identification protocol and the basic definitions of Sigma protocols)",
+     "book_exercises": "",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "In Schnorr's identification protocol, what does the prover show knowledge of, and what are the three messages?",
+       "a": "The discrete logarithm $\\alpha$ of the public key $u = g^\\alpha$. Messages: a commitment $u_t = g^{\\alpha_t}$ for random $\\alpha_t$, a random challenge $c$ from the verifier, and the response $\\alpha_z = \\alpha_t + \\alpha c \\bmod q$. The verifier checks $g^{\\alpha_z} = u_t \\cdot u^c$."
+      },
+      {
+       "q": "Why must the prover's random value $\\alpha_t$ never be used in two runs?",
+       "a": "Two accepting conversations with the same commitment and different challenges give two linear equations in $\\alpha$ and $\\alpha_t$, from which anyone computes $\\alpha = (\\alpha_z - \\alpha_z')/(c - c') \\bmod q$."
+      }
+     ],
+     "worked": {
+      "q": "Work in the subgroup of order $q = 11$ of $\\mathbb{Z}_{23}^*$ generated by $g = 2$. The secret key is $\\alpha = 7$. The prover picks $\\alpha_t = 5$ and the verifier sends $c = 3$. Compute the public key, the conversation, and both sides of the verification equation.",
+      "steps": [
+       "Public key: $u = 2^7 = 128 \\bmod 23 = 13$.",
+       "Commitment: $u_t = 2^5 = 32 \\bmod 23 = 9$.",
+       "Response: $\\alpha_z = 5 + 7 \\cdot 3 = 26 \\bmod 11 = 4$.",
+       "Left side: $g^{\\alpha_z} = 2^4 = 16$.",
+       "Right side: $u^c = 13^3 \\bmod 23 = 12$ (since $13^2 = 169 \\equiv 8$ and $8 \\cdot 13 = 104 \\equiv 12$), and $9 \\cdot 12 = 108 \\bmod 23 = 16$."
+      ],
+      "answer": "$u = 13$; conversation $(u_t, c, \\alpha_z) = (9, 3, 4)$; both sides equal 16, so the verifier accepts."
+     },
+     "faded": {
+      "q": "In the same group with $u = 13$, the conversations $(9, 3, 4)$ and $(9, 8, 6)$ are both accepting. Extract the secret key from them and check it.",
+      "given": [
+       "Subtracting the two response equations gives $\\alpha_z - \\alpha_z' = \\alpha (c - c') \\bmod q$."
+      ],
+      "todo": [
+       "Compute the two differences modulo 11 and the inverse of the challenge difference.",
+       "Multiply, and check that $g$ to the result equals $u$."
+      ],
+      "answer": "$\\alpha = (4 - 6)/(3 - 8) = (-2)/(-5) = 2 \\cdot 5^{-1} \\bmod 11$. Since $5 \\cdot 9 = 45 \\equiv 1$, $5^{-1} = 9$ and $\\alpha = 18 \\bmod 11 = 7$. Check: $2^7 \\bmod 23 = 13 = u$."
+     },
+     "form_a": [
+      {
+       "q": "Work in the subgroup of order $q = 23$ of $\\mathbb{Z}_{47}^*$ generated by $g = 2$. The public key is $u = 42$. Is the Schnorr conversation $(u_t, c, \\alpha_z) = (28, 5, 13)$ accepted? Show both sides of the verification equation.",
+       "a": "Left side: $2^{13} \\bmod 47 = 14$. Right side: $42^5 \\bmod 47 = 24$ and $28 \\cdot 24 = 672 \\bmod 47 = 14$. Both sides are 14, so the conversation is accepted.",
+       "points": 5
+      },
+      {
+       "q": "In the subgroup of order 23 of $\\mathbb{Z}_{47}^*$ with $g = 2$ and $u = 42$, the conversations $(28, 5, 13)$ and $(28, 17, 6)$ are both accepting. Extract the secret key with the special soundness extractor and check it.",
+       "a": "$\\alpha = (13 - 6)/(5 - 17) = 7 \\cdot (-12)^{-1} = 7 \\cdot 11^{-1} \\bmod 23$. Since $11 \\cdot 21 = 231 \\equiv 1$, the inverse is 21 and $\\alpha = 147 \\bmod 23 = 9$. Check: $2^9 = 512 \\bmod 47 = 42 = u$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Work in the subgroup of order $q = 29$ of $\\mathbb{Z}_{59}^*$ generated by $g = 4$. The public key is $u = 35$. Is the Schnorr conversation $(u_t, c, \\alpha_z) = (17, 6, 7)$ accepted? Show both sides of the verification equation.",
+       "a": "Left side: $4^7 \\bmod 59 = 41$. Right side: $35^6 \\bmod 59 = 29$ and $17 \\cdot 29 = 493 \\bmod 59 = 21$. Since $41 \\ne 21$ the conversation is rejected. (The response that would be accepted is 5, since $4^5 \\bmod 59 = 21$.)",
+       "points": 5
+      },
+      {
+       "q": "In the subgroup of order 29 of $\\mathbb{Z}_{59}^*$ with $g = 4$ and $u = 35$, the conversations $(17, 6, 5)$ and $(17, 19, 16)$ are both accepting. Extract the secret key with the special soundness extractor and check it.",
+       "a": "$\\alpha = (5 - 16)/(6 - 19) = (-11) \\cdot (-13)^{-1} = 11 \\cdot 13^{-1} \\bmod 29$. Since $13 \\cdot 9 = 117 \\equiv 1$, the inverse is 9 and $\\alpha = 99 \\bmod 29 = 12$. Check: $4^{12} \\bmod 59 = 35 = u$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book why Schnorr's protocol is honest-verifier zero knowledge and why special soundness means the prover must know the secret key.",
+      "key_points": [
+       "A simulator without the secret picks the challenge $c$ and the response $\\alpha_z$ at random first and sets $u_t = g^{\\alpha_z} u^{-c}$.",
+       "The simulated conversation is accepting and has exactly the distribution of a real conversation with an honest verifier, so real conversations reveal nothing about the secret.",
+       "The simulation fails against a verifier who chooses $c$ after seeing $u_t$ in a way that depends on it, which is why the guarantee is only for honest verifiers.",
+       "Special soundness: from two accepting conversations with the same commitment and different challenges the secret is computed as $(\\alpha_z - \\alpha_z')/(c - c')$.",
+       "A prover that succeeds with noticeable probability can be rewound to give two such conversations, so it could compute the discrete logarithm; under the discrete logarithm assumption impersonation is infeasible."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "From identification to signatures: the Fiat-Shamir transform",
+     "pointer": "Chapter 19 (the section that turns Schnorr identification into Schnorr signatures) and Chapter 20 (the section on non-interactive proofs through the Fiat-Shamir transform)",
+     "book_exercises": "",
+     "hours": 4,
+     "pre": [
+      {
+       "q": "What replaces the verifier's random challenge when Schnorr identification is turned into a signature scheme?",
+       "a": "The output of a hash function applied to the message and the commitment (and, for proofs, the statement). In the security proof the hash is modelled as a random oracle."
+      },
+      {
+       "q": "What goes wrong if the Fiat-Shamir hash of a non-interactive proof leaves out the statement being proved?",
+       "a": "The prover can fix the commitment and the response first, compute the challenge, and only then solve for a statement that makes the check pass. It obtains valid proofs for statements whose witness it does not know."
+      }
+     ],
+     "worked": {
+      "q": "Toy Schnorr signatures in the subgroup of order 11 of $\\mathbb{Z}_{23}^*$ with $g = 2$, secret key $\\alpha = 7$, public key $u = 13$, and the toy hash $H(m, u_t) = (3m + u_t) \\bmod 11$. Sign $m = 6$ with $\\alpha_t = 5$ and verify the signature.",
+      "steps": [
+       "Commitment: $u_t = 2^5 \\bmod 23 = 9$.",
+       "Challenge: $c = (3 \\cdot 6 + 9) \\bmod 11 = 27 \\bmod 11 = 5$.",
+       "Response: $\\alpha_z = 5 + 7 \\cdot 5 = 40 \\bmod 11 = 7$. The signature is $(u_t, \\alpha_z) = (9, 7)$.",
+       "Verification recomputes $c = 5$, then the left side $2^7 \\bmod 23 = 13$.",
+       "Right side: $13^5 \\bmod 23 = 4$ and $9 \\cdot 4 = 36 \\bmod 23 = 13$. The sides agree."
+      ],
+      "answer": "Signature $(9, 7)$ with challenge 5; both sides of the check equal 13."
+     },
+     "faded": {
+      "q": "With the same key and toy hash, the signer reuses $\\alpha_t = 5$ for a second message $m' = 2$ and publishes $(9, 0)$. Recover the secret key from the two signatures $(9, 7)$ on $m = 6$ and $(9, 0)$ on $m' = 2$.",
+      "given": [
+       "Both signatures have the same commitment 9, so the challenges are $c = 5$ and $c' = (3 \\cdot 2 + 9) \\bmod 11 = 4$."
+      ],
+      "todo": [
+       "Apply the special soundness formula to the two responses and challenges.",
+       "Check the result against the public key."
+      ],
+      "answer": "$\\alpha = (7 - 0)/(5 - 4) = 7 \\bmod 11$, and $2^7 \\bmod 23 = 13 = u$."
+     },
+     "form_a": [
+      {
+       "q": "Toy Schnorr signatures in the subgroup of order 23 of $\\mathbb{Z}_{47}^*$ with $g = 2$, public key $u = 42$ and toy hash $H(m, u_t) = (3m + u_t) \\bmod 23$. Is $(u_t, \\alpha_z) = (28, 7)$ a valid signature on $m = 11$? Show the challenge and both sides of the check.",
+       "a": "Challenge: $c = (33 + 28) \\bmod 23 = 15$. Left side: $2^7 \\bmod 47 = 34$. Right side: $42^{15} \\bmod 47 = 6$ and $28 \\cdot 6 = 168 \\bmod 47 = 27$. Since $34 \\ne 27$ the signature is rejected. (The same pair is a valid signature on $m = 10$, where $c = 12$ and $42^{12} \\equiv 18$, $28 \\cdot 18 \\equiv 34$.)",
+       "points": 5
+      },
+      {
+       "q": "A flawed non-interactive Schnorr proof in the subgroup of order 23 of $\\mathbb{Z}_{47}^*$ with $g = 2$ computes the challenge as $c = (2 u_t + 1) \\bmod 23$, leaving out the public key $u$. A forger picks $u_t = 3$ and $\\alpha_z = 10$. Compute the public key $u$ for which this proof verifies, and check it.",
+       "a": "$c = 7$. The check $g^{\\alpha_z} = u_t u^c$ gives $u^7 = 2^{10} \\cdot 3^{-1} \\bmod 47$. $2^{10} \\bmod 47 = 37$ and $3^{-1} = 16$, so $u^7 = 592 \\bmod 47 = 28$. Raise to $7^{-1} \\bmod 23 = 10$: $u = 28^{10} \\bmod 47 = 4$. Check: $4^7 \\bmod 47 = 28$ and $3 \\cdot 28 = 84 \\bmod 47 = 37 = 2^{10}$. The forger never needed the discrete logarithm of $u_t$, so it has a proof for a key chosen after the fact; hashing $u$ into the challenge prevents this.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Toy Schnorr signatures in the subgroup of order 29 of $\\mathbb{Z}_{59}^*$ with $g = 4$, public key $u = 35$ and toy hash $H(m, u_t) = (3m + u_t) \\bmod 29$. Is $(u_t, \\alpha_z) = (17, 19)$ a valid signature on $m = 8$? Show the challenge and both sides of the check.",
+       "a": "Challenge: $c = (24 + 17) \\bmod 29 = 12$. Left side: $4^{19} \\bmod 59 = 19$. Right side: $35^{12} \\bmod 59 = 15$ and $17 \\cdot 15 = 255 \\bmod 59 = 19$. Both sides are 19, so the signature is valid.",
+       "points": 5
+      },
+      {
+       "q": "A flawed non-interactive Schnorr proof in the subgroup of order 29 of $\\mathbb{Z}_{59}^*$ with $g = 4$ computes the challenge as $c = (2 u_t + 1) \\bmod 29$, leaving out the public key $u$. A forger picks $u_t = 5$ and $\\alpha_z = 6$. Compute the public key $u$ for which this proof verifies, and check it.",
+       "a": "$c = 11$. The check $g^{\\alpha_z} = u_t u^c$ gives $u^{11} = 4^6 \\cdot 5^{-1} \\bmod 59$. $4^6 \\bmod 59 = 25$ and $5^{-1} = 12$, so $u^{11} = 300 \\bmod 59 = 5$. Raise to $11^{-1} \\bmod 29 = 8$: $u = 5^{8} \\bmod 59 = 45$. Check: $45^{11} \\bmod 59 = 5$ and $5 \\cdot 5 = 25 \\bmod 59 = 25 = 4^6$. The forger never needed the discrete logarithm of $u_t$, so it has a proof for a key chosen after the fact; hashing $u$ into the challenge prevents this.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book why Schnorr signatures are unforgeable in the random oracle model if the discrete logarithm problem is hard.",
+      "key_points": [
+       "The challenge is the hash of the message and the commitment, and the hash is modelled as a random oracle that the reduction controls.",
+       "Signing queries are answered without the secret key by the zero-knowledge simulator, programming the oracle at the simulated point.",
+       "A forger must have asked the oracle about its forged message and commitment, otherwise it guesses the challenge only with negligible probability.",
+       "The reduction runs the forger again with the same randomness but a fresh oracle answer at that query (rewinding, the forking lemma), and gets two forgeries with the same commitment and different challenges.",
+       "Special soundness then yields the discrete logarithm of the public key; the rewinding costs a loss in the reduction that is roughly quadratic in the forger's success probability."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "Learning with errors, Regev encryption and Ring-LWE",
+     "pointer": "Chapter 17 (post-quantum cryptography from lattices): learning with errors, public-key encryption from it, and the ring variant. If the chapter in the posted version does not yet cover these, read Regev's survey The Learning with Errors Problem (2010) for the same material",
+     "book_exercises": "",
+     "hours": 4,
+     "pre": [
+      {
+       "q": "State the search version of the learning with errors problem.",
+       "a": "Given a random matrix $A$ over $\\mathbb{Z}_q$ and $b = As + e \\bmod q$, where $s$ is secret and $e$ has small entries, find $s$. The decision version asks to tell $(A, b)$ from a uniformly random pair."
+      },
+      {
+       "q": "Without the error term the secret is found by Gaussian elimination. Why does a small error defeat that method?",
+       "a": "Elimination multiplies and adds the equations with large coefficients modulo $q$, so the small errors are multiplied too and become as large as $q$; the result carries no information about $s$."
+      }
+     ],
+     "worked": {
+      "q": "Toy Ring-LWE in $R = \\mathbb{Z}_{41}[x]/(x^4 + 1)$. The secret is $s = 1 - x^2 + x^3$ and a ciphertext is $(u, v)$ with $u = 25 + 2x + 36x^2 + x^3$ and $v = 39 + 10x + 33x^2 + 2x^3$. Decrypt: compute $w = v - us$, reduce each coefficient to the range $-20$ to $20$, and decode a coefficient as 0 if its absolute value is at most 10 and as 1 otherwise.",
+      "steps": [
+       "In $R$, $x^4 = -1$, so multiplying by $x^k$ rotates the coefficients and flips the sign of those that wrap around.",
+       "$u \\cdot 1 = (25, 2, 36, 1)$ as a coefficient vector from the constant term up.",
+       "$u \\cdot x^2 = (-36, -1, 25, 2)$ and $u \\cdot x^3 = (-2, -36, -1, 25)$.",
+       "$us = u - u x^2 + u x^3 = (25 + 36 - 2, 2 + 1 - 36, 36 - 25 - 1, 1 - 2 + 25) = (59, -33, 10, 24) \\equiv (18, 8, 10, 24)$.",
+       "$w = v - us = (21, 2, 23, -22) \\equiv (-20, 2, -18, 19)$ in the centred range.",
+       "Decode: absolute values 20, 2, 18, 19 give bits 1, 0, 1, 1."
+      ],
+      "answer": "The message is $1 + x^2 + x^3$ (bits 1, 0, 1, 1)."
+     },
+     "faded": {
+      "q": "Toy Regev encryption with $q = 89$, secret $s = (3, 5, 7)$, and a bit $m$ encrypted as $(a, b)$ with $b = \\langle a, s \\rangle + e + 44m \\bmod 89$ for a small error $e$. Decrypt the ciphertexts $((10, 20, 30), 30)$ and $((6, 15, 22), 73)$.",
+      "given": [
+       "Decryption computes $d = b - \\langle a, s \\rangle \\bmod 89$ and outputs 0 if $d$ is closer to 0 (modulo 89) than to 44, and 1 otherwise."
+      ],
+      "todo": [
+       "Compute the two inner products and reduce them modulo 89.",
+       "Subtract from $b$ and round."
+      ],
+      "answer": "First: $\\langle a, s \\rangle = 340 \\equiv 73$, $d = 30 - 73 \\equiv 46$, close to 44, so $m = 1$ (error 2). Second: $\\langle a, s \\rangle = 247 \\equiv 69$, $d = 73 - 69 = 4$, close to 0, so $m = 0$ (error 4)."
+     },
+     "form_a": [
+      {
+       "q": "Toy Ring-LWE in $\\mathbb{Z}_{41}[x]/(x^4 + 1)$ with secret $s = 1 + x - x^3$. Decrypt $(u, v)$ with $u = 16 + 19x + 15x^2 + 29x^3$ and $v = 6 + 26x + 2x^2 + 29x^3$: compute $w = v - us$, centre the coefficients in $-20$ to $20$, and decode 0 if the absolute value is at most 10 and 1 otherwise. Give $us$, $w$ and the message bits.",
+       "a": "$us = 6 + 9x + 22x^2 + 28x^3$. $w = v - us = (0, 17, -20, 1)$ in the centred range. Bits 0, 1, 1, 0, so the message is $x + x^2$.",
+       "points": 5
+      },
+      {
+       "q": "In Regev encryption a ciphertext is the sum of $r$ public samples, each with error of absolute value at most $B = 3$, and decryption is correct whenever the total error is below $q/4$ in absolute value. For $q = 3329$, what is the largest $r$ for which correctness is guaranteed, and why is the condition $q/4$?",
+       "a": "The total error is at most $3r$ in absolute value. $q/4 = 832.25$, so $3r \\le 832$ gives $r \\le 277$ (then $3r = 831$). Decryption computes the error plus the message bit times about $q/2$ and rounds to the nearer of 0 and $q/2$; these two points are $q/2$ apart, so rounding is right exactly when the error moves the value by less than half of that, $q/4$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Toy Ring-LWE in $\\mathbb{Z}_{41}[x]/(x^4 + 1)$ with secret $s = x - x^2 + x^3$. Decrypt $(u, v)$ with $u = 15 + 31x + 27x^2 + 39x^3$ and $v = 18 + 7x + 17x^2 + 30x^3$: compute $w = v - us$, centre the coefficients in $-20$ to $20$, and decode 0 if the absolute value is at most 10 and 1 otherwise. Give $us$, $w$ and the message bits.",
+       "a": "$us = 39 + 27x + 18x^2 + 11x^3$. $w = v - us = (20, -20, -1, 19)$ in the centred range. Bits 1, 1, 0, 1, so the message is $1 + x + x^3$.",
+       "points": 5
+      },
+      {
+       "q": "In Regev encryption a ciphertext is the sum of $r$ public samples, each with error of absolute value at most $B = 5$, and decryption is correct whenever the total error is below $q/4$ in absolute value. For $q = 12289$, what is the largest $r$ for which correctness is guaranteed, and what happens to a ciphertext whose total error is $3100$?",
+       "a": "The total error is at most $5r$. $q/4 = 3072.25$, so $5r \\le 3072$ gives $r \\le 614$ (then $5r = 3070$). A total error of 3100 exceeds $q/4$: an encryption of 0 lands nearer to $q/2 = 6144$ than to 0 and decrypts to 1, and an encryption of 1 likewise decrypts to 0.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain closed-book why Regev's encryption scheme decrypts correctly and, in outline, why it is secure under the decision learning with errors assumption.",
+      "key_points": [
+       "The public key is $(A, b = As + e)$ and the secret key is $s$; a ciphertext of a bit $m$ is $(r^T A, \\; r^T b + m \\lfloor q/2 \\rfloor)$ for a random 0/1 vector $r$.",
+       "Decryption subtracts $r^T A s$ and is left with $r^T e + m \\lfloor q/2 \\rfloor$; it rounds to 0 or $q/2$, which is correct when $|r^T e| < q/4$.",
+       "First security step: by decision LWE the public key is indistinguishable from a uniformly random pair $(A, b)$.",
+       "Second step: with a uniformly random public key and enough samples, the leftover hash lemma makes $(r^T A, r^T b)$ statistically close to uniform, so the ciphertext hides $m$.",
+       "Ring-LWE replaces the matrix by one ring element and vectors by polynomials, which shrinks the keys and makes multiplication fast, under a hardness assumption about ideal lattices."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "katz_lindell",
+   "title": "Introduction to Modern Cryptography",
+   "authors": "Jonathan Katz and Yehuda Lindell",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Second opinion on definitions and reductions when a proof in Boneh and Shoup is hard to follow; third edition, CRC Press, 2020."
+  },
+  {
+   "id": "regev_lwe_survey",
+   "title": "The Learning with Errors Problem",
+   "authors": "Oded Regev",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "Short survey (2010) of learning with errors and Regev encryption; the fallback for the lattice unit and for the toy Ring-LWE build."
+  },
+  {
+   "id": "chen_lattice_course",
+   "title": "Course pages of Yilei Chen (Tsinghua IIIS course 40470024, lattices and cryptography)",
+   "authors": "Yilei Chen",
+   "kind": "course",
+   "tier": "reference",
+   "why": "Public lecture notes on lattices to consult for the learning with errors problem set; no mastery is claimed for them."
+  },
+  {
+   "id": "mit_18404",
+   "title": "MIT 18.404J Theory of Computation, Fall 2020 (MIT OpenCourseWare)",
+   "authors": "Michael Sipser",
+   "kind": "course",
+   "tier": "reference",
+   "why": "Lectures that follow the core text, and the source of one of the exam papers in the defence bank."
+  },
+  {
+   "id": "mit_6045",
+   "title": "MIT 6.045 Automata, Computability and Complexity, Spring 2007",
+   "authors": "Course staff of MIT 6.045",
+   "kind": "course",
+   "tier": "reference",
+   "why": "Source of two of the exam papers in the defence bank; its practice quizzes are used as practice papers for the readiness check."
+  },
+  {
+   "id": "agt_nrtv",
+   "title": "Algorithmic Game Theory",
+   "authors": "Noam Nisan, Tim Roughgarden, Eva Tardos and Vijay Vazirani (editors)",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Consulted for the mechanism design problem sets (Myerson, VCG); it does not serve the exam paper, so it has no units. Cambridge University Press, 2007."
+  },
+  {
+   "id": "roughgarden_agt",
+   "title": "Twenty Lectures on Algorithmic Game Theory",
+   "authors": "Tim Roughgarden",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Shorter route to Myerson's lemma and the price of anarchy for the game theory problem sets. Cambridge University Press, 2016."
+  },
+  {
+   "id": "nielsen_chuang",
+   "title": "Quantum Computation and Quantum Information",
+   "authors": "Michael Nielsen and Isaac Chuang",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Consulted for the quantum problem sets (Fourier transform, Grover, Shor); outside the exam paper, so no units. Cambridge University Press, 10th anniversary edition, 2010."
+  },
+  {
+   "id": "watrous",
+   "title": "The Theory of Quantum Information",
+   "authors": "John Watrous",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Rigorous linear-algebra treatment to check a derivation in the quantum problem sets. Cambridge University Press, 2018."
+  },
+  {
+   "id": "aaronson",
+   "title": "Quantum Computing since Democritus",
+   "authors": "Scott Aaronson",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Background reading that links complexity classes to quantum computing; read for orientation only. Cambridge University Press, 2013."
+  },
+  {
+   "id": "iiis_course_numbers",
+   "title": "Tsinghua IIIS courses 30470134, 80470214, 30470154, 80470223, 40470284 and 80470242",
+   "authors": "Tsinghua University, Institute for Interdisciplinary Information Sciences",
+   "kind": "course",
+   "tier": "out",
+   "why": "Named in the course table as the model syllabus, but the numbers lead to no public materials that could be worked through."
+  },
+  {
+   "id": "tsinghua_logic_computation",
+   "title": "Logic and Computation I, lecture 1 (hep.tsinghua.edu.cn)",
+   "authors": "Tsinghua University",
+   "kind": "course",
+   "tier": "out",
+   "why": "A single linked lecture file; Sipser covers the same ground in a form the exam paper follows."
+  },
+  {
+   "id": "iiisthu_github",
+   "title": "The iiisthu organisation on GitHub",
+   "authors": "Tsinghua IIIS students and staff",
+   "kind": "course",
+   "tier": "out",
+   "why": "A collection of repositories, not a text; nothing in it is needed for the pass bar."
+  },
+  {
+   "id": "halpern_pass",
+   "title": "Game Theory with Costly Computation",
+   "authors": "Joseph Halpern and Rafael Pass",
+   "kind": "paper",
+   "tier": "out",
+   "why": "Research paper from Innovations in Computer Science 2010 linked in the game theory row; beyond what the problem sets or the exam need."
+  },
+  {
+   "id": "kaist_cs500",
+   "title": "KAIST CS500 Design and Analysis of Algorithms",
+   "authors": "KAIST School of Computing",
+   "kind": "course",
+   "tier": "out",
+   "why": "Named once as a source course in the assignment sheet; no materials from it are used."
+  }
+ ]
+}

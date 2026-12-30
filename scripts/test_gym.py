@@ -24,8 +24,11 @@ os.environ["GYM_OFFLINE"] = "1"  # tests never touch the network or the real anc
 import gym_anchor
 import gym_audit
 import gym_commit
+import build_reading
 import gym_fsrs
+import gym_literature
 import gym_mnemonic
+import gym_reading
 import gym_replay
 import gym_telemetry
 import gym_tracker
@@ -689,6 +692,361 @@ Example inside code block (MUST be ignored):
         self.assertEqual(first, second, "Built pages must be deterministic")
         for path, text in first.items():
             self.assertNotIn("\u2014", text, f"Em dash in generated {path.name}")
+
+
+def _qa(tag: str, points: int | None = None) -> dict:
+    d = {"q": f"Question {tag}: what is the rule for {tag}?", "a": f"Answer {tag}: the rule for {tag} is stated here."}
+    if points:
+        d["points"] = points
+    return d
+
+
+def _unit(uid: str, tag: str, hours: float = 3) -> dict:
+    return {
+        "id": uid, "title": f"Unit {tag}", "pointer": "Chapter 1", "hours": hours,
+        "objectives": [f"State the rule for {tag}."], "pre": [_qa(tag + " pre one"), _qa(tag + " pre two")],
+        "worked": {"q": f"Worked {tag}: compute it.", "steps": ["First step.", "Second step."], "answer": "Result."},
+        "faded": {"q": f"Faded {tag}: compute it again.", "given": ["First step."], "todo": ["Second step."], "answer": "Result."},
+        "form_a": [_qa(tag + " a1", 5), _qa(tag + " a2", 5)], "form_b": [_qa(tag + " b1", 5), _qa(tag + " b2", 5)],
+        "explain": {"prompt": f"Explain {tag} to a colleague.", "key_points": [f"Point {i} of {tag}." for i in range(1, 6)]},
+    }
+
+
+def _lit() -> dict:
+    """A two-unit register for one course, used where a test needs sittings without the real problem bank."""
+    return {"CLD-502": {"course": "CLD-502", "sources": [
+        {"id": "book", "title": "A Book", "authors": "A. Writer", "tier": "core", "kind": "book", "quarter": "Q1", "units": [_unit("u01", "alpha"), _unit("u02", "beta")]},
+        {"id": "other", "title": "Another Book", "authors": "B. Writer", "tier": "reference", "kind": "book"},
+    ]}}
+
+
+def _sit(chain: list[dict], unit: str, form: str, score: float, ts: str, lit: dict, evidence: str = "timed", predicted: float | None = None, top: float = 15) -> None:
+    found = gym_literature.find_unit(lit, unit)
+    b = {"index": len(chain), "timestamp_utc": ts, "course": unit.split("/")[0], "kind": "mastery", "evidence": evidence, "duration_min": 30.0,
+         "unit": unit, "form": form, "score": score, "max_score": top, "closed_book": True,
+         "set_hash": gym_literature.unit_hash(found[2]) if found else "", "missed": []}
+    if predicted is not None:
+        b["predicted_pct"] = predicted
+    chain.append(b)
+
+
+PENDING = {"CLD-502": {"code": "CLD-502", "group": "core", "result": {"status": "pending"}, "units": 6.0, "scores": []}}
+
+
+class TestReading(unittest.TestCase):
+    """Rules for the source register, the closed-book sittings and what they earn."""
+
+    def setUp(self) -> None:
+        self.program = gym_tracker.load_program()
+        self.rule = gym_literature.rule(self.program)
+        self.saved = (gym_reading.clocked, gym_reading.SYLLABUS_DIR)
+        gym_reading.clocked = lambda line: line.get("evidence") in ("timed", "traced")  # outside clocks are tested elsewhere
+        self.tmp = tempfile.TemporaryDirectory()
+        gym_reading.SYLLABUS_DIR = Path(self.tmp.name)
+
+    def tearDown(self) -> None:
+        gym_reading.clocked, gym_reading.SYLLABUS_DIR = self.saved
+        self.tmp.cleanup()
+
+    def _register(self, lit: dict, ts: str = "2027-01-01T00:00:00Z") -> list[dict]:
+        units = {gym_literature.unit_key(c, s, u): gym_literature.unit_hash(u) for c, s, u in gym_literature.iter_units(lit)}
+        sha = gym_literature.bank_hash(lit)
+        (Path(self.tmp.name) / f"{sha}.json").write_text(json.dumps(units), encoding="utf-8")
+        return [{"index": 1, "kind": "syllabus", "timestamp_utc": ts, "bank_sha256": sha}]
+
+    # ------------------------------------------------------------------ the register itself
+
+    def test_every_course_has_a_register_that_passes_its_rules(self) -> None:
+        self.assertEqual(gym_literature.check_all(self.program), [])
+        lit = gym_literature.load_all(self.program)
+        for c in self.program["courses"]:
+            core = gym_literature.core_sources(lit[c["code"]])
+            self.assertTrue(core and all(s.get("units") for s in core), f"{c['code']} needs a core source with units")
+            hours = sum(u["hours"] for s in core for u in s["units"])
+            self.assertEqual(hours, self.rule["reading_hours"][c["code"]])
+            self.assertLessEqual(hours, self.rule["max_share_of_course_hours"] * c["hours"], f"{c['code']}: reading must leave room for practice")
+
+    def test_every_listed_source_is_triaged_and_every_digest_is_claimed(self) -> None:
+        lit = gym_literature.load_all(self.program)
+        for code, data in lit.items():
+            for s in data["sources"]:
+                self.assertIn(s["tier"], gym_literature.TIERS, f"{code}/{s['id']}")
+                if s["tier"] != "core":
+                    self.assertTrue(s.get("why", "").strip(), f"{code}/{s['id']}: a source that is not core says why")
+                    self.assertFalse(s.get("units"), f"{code}/{s['id']}: only core sources carry units")
+        root = Path(__file__).resolve().parent.parent
+        for code, folders in gym_literature.DIGEST_DIRS.items():
+            claimed = [s["guide"] for s in lit[code]["sources"] if s.get("guide")]
+            self.assertEqual(len(claimed), len(set(claimed)), f"{code}: a guide is claimed twice")
+            for g in claimed:
+                self.assertTrue((root / g).exists(), f"{code}: {g} is missing")
+
+    def test_register_rules_reject_a_weak_unit(self) -> None:
+        import copy
+        good = _lit()["CLD-502"]["sources"][0]["units"][0]
+        self.assertEqual(gym_literature.check_unit("x", good, self.rule), [])
+
+        def broken(change) -> list[str]:
+            u = copy.deepcopy(good)
+            change(u)
+            return gym_literature.check_unit("x", u, self.rule)
+
+        self.assertTrue(broken(lambda u: u["form_b"].pop()), "a form needs two problems")
+        self.assertTrue(broken(lambda u: u["form_a"][0].update(points=9)), "problems carry the stated points")
+        self.assertTrue(broken(lambda u: u["explain"]["key_points"].pop()), "the explanation is marked on five points")
+        self.assertTrue(broken(lambda u: u["pre"].pop()), "two questions before reading")
+        self.assertTrue(broken(lambda u: u.pop("worked")), "a worked problem")
+        self.assertTrue(broken(lambda u: u.pop("faded")), "a faded problem")
+        self.assertTrue(broken(lambda u: u["form_b"][0].update(q=u["form_a"][0]["q"])), "the two forms must differ")
+        self.assertTrue(broken(lambda u: u["form_a"][0].update(a="Half \u2014 done")), "no em dashes")
+        self.assertTrue(broken(lambda u: u["form_a"][0].update(a="Use \\frac{1}{2} here")), "TeX only inside dollar signs")
+        self.assertTrue(broken(lambda u: u["form_a"][0].update(a="An open $x + 1 formula")), "dollar signs balance")
+
+    def test_reading_hours_fit_the_course_and_its_quarters(self) -> None:
+        lit = gym_literature.load_all(self.program)
+        weeks = self.program["workload_rule"]["quarter_weeks"]
+        for c in self.program["courses"]:
+            by_q: dict[str, float] = {}
+            for s in gym_literature.core_sources(lit[c["code"]]):
+                self.assertIn(s["quarter"], c["quarters"], f"{c['code']}/{s['id']} is planned in a quarter the course does not run in")
+                by_q[s["quarter"]] = by_q.get(s["quarter"], 0) + sum(u["hours"] for u in s["units"])
+            for q, h in by_q.items():
+                self.assertLessEqual(h, c["quarters"][q] * (weeks - 1), f"{c['code']} {q}: reading exceeds the course's hours that quarter")
+        plan = gym_reading.plan(lit, self.program)
+        self.assertEqual(len(plan), sum(1 for _ in gym_literature.iter_units(lit)))
+        self.assertTrue(all(1 <= r["week"] <= weeks - 1 for r in plan), "units are placed in teaching weeks, never in assessment week")
+
+    def test_generated_reading_files_match_the_register(self) -> None:
+        self.assertEqual(build_reading.stale(), [], "run `make reading-build`")
+        self.assertEqual(self.program["literature_rule"]["pass_pct"], 80)
+        self.assertEqual(gym_literature.sitting_max(self.rule), 15)
+        self.assertEqual(gym_literature.pass_points(self.rule), 12)
+
+    # ------------------------------------------------------------------ sittings
+
+    def test_a_unit_is_retained_only_on_the_other_form_a_week_later(self) -> None:
+        lit, k = _lit(), "CLD-502/book/u01"
+        state = lambda chain: gym_reading.unit_states(lit, chain, self.rule)[k]  # noqa: E731
+        chain: list[dict] = []
+        self.assertEqual(state(chain)["state"], "new")
+        _sit(chain, k, "A", 11, "2027-01-04T10:00:00Z", lit)
+        self.assertEqual(state(chain)["state"], "attempted", "11 of 15 is under 80%")
+        _sit(chain, k, "B", 12, "2027-01-05T10:00:00Z", lit)
+        s = state(chain)
+        self.assertEqual((s["state"], s["passed_form"], s["retest_from"]), ("passed", "B", "2027-01-12"))
+        _sit(chain, k, "A", 15, "2027-01-08T10:00:00Z", lit)
+        self.assertEqual(state(chain)["state"], "passed", "a second sitting inside the gap does not count")
+        _sit(chain, k, "B", 15, "2027-01-13T10:00:00Z", lit)
+        self.assertEqual(state(chain)["state"], "passed", "the same form again does not count")
+        _sit(chain, k, "A", 13, "2027-01-14T10:00:00Z", lit)
+        self.assertEqual(state(chain)["state"], "retained")
+        fail = chain[:2]
+        _sit(fail, k, "A", 6, "2027-01-14T10:00:00Z", lit)
+        self.assertEqual(state(fail)["state"], "attempted", "failing the second sitting sends the unit back")
+        open_book = [dict(chain[1], closed_book=False)]
+        self.assertEqual(state(open_book)["state"], "attempted", "an open-book sitting never passes")
+
+    def test_the_beacon_picks_the_first_form_and_the_retest_takes_the_other(self) -> None:
+        lit, k = _lit(), "CLD-502/book/u01"
+        fresh = gym_reading.unit_states(lit, [], self.rule)[k]
+        picks = {gym_reading.next_form(fresh, f"{i:064x}") for i in range(40)}
+        self.assertEqual(picks, {"A", "B"}, "the beacon value decides the form")
+        self.assertEqual(gym_reading.next_form(fresh, "ab" * 32), gym_reading.next_form(fresh, "ab" * 32))
+        chain: list[dict] = []
+        _sit(chain, k, "A", 14, "2027-01-04T10:00:00Z", lit)
+        passed = gym_reading.unit_states(lit, chain, self.rule)[k]
+        self.assertEqual({gym_reading.next_form(passed, f"{i:064x}") for i in range(10)}, {"B"})
+        self.assertEqual([s["key"] for s in gym_reading.due_units({k: passed}, "2027-01-10")], [])
+        self.assertEqual([s["key"] for s in gym_reading.due_units({k: passed}, "2027-01-11")], [k])
+
+    def test_reading_xp_needs_a_timed_sitting_on_a_registered_set(self) -> None:
+        lit, k = _lit(), "CLD-502/book/u01"
+        xp = self.program["standing"]["xp"]
+
+        def earned(chain: list[dict], register: list[dict]) -> int:
+            rd = gym_reading.overview(self.program, chain, register, lit)
+            return gym_telemetry.compute_standing(self.program, [], PENDING, [], 0.0, rd)["xp_parts"]["reading"]
+
+        timed: list[dict] = []
+        _sit(timed, k, "A", 13, "2027-01-04T10:00:00Z", lit)
+        _sit(timed, k, "B", 13, "2027-01-12T10:00:00Z", lit)
+        reg = self._register(lit)
+        self.assertEqual(earned(timed, reg), xp["per_unit_passed"] + xp["per_unit_retained"])
+        self.assertEqual(earned(timed[:1], reg), xp["per_unit_passed"])
+        self.assertEqual(earned(timed, []), 0, "no registered answer key, no XP")
+        self.assertEqual(earned(timed, self._register(lit, "2027-01-05T00:00:00Z")), 0, "a key registered after the first sitting does not cover it")
+        typed: list[dict] = []
+        _sit(typed, k, "A", 15, "2027-01-04T10:00:00Z", lit, evidence="self_reported")
+        _sit(typed, k, "B", 15, "2027-01-12T10:00:00Z", lit, evidence="self_reported")
+        rd = gym_reading.overview(self.program, typed, reg, lit)
+        self.assertEqual((rd["passed"], rd["retained"], rd["passed_verified"], rd["retained_verified"]), (1, 1, 0, 0))
+        self.assertEqual(earned(typed, reg), 0, "a sitting typed in afterwards shows progress and earns nothing")
+        st = gym_telemetry.compute_standing(self.program, [], PENDING, [], 0.0, rd)
+        self.assertFalse(any(h["earned"] for h in st["honours"] if h["id"] in ("closed_book", "came_back", "cover_to_cover", "full_shelf")))
+        sat_twice = timed + []
+        _sit(sat_twice, k, "A", 15, "2027-02-01T10:00:00Z", lit)
+        self.assertEqual(earned(sat_twice, reg), earned(timed, reg), "sitting a retained unit again earns nothing more")
+
+    def test_a_changed_or_tampered_answer_key_is_noticed(self) -> None:
+        lit, k = _lit(), "CLD-502/book/u01"
+        reg = self._register(lit)
+        chain: list[dict] = []
+        _sit(chain, k, "A", 13, "2027-01-04T10:00:00Z", lit)
+        self.assertEqual(gym_reading.check(self.program, chain, reg, lit), [])
+        lit["CLD-502"]["sources"][0]["units"][0]["form_a"][0]["a"] = "An easier answer written after the sitting."
+        self.assertTrue(gym_reading.unit_states(lit, chain, self.rule, reg)[k]["set_changed"])
+        self.assertEqual(gym_reading.check(self.program, chain, reg, lit), [], "the old set is still on file, so the sitting can be re-marked")
+        self.assertTrue(any("no longer on file" in p for p in gym_reading.check(self.program, chain, [], lit)))
+        kept = next(Path(self.tmp.name).glob("*.json"))
+        kept.write_text(json.dumps({k: "0" * 64}), encoding="utf-8")
+        self.assertEqual(gym_reading.syllabus_versions(reg), [], "a kept copy that does not match its registered hash is ignored")
+
+    def test_sitting_rules_in_the_audit(self) -> None:
+        lit = _lit()
+        chain: list[dict] = []
+        _sit(chain, "CLD-502/book/u09", "A", 12, "2027-01-04T10:00:00Z", lit)
+        _sit(chain, "CLD-502/book/u01", "A", 16, "2027-01-04T11:00:00Z", lit)
+        _sit(chain, "CLD-502/book/u01", "C", 12, "2027-01-04T12:00:00Z", lit)
+        _sit(chain, "CLD-502/book/u01", "A", 10, "2027-01-04T13:00:00Z", lit, top=10)
+        chain.append(dict(chain[1], index=4, course="DBS-701", score=12))
+        problems = " | ".join(gym_reading.check(self.program, chain, self._register(lit), lit))
+        for want in ("not a unit in the register", "outside 0 to 15", "form must be A or B", "marked out of 15", "logged under DBS-701"):
+            self.assertIn(want, problems)
+
+    def test_a_failed_defence_reopens_the_units_of_its_course(self) -> None:
+        lit, k = _lit(), "CLD-502/book/u01"
+        chain: list[dict] = []
+        _sit(chain, k, "A", 13, "2027-01-04T10:00:00Z", lit)
+        _sit(chain, k, "B", 13, "2027-01-12T10:00:00Z", lit)
+        reg = [{"index": 5, "kind": "defence_open", "course": "CLD-502", "timestamp_utc": "2027-03-01T09:00:00Z"},
+               {"index": 6, "kind": "defence_close", "open_index": 5, "verdict": "fail", "timestamp_utc": "2027-03-01T10:00:00Z"}]
+        s = gym_reading.unit_states(lit, chain, self.rule, reg)[k]
+        self.assertEqual(s["state"], "reopened")
+        self.assertEqual([d["key"] for d in gym_reading.due_units({k: s}, "2027-03-02")], [k])
+        _sit(chain, k, "A", 14, "2027-03-05T10:00:00Z", lit)
+        self.assertEqual(gym_reading.unit_states(lit, chain, self.rule, reg)[k]["state"], "retained")
+        reg[1]["verdict"] = "pass"
+        self.assertEqual(gym_reading.unit_states(lit, chain[:2], self.rule, reg)[k]["state"], "retained")
+
+    def test_missed_problems_and_first_questions_become_cards(self) -> None:
+        unit = _lit()["CLD-502"]["sources"][0]["units"][0]
+        cards = gym_reading.cards_for("CLD-502", "CLD-502/book/u01", unit, "A", ["a2", "explain", "b1"])
+        fronts = [c["front"] for c in cards]
+        self.assertEqual(fronts[:2], [x["q"] for x in unit["pre"]], "both questions asked before reading are kept as cards")
+        self.assertIn(unit["form_a"][1]["q"], fronts)
+        self.assertIn(unit["explain"]["prompt"], fronts)
+        self.assertNotIn(unit["form_b"][0]["q"], fronts, "a problem from the form that was not sat stays unseen")
+        self.assertNotIn(unit["form_a"][0]["q"], fronts, "a problem answered in full makes no card")
+        self.assertEqual(len({c["fingerprint"] for c in cards}), len(cards))
+        self.assertEqual({c["course"] for c in cards}, {"CLD-502"})
+
+    def test_mixed_sets_draw_across_passed_units_only(self) -> None:
+        lit = _lit()
+        chain: list[dict] = []
+        _sit(chain, "CLD-502/book/u01", "A", 13, "2027-01-04T10:00:00Z", lit)
+        states = gym_reading.unit_states(lit, chain, self.rule)
+        pool = gym_reading.mixed_pool(lit, states, "CLD-502")
+        self.assertEqual(len(pool), 4)
+        self.assertTrue(all(pid.startswith("CLD-502/book/u01/") for pid, _x in pool), "an unread unit is never drawn")
+        _sit(chain, "CLD-502/book/u02", "B", 13, "2027-01-05T10:00:00Z", lit)
+        pool = gym_reading.mixed_pool(lit, gym_reading.unit_states(lit, chain, self.rule), "CLD-502")
+        n = self.rule["mixed_set_size"]
+        one, two = gym_reading.mixed_pick(pool, "aa" * 32, n), gym_reading.mixed_pick(pool, "aa" * 32, n)
+        self.assertEqual([p for p, _x in one], [p for p, _x in two], "the same beacon value gives the same set")
+        self.assertEqual(len({p for p, _x in one}), n)
+        self.assertEqual({p.rsplit("/", 1)[0] for p, _x in one[:2]}, {"CLD-502/book/u01", "CLD-502/book/u02"}, "units alternate")
+        self.assertNotEqual([p for p, _x in one], [p for p, _x in gym_reading.mixed_pick(pool, "bb" * 32, n)])
+        mixed = {"index": 9, "timestamp_utc": "2027-01-06T10:00:00Z", "course": "CLD-502", "kind": "mastery", "evidence": "timed",
+                 "unit": "CLD-502/MIXED", "form": "M", "score": 25, "max_score": 30, "closed_book": True}
+        rd = gym_reading.overview(self.program, chain + [mixed], [], lit)
+        self.assertEqual((rd["mixed"], rd["mixed_passed"], rd["sittings"]), (1, 1, 2))
+        self.assertEqual(gym_reading.overview(self.program, chain + [dict(mixed, evidence="self_reported")], [], lit)["mixed_passed"], 0)
+
+    def test_predictions_are_compared_with_marks(self) -> None:
+        lit, k = _lit(), "CLD-502/book/u01"
+        chain: list[dict] = []
+        _sit(chain, k, "A", 9, "2027-01-04T10:00:00Z", lit, predicted=90)
+        _sit(chain, k, "B", 12, "2027-01-05T10:00:00Z", lit, predicted=70)
+        _sit(chain, "CLD-502/book/u02", "A", 15, "2027-01-06T10:00:00Z", lit)
+        cal = gym_reading.reading_calibration(chain)
+        self.assertEqual((cal["n"], cal["predicted_pct"], cal["actual_pct"], cal["gap_pts"], cal["abs_gap_pts"]), (2, 80.0, 70.0, 10.0, 20.0))
+        rd = gym_reading.overview(self.program, chain, [], lit)
+        st = gym_telemetry.compute_standing(self.program, [], PENDING, [], 0.0, rd)
+        self.assertFalse(next(h for h in st["honours"] if h["id"] == "well_judged")["earned"], "two predictions are too few to judge")
+
+    def test_a_sitting_is_written_to_the_log_and_feeds_the_deck(self) -> None:
+        """End to end in a temporary ledger: one sitting makes one verifiable log line and the unit's cards."""
+        lit, k = _lit(), "CLD-502/book/u01"
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = (gym_tracker.LEDGER_PATH, verify_chain.LEDGER_PATH, verify_chain.ROOT, gym_fsrs.CARDS_PATH)
+            try:
+                gym_tracker.LEDGER_PATH = verify_chain.LEDGER_PATH = Path(tmp) / "chain.jsonl"
+                verify_chain.ROOT = Path(tmp)
+                gym_fsrs.CARDS_PATH = Path(tmp) / "cards.jsonl"
+                blk = gym_reading.record(k, "A", 13, 35, evidence="self_reported", predicted=80, missed=["a2"], lit=lit)
+                self.assertEqual((blk["kind"], blk["unit"], blk["form"], blk["score"], blk["max_score"], blk["missed"], blk["predicted_pct"]),
+                                 ("mastery", k, "A", 13, 15, ["a2"], 80.0))
+                self.assertEqual(blk["set_hash"], gym_literature.unit_hash(lit["CLD-502"]["sources"][0]["units"][0]))
+                self.assertTrue(verify_chain.verify()[0], "the log still verifies with a sitting on it")
+                cards = gym_fsrs.load_cards()
+                self.assertEqual(len(cards), 3, "two questions from before the reading and the one missed problem")
+                gym_reading.record(k, "B", 12, 30, lit=lit)
+                self.assertEqual(len(gym_fsrs.load_cards()), 3, "the same cards are not added twice")
+                chain = gym_tracker.read_chain()
+                self.assertEqual(gym_reading.check(self.program, chain, [], lit), [])
+                for bad in (dict(form="C", score=10), dict(form="A", score=16), dict(form="A", score=-1)):
+                    with self.assertRaises(ValueError):
+                        gym_reading.record(k, bad["form"], bad["score"], 10, lit=lit)
+                with self.assertRaises(ValueError):
+                    gym_reading.record("CLD-502/book/u77", "A", 10, 10, lit=lit)
+            finally:
+                gym_tracker.LEDGER_PATH, verify_chain.LEDGER_PATH, verify_chain.ROOT, gym_fsrs.CARDS_PATH = saved
+
+    def test_the_problem_bank_is_registered_once_per_version(self) -> None:
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = gym_commit.REGISTER_PATH
+            try:
+                gym_commit.REGISTER_PATH = Path(tmp) / "commitments.jsonl"
+                with contextlib.redirect_stdout(io.StringIO()):
+                    gym_commit.cmd_init(None)
+                    before = len(gym_commit.read_register())
+                    gym_commit.cmd_syllabus(None)
+                    gym_commit.cmd_syllabus(None)
+                reg = gym_commit.read_register()
+                self.assertEqual(len(reg), before + 1, "the same bank is registered once")
+                line = reg[-1]
+                lit = gym_literature.load_all(self.program)
+                self.assertEqual((line["kind"], line["bank_sha256"], line["units"]), ("syllabus", gym_literature.bank_hash(lit), sum(1 for _ in gym_literature.iter_units(lit))))
+                self.assertTrue(gym_commit.verify_register()[0])
+                self.assertEqual(gym_commit.check(self.program, {}), [], "a syllabus line breaks no register rule")
+                self.assertFalse((SCRIPTS_DIR.parent / "ledger" / "syllabus_versions" / (line["bank_sha256"] + ".json")).exists(), "a test never writes to the real ledger")
+            finally:
+                gym_commit.REGISTER_PATH = saved
+
+    def test_mastery_lines_are_held_to_the_start_window(self) -> None:
+        self.assertIn("mastery", gym_tracker.KINDS)
+        self.assertIn("syllabus", gym_commit.KINDS)
+        src = (SCRIPTS_DIR / "gym_anchor.py").read_text(encoding="utf-8")
+        self.assertIn('("study", "mastery")', src, "a timed sitting is checked against the beacon like a timed session")
+
+    def test_reading_is_wired_into_the_report_and_the_handbook(self) -> None:
+        stats = gym_telemetry.compute_stats()
+        rd = stats["reading"]
+        self.assertEqual(rd["units"], sum(c["reading"]["units"] for c in stats["courses"]))
+        self.assertEqual(len(rd["courses"]), len(self.program["courses"]))
+        self.assertIn("reading", stats["standing"]["xp_parts"])
+        ids = {h["id"] for h in self.program["standing"]["honours"]}
+        self.assertTrue({"closed_book", "came_back", "mixed_bag", "well_judged", "cover_to_cover", "full_shelf"} <= ids)
+        root = SCRIPTS_DIR.parent
+        for name in ("06_problem_sets", "07_answer_keys"):
+            self.assertTrue((root / "handbook" / f"{name}.tex").exists())
+        sets = (root / "handbook" / "reading_sets.tex").read_text(encoding="utf-8")
+        keys = (root / "handbook" / "reading_keys.tex").read_text(encoding="utf-8")
+        units = sum(1 for _ in gym_literature.iter_units(gym_literature.load_all(self.program)))
+        self.assertEqual(sets.count("\\hbunit{"), units, "volume 6 carries every unit")
+        self.assertEqual(keys.count("\\hbtest{"), units, "volume 7 carries a key for every unit")
 
 
 if __name__ == "__main__":

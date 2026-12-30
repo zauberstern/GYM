@@ -1,0 +1,1328 @@
+{
+ "course": "DBS-701",
+ "note": "The reading serves three things: the subsystems of the public storage engine, the two recorded defences in which a subsystem is explained and changed, and one closed-book MIT database quiz. Petrov and four papers carry the engine; the CMU lectures carry the quiz.",
+ "sources": [
+  {
+   "id": "petrov",
+   "title": "Database Internals: A Deep Dive into How Distributed Data Systems Work",
+   "authors": "Alex Petrov",
+   "kind": "book",
+   "tier": "core",
+   "why": "Part I is the map for the engine: page layout, B-trees, buffer management, recovery and log-structured storage, each of which is a subsystem a defence can pick.",
+   "guide": "06_dbms_and_oss_creator/01_readings/digests/01_database_internals_a_deep_dive_into_how_distributed_data_systems_wor.md",
+   "edition": "O'Reilly, 2019, first edition. Part I (chapters 1 to 7) is worked through; Part II on distributed systems is consulted only.",
+   "access": "Local file, not tracked",
+   "checked": "toc_local",
+   "quarter": "Q1",
+   "feeds": [
+    "general",
+    "artifact",
+    "exam"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Storage engine architecture and B-tree basics",
+     "pointer": "Chapters 1 and 2",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Why does a tree stored on disk use nodes with hundreds of children instead of two?",
+       "a": "Every node visited is a page read. High fanout keeps the height at three or four levels for millions of keys, and keys that are compared together sit on the same page."
+      },
+      {
+       "q": "In a B+tree, which nodes hold the records or record pointers, and what do the other nodes hold?",
+       "a": "Only the leaves hold records or record pointers. Internal nodes hold separator keys and child pointers, and a separator may be a copy of a key that still sits in a leaf."
+      }
+     ],
+     "worked": {
+      "q": "B+tree rules: a leaf holds at most 3 keys; a leaf with 4 keys splits, the left leaf keeps the 2 smallest keys, the right leaf takes the other 2, and the right leaf's first key is copied into the parent. An internal node holds at most 3 keys; with 4 keys it splits by moving its third smallest key up, leaving 2 keys on the left and 1 on the right. Insert 10, 20, 30, 40, 50, 60, 70 in this order into an empty tree and give the final tree.",
+      "steps": [
+       "10, 20, 30 fill the single leaf: [10 20 30].",
+       "40 overflows it: split into [10 20] and [30 40], copy 30 up. Root [30].",
+       "50 goes to the right leaf: [30 40 50].",
+       "60 overflows that leaf: split into [30 40] and [50 60], copy 50 up. Root [30 50].",
+       "70 goes to the last leaf: [50 60 70]. The root has 2 keys, so it does not split."
+      ],
+      "answer": "Root [30 50]; leaves [10 20], [30 40], [50 60 70]. Height 2."
+     },
+     "faded": {
+      "q": "Continue from the tree of the worked example (root [30 50]; leaves [10 20], [30 40], [50 60 70]) with the same rules. Insert 80, 90, 100 and give the final tree.",
+      "given": [
+       "80 overflows the last leaf: split into [50 60] and [70 80], copy 70 up. Root [30 50 70].",
+       "90 goes to the last leaf: [70 80 90]."
+      ],
+      "todo": [
+       "Insert 100, split the leaf and copy the separator up.",
+       "The root now has 4 keys: split it and say which key moves up to the new root."
+      ],
+      "answer": "New root [70]; its left child [30 50] with leaves [10 20], [30 40], [50 60]; its right child [90] with leaves [70 80], [90 100]. Height 3."
+     },
+     "form_a": [
+      {
+       "q": "B+tree rules: a leaf holds at most 2 keys; a leaf with 3 keys splits, the left leaf keeps the 2 smallest keys, the right leaf takes the third, and that third key is copied into the parent. An internal node holds at most 2 keys; with 3 keys it splits by moving its middle key up, leaving 1 key on each side. Insert 8, 3, 12, 5, 1, 9, 14, 7 in this order into an empty tree and give the final tree.",
+       "a": "Root [8]; left internal node [5] with leaves [1 3], [5 7]; right internal node [12] with leaves [8 9], [12 14]. Check points on the way: after 12 the root is [12] over [3 8], [12]; after 5 the root is [8 12]; inserting 1 splits leaf [1 3 5], gives the root 3 keys and splits it, moving 8 up.",
+       "points": 5
+      },
+      {
+       "q": "A B+tree stores 5,000,000 records in its leaves. A full leaf holds 100 records, a full internal node has 200 child pointers, and every node is 70% full. How many levels does the tree have, and how many page reads does a point lookup need when only the root is cached?",
+       "a": "Leaves: $5{,}000{,}000 / 70 = 71{,}429$ (rounded up). Next level: $71{,}429 / 140 = 511$ nodes. Next: $511 / 140 = 4$ nodes. Then the root. 4 levels; a lookup reads 3 pages below the cached root.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "B+tree rules: a leaf holds at most 2 keys; a leaf with 3 keys splits, the left leaf keeps the 2 smallest keys, the right leaf takes the third, and that third key is copied into the parent. An internal node holds at most 2 keys; with 3 keys it splits by moving its middle key up, leaving 1 key on each side. Insert 15, 4, 22, 9, 30, 2, 11, 18 in this order into an empty tree and give the final tree.",
+       "a": "Root [15]; left internal node [9] with leaves [2 4], [9 11]; right internal node [22] with leaves [15 18], [22 30]. Check points on the way: after 9 the root is [15 22] over [4 9], [15], [22]; inserting 2 splits leaf [2 4 9], gives the root 3 keys and splits it, moving 15 up.",
+       "points": 5
+      },
+      {
+       "q": "A B+tree stores 12,000,000 records in its leaves. A full leaf holds 80 records, a full internal node has 250 child pointers, and every node is 75% full. How many levels does the tree have, and how many page reads does a point lookup need when the root and the level below it are cached?",
+       "a": "Leaves: $12{,}000{,}000 / 60 = 200{,}000$. Next level: $200{,}000 / 187.5 = 1{,}067$ nodes (rounded up). Next: $1{,}067 / 187.5 = 6$ nodes. Then the root. 4 levels; with the top two levels cached a lookup reads 2 pages.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how a B+tree stays balanced under inserts, and why that makes it a good structure for a disk.",
+      "key_points": [
+       "All records are in the leaves, and every leaf is at the same depth.",
+       "An insert goes to one leaf; only an overflowing node splits.",
+       "A leaf split copies a separator up; an internal split moves a key up.",
+       "The tree grows in height only when the root splits, so it grows from the top and stays balanced.",
+       "High fanout keeps the height at a few levels, so a lookup costs a few page reads."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Page layout, slotted pages and B-tree implementation",
+     "pointer": "Chapters 3 and 4",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "A page stores variable-size records. Why do other pages point to a slot number in this page and not to a byte offset?",
+       "a": "The slot array is a level of indirection: a record can be moved inside the page (for compaction or growth) by changing the offset stored in its slot, and no outside pointer has to change."
+      },
+      {
+       "q": "Keys arrive in ascending order and are inserted one at a time with ordinary half splits. How full are the leaves afterwards, and what does a bulk loader do instead?",
+       "a": "About half full, because every split leaves a half-full left leaf that is never touched again. A bulk loader (or a right-only append rule) fills each leaf to the chosen fill factor and builds the parents bottom up."
+      }
+     ],
+     "worked": {
+      "q": "Slotted page rules: the header sits at the start of the page, the slot array follows it with one 2-byte slot per cell, kept in key order; cells are written from the end of the page towards the front in arrival order; deleting a cell removes its slot and leaves the cell's bytes as a hole until the page is compacted. A page has 256 bytes and a 16-byte header. Cells arrive as (key, size): (40, 30), (10, 50), (25, 20). Give the slot array with cell offsets and the contiguous free space.",
+      "steps": [
+       "Cell for key 40 takes bytes 226 to 255: offset 226.",
+       "Cell for key 10 takes the 50 bytes before it: offset 176.",
+       "Cell for key 25 takes the 20 bytes before that: offset 156.",
+       "Slots are kept in key order: 10, 25, 40. Three slots end at byte $16 + 3 \\cdot 2 = 22$.",
+       "Free space lies between byte 22 and byte 156."
+      ],
+      "answer": "Slots in order: key 10 at 176, key 25 at 156, key 40 at 226. Contiguous free space: 134 bytes."
+     },
+     "faded": {
+      "q": "Continue with the page of the worked example. Delete key 10, then insert a cell (33, 70). Give the slot array, the contiguous free space and the total free space. Can a 100-byte cell be added now without compaction? After compaction?",
+      "given": [
+       "Deleting key 10 removes its slot; bytes 176 to 225 become a 50-byte hole.",
+       "The new cell is written below offset 156: it starts at 86."
+      ],
+      "todo": [
+       "Write the slot array in key order.",
+       "Contiguous free space is the gap between the end of the slot array and offset 86.",
+       "Total free space is the page size minus header, slots and live cells; a new cell needs its size plus 2 bytes for a slot."
+      ],
+      "answer": "Slots: key 25 at 156, key 33 at 86, key 40 at 226. Contiguous free space $86 - 22 = 64$ bytes; total free space $256 - 16 - 6 - 120 = 114$ bytes. A 100-byte cell needs 102 bytes: it does not fit now, and it fits after compaction."
+     },
+     "form_a": [
+      {
+       "q": "Slotted page rules: the header sits at the start of the page, the slot array follows it with one 2-byte slot per cell, kept in key order; cells are written from the end of the page towards the front in arrival order; deleting a cell removes its slot and leaves the cell's bytes as a hole until the page is compacted. A page has 512 bytes and a 24-byte header. Operations in order: insert (70, 100), insert (20, 60), insert (50, 140), delete key 20, insert (35, 90), where a pair is (key, cell size). Give the slot array with offsets, the contiguous free space and the total free space, and say whether a 120-byte cell fits before and after compaction.",
+       "a": "Slots: key 35 at 122, key 50 at 212, key 70 at 412. Contiguous free space $122 - 30 = 92$ bytes. Total free space $512 - 24 - 6 - 330 = 152$ bytes. The cell needs 122 bytes with its slot: it does not fit before compaction and fits after.",
+       "points": 5
+      },
+      {
+       "q": "A 4,096-byte page has a 24-byte header and uses 4-byte slots. (a) How many 60-byte cells fit? (b) A 10,000-byte record keeps its first 1,000 bytes in the cell and the rest in overflow pages that each carry 4,088 payload bytes. How many overflow pages does it need?",
+       "a": "(a) $(4096 - 24) / (60 + 4) = 63.6$, so 63 cells. (b) $9{,}000 / 4{,}088 = 2.2$, so 3 overflow pages.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Slotted page rules: the header sits at the start of the page, the slot array follows it with one 2-byte slot per cell, kept in key order; cells are written from the end of the page towards the front in arrival order; deleting a cell removes its slot and leaves the cell's bytes as a hole until the page is compacted. A page has 512 bytes and a 32-byte header. Operations in order: insert (15, 80), insert (90, 120), insert (40, 50), delete key 90, insert (60, 150), where a pair is (key, cell size). Give the slot array with offsets, the contiguous free space and the total free space, and say whether a 160-byte cell fits before and after compaction.",
+       "a": "Slots: key 15 at 432, key 40 at 262, key 60 at 112. Contiguous free space $112 - 38 = 74$ bytes. Total free space $512 - 32 - 6 - 280 = 194$ bytes. The cell needs 162 bytes with its slot: it does not fit before compaction and fits after.",
+       "points": 5
+      },
+      {
+       "q": "An 8,192-byte page has a 32-byte header and uses 4-byte slots. (a) How many 100-byte cells fit? (b) A 30,000-byte record keeps its first 2,000 bytes in the cell and the rest in overflow pages that each carry 8,184 payload bytes. How many overflow pages does it need?",
+       "a": "(a) $(8192 - 32) / (100 + 4) = 78.5$, so 78 cells. (b) $28{,}000 / 8{,}184 = 3.4$, so 4 overflow pages.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the slotted page layout to someone who is about to write the page code for a storage engine.",
+      "key_points": [
+       "A fixed header, then a slot array growing forward, and cells growing backward from the end of the page.",
+       "Each slot holds the offset of one cell; outside references use the slot number.",
+       "Slots are kept in key order so a binary search runs over the slot array while cells stay where they were written.",
+       "A delete leaves a hole; compaction rewrites the live cells to make the free space contiguous again.",
+       "The header carries what recovery and checks need, such as a checksum, a version or magic number and sibling or rightmost pointers."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Buffer management, the write-ahead rule and recovery policies",
+     "pointer": "Chapter 5",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Why must a log record reach disk before the page change it describes?",
+       "a": "If the page reached disk first and the system crashed, there would be no record with which to undo the change of an uncommitted transaction, or to know what was changed at all."
+      },
+      {
+       "q": "A buffer pool evicts a dirty page of a transaction that has not committed. What is this policy called, and what must recovery be able to do because of it?",
+       "a": "Steal. Recovery must be able to undo changes that are on disk but belong to transactions that never committed, so the log needs undo information."
+      }
+     ],
+     "worked": {
+      "q": "CLOCK rules: an empty frame is filled first, in frame order; a page's reference bit is set to 1 when it is loaded and on every hit; on a miss with no empty frame the hand sweeps from its position, clearing bits that are 1, and evicts the first page whose bit is 0, then moves one frame on. The hand starts at frame 0. The pool has 3 frames. Pages are referenced in the order A B C A D B E A; the references to C and to D are writes that make the page dirty. Give the hits, the evictions in order, the final frames and the evictions that force a page write.",
+      "steps": [
+       "A, B, C fill frames 0, 1, 2 with bits 1 1 1. The fourth reference, A, is a hit.",
+       "D: the hand clears all three bits, returns to frame 0 and evicts A. Frames D B C, bits 1 0 0, hand at 1.",
+       "B is a hit: bits 1 1 0.",
+       "E: the hand clears B's bit, finds C with bit 0 at frame 2 and evicts it. C is dirty, so it is written first. Frames D B E, bits 1 0 1, hand at 0.",
+       "A: the hand clears D's bit, finds B with bit 0 at frame 1 and evicts it. Frames D A E."
+      ],
+      "answer": "2 hits. Evictions: A, C, B. Final frames: D, A, E. One forced write: C. D is still in the pool and still dirty."
+     },
+     "faded": {
+      "q": "Continue the worked example from frames D A E with bits 0 1 1 and the hand at frame 2. The next references are C and D (reads). Give the two evictions, the final frames and any forced page write.",
+      "given": [
+       "C: the hand clears E's bit at frame 2, moves to frame 0 and finds D with bit 0."
+      ],
+      "todo": [
+       "Evict that page; decide whether it must be written first.",
+       "Place C, advance the hand and repeat the sweep for the reference to D."
+      ],
+      "answer": "C evicts D, which is dirty and is written first. Frames C A E, bits 1 1 0, hand at 1. D then evicts E (the hand clears A's bit and finds E with bit 0). Final frames: C, A, D."
+     },
+     "form_a": [
+      {
+       "q": "CLOCK rules: an empty frame is filled first, in frame order; a page's reference bit is set to 1 when it is loaded and on every hit; on a miss with no empty frame the hand sweeps from its position, clearing bits that are 1, and evicts the first page whose bit is 0, then moves one frame on. The hand starts at frame 0. The pool has 4 frames. Pages are referenced in the order P Q R S P T Q U R P V; the first reference to P, the reference to S and the second reference to Q are writes. Give the number of hits, the evictions in order, the final frames in frame order and the evictions that force a page write.",
+       "a": "2 hits (the second P and the second Q). Evictions: P, R, S, Q, T. Final frames: V, P, U, R. Forced writes: P, S and Q.",
+       "points": 5
+      },
+      {
+       "q": "The log has been flushed up to LSN 120. Three dirty pages are in the pool with pageLSN 115 (page A), 130 (page B) and 120 (page C). (a) Which pages may be written to disk now? (b) A transaction's commit record has LSN 140: what must happen before the commit is acknowledged, and must any of the three pages be written for the commit?",
+       "a": "(a) A and C: their pageLSN is not above the flushed LSN. B must wait until the log is flushed through 130. (b) The log must be flushed through LSN 140. No page has to be written (no-force); after the flush B may be written too.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "CLOCK rules: an empty frame is filled first, in frame order; a page's reference bit is set to 1 when it is loaded and on every hit; on a miss with no empty frame the hand sweeps from its position, clearing bits that are 1, and evicts the first page whose bit is 0, then moves one frame on. The hand starts at frame 0. The pool has 4 frames. Pages are referenced in the order K L M N L O K P L M Q; the first reference to L, the reference to O and the second reference to K are writes. Give the number of hits, the evictions in order, the final frames in frame order and the evictions that force a page write.",
+       "a": "1 hit (the second L). Evictions: K, L, M, N, O, K. Final frames: M, Q, P, L. Forced writes: L, O and K (K on its second eviction).",
+       "points": 5
+      },
+      {
+       "q": "The log has been flushed up to LSN 300. Four dirty pages are in the pool with pageLSN 310 (page X), 295 (page Y), 300 (page Z) and 305 (page W). (a) Which pages may be written to disk now? (b) A transaction's commit record has LSN 320: what must happen before the commit is acknowledged, and which pages may be written afterwards?",
+       "a": "(a) Y and Z. X needs the log flushed through 310 and W through 305. (b) The log must be flushed through LSN 320 before the acknowledgement. After that all four pages may be written, and none has to be.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the steal and force policies and what each choice costs at run time and at recovery.",
+      "key_points": [
+       "Steal: a dirty page of an uncommitted transaction may be written to disk; this frees the buffer pool from holding all uncommitted changes.",
+       "Steal means recovery needs undo.",
+       "Force: all pages a transaction changed are written at commit; no-force lets commit write only the log.",
+       "No-force means recovery needs redo.",
+       "Steal with no-force is the usual choice, and it is safe only with the write-ahead rule: log before page, and log flushed through the commit record before the commit is acknowledged."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "B-tree variants and log-structured storage",
+     "pointer": "Chapters 6 and 7",
+     "book_exercises": "",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "An LSM-tree never changes a file in place. How does it delete a key, and when can the marker itself be dropped?",
+       "a": "It writes a tombstone, a newer entry that hides older versions of the key. The tombstone can be dropped only when a compaction is sure no older version remains below it, for example when merging into the lowest level."
+      },
+      {
+       "q": "A Bloom filter for an SSTable answers no for a key. What is certain? It answers yes. What is certain?",
+       "a": "After a no the key is certainly not in the table, so the read is skipped. After a yes nothing is certain: the key may be there, or it is a false positive and the read is wasted."
+      }
+     ],
+     "worked": {
+      "q": "Write amplification model: every entry is written once to the log, once when the memtable is flushed, and then $T$ times at each level under leveled compaction or once at each level under tiered compaction. The first level holds 1 GB, each level is $T = 10$ times larger than the one above, and the store holds 500 GB. How many levels are needed, what is the write amplification under each policy, and what user write rate can a device that sustains 210 MB/s keep up with under each?",
+      "steps": [
+       "Level capacities: 1, 10, 100, 1000 GB. The first three hold 111 GB, four hold 1111 GB, so 4 levels.",
+       "Leveled: $1 + 1 + 10 \\cdot 4 = 42$.",
+       "Tiered: $1 + 1 + 4 = 6$.",
+       "User rate is device rate divided by write amplification: $210 / 42$ and $210 / 6$."
+      ],
+      "answer": "4 levels. Leveled: write amplification 42, 5 MB/s. Tiered: write amplification 6, 35 MB/s."
+     },
+     "faded": {
+      "q": "Write amplification model: every entry is written once to the log, once when the memtable is flushed, and then $T$ times at each level under leveled compaction or once at each level under tiered compaction. The first level holds 4 GB, $T = 8$, and the store holds 2,000 GB. How many levels are needed and what is the write amplification under each policy?",
+      "given": [
+       "Level capacities: 4, 32, 256, 2048 GB."
+      ],
+      "todo": [
+       "Add capacities until the sum reaches 2,000 GB.",
+       "Apply the model once with $T$ writes per level and once with 1."
+      ],
+      "answer": "4 levels (the first three hold only 292 GB). Leveled: $2 + 8 \\cdot 4 = 34$. Tiered: $2 + 4 = 6$."
+     },
+     "form_a": [
+      {
+       "q": "Two sorted runs are merged; an entry is (key, sequence number, value) and DEL marks a tombstone. Newer run: (2, 17, b), (5, 21, DEL), (9, 12, x). Older run: (1, 3, a), (5, 8, e), (7, 9, g), (9, 4, w). Give the output run (a) when older data may exist in lower levels, and (b) when the output is the lowest level.",
+       "a": "(a) (1, 3, a), (2, 17, b), (5, 21, DEL), (7, 9, g), (9, 12, x). (b) The same without the tombstone: (1, 3, a), (2, 17, b), (7, 9, g), (9, 12, x). In both cases (5, 8, e) and (9, 4, w) are dropped as shadowed.",
+       "points": 5
+      },
+      {
+       "q": "Write amplification model: every entry is written once to the log, once when the memtable is flushed, and then $T$ times at each level under leveled compaction or once at each level under tiered compaction. Leveled compaction, first level 2 GB, $T = 10$, 150 GB of data. (a) How many levels and what write amplification? (b) Level 0 holds 4 files and every run has a Bloom filter with a 1% false positive rate: for a key that does not exist, how many runs are checked and how many file reads are expected?",
+       "a": "(a) Capacities 2, 20, 200 GB: 3 levels. Write amplification $2 + 10 \\cdot 3 = 32$. (b) $4 + 3 = 7$ runs are checked; expected wasted reads $7 \\cdot 0.01 = 0.07$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Two sorted runs are merged; an entry is (key, sequence number, value) and DEL marks a tombstone. Newer run: (11, 52, m), (14, 60, DEL), (20, 58, DEL). Older run: (11, 30, k), (13, 31, n), (14, 29, p), (21, 35, DEL). Give the output run (a) when older data may exist in lower levels, and (b) when the output is the lowest level.",
+       "a": "(a) (11, 52, m), (13, 31, n), (14, 60, DEL), (20, 58, DEL), (21, 35, DEL). (b) (11, 52, m), (13, 31, n). In both cases (11, 30, k) and (14, 29, p) are dropped as shadowed.",
+       "points": 5
+      },
+      {
+       "q": "Write amplification model: every entry is written once to the log, once when the memtable is flushed, and then $T$ times at each level under leveled compaction or once at each level under tiered compaction. Leveled compaction, first level 0.5 GB, $T = 8$, 250 GB of data. (a) How many levels and what write amplification? (b) Level 0 holds 6 files and every run has a Bloom filter with a 2% false positive rate: for a key that does not exist, how many runs are checked and how many file reads are expected?",
+       "a": "(a) Capacities 0.5, 4, 32, 256 GB: 4 levels (three hold only 36.5 GB). Write amplification $2 + 8 \\cdot 4 = 34$. (b) $6 + 4 = 10$ runs are checked; expected wasted reads $10 \\cdot 0.02 = 0.2$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain what an LSM-tree trades away compared with a B-tree, and how leveled and tiered compaction move that trade.",
+      "key_points": [
+       "Writes go to a log and a memtable and reach disk as sorted immutable files, so the write path is sequential.",
+       "A read may have to look in several runs; Bloom filters and per-file key ranges cut the wasted reads.",
+       "Compaction merges runs, drops shadowed entries and tombstones, and is the source of write amplification.",
+       "Leveled compaction keeps one run per level: fewer runs to read and less space, more rewriting.",
+       "Tiered compaction keeps several runs per level: less rewriting, more runs to read and more space held by stale versions."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cmu_15445",
+   "title": "CMU 15-445/645 Introduction to Database Systems",
+   "authors": "Andy Pavlo and the Carnegie Mellon Database Group",
+   "kind": "course",
+   "tier": "core",
+   "why": "The lecture strand that prepares the closed-book quiz: indexes, sorting and joins, query optimization and concurrency control at the level of a 6.830 paper.",
+   "edition": "Fall 2023 offering: lecture videos, slides and notes. Units are named by lecture topic because lecture numbers differ between terms.",
+   "access": "Free online: 15445.courses.cs.cmu.edu",
+   "checked": "memory",
+   "quarter": "Q2",
+   "feeds": [
+    "exam"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Hash tables, B+tree indexes and index latching",
+     "pointer": "Lectures on hash tables, B+tree indexes and index concurrency control",
+     "book_exercises": "The course's published homework on indexes for the same term",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "In extendible hashing, when does a bucket split force the directory to double, and when does it not?",
+       "a": "It doubles only when the full bucket's local depth equals the global depth. If the local depth is smaller, several directory entries point at the bucket and the split only redirects half of them."
+      },
+      {
+       "q": "Under latch crabbing, when may a thread release the latches it holds on a node's ancestors?",
+       "a": "When the child it has just latched is safe: the operation cannot make it split (insert: it has room) or merge (delete: it is above minimum occupancy), so no change can reach the ancestors."
+      }
+     ],
+     "worked": {
+      "q": "Extendible hashing rules: a bucket holds 2 keys; the directory is indexed by the low $d$ bits of the key, where $d$ is the global depth; the table starts with global depth 1 and two empty buckets of local depth 1; a full bucket splits on its next bit, and the directory doubles only when the splitting bucket's local depth equals the global depth. Insert 1, 4, 5, 2, 7, 6, 3 in this order. Give the global depth and each bucket with its local depth.",
+      "steps": [
+       "Depth 1: 4 and 2 go to bucket 0, 1 and 5 to bucket 1. Both buckets are full.",
+       "7 (binary 111) hits bucket 1, whose local depth equals the global depth: the directory doubles to depth 2 and bucket 1 splits into 01 with 1, 5 and 11 with 7. Entries 00 and 10 still share the bucket with 4, 2.",
+       "6 (binary 110) hits that shared bucket, which is full with local depth 1: it splits without doubling into 00 with 4 and 10 with 2, 6.",
+       "3 (binary 011) goes to bucket 11."
+      ],
+      "answer": "Global depth 2. Buckets, all with local depth 2: 00 holds 4; 01 holds 1, 5; 10 holds 2, 6; 11 holds 3, 7."
+     },
+     "faded": {
+      "q": "Continue the worked example (global depth 2; 00: 4; 01: 1, 5; 10: 2, 6; 11: 3, 7) with the same rules. Insert 11 and then 15. Give the global depth and the buckets that changed.",
+      "given": [
+       "11 is 1011 in binary; its low two bits are 11, and bucket 11 is full with local depth equal to the global depth."
+      ],
+      "todo": [
+       "Double the directory and split bucket 11 on the third bit.",
+       "Place 15 (binary 1111).",
+       "State the local depth of the buckets that did not split."
+      ],
+      "answer": "Global depth 3. Bucket 011 holds 3, 11 and bucket 111 holds 7, 15, both with local depth 3. Buckets 00, 01 and 10 keep local depth 2 and are each pointed to by two directory entries."
+     },
+     "form_a": [
+      {
+       "q": "Extendible hashing rules: a bucket holds 2 keys; the directory is indexed by the low $d$ bits of the key, where $d$ is the global depth; the table starts with global depth 1 and two empty buckets of local depth 1; a full bucket splits on its next bit, and the directory doubles only when the splitting bucket's local depth equals the global depth. Insert 2, 5, 8, 3, 6, 10, 7, 14 in this order. Give the global depth and each bucket with its local depth.",
+       "a": "Global depth 3. Low bits 00: holds 8, local depth 2. 010: holds 2, 10, local depth 3. 110: holds 6, 14, local depth 3. Low bits 01: holds 5, local depth 2. Low bits 11: holds 3, 7, local depth 2. Inserting 6 doubles the directory to depth 2, inserting 10 doubles it to depth 3, and inserting 7 splits bucket 1 without doubling.",
+       "points": 5
+      },
+      {
+       "q": "An insert descends a B+tree with latch crabbing using write latches. The root R has a free key slot, the internal node N below it is full, and the target leaf L has a free slot. (a) Which latches does the thread hold when it changes L? (b) Which would it hold if L were full instead?",
+       "a": "(a) Only L. N is not safe, so R is kept while N is latched; L is safe, so R and N are both released. (b) R, N and L: L may split into N, and N is full and may split into R.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Extendible hashing rules: a bucket holds 2 keys; the directory is indexed by the low $d$ bits of the key, where $d$ is the global depth; the table starts with global depth 1 and two empty buckets of local depth 1; a full bucket splits on its next bit, and the directory doubles only when the splitting bucket's local depth equals the global depth. Insert 3, 8, 1, 6, 9, 4, 13, 5 in this order. Give the global depth and each bucket with its local depth.",
+       "a": "Global depth 3. Low bits 00: holds 8, 4, local depth 2. Low bits 10: holds 6, local depth 2. Low bits 11: holds 3, local depth 2. 001: holds 1, 9, local depth 3. 101: holds 13, 5, local depth 3. Inserting 9 doubles the directory to depth 2, inserting 4 splits bucket 0 without doubling, and inserting 13 doubles the directory to depth 3.",
+       "points": 5
+      },
+      {
+       "q": "An insert descends a B+tree with latch crabbing using write latches. The root R is full, the internal node N below it has a free key slot, and the target leaf L is full. (a) Which latches does the thread hold when it changes L? (b) Under the optimistic variant (read latches on the way down, a write latch on the leaf only), what happens for this insert?",
+       "a": "(a) N and L. N is safe, so R is released when N is latched; L is full and not safe, so N is kept. (b) The thread reaches L holding only L's write latch, sees that L must split, releases it and restarts the descent with write latches as in (a).",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why latch crabbing is correct and why the plain version scales badly, and what the optimistic version changes.",
+      "key_points": [
+       "A thread latches the child before it releases the parent, so no other thread can change the path under it.",
+       "Ancestors are released only when the child is safe, because then no split or merge can reach them.",
+       "Every writer takes a write latch on the root first, which makes the root a bottleneck.",
+       "The optimistic version takes read latches down to the leaf and a write latch on the leaf only, betting that the leaf is safe.",
+       "If the leaf is not safe, the operation restarts with the pessimistic protocol; latches are short-term and are not transaction locks."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "External sorting and join algorithms",
+     "pointer": "Lectures on sorting and aggregation and on join algorithms",
+     "book_exercises": "The course's published homework on sorting and joins for the same term",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "With $B$ buffer pages, how many sorted runs can one merge pass combine, and why not $B$?",
+       "a": "$B - 1$: one page is needed as the output buffer, and each run being merged needs one input page."
+      },
+      {
+       "q": "Why should the smaller table be the outer table of a block nested loop join?",
+       "a": "The cost is the outer's pages plus one scan of the inner per block of the outer. Fewer outer pages means fewer blocks and so fewer scans of the inner."
+      }
+     ],
+     "worked": {
+      "q": "A file of 8,000 pages is sorted with external merge sort and 11 buffer pages. Every pass reads and writes every page once. How many passes are needed and what is the total I/O?",
+      "steps": [
+       "Pass 0 sorts 11 pages at a time: $8000 / 11$ rounded up is 728 runs.",
+       "Each merge pass combines 10 runs: 728 becomes 73, then 8, then 1. That is 3 merge passes.",
+       "Total passes: 4.",
+       "I/O: $2 \\cdot 8000 \\cdot 4$."
+      ],
+      "answer": "4 passes, 64,000 page I/Os."
+     },
+     "faded": {
+      "q": "R has 1,000 pages and 100,000 tuples, S has 500 pages and 40,000 tuples, and there are 102 buffer pages. Count page reads and writes; ignore the cost of writing the final join output. Give the cost of a block nested loop join with the better choice of outer, of a sort-merge join (sort both, then one merge of $M + N$), and of a Grace hash join (cost $3(M + N)$).",
+      "given": [
+       "Block nested loop with S outer: 100 pages of S fit per block, so 5 blocks: $500 + 5 \\cdot 1000$.",
+       "Sorting R: 10 runs after pass 0, one merge pass, so 2 passes and 4,000 I/Os."
+      ],
+      "todo": [
+       "Sort S the same way and add the merge of both sorted files.",
+       "Compute the Grace hash join cost.",
+       "Name the cheapest."
+      ],
+      "answer": "Block nested loop 5,500. Sort-merge $4000 + 2000 + 1500 = 7{,}500$. Grace hash 4,500, the cheapest."
+     },
+     "form_a": [
+      {
+       "q": "A file of 50,000 pages is sorted with external merge sort and 51 buffer pages. Every pass reads and writes every page once. How many runs does pass 0 produce, how many passes are needed in total, and what is the total I/O?",
+       "a": "Pass 0: $50000 / 51$ rounded up is 981 runs. Merging 50 at a time: 981 becomes 20, then 1. 3 passes, $2 \\cdot 50000 \\cdot 3 = 300{,}000$ page I/Os.",
+       "points": 5
+      },
+      {
+       "q": "R has 2,400 pages and 120,000 tuples, S has 600 pages and 30,000 tuples, and there are 52 buffer pages. Count page reads and writes; ignore the cost of writing the final join output. Give the cost of a block nested loop join with the better outer, of a sort-merge join (sort both, then one merge of $M + N$) and of a Grace hash join ($3(M + N)$), and name the cheapest.",
+       "a": "Block nested loop with S outer: $600 + 12 \\cdot 2400 = 29{,}400$. Sort-merge: R sorts in 2 passes (47 runs) for 9,600, S in 2 passes (12 runs) for 2,400, plus 3,000 to merge: 15,000. Grace hash: 9,000, the cheapest.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A file of 3,000 pages is sorted with external merge sort and 6 buffer pages. Every pass reads and writes every page once. How many runs does pass 0 produce, how many passes are needed in total, and what is the total I/O?",
+       "a": "Pass 0: 500 runs. Merging 5 at a time: 500 becomes 100, 20, 4, 1. 5 passes, $2 \\cdot 3000 \\cdot 5 = 30{,}000$ page I/Os.",
+       "points": 5
+      },
+      {
+       "q": "R has 1,500 pages and 90,000 tuples, S has 400 pages and 20,000 tuples, and there are 27 buffer pages. Count page reads and writes; ignore the cost of writing the final join output. Give the cost of a block nested loop join with the better outer, of a sort-merge join (sort both, then one merge of $M + N$) and of a Grace hash join ($3(M + N)$), and name the cheapest.",
+       "a": "Block nested loop with S outer: $400 + 16 \\cdot 1500 = 24{,}400$. Sort-merge: R sorts in 3 passes (56 runs, then 3, then 1) for 9,000, S in 2 passes (15 runs) for 1,600, plus 1,900 to merge: 12,500. Grace hash: 5,700, the cheapest.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how to choose between a block nested loop join, a sort-merge join and a hash join for an equality join of two large tables.",
+      "key_points": [
+       "Block nested loop costs the outer plus one inner scan per block of the outer; it is the fallback and the only one of the three for non-equality predicates.",
+       "Hash join costs about three passes over both inputs when partitions fit in memory, and is usually the cheapest for equality joins.",
+       "Sort-merge costs the two sorts plus a merge; it wins when an input is already sorted or the output must be sorted on the join key.",
+       "Skew hurts a hash join through oversized partitions, and many duplicates hurt the merge phase through backtracking.",
+       "More buffer pages cut the number of blocks, sort passes and partitioning rounds, so the choice depends on memory as well as table sizes."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Query execution, cost estimation and join ordering",
+     "pointer": "Lectures on query execution and on query planning and optimization",
+     "book_exercises": "The course's published homework on query execution and optimization for the same term",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "An optimizer estimates that a predicate keeps 3% of a table. Which two assumptions usually sit behind such a number when it is computed from a distinct count?",
+       "a": "Uniformity (every value is equally frequent) and, when predicates are combined, independence between attributes. Both fail on skewed or correlated data, which is why histograms and samples are used."
+      },
+      {
+       "q": "Why can a scan through a non-clustered index be slower than reading the whole table?",
+       "a": "Each matching tuple may sit on a different page, so the scan costs about one random page read per match. Beyond a small selectivity that is more pages than the table has."
+      }
+     ],
+     "worked": {
+      "q": "A table has 1,000 pages with 100 tuples each. Attribute v is uniform over the integers 1 to 50. For the predicate v = 7, estimate the matching tuples and the page reads for a sequential scan, a non-clustered index scan (one heap page per match) and a clustered index scan. Ignore the index's own pages.",
+      "steps": [
+       "Tuples: $1000 \\cdot 100 = 100{,}000$. Selectivity $1/50$, so 2,000 matches.",
+       "Sequential scan: 1,000 pages.",
+       "Non-clustered: 2,000 page reads, one per match.",
+       "Clustered: matches are adjacent, $2000 / 100 = 20$ pages."
+      ],
+      "answer": "2,000 matches. Sequential 1,000 pages, non-clustered 2,000, clustered 20. Without a clustered index the sequential scan is cheaper."
+     },
+     "faded": {
+      "q": "Same table (1,000 pages, 100 tuples per page). Attribute w is uniform over the integers 1 to 500 and the predicate is w <= 2. Estimate the matches and the three scan costs as in the worked example, and give the largest selectivity at which the non-clustered index still ties the sequential scan.",
+      "given": [
+       "Selectivity is $2 / 500 = 0.4\\%$."
+      ],
+      "todo": [
+       "Multiply by the tuple count.",
+       "Cost each access path.",
+       "Set matches equal to the number of pages and solve for the selectivity."
+      ],
+      "answer": "400 matches. Sequential 1,000 pages, non-clustered 400, clustered 4. The non-clustered index ties at 1,000 matches, a selectivity of 1%."
+     },
+     "form_a": [
+      {
+       "q": "A table has 5,000 pages with 40 tuples each. Attribute a is uniform over the integers 1 to 1,000. For the predicate a <= 30, estimate the matches and the page reads for a sequential scan, a non-clustered index scan (one heap page per match) and a clustered index scan, ignoring index pages. For which predicates a <= c does the non-clustered index beat the sequential scan?",
+       "a": "200,000 tuples, selectivity 3%, 6,000 matches. Sequential 5,000 pages, non-clustered 6,000, clustered 150. The non-clustered index costs $200c$ page reads, which is below 5,000 for $c \\le 24$ and ties at $c = 25$ (2.5%).",
+       "points": 5
+      },
+      {
+       "q": "R(a, b) has 20,000 rows, S(b, c) has 50,000 rows and U(c, d) has 8,000 rows. Distinct values: 500 for R.b, 1,000 for S.b, 4,000 for S.c, 8,000 for U.c. Using the estimate $|X| |Y| / \\max(V_X, V_Y)$, give the size of R join S, of S join U and of the three-way join. Which pair should be joined first, and how many left-deep join orders without cross products does a chain of 4 tables have?",
+       "a": "R join S: $20000 \\cdot 50000 / 1000 = 1{,}000{,}000$. S join U: $50000 \\cdot 8000 / 8000 = 50{,}000$. Three-way: $1{,}000{,}000 \\cdot 8000 / 8000 = 1{,}000{,}000$. Join S and U first, since the intermediate result is 20 times smaller. A chain of 4 tables has 8 such orders.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A table has 12,000 pages with 25 tuples each. Attribute a is uniform over the integers 1 to 2,000. For the predicate a > 1900, estimate the matches and the page reads for a sequential scan, a non-clustered index scan (one heap page per match) and a clustered index scan, ignoring index pages. For which predicates a > c does the non-clustered index beat the sequential scan?",
+       "a": "300,000 tuples, selectivity $100 / 2000 = 5\\%$, 15,000 matches. Sequential 12,000 pages, non-clustered 15,000, clustered 600. The non-clustered index costs $150 (2000 - c)$ page reads, which is below 12,000 for $c \\ge 1921$ and ties at $c = 1920$ (4%).",
+       "points": 5
+      },
+      {
+       "q": "R(x, w) has 6,000 rows, S(x, y) has 90,000 rows and U(y, z) has 15,000 rows. Distinct values: 300 for R.x, 600 for S.x, 3,000 for S.y, 5,000 for U.y. Using the estimate $|X| |Y| / \\max(V_X, V_Y)$, give the size of R join S, of S join U and of the three-way join. Which pair should be joined first, and how many left-deep join orders without cross products does a star of one fact table and 3 dimension tables have?",
+       "a": "R join S: $6000 \\cdot 90000 / 600 = 900{,}000$. S join U: $90000 \\cdot 15000 / 5000 = 270{,}000$. Three-way: $900{,}000 \\cdot 15000 / 5000 = 2{,}700{,}000$. Join S and U first. The star has 12 such orders: the fact table must be first or second ($2 \\cdot 3$ ways) and the other two dimensions follow in either order.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how a cost-based optimizer picks a join order and where its estimates go wrong.",
+      "key_points": [
+       "It enumerates plans, often only left-deep ones and without cross products, and keeps the cheapest plan per set of joined tables (dynamic programming).",
+       "Cost comes from estimated cardinalities fed into formulas for each operator's page I/O and CPU work.",
+       "Cardinalities come from statistics: row counts, distinct counts, histograms or samples.",
+       "Uniformity, independence and containment assumptions break on skewed and correlated data.",
+       "Errors multiply through each join, so the estimate for a deep plan can be off by orders of magnitude; pushing selections down and joining selective pairs first limits the damage."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "Serializability, two-phase locking and deadlocks",
+     "pointer": "Lectures on concurrency control theory and on two-phase locking",
+     "book_exercises": "The course's published homework on concurrency control for the same term",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Two operations of different transactions conflict when three conditions hold. Which?",
+       "a": "They belong to different transactions, they touch the same item, and at least one of them is a write."
+      },
+      {
+       "q": "Plain two-phase locking guarantees conflict serializability. What does strict two-phase locking add, and what does neither prevent?",
+       "a": "Strict 2PL holds exclusive locks until commit or abort, so no transaction reads uncommitted data and aborts do not cascade. Neither prevents deadlock."
+      }
+     ],
+     "worked": {
+      "q": "Schedule: r1(A) w2(A) r3(B) w1(B) r2(C) w3(C). Build the precedence graph and decide whether the schedule is conflict serializable.",
+      "steps": [
+       "A: r1 before w2 gives T1 -> T2.",
+       "B: r3 before w1 gives T3 -> T1.",
+       "C: r2 before w3 gives T2 -> T3.",
+       "The edges form the cycle T1 -> T2 -> T3 -> T1."
+      ],
+      "answer": "Not conflict serializable: the precedence graph has the cycle T1 -> T2 -> T3 -> T1."
+     },
+     "faded": {
+      "q": "Strict two-phase locking: S locks are shared, X locks are exclusive, no lock is released during the schedule, and a transaction that has to wait makes no further requests. Requests in order: T1 X(A), T2 X(B), T1 S(B), T3 S(C), T2 X(C), T3 X(A). Give the waits-for graph and say whether there is a deadlock.",
+      "given": [
+       "T1 X(A), T2 X(B) and T3 S(C) are granted.",
+       "T1 S(B) waits for T2, which holds X(B)."
+      ],
+      "todo": [
+       "Decide the outcome of T2 X(C) and T3 X(A) and add their edges.",
+       "Look for a cycle."
+      ],
+      "answer": "Edges T1 -> T2, T2 -> T3, T3 -> T1. That is a cycle, so the three transactions are deadlocked and one must be aborted."
+     },
+     "form_a": [
+      {
+       "q": "Schedule: r1(X) r2(Y) w1(Y) r3(X) w2(Z) w3(Z) r1(Z). List the edges of the precedence graph with the item that causes each, decide whether the schedule is conflict serializable, and if it is, give an equivalent serial order.",
+       "a": "T2 -> T1 on Y (r2 before w1); T2 -> T3 on Z (w2 before w3); T2 -> T1 and T3 -> T1 on Z (both writes before r1). X causes no edge because it is only read. The graph has no cycle: conflict serializable, equivalent to T2, T3, T1.",
+       "points": 5
+      },
+      {
+       "q": "Strict two-phase locking: S locks are shared, X locks are exclusive, no lock is released during the schedule, and a transaction that has to wait makes no further requests. Requests in order: T1 X(A), T2 S(B), T3 X(C), T1 S(B), T2 X(C), T3 S(A), T1 X(B). Say which requests wait, give the waits-for graph, and name the victim if the youngest transaction in a cycle (highest number) is aborted. What happens after the abort?",
+       "a": "T1 S(B) is granted (shared with T2). T2 X(C) waits for T3, T3 S(A) waits for T1, and T1's upgrade to X(B) waits for T2. Edges T2 -> T3, T3 -> T1, T1 -> T2: a deadlock. T3 is aborted and releases C; T2 gets X(C) and can go on; T1 keeps waiting for T2 until T2 finishes.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Schedule: r2(A) r1(B) w2(B) r3(A) w3(C) r1(C) w1(A). List the edges of the precedence graph with the item that causes each, decide whether the schedule is conflict serializable, and if it is, give an equivalent serial order.",
+       "a": "T1 -> T2 on B (r1 before w2); T2 -> T1 on A (r2 before w1); T3 -> T1 on A (r3 before w1) and on C (w3 before r1). T1 -> T2 -> T1 is a cycle: not conflict serializable.",
+       "points": 5
+      },
+      {
+       "q": "Strict two-phase locking: S locks are shared, X locks are exclusive, no lock is released during the schedule, and a transaction that has to wait makes no further requests. Requests in order: T1 X(A), T2 X(B), T3 S(C), T4 S(C), T1 S(C), T2 S(A), T3 X(B), T1 X(C). Say which requests wait, give the waits-for graph, and name the victim if the youngest transaction in a cycle (highest number) is aborted. What happens after the abort?",
+       "a": "T1 S(C) is granted (shared). T2 S(A) waits for T1, T3 X(B) waits for T2, and T1's upgrade to X(C) waits for T3 and T4. Edges T2 -> T1, T3 -> T2, T1 -> T3, T1 -> T4. The cycle is T1 -> T3 -> T2 -> T1; T4 is not in it. T3, the youngest in the cycle, is aborted. No cycle remains: T1 still waits for T4 and T2 for T1.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why two-phase locking produces only conflict serializable schedules and what the strict variant adds.",
+      "key_points": [
+       "A transaction has a growing phase in which it only acquires locks and a shrinking phase in which it only releases them.",
+       "If T1 precedes T2 on some conflict, T1 released that lock before T2 acquired it, so T1's shrinking phase began before T2's growing phase ended.",
+       "A cycle in the precedence graph would need each transaction to pass that point before the next, which is impossible, so the graph is acyclic.",
+       "Strict 2PL holds exclusive locks to the end, so nobody reads uncommitted data and aborts do not cascade.",
+       "Deadlocks remain possible and are handled by detection on the waits-for graph or by prevention schemes such as wait-die and wound-wait."
+      ]
+     }
+    },
+    {
+     "id": "u05",
+     "title": "Timestamp ordering, multiversioning and isolation levels",
+     "pointer": "Lectures on timestamp ordering and optimistic concurrency control and on multi-version concurrency control",
+     "book_exercises": "The course's published homework on concurrency control for the same term",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "A row has three versions, valid for commit timestamps from 0 up to 12, from 12 up to 25, and from 25 on. Which version does a snapshot transaction with start timestamp 20 read, and why does it never block?",
+       "a": "The version valid from 12 up to 25: the newest one committed at or before its start. It never blocks because writers create new versions and do not overwrite the one it reads."
+      },
+      {
+       "q": "Two snapshot isolation transactions read the same two rows and each updates a different one. Why does first-committer-wins not stop them?",
+       "a": "The rule compares write sets, and these do not overlap. Each transaction's decision depended on a row the other changed, which is write skew."
+      }
+     ],
+     "worked": {
+      "q": "Basic timestamp ordering: transaction $T_i$ has timestamp $i$; a read of an item is rejected if the item's write timestamp is larger than the reader's; a write is rejected if the item's read timestamp or write timestamp is larger than the writer's; a rejected transaction aborts and its later operations are dropped. Do not roll back timestamps set by an aborted transaction. Schedule: r2(A) w3(A) r1(B) w1(A) w2(B) r3(B) w2(A). Say which operations are rejected, and which would instead be skipped under the Thomas write rule.",
+      "steps": [
+       "r2(A): read timestamp of A becomes 2. w3(A): allowed, write timestamp of A becomes 3. r1(B): read timestamp of B becomes 1.",
+       "w1(A): A's read timestamp is 2, larger than 1, so T1 aborts. The Thomas rule does not help because a later transaction has read A.",
+       "w2(B): B's read timestamp is 1 and it has no write timestamp, so allowed; write timestamp of B becomes 2. r3(B): allowed.",
+       "w2(A): A's write timestamp is 3, larger than 2, so T2 aborts. A's read timestamp is 2, not larger than 2, so under the Thomas rule the write is skipped and T2 survives."
+      ],
+      "answer": "T1 aborts at w1(A) under both rules. T2 aborts at w2(A) under the basic rule and survives under the Thomas write rule, which skips that write."
+     },
+     "faded": {
+      "q": "Basic timestamp ordering: transaction $T_i$ has timestamp $i$; a read of an item is rejected if the item's write timestamp is larger than the reader's; a write is rejected if the item's read timestamp or write timestamp is larger than the writer's; a rejected transaction aborts and its later operations are dropped. Do not roll back timestamps set by an aborted transaction. Schedule: r1(A) r2(B) w2(A) w1(A) r3(B) w2(B) w3(A). Say which operations are rejected, and what changes under the Thomas write rule.",
+      "given": [
+       "After the first three operations A has read timestamp 1 and write timestamp 2; B has read timestamp 2.",
+       "w1(A): the write timestamp 2 is larger than 1."
+      ],
+      "todo": [
+       "Decide whether w1(A) is rejected or can be skipped under the Thomas rule (check A's read timestamp).",
+       "r3(B) raises B's read timestamp: check w2(B) against it.",
+       "Check w3(A)."
+      ],
+      "answer": "Basic rule: T1 aborts at w1(A) and T2 aborts at w2(B) because T3 has read B; w3(A) is allowed. Thomas write rule: w1(A) is skipped and T1 survives; T2 still aborts at w2(B)."
+     },
+     "form_a": [
+      {
+       "q": "Basic timestamp ordering: transaction $T_i$ has timestamp $i$; a read of an item is rejected if the item's write timestamp is larger than the reader's; a write is rejected if the item's read timestamp or write timestamp is larger than the writer's; a rejected transaction aborts and its later operations are dropped. Do not roll back timestamps set by an aborted transaction. Schedule: r1(X) w2(X) r3(Y) w1(X) w2(Y) r2(X) w3(X). Say which operations are rejected or dropped, which transactions survive, and what changes under the Thomas write rule.",
+       "a": "Basic rule: w1(X) is rejected (X has write timestamp 2), T1 aborts. w2(Y) is rejected (Y has read timestamp 3), T2 aborts and its r2(X) is dropped. w3(X) is allowed. Only T3 survives. Thomas write rule: w1(X) is skipped because X's read timestamp is 1, so T1 survives; T2 still aborts.",
+       "points": 5
+      },
+      {
+       "q": "Accounts x and y each hold 50, and the bank requires $x + y \\ge 0$. Under snapshot isolation T1 and T2 start together; T1 runs: if $x + y \\ge 80$ then subtract 80 from x. T2 runs: if $x + y \\ge 70$ then subtract 70 from y. Both commit. Give the final values, compare with both serial orders, name the anomaly and say why first-committer-wins does not prevent it.",
+       "a": "Both see a sum of 100 and both withdraw: $x = -30$, $y = -20$, sum $-50$, which breaks the rule. Serial T1 then T2: $x = -30$, $y = 50$ (T2 sees 20 and does nothing). Serial T2 then T1: $x = 50$, $y = -20$ (T1 sees 30 and does nothing). The anomaly is write skew; the write sets are disjoint, so there is no write-write conflict to detect.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Basic timestamp ordering: transaction $T_i$ has timestamp $i$; a read of an item is rejected if the item's write timestamp is larger than the reader's; a write is rejected if the item's read timestamp or write timestamp is larger than the writer's; a rejected transaction aborts and its later operations are dropped. Do not roll back timestamps set by an aborted transaction. Schedule: r2(X) r3(Y) w1(X) w3(X) w2(X) r1(Y) w2(Y). Say which operations are rejected or dropped, which transactions survive, and what changes under the Thomas write rule.",
+       "a": "Basic rule: w1(X) is rejected (X has read timestamp 2), T1 aborts and its r1(Y) is dropped. w3(X) is allowed. w2(X) is rejected (X has write timestamp 3), T2 aborts and w2(Y) is dropped. Only T3 survives. Thomas write rule: T1 still aborts (the conflict is with a read); w2(X) is skipped, but w2(Y) is then rejected because Y has read timestamp 3, so T2 aborts anyway.",
+       "points": 5
+      },
+      {
+       "q": "A counter c holds 10. T1 reads c and writes $c + 3$; T2 reads c and writes $2c$. Both read before either writes; T1 commits first, then T2 writes and asks to commit. Give the final value (a) at read committed with no check on T2's stale read, and (b) under snapshot isolation with first-committer-wins and one retry of the loser. Compare with both serial orders and name the anomaly in (a).",
+       "a": "(a) T2 writes $2 \\cdot 10 = 20$ over T1's 13: final 20, a lost update. (b) T2 fails at commit because T1 wrote c after T2's snapshot; the retry reads 13 and writes 26. Serial T1 then T2 gives 26 and T2 then T1 gives 23, so 20 matches no serial order and 26 does.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain what snapshot isolation guarantees, what it does not, and how it differs from serializable.",
+      "key_points": [
+       "Each transaction reads from a consistent snapshot taken at its start and sees its own writes.",
+       "Readers and writers do not block each other, because writers create new versions.",
+       "Two concurrent transactions that write the same item cannot both commit (first-committer-wins or first-updater-wins), which prevents lost updates.",
+       "Dirty reads, non-repeatable reads and phantoms within the snapshot do not occur.",
+       "Write skew is still possible, because a decision based on a read can be invalidated by a concurrent write to a different item, so snapshot isolation is not serializable."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "aries",
+   "title": "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging",
+   "authors": "C. Mohan, Don Haderle, Bruce Lindsay, Hamid Pirahesh, Peter Schwarz",
+   "kind": "paper",
+   "tier": "core",
+   "why": "The engine's crash recovery follows it, and a log trace with exact LSNs is a standard quiz problem.",
+   "edition": "ACM Transactions on Database Systems 17(1), 1992",
+   "access": "Free online: the author's copy and course reading lists carry the paper; search by title",
+   "checked": "memory",
+   "quarter": "Q2",
+   "feeds": [
+    "exam",
+    "artifact",
+    "general",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Restart recovery: analysis, redo, undo and compensation records",
+     "pointer": "Sections on the overview of ARIES, data structures, normal processing and restart processing (sections 3 to 6 in the journal version)",
+     "book_exercises": "",
+     "hours": 8,
+     "pre": [
+      {
+       "q": "During redo, ARIES repeats changes of transactions it is about to roll back. Why not skip them?",
+       "a": "Repeating history brings every page to its exact state at the crash, so that undo can then work logically from a known state and log its own compensation records. Skipping loser updates would leave pages in states that the log records and pageLSNs do not describe."
+      },
+      {
+       "q": "What does the undoNextLSN field of a compensation log record point to, and what does it buy?",
+       "a": "To the next record of the same transaction that still has to be undone (the prevLSN of the record just compensated). After a crash during undo, recovery jumps there and never undoes the same update twice, so rollback work is bounded."
+      }
+     ],
+     "worked": {
+      "q": "Each transaction's records are chained by prevLSN in log order. Analysis starts at the begin checkpoint record of the last complete checkpoint. Log (LSN: record): 10: T1 update P1; 20: T2 update P2; 30: begin checkpoint; 40: end checkpoint (transaction table: T1 lastLSN 10, T2 lastLSN 20; dirty page table: P1 recLSN 10, P2 recLSN 20); 50: T1 update P3; 60: T2 commit; 70: T2 end; 80: T3 update P2; 90: T1 update P1; 100: T3 update P4. Then the system crashes. On disk, P1 has pageLSN 10 and P2 has pageLSN 80; P3 and P4 were never written. Give the tables after analysis, the redo start point, the records redone, and the compensation records written by undo in order.",
+      "steps": [
+       "Analysis starts at LSN 30 with the checkpoint's tables. 50 adds P3 with recLSN 50 and sets T1's lastLSN to 50. 60 and 70 commit and remove T2. 80 adds T3 (P2 is already in the dirty page table with recLSN 20). 90 sets T1's lastLSN to 90. 100 adds P4 with recLSN 100 and sets T3's lastLSN to 100.",
+       "Transaction table: T1 lastLSN 90, T3 lastLSN 100, both to be undone. Dirty page table: P1 10, P2 20, P3 50, P4 100.",
+       "Redo starts at the smallest recLSN, 10. LSN 10 is skipped (pageLSN of P1 is 10). 20 and 80 are skipped (pageLSN of P2 is 80). 50, 90 and 100 are redone.",
+       "Undo takes the largest LSN still to undo each time: 100 (T3), 90 (T1), 80 (T3), 50 (T1), 10 (T1). Each compensation record's undoNextLSN is the prevLSN of the record it undoes."
+      ],
+      "answer": "Losers T1 and T3. Dirty page table P1 10, P2 20, P3 50, P4 100. Redo from LSN 10 redoes 50, 90, 100. Compensation records in order: for 100 (undoNextLSN 80), for 90 (undoNextLSN 50), for 80 (none; T3 ends), for 50 (undoNextLSN 10), for 10 (none; T1 ends)."
+     },
+     "faded": {
+      "q": "Each transaction's records are chained by prevLSN in log order. Analysis starts at the begin checkpoint record of the last complete checkpoint. Take the log of the worked example (10: T1 update P1; 20: T2 update P2; 30: begin checkpoint; 40: end checkpoint (transaction table: T1 lastLSN 10, T2 lastLSN 20; dirty page table: P1 recLSN 10, P2 recLSN 20); 50: T1 update P3; 60: T2 commit; 70: T2 end; 80: T3 update P2; 90: T1 update P1; 100: T3 update P4) and append: 110: T1 abort; 120: T1 CLR for LSN 90 on P1, undoNextLSN 50. Then the system crashes. On disk, P1 has pageLSN 10, P2 has pageLSN 80 and P3 has pageLSN 50; P4 was never written. Give the transaction table after analysis, the records redone and the compensation records written by undo.",
+      "given": [
+       "Analysis ends with T1 lastLSN 120 and T3 lastLSN 100; the dirty page table is as before: P1 10, P2 20, P3 50, P4 100.",
+       "A compensation record is redone like an update when the page's pageLSN is below its LSN."
+      ],
+      "todo": [
+       "Decide for LSN 50, 90, 100 and 120 whether redo applies, using the pageLSN on disk.",
+       "Start T1's undo from the undoNextLSN of its last compensation record, not from LSN 90.",
+       "Write the compensation records in decreasing order of the LSN they undo."
+      ],
+      "answer": "Losers T1 (lastLSN 120) and T3 (lastLSN 100). Redo applies 90, 100 and 120; 50 is skipped because P3 has pageLSN 50. Undo writes compensation records for 100 (undoNextLSN 80), 80 (none), 50 (undoNextLSN 10) and 10 (none). LSN 90 is not undone again."
+     },
+     "form_a": [
+      {
+       "q": "Each transaction's records are chained by prevLSN in log order. Analysis starts at the begin checkpoint record of the last complete checkpoint. Log (LSN: record): 10: T1 update P5; 20: T2 update P6; 30: T1 update P7; 40: begin checkpoint; 50: end checkpoint (transaction table: T1 lastLSN 30, T2 lastLSN 20; dirty page table: P5 recLSN 10, P7 recLSN 30); 60: T3 update P5; 70: T1 commit; 80: T2 update P8; 90: T1 end; 100: T3 abort; 110: T3 CLR for LSN 60 on P5, undoNextLSN none; 120: T2 update P7; 130: T4 update P6. Then the system crashes. Give the transaction table and the dirty page table at the end of analysis, and the LSN at which redo starts.",
+       "a": "Transaction table: T2 lastLSN 120, T3 lastLSN 110, T4 lastLSN 130, all to be undone (T1 was removed by its end record). Dirty page table: P5 recLSN 10, P7 recLSN 30, P8 recLSN 80, P6 recLSN 130. Redo starts at LSN 10.",
+       "points": 5
+      },
+      {
+       "q": "Same log as in the previous problem: 10: T1 update P5; 20: T2 update P6; 30: T1 update P7; 40: begin checkpoint; 50: end checkpoint (transaction table: T1 lastLSN 30, T2 lastLSN 20; dirty page table: P5 recLSN 10, P7 recLSN 30); 60: T3 update P5; 70: T1 commit; 80: T2 update P8; 90: T1 end; 100: T3 abort; 110: T3 CLR for LSN 60 on P5, undoNextLSN none; 120: T2 update P7; 130: T4 update P6. On disk, P5 has pageLSN 60, P6 has pageLSN 20 and P7 has pageLSN 30; P8 was never written. Which records does redo apply, and which compensation records does undo write, in order, each with its undoNextLSN?",
+       "a": "Redo applies 80, 110, 120 and 130. It skips 10 and 60 (P5 has pageLSN 60), 30 (P7 has pageLSN 30) and 20 (P6's recLSN is 130, so the page is not even read). Undo: compensation record for 130 (none; T4 ends), for 120 (undoNextLSN 80), for 80 (undoNextLSN 20), for 20 (none; T2 ends). T3 needs no new compensation record: its last one has undoNextLSN none, so it only gets an end record.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Each transaction's records are chained by prevLSN in log order. Analysis starts at the begin checkpoint record of the last complete checkpoint. Log (LSN: record): 10: T1 update P1; 20: T2 update P2; 30: T2 update P3; 40: T2 commit; 50: begin checkpoint; 60: end checkpoint (transaction table: T1 lastLSN 10, T2 committed with lastLSN 40; dirty page table: P1 recLSN 10, P3 recLSN 30); 70: T3 update P1; 80: T2 end; 90: T1 update P4; 100: T3 update P3; 110: T1 abort; 120: T1 CLR for LSN 90 on P4, undoNextLSN 10; 130: T4 update P2; 140: T4 commit. Then the system crashes. Give the transaction table and the dirty page table at the end of analysis, and the LSN at which redo starts.",
+       "a": "Transaction table: T1 lastLSN 120, to be undone; T3 lastLSN 100, to be undone; T4 committed with lastLSN 140 (it only needs an end record). T2 was removed by its end record. Dirty page table: P1 recLSN 10, P3 recLSN 30, P4 recLSN 90, P2 recLSN 130. Redo starts at LSN 10.",
+       "points": 5
+      },
+      {
+       "q": "Same log as in the previous problem: 10: T1 update P1; 20: T2 update P2; 30: T2 update P3; 40: T2 commit; 50: begin checkpoint; 60: end checkpoint (transaction table: T1 lastLSN 10, T2 committed with lastLSN 40; dirty page table: P1 recLSN 10, P3 recLSN 30); 70: T3 update P1; 80: T2 end; 90: T1 update P4; 100: T3 update P3; 110: T1 abort; 120: T1 CLR for LSN 90 on P4, undoNextLSN 10; 130: T4 update P2; 140: T4 commit. On disk, P1 has pageLSN 70, P2 has pageLSN 20, P3 has pageLSN 30 and P4 has pageLSN 90. Which records does redo apply, and which compensation records does undo write, in order, each with its undoNextLSN?",
+       "a": "Redo applies 100, 120 and 130. It skips 10 and 70 (P1 has pageLSN 70), 30 (P3 has pageLSN 30), 90 (P4 has pageLSN 90) and 20 (P2's recLSN is 130). Undo: compensation record for 100 (undoNextLSN 70), for 70 (none; T3 ends), for 10 (none; T1 ends). T1's undo starts from the undoNextLSN 10 of its record at 120, so LSN 90 is not undone again. T4 is a winner and is not touched.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the three passes of ARIES restart and why each needs the one before it.",
+      "key_points": [
+       "Analysis scans forward from the last checkpoint and rebuilds the transaction table (who was active) and the dirty page table (which pages may be stale and from which LSN).",
+       "Redo scans forward from the smallest recLSN and repeats every logged change, including those of losers and compensation records, that the page on disk does not yet contain.",
+       "The test for redo is the pageLSN: a change is applied only if the page's pageLSN is below the record's LSN, which makes redo idempotent.",
+       "Undo walks the losers backwards, always taking the largest LSN still to undo, and writes a compensation record for each undone update.",
+       "Compensation records are redo-only and carry undoNextLSN, so a crash during recovery never undoes an update twice and recovery always makes progress."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "lsm_oneil",
+   "title": "The Log-Structured Merge-Tree (LSM-Tree)",
+   "authors": "Patrick O'Neil, Edward Cheng, Dieter Gawlick, Elizabeth O'Neil",
+   "kind": "paper",
+   "tier": "core",
+   "why": "The cost argument behind the engine's storage layout: why batched merges beat in-place index updates and how component ratios set the write cost.",
+   "edition": "Acta Informatica 33(4), 1996",
+   "access": "Free online: the first author's university page carries the paper; search by title",
+   "checked": "memory",
+   "quarter": "Q2",
+   "feeds": [
+    "artifact",
+    "general",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Rolling merges and the multi-component cost argument",
+     "pointer": "Sections on the two-component LSM-tree algorithm and on cost-performance and the multi-component LSM-tree (sections 2 and 3)",
+     "book_exercises": "",
+     "hours": 4,
+     "pre": [
+      {
+       "q": "Why is inserting into a large B-tree index expensive on a disk when the keys arrive in random order?",
+       "a": "Each insert lands on a different leaf, which is usually not in memory: one random read and later one random write of a whole page to add one small entry."
+      },
+      {
+       "q": "What does a rolling merge do to turn that into sequential I/O?",
+       "a": "It reads a run of leaf pages of the larger component in key order, merges in the sorted entries waiting in the smaller component, and writes the result out as new full pages in multi-page blocks. One page write then carries many new entries."
+      }
+     ],
+     "worked": {
+      "q": "Model from the paper: with a memory component $C_0$ and $K$ disk components, the merge I/O per inserted entry is proportional to the sum of the size ratios between adjacent components, and the sum is smallest when all ratios are equal. $C_0$ holds 100 MB and the largest component must hold 100 GB (100,000 MB). Compare the merge cost factor of a two-component tree (one disk component) with a tree of 3 disk components, and give the component sizes.",
+      "steps": [
+       "The total ratio from $C_0$ to the largest component is $100{,}000 / 100 = 1000$.",
+       "One disk component: the single ratio is 1000, so the factor is 1000.",
+       "Three disk components with equal ratios: $r = 1000^{1/3} = 10$, sizes 1 GB, 10 GB, 100 GB.",
+       "Sum of ratios: $10 + 10 + 10 = 30$."
+      ],
+      "answer": "Factor 1000 with one disk component, 30 with three (sizes 1 GB, 10 GB, 100 GB): about 33 times less merge I/O per insert."
+     },
+     "faded": {
+      "q": "Model from the paper: with a memory component $C_0$ and $K$ disk components, the merge I/O per inserted entry is proportional to the sum of the size ratios between adjacent components, and the sum is smallest when all ratios are equal. $C_0$ holds 250 MB and the largest component must hold 2,000 GB (2,000,000 MB). Give the equal ratio for 3 disk components, the component sizes, and the cost factors with one and with three disk components.",
+      "given": [
+       "Total ratio: $2{,}000{,}000 / 250 = 8000$."
+      ],
+      "todo": [
+       "Take the cube root.",
+       "Multiply up from $C_0$ to get the sizes.",
+       "Sum the ratios and compare with 8000."
+      ],
+      "answer": "$r = 20$; sizes 5 GB, 100 GB, 2,000 GB; factor 60 against 8000, about 133 times less."
+     },
+     "form_a": [
+      {
+       "q": "Model from the paper: with a memory component $C_0$ and $K$ disk components, the merge I/O per inserted entry is proportional to the sum of the size ratios between adjacent components, and the sum is smallest when all ratios are equal. $C_0$ holds 1 GB and the largest component must hold 729 GB. Give the equal ratio and the component sizes for 3 disk components, the cost factor with one and with three disk components, and the improvement.",
+       "a": "$r = 729^{1/3} = 9$; sizes 9 GB, 81 GB, 729 GB. Factor 729 with one disk component and $9 + 9 + 9 = 27$ with three: 27 times less merge I/O.",
+       "points": 5
+      },
+      {
+       "q": "In an LSM-tree with 3 disk components and ratio $r = 9$, moving one page of entries down one component reads and writes about $r$ pages of the larger component. Entries are 100 bytes and pages 4,000 bytes. How many page I/Os does one insert cost in total? If a sequential page I/O takes 0.05 ms, compare with a B-tree insert that costs 2 random I/Os of 10 ms each.",
+       "a": "40 entries per page. Per component: $2r / 40 = 0.45$ page I/Os per entry; over 3 components 1.35 page I/Os, or about 0.07 ms. The B-tree insert costs 20 ms, roughly 300 times more.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Model from the paper: with a memory component $C_0$ and $K$ disk components, the merge I/O per inserted entry is proportional to the sum of the size ratios between adjacent components, and the sum is smallest when all ratios are equal. $C_0$ holds 250 MB and the largest component must hold 256 GB (256,000 MB). Give the equal ratio and the cost factor for 2 disk components and for 5, compare both with a single disk component, and name one cost of choosing 5.",
+       "a": "Total ratio 1024. Two components: $r = 32$, factor 64. Five components: $r = 4$, factor 20. One component: 1024. Five components give the least merge I/O, but a lookup may have to search up to 5 disk components, and more merges run at once.",
+       "points": 5
+      },
+      {
+       "q": "In an LSM-tree with 5 disk components and ratio $r = 4$, moving one page of entries down one component reads and writes about $r$ pages of the larger component. Entries are 125 bytes and pages 8,000 bytes. How many page I/Os does one insert cost in total? If a sequential page I/O takes 0.08 ms, compare with a B-tree insert that costs 2 random I/Os of 8 ms each.",
+       "a": "64 entries per page. Per component: $2r / 64 = 0.125$ page I/Os per entry; over 5 components 0.625 page I/Os, or 0.05 ms. The B-tree insert costs 16 ms, 320 times more.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the argument of the LSM-tree paper for why deferring and batching index inserts lowers the cost per insert.",
+      "key_points": [
+       "A B-tree insert pays random page I/O for one entry when the index does not fit in memory.",
+       "The LSM-tree collects inserts in a memory component and moves them to disk by merging in key order.",
+       "A merge reads and writes large sequential blocks, and each page written carries many new entries, so the I/O per entry is a fraction of a page.",
+       "With several components of geometrically growing size the merge cost is proportional to the sum of the ratios, smallest when the ratios are equal.",
+       "The price is paid by reads, which may have to look in every component, and by the delay before an entry reaches the largest component."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "wisckey",
+   "title": "WiscKey: Separating Keys from Values in SSD-Conscious Storage",
+   "authors": "Lanyu Lu, Thanumalai Sankaranarayana Pillai, Andrea Arpaci-Dusseau, Remzi Arpaci-Dusseau",
+   "kind": "paper",
+   "tier": "core",
+   "why": "Shows with numbers how much of an LSM-tree's write amplification is value bytes, and what a value log costs in garbage collection and crash handling.",
+   "edition": "USENIX FAST 2016",
+   "access": "Free online: usenix.org/conference/fast16",
+   "checked": "memory",
+   "quarter": "Q2",
+   "feeds": [
+    "artifact",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Key-value separation, the value log and its garbage collection",
+     "pointer": "Sections on background and motivation (write and read amplification) and on the WiscKey design (sections 2 and 3)",
+     "book_exercises": "",
+     "hours": 4,
+     "pre": [
+      {
+       "q": "In an LSM-tree, which part of an entry has to be kept sorted, and which part makes up most of the bytes that compaction rewrites?",
+       "a": "Only the keys have to be sorted. The values are usually most of the bytes, so compaction spends most of its writes moving data whose order does not matter."
+      },
+      {
+       "q": "If values live in a separate append-only log, what new work appears that an ordinary LSM-tree does not have?",
+       "a": "Space in the log held by deleted or overwritten values must be reclaimed by a garbage collector, range scans turn into random reads of the log, and a crash can leave the tree and the log out of step, so lookups must validate what a pointer leads to."
+      }
+     ],
+     "worked": {
+      "q": "Model: the LSM-tree stores only the key and a pointer into the value log; the value log stores key and value once. Effective write amplification is the bytes written to the device per byte of key and value the user wrote. Keys are 24 bytes, pointers 16 bytes, values 4,096 bytes, and the LSM-tree has write amplification 12. Compute the effective write amplification, ignoring garbage collection.",
+      "steps": [
+       "User bytes per pair: $24 + 4096 = 4120$.",
+       "The tree writes key and pointer 12 times: $12 \\cdot 40 = 480$ bytes.",
+       "The value log writes the pair once: 4,120 bytes.",
+       "Effective write amplification: $(480 + 4120) / 4120$."
+      ],
+      "answer": "About 1.12, against 12 for an LSM-tree that keeps values inline."
+     },
+     "faded": {
+      "q": "Same sizes as the worked example (24-byte keys, 16-byte pointers, 4,096-byte values). The store holds $10^9$ pairs. How large is the data in the value log, how large is the LSM-tree, and what does the ratio mean for lookups?",
+      "given": [
+       "Value log: $10^9 \\cdot 4120$ bytes is 4,120 GB."
+      ],
+      "todo": [
+       "Compute the tree size from 40 bytes per entry.",
+       "Divide.",
+       "Relate tree size to the number of levels and to caching."
+      ],
+      "answer": "The tree holds 40 GB, 103 times less than the 4,120 GB of data. It has fewer levels and much more of it fits in memory, so a lookup costs few tree reads plus one read of the value log."
+     },
+     "form_a": [
+      {
+       "q": "Model: the LSM-tree stores only the key and a pointer into the value log; the value log stores key and value once. Effective write amplification is the bytes written to the device per byte of key and value the user wrote. Keys are 32 bytes, pointers 12 bytes, values 2,048 bytes, and the LSM-tree has write amplification 15. Compute the effective write amplification without garbage collection, and the sizes of the LSM-tree and of the live data in the value log for $2 \\cdot 10^9$ pairs.",
+       "a": "$(15 \\cdot 44 + 2080) / 2080 = 1.32$. Tree: $2 \\cdot 10^9 \\cdot 44$ bytes is 88 GB. Value log: $2 \\cdot 10^9 \\cdot 2080$ bytes is 4,160 GB.",
+       "points": 5
+      },
+      {
+       "q": "The value log's garbage collector reads a chunk from the tail, appends the live pairs to the head and frees the chunk. In steady state 60% of each collected chunk is live. How many bytes does the log write per user byte? With the sizes of the previous problem (32-byte keys, 12-byte pointers, 2,048-byte values, tree write amplification 15), what is the effective write amplification including garbage collection?",
+       "a": "Freeing a chunk yields 40% of it for new data at the cost of rewriting 60%, so the log writes $1 / (1 - 0.6) = 2.5$ bytes per user byte. Effective: $(15 \\cdot 44 + 2.5 \\cdot 2080) / 2080 = 2.82$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Model: the LSM-tree stores only the key and a pointer into the value log; the value log stores key and value once. Effective write amplification is the bytes written to the device per byte of key and value the user wrote. Keys are 16 bytes, pointers 12 bytes and the LSM-tree has write amplification 10. Compute the effective write amplification without garbage collection for 512-byte values and for 64-byte values, and say what the comparison shows.",
+       "a": "512-byte values: $(10 \\cdot 28 + 528) / 528 = 1.53$. 64-byte values: $(10 \\cdot 28 + 80) / 80 = 4.5$. The gain shrinks as values approach the size of key plus pointer; for small values separation saves little and still costs an extra read.",
+       "points": 5
+      },
+      {
+       "q": "The value log's garbage collector reads a chunk from the tail, appends the live pairs to the head and frees the chunk. In steady state 75% of each collected chunk is live. How many bytes does the log write per user byte? With 16-byte keys, 12-byte pointers, 512-byte values and tree write amplification 10, what is the effective write amplification including garbage collection?",
+       "a": "The log writes $1 / (1 - 0.75) = 4$ bytes per user byte. Effective: $(10 \\cdot 28 + 4 \\cdot 528) / 528 = 4.53$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the design of WiscKey and the three problems that separating keys from values creates.",
+      "key_points": [
+       "Only keys and value pointers go into the LSM-tree; values are appended once to a value log.",
+       "Compaction rewrites small entries, so write amplification falls and the tree is small enough to cache.",
+       "Range scans must fetch values from scattered log positions; the design relies on parallel random reads being fast on SSDs.",
+       "The log needs garbage collection: live values are found by looking the key up in the tree and are re-appended, which costs writes that grow with the live fraction.",
+       "Crash consistency: a lookup checks that the pointer lands inside the log and on the right key, and the log itself can serve as the write-ahead log for the tree."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cahill_ssi",
+   "title": "Serializable Isolation for Snapshot Databases",
+   "authors": "Michael Cahill, Uwe Röhm, Alan Fekete",
+   "kind": "paper",
+   "tier": "core",
+   "why": "The algorithm behind the isolation level the engine claims and the Elle check has to confirm.",
+   "edition": "ACM SIGMOD 2008",
+   "access": "Free online: the authors' university pages carry the paper; search by title",
+   "checked": "memory",
+   "quarter": "Q3",
+   "feeds": [
+    "artifact",
+    "general",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Dangerous structures and the serializable snapshot isolation algorithm",
+     "pointer": "Sections on background (snapshot isolation, write skew, the serialization graph) and on the Serializable SI algorithm (sections 2 and 3)",
+     "book_exercises": "",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "T1 reads item x and a concurrent transaction T2 writes x. In which direction does the dependency point in the serialization graph, and why?",
+       "a": "T1 -> T2, an rw-antidependency: T1 read the version from before T2's write, so in any equivalent serial order T1 must come before T2."
+      },
+      {
+       "q": "Which pattern of such edges must appear in every non-serializable execution under snapshot isolation?",
+       "a": "Two consecutive rw-antidependencies between concurrent transactions, Tin -> Tpivot -> Tout. The pivot has one coming in and one going out; Tin and Tout may be the same transaction."
+      }
+     ],
+     "worked": {
+      "q": "All transactions run under snapshot isolation: each reads the snapshot taken at its begin time. T1 reads x and y and writes x. T2 reads x and y and writes y. They run concurrently and both try to commit. List the rw-antidependencies, name the pivot and say what Cahill's algorithm does.",
+      "steps": [
+       "T1 read y and T2 wrote y: T1 -> T2.",
+       "T2 read x and T1 wrote x: T2 -> T1.",
+       "Each transaction has an incoming and an outgoing rw edge, so each is a pivot, and the two edges form a cycle.",
+       "The algorithm sets the in-conflict and out-conflict flags as the reads and writes are seen; when a transaction has both flags set, one transaction of the structure is aborted."
+      ],
+      "answer": "Edges T1 -> T2 (on y) and T2 -> T1 (on x). Both are pivots; this is write skew. One of the two is aborted, and the other commits."
+     },
+     "faded": {
+      "q": "All transactions run under snapshot isolation: each reads the snapshot taken at its begin time. T1 begins at time 1, reads a and commits at 4. T2 begins at 2, writes a, reads b and commits at 5. T3 begins at 3, writes b and commits at 6. List the rw-antidependencies, name the pivot, decide whether the execution is serializable, and say what the basic algorithm does.",
+      "given": [
+       "T1 read a and the concurrent T2 wrote a: T1 -> T2."
+      ],
+      "todo": [
+       "Find the second rw edge.",
+       "Check whether the edges form a cycle; if not, give the serial order.",
+       "Apply the rule: a transaction with both flags set triggers an abort."
+      ],
+      "answer": "Edges T1 -> T2 (on a) and T2 -> T3 (on b). T2 is the pivot. There is no cycle: the execution is equivalent to T1, T2, T3. The basic algorithm still aborts a transaction, a false positive. A check on commit order would spare it, since T3 does not commit first."
+     },
+     "form_a": [
+      {
+       "q": "All transactions run under snapshot isolation: each reads the snapshot taken at its begin time. T2 begins at time 1, reads x and y, writes x and commits at 6. T1 begins at 2, writes y and commits at 3. T3 begins at 4, reads x and y and commits at 5. List all dependencies between the three (rw, and wr where a transaction read another's committed write), name the pivot, and decide whether the execution is serializable.",
+       "a": "T2 -> T1 is an rw edge on y (T2's snapshot predates T1's write). T3 -> T2 is an rw edge on x (T3 does not see T2's write). T1 -> T3 is a wr edge on y (T3 read T1's committed y). Cycle T1 -> T3 -> T2 -> T1: not serializable. T2 is the pivot, with T3 coming in and T1 going out; T1 commits first of the three. Serializable SI aborts one transaction.",
+       "points": 5
+      },
+      {
+       "q": "All transactions run under snapshot isolation: each reads the snapshot taken at its begin time. T1 begins at time 1, reads g, writes h and commits at 4. T2 begins at 2, reads h, writes j and commits at 7. T3 begins at 3, reads j, writes e and commits at 6. List the rw-antidependencies, name the pivot, decide whether the execution is serializable and whether Cahill's algorithm aborts a transaction.",
+       "a": "T2 -> T1 on h and T3 -> T2 on j. T2 is the pivot. There is no cycle: the execution is equivalent to the serial order T3, T2, T1. The algorithm still sees both flags set on T2 and aborts a transaction: a false positive.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "All transactions run under snapshot isolation: each reads the snapshot taken at its begin time. T1 reads p and writes q. T2 reads q and writes s. T3 reads s and writes p. All three overlap in time and each reads before any of them commits. List the rw-antidependencies, name every pivot, and decide whether the execution is serializable.",
+       "a": "T2 -> T1 on q, T3 -> T2 on s, T1 -> T3 on p. The edges form the cycle T1 -> T3 -> T2 -> T1, so the execution is not serializable. Every transaction has an incoming and an outgoing rw edge, so all three are pivots. Serializable SI aborts at least one of them.",
+       "points": 5
+      },
+      {
+       "q": "All transactions run under snapshot isolation: each reads the snapshot taken at its begin time. T1 begins at time 1, reads u, writes v and commits at 5. T2 begins at 2, reads v and z, writes nothing and commits at 6. T3 begins at 3, writes u and commits at 4. List the rw-antidependencies, name the pivot, decide whether the execution is serializable and whether Cahill's algorithm aborts a transaction.",
+       "a": "T2 -> T1 on v and T1 -> T3 on u. T1 is the pivot. There is no cycle: the execution is equivalent to the serial order T2, T1, T3. The algorithm still sees both flags set on T1 and aborts a transaction: a false positive.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how serializable snapshot isolation detects non-serializable executions without read locks that block, and what it gives up.",
+      "key_points": [
+       "Under snapshot isolation every cycle in the serialization graph contains two consecutive rw-antidependencies between concurrent transactions.",
+       "The algorithm records reads with non-blocking SIREAD markers so that a later write by a concurrent transaction can be noticed, and it notices reads of items with newer versions.",
+       "Each transaction keeps two flags, in-conflict and out-conflict; when both are set on one transaction it is a pivot and a transaction is aborted.",
+       "The test looks at the two edges only, not at a full cycle, so it is cheap and has false positives.",
+       "Readers and writers still do not block each other; the cost is extra aborts and bookkeeping that must outlive commit for transactions that overlapped."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fdb_simulation",
+   "title": "FoundationDB: A Distributed Unbundled Transactional Key Value Store",
+   "authors": "Jingyu Zhou, Meng Xu, Alexander Shraer and others",
+   "kind": "paper",
+   "tier": "core",
+   "why": "Its section on simulation testing is the model for the engine's deterministic simulation harness; the course's paper list cites it under the title of the 2014 talk on the same method.",
+   "edition": "ACM SIGMOD 2021",
+   "access": "Free online: foundationdb.org/files/fdb-paper.pdf",
+   "checked": "memory",
+   "quarter": "Q1",
+   "feeds": [
+    "artifact",
+    "general",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Deterministic simulation testing",
+     "pointer": "Section on simulation testing (section 4), with the parts of the design section that describe the single-threaded actor model it rests on",
+     "book_exercises": "",
+     "hours": 5,
+     "pre": [
+      {
+       "q": "A storage engine's code calls the system clock, spawns threads and iterates over a hash map with a randomly seeded hasher. Why does each of the three stop a failing test run from being replayed from its seed?",
+       "a": "Each makes the order or the result of operations depend on something outside the seed: wall-clock time, the operating system's thread scheduler, and a per-process random hash seed. The same seed can then take a different path."
+      },
+      {
+       "q": "A simulated disk holds one block. The test writes A and syncs, then writes B, then crashes before a sync. Which contents may the block legally have after restart, if an unsynced write may be lost or kept?",
+       "a": "A (the write of B was lost) or B (it happened to reach the disk). Anything else, or a mix of the two in a store that promises atomic block writes, is a bug."
+      }
+     ],
+     "worked": {
+      "q": "The simulator keeps the ready tasks in a list and, for every step, draws $x \\leftarrow (a x + c) \\bmod m$ and runs and removes the task at index $x \\bmod n$, where $n$ is the number of tasks still in the list and indexes start at 0. The simulated disk holds one block, initially 0: a write puts a value in an unsynced buffer (replacing any value there), a sync makes the buffered value durable, and a crash discards the buffer. Here $a = 5$, $c = 3$, $m = 16$, the seed is $x = 4$, and the ready list is A: write 1; B: sync; C: write 2; D: crash; E: sync. Give the draws, the order in which the tasks run and the durable value at the end.",
+      "steps": [
+       "Draws: $5 \\cdot 4 + 3 = 23 \\bmod 16 = 7$, then 6, 1, 8, 11.",
+       "$7 \\bmod 5 = 2$ picks C. The list is A B D E; $6 \\bmod 4 = 2$ picks D. The list is A B E; $1 \\bmod 3 = 1$ picks B. The list is A E; $8 \\bmod 2 = 0$ picks A. E is left.",
+       "Order: C, D, B, A, E.",
+       "Disk: write 2 is buffered; the crash discards it; the sync has nothing to write; write 1 is buffered; the last sync makes 1 durable."
+      ],
+      "answer": "Draws 7, 6, 1, 8, 11. Order C, D, B, A, E. Durable value 1; the write of 2 was lost in the crash."
+     },
+     "faded": {
+      "q": "Same simulator, disk and task list as in the worked example, with seed $x = 6$. Give the draws, the order of the tasks and the durable value at the end.",
+      "given": [
+       "Draws: $5 \\cdot 6 + 3 = 33 \\bmod 16 = 1$, then 8, 11, 10, 5.",
+       "$1 \\bmod 5 = 1$ picks B first."
+      ],
+      "todo": [
+       "Pick the remaining four tasks from the shrinking list.",
+       "Run the disk model over the order."
+      ],
+      "answer": "Order B, A, E, C, D. The first sync does nothing, write 1 is buffered and made durable by the second sync, write 2 is buffered and discarded by the crash. Durable value 1."
+     },
+     "form_a": [
+      {
+       "q": "The simulator keeps the ready tasks in a list and, for every step, draws $x \\leftarrow (a x + c) \\bmod m$ and runs and removes the task at index $x \\bmod n$, where $n$ is the number of tasks still in the list and indexes start at 0. The simulated disk holds one block, initially 0: a write puts a value in an unsynced buffer (replacing any value there), a sync makes the buffered value durable, and a crash discards the buffer. Here $a = 5$, $c = 3$, $m = 16$, the seed is $x = 7$, and the ready list is A: write 1; B: sync; C: write 2; D: crash; E: sync. Give the draws, the order in which the tasks run, the durable value at the end and what is in the buffer.",
+       "a": "Draws 6, 1, 8, 11, 10. Order B, C, E, D, A. Sync (nothing), write 2, sync makes 2 durable, crash (buffer empty), write 1 is buffered. Durable value 2; the buffer holds 1, not yet synced.",
+       "points": 5
+      },
+      {
+       "q": "A bug shows up in one simulation run out of 20,000 on average, independently per seed. (a) What is the probability that a nightly batch of 100,000 seeds misses it? (b) A rarer bug has probability $10^{-5}$ per run: how many seeds are needed to catch it with probability 99%?",
+       "a": "(a) $(1 - 1/20000)^{100000} \\approx e^{-5} \\approx 0.0067$, under 1%. (b) $n = \\ln(0.01) / \\ln(1 - 10^{-5}) \\approx 460{,}500$ seeds.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "The simulator keeps the ready tasks in a list and, for every step, draws $x \\leftarrow (a x + c) \\bmod m$ and runs and removes the task at index $x \\bmod n$, where $n$ is the number of tasks still in the list and indexes start at 0. The simulated disk holds one block, initially 0: a write puts a value in an unsynced buffer (replacing any value there), a sync makes the buffered value durable, and a crash discards the buffer. Here $a = 3$, $c = 7$, $m = 11$, the seed is $x = 4$, and the ready list is A: sync; B: write 7; C: crash; D: write 9; E: sync. Give the draws, the order in which the tasks run and the durable value at the end.",
+       "a": "Draws 8, 9, 1, 10, 4. Order D, B, C, A, E. Write 9 is buffered, write 7 replaces it in the buffer, the crash discards the buffer, and both syncs have nothing to write. Durable value 0: both writes were lost.",
+       "points": 5
+      },
+      {
+       "q": "A bug shows up in one simulation run out of 50,000 on average, independently per seed. (a) What is the probability that a nightly batch of 100,000 seeds misses it? (b) A rarer bug has probability $5 \\cdot 10^{-6}$ per run: how many seeds are needed to catch it with probability 95%?",
+       "a": "(a) $(1 - 1/50000)^{100000} \\approx e^{-2} \\approx 0.135$. (b) $n = \\ln(0.05) / \\ln(1 - 5 \\cdot 10^{-6}) \\approx 599{,}000$ seeds.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain what makes a simulation test deterministic and why that property is worth designing the engine around.",
+      "key_points": [
+       "All sources of nondeterminism (time, randomness, disk, network, scheduling) sit behind interfaces that the simulator implements.",
+       "The simulation runs in one thread and takes every scheduling and fault decision from one seeded random number generator.",
+       "The same seed therefore reproduces the same run exactly, so a failure seen once can be replayed and debugged.",
+       "The simulator injects faults that are rare in production, such as crashes, lost or torn unsynced writes and delays, at a far higher rate, and can run faster than real time.",
+       "It tests only what is behind the interfaces: a wrong model of the disk or the operating system, and bugs outside the simulated code, are not found."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "wilson_simulation_talk",
+   "title": "Testing Distributed Systems w/ Deterministic Simulation",
+   "authors": "Will Wilson",
+   "kind": "audio",
+   "tier": "reference",
+   "why": "The Strange Loop 2014 talk whose title the paper list uses; watched once alongside the FoundationDB paper, no problems are set on it."
+  },
+  {
+   "id": "mit_6830_quizzes",
+   "title": "MIT 6.830 and 6.5830 Database Systems: past quizzes with solutions",
+   "authors": "Samuel Madden and the MIT database group",
+   "kind": "standard",
+   "tier": "reference",
+   "why": "The registered exam papers; they set the level of every problem here and are sat, not studied, so that the picked paper stays unseen."
+  },
+  {
+   "id": "ddia",
+   "title": "Designing Data-Intensive Applications",
+   "authors": "Martin Kleppmann",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Chapters 3, 7, 8 and 9 give a second explanation of storage, transactions and consistency; it is a core source of SYS-601 and is only consulted here."
+  },
+  {
+   "id": "spanner",
+   "title": "Spanner: Google's Globally-Distributed Database",
+   "authors": "James Corbett, Jeffrey Dean and others",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "Background for the distributed work kept for v0.2; read in SYS-601."
+  },
+  {
+   "id": "raft",
+   "title": "In Search of an Understandable Consensus Algorithm",
+   "authors": "Diego Ongaro, John Ousterhout",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "Replication is outside v0.1 and the paper is worked through in SYS-601; consulted if a defence question touches it."
+  },
+  {
+   "id": "cmu_15721",
+   "title": "CMU 15-721 Advanced Database Systems",
+   "authors": "Andy Pavlo",
+   "kind": "course",
+   "tier": "reference",
+   "why": "Single lectures are consulted for MVCC design choices and for one of the 12 paper critiques; the course as a whole is beyond the pass bar."
+  },
+  {
+   "id": "leanstore",
+   "title": "LeanStore: In-Memory Data Management Beyond Main Memory",
+   "authors": "Viktor Leis, Michael Haubenschild, Alfons Kemper, Thomas Neumann",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "A candidate for a paper critique on buffer management; the engine's buffer pool does not depend on it."
+  },
+  {
+   "id": "bwtree",
+   "title": "The Bw-Tree: A B-tree for New Hardware Platforms",
+   "authors": "Justin Levandoski, David Lomet, Sudipta Sengupta",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "Consulted with Petrov's chapter 6 on B-tree variants; a candidate for a paper critique."
+  },
+  {
+   "id": "betree",
+   "title": "An Introduction to B-epsilon-trees and Write-Optimization",
+   "authors": "Michael Bender, Martin Farach-Colton, William Jannen and others",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "Consulted with Petrov's chapter 6 for the middle ground between B-trees and LSM-trees; a candidate for a paper critique."
+  },
+  {
+   "id": "lehman_yao",
+   "title": "Efficient Locking for Concurrent Operations on B-Trees",
+   "authors": "Philip Lehman, S. Bing Yao",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "The B-link tree named in the course scope; consulted with the unit on index latching."
+  },
+  {
+   "id": "rum_conjecture",
+   "title": "Designing Access Methods: The RUM Conjecture",
+   "authors": "Manos Athanassoulis, Michael Kester, Lukas Maas and others",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "The read, update and memory trade-off named in the course scope; a short read that frames the B-tree against the LSM-tree."
+  },
+  {
+   "id": "adya_isolation",
+   "title": "Generalized Isolation Level Definitions",
+   "authors": "Atul Adya, Barbara Liskov, Patrick O'Neil",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "Defines the anomalies G0 to G2 that the recitation drills and the Elle report use."
+  },
+  {
+   "id": "elle",
+   "title": "Elle: Inferring Isolation Anomalies from Experimental Observations",
+   "authors": "Kyle Kingsbury, Peter Alvaro",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "Explains what the checker in the engine's CI reports; consulted when wiring up the history check."
+  },
+  {
+   "id": "ycsb",
+   "title": "Benchmarking Cloud Serving Systems with YCSB",
+   "authors": "Brian Cooper, Adam Silberstein, Erwin Tam, Raghu Ramakrishnan, Russell Sears",
+   "kind": "paper",
+   "tier": "reference",
+   "why": "Needed only for the stretch benchmark write-up."
+  },
+  {
+   "id": "bos_atomics",
+   "title": "Rust Atomics and Locks: Low-Level Concurrency in Practice",
+   "authors": "Mara Bos",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Consulted when the engine needs an atomic or a lock it does not get from the standard library; the lock-free audit is stretch work.",
+   "guide": "06_dbms_and_oss_creator/01_readings/digests/04_rust_atomics_and_locks_low_level_concurrency_in_practice_mara_bos.md"
+  },
+  {
+   "id": "wayne_tla",
+   "title": "Practical TLA+: Planning Driven Development",
+   "authors": "Hillel Wayne",
+   "kind": "book",
+   "tier": "reference",
+   "why": "Serves the stretch goal of a TLA+ specification checked with TLC; not needed for the pass bar.",
+   "guide": "06_dbms_and_oss_creator/01_readings/digests/03_practical_tla_planning_driven_development_hillel_wayne.md"
+  },
+  {
+   "id": "duckdb_in_action",
+   "title": "DuckDB in Action",
+   "authors": "Mark Needham, Michael Hunger, Michael Simons",
+   "kind": "book",
+   "tier": "out",
+   "why": "A user's guide to an analytical SQL engine; vectorized SQL execution belongs to v0.2, outside this course.",
+   "guide": "06_dbms_and_oss_creator/01_readings/digests/02_duckdb_in_action_meap_v08_mark_needham_michael_hunger_etc.md"
+  },
+  {
+   "id": "monetdb_x100",
+   "title": "MonetDB/X100: Hyper-Pipelining Query Execution",
+   "authors": "Peter Boncz, Marcin Zukowski, Niels Nes",
+   "kind": "paper",
+   "tier": "out",
+   "why": "Vectorized execution is planned for v0.2 and does not serve the key-value engine or the quiz."
+  },
+  {
+   "id": "hyper_compilation",
+   "title": "Efficiently Compiling Efficient Query Plans for Modern Hardware",
+   "authors": "Thomas Neumann",
+   "kind": "paper",
+   "tier": "out",
+   "why": "Query compilation is planned for v0.2 and does not serve the key-value engine or the quiz."
+  },
+  {
+   "id": "selinger",
+   "title": "Access Path Selection in a Relational Database Management System",
+   "authors": "Patricia Selinger, Morton Astrahan, Donald Chamberlin, Raymond Lorie, Thomas Price",
+   "kind": "paper",
+   "tier": "out",
+   "why": "The join optimizer named for v0.2; the quiz level of optimization is covered by the CMU lectures."
+  }
+ ]
+}

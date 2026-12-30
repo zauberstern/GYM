@@ -23,7 +23,11 @@ candidate's attempt history.
   python3 scripts/gym_commit.py defence-close --index 20 --recording ~/Movies/defence.mp4 --verdict pass --score "11 of 14 checklist items"
   python3 scripts/gym_commit.py comprehensive-open
   python3 scripts/gym_commit.py defence-publish --index 21 --url https://...
+  python3 scripts/gym_commit.py syllabus
   python3 scripts/gym_commit.py list
+
+`syllabus` registers the hash of every reading unit's problem set and answer key (`literature/`),
+so a sitting can be shown to have been marked against a key that existed before it.
 
 A recorded defence is the solo replacement for an oral exam. `defence-open` fetches a public
 random value that did not exist a minute earlier and uses it to pick the material. The student
@@ -51,7 +55,7 @@ from gym_tracker import canonical_hash, course_codes, load_program, utc_now_iso
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTER_PATH = ROOT / "ledger" / "commitments.jsonl"
-KINDS = ("genesis", "account", "target", "deliverable", "booking", "outcome", "defence_open", "defence_close", "defence_url")
+KINDS = ("genesis", "account", "target", "deliverable", "booking", "outcome", "defence_open", "defence_close", "defence_url", "syllabus")
 REAL_REGISTER = REGISTER_PATH
 BANK_PATH = ROOT / "ledger" / "defence_bank.json"
 BANK_VERSIONS = ROOT / "ledger" / "bank_versions"
@@ -398,6 +402,31 @@ def cmd_list(_a) -> None:
         print(f"#{b['index']:<3} {b['timestamp_utc']}  {b['kind']:<11} {json.dumps(body, ensure_ascii=False)}")
 
 
+def keep_syllabus_version(units: dict[str, str], sha: str) -> None:
+    """Store the unit hashes under the bank hash, so an old sitting can still be matched after a set changes."""
+    out = ROOT / "ledger" / "syllabus_versions"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{sha}.json").write_text(json.dumps(units, sort_keys=True, indent=1) + "\n", encoding="utf-8")
+
+
+def cmd_syllabus(_a) -> None:
+    import gym_literature as L
+    program = load_program()
+    problems = L.check_all(program)
+    if problems:
+        raise SystemExit("The source register has problems; fix them first:\n  " + "\n  ".join(problems[:10]))
+    lit = L.load_all(program)
+    units = {L.unit_key(c, s, u): L.unit_hash(u) for c, s, u in L.iter_units(lit)}
+    sha = L.bank_hash(lit)
+    if any(b["kind"] == "syllabus" and b.get("bank_sha256") == sha for b in read_register()):
+        print(f"These problem sets are already registered ({sha[:16]}).")
+        return
+    if REGISTER_PATH == REAL_REGISTER:
+        keep_syllabus_version(units, sha)
+    e = append("syllabus", bank_sha256=sha, units=len(units), what="Problem sets and answer keys of every reading unit")
+    print(f"Registered #{e['index']}: {len(units)} units, hash {sha[:16]}. Sittings from now on are marked against keys on record.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Commitment register: announce before the outcome is known")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -430,6 +459,7 @@ def main() -> None:
     dp = sub.add_parser("defence-publish", help="Add the public link of a registered recording")
     dp.add_argument("--index", type=int, required=True, help="The defence-close line number")
     dp.add_argument("--url", required=True)
+    sub.add_parser("syllabus", help="Register the current problem sets and answer keys of every reading unit")
     o = sub.add_parser("outcome", help="How a booking ended. Failures are recorded too")
     o.add_argument("--index", type=int, required=True, help="The booking's line number")
     o.add_argument("--result", required=True, choices=RESULTS)
@@ -440,6 +470,8 @@ def main() -> None:
         return cmd_init(args)
     if args.cmd == "list":
         return cmd_list(args)
+    if args.cmd == "syllabus":
+        return cmd_syllabus(args)
     if args.cmd == "defence-open":
         lines = read_register()
         parts, need = bank_parts(args.course), required_parts(load_program(), args.course)

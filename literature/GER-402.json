@@ -1,0 +1,2529 @@
+{
+  "course": "GER-402",
+  "note": "The reading carries the grammar, the text types and the model prose for the four recorded C2 defences: nine sources worked unit by unit from A2 to C2, with every other title on disk sorted as reference or out.",
+  "sources": [
+    {
+      "id": "grammatik_aktiv_a1b1",
+      "title": "Grammatik aktiv A1-B1: Verstehen, Üben, Sprechen",
+      "authors": "Friederike Jin, Ute Voß",
+      "kind": "book",
+      "tier": "core",
+      "why": "The drill book that closes the A2 and B1 grammar gaps before any B2 work starts.",
+      "guide": "03_deutsch_c2/01_readings/digests/38_grammatik_aktiv_a1_b1_2022_daf_2_aktualisierte_ausgabe_friederike_vo.md",
+      "edition": "Cornelsen, 2. aktualisierte Ausgabe, 85 chapters",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q1",
+      "feeds": [
+        "writing",
+        "speaking"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Dative and accusative, two-way prepositions, adjective endings, linking clauses",
+          "pointer": "Chapters 22 to 24 and 36 to 46 (the A2 chapters on verbs with two objects, two-way and local prepositions, adjective endings, and linking with deshalb and weil)",
+          "book_exercises": "",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "Which case follows \"in\" in \"Ich gehe ___ Kino\" and which in \"Ich bin ___ Kino\", and why?",
+              "a": "\"ins Kino\" (accusative, direction, question wohin) and \"im Kino\" (dative, location, question wo)."
+            },
+            {
+              "q": "Where does the conjugated verb stand in a clause introduced by \"weil\"? Give one example.",
+              "a": "At the end of the clause: \"..., weil ich Deutsch lernen möchte.\""
+            }
+          ],
+          "worked": {
+            "q": "Fill in the endings and name the case of each noun phrase: \"Ich schenke mein__ klein__ Bruder ein__ neu__ Rucksack.\"",
+            "steps": [
+              "\"schenken\" takes a person in the dative and a thing in the accusative.",
+              "\"Bruder\" is masculine. Dative after a possessive article: \"meinem\"; the adjective after it takes -en: \"kleinen\".",
+              "\"Rucksack\" is masculine. Accusative after the indefinite article: \"einen\"; the adjective takes -en: \"neuen\"."
+            ],
+            "answer": "\"Ich schenke meinem kleinen Bruder einen neuen Rucksack.\" (dative, then accusative)"
+          },
+          "faded": {
+            "q": "Fill in the gaps: \"Sie stellt d__ schwer__ Tasche auf d__ Tisch, und jetzt steht die Tasche auf d__ Tisch.\"",
+            "given": [
+              "\"stellen\" describes movement to a place, so \"auf\" takes the accusative; \"stehen\" describes a position, so \"auf\" takes the dative."
+            ],
+            "todo": [
+              "Decline the feminine accusative object \"Tasche\" with its adjective.",
+              "Choose \"den\" or \"dem\" for the masculine noun \"Tisch\" in each clause."
+            ],
+            "answer": "\"Sie stellt die schwere Tasche auf den Tisch, und jetzt steht die Tasche auf dem Tisch.\""
+          },
+          "form_a": [
+            {
+              "q": "Join the two sentences twice, once with \"deshalb\" and once with \"weil\", keeping the meaning: \"Der Zug hatte Verspätung. Ich bin zu spät gekommen.\"",
+              "a": "\"Der Zug hatte Verspätung, deshalb bin ich zu spät gekommen.\" and \"Ich bin zu spät gekommen, weil der Zug Verspätung hatte.\" Marks: verb directly after \"deshalb\" (2), verb last after \"weil\" (2), commas (1).",
+              "points": 5
+            },
+            {
+              "q": "Correct the two errors and name the rule behind each: \"Ich danke meine Schwester für das Geschenk und helfe sie beim Umzug.\"",
+              "a": "\"Ich danke meiner Schwester für das Geschenk und helfe ihr beim Umzug.\" Both \"danken\" and \"helfen\" take the dative, so \"meiner Schwester\" and \"ihr\". 2 points per correction, 1 for the rule.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Join the two sentences twice, once with \"sonst\" and once with \"wenn\", keeping the meaning: \"Beeil dich! Wir verpassen den Bus.\"",
+              "a": "\"Beeil dich, sonst verpassen wir den Bus.\" and \"Wenn du dich nicht beeilst, verpassen wir den Bus.\" Marks: verb directly after \"sonst\" (2), verb last in the wenn-clause and verb first in the main clause that follows (2), negation added and commas (1).",
+              "points": 5
+            },
+            {
+              "q": "Correct the two errors and name the rule behind each: \"Ich gratuliere mein Bruder zum Geburtstag und schenke ihn ein Buch.\"",
+              "a": "\"Ich gratuliere meinem Bruder zum Geburtstag und schenke ihm ein Buch.\" \"gratulieren\" takes the dative; with \"schenken\" the person is in the dative and the thing in the accusative. 2 points per correction, 1 for the rule.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain without notes how German shows who does what to whom, and how a two-way preposition chooses its case.",
+            "key_points": [
+              "Case is shown mainly on the article and the adjective ending, not by word order.",
+              "The accusative marks the direct object; the dative marks the receiver and follows verbs such as helfen, danken, gratulieren and gefallen.",
+              "A two-way preposition takes the accusative for a change of place (wohin) and the dative for a location (wo).",
+              "Verb pairs such as stellen and stehen or legen and liegen make the same split between movement and position.",
+              "After an article, the adjective ends in -en in the dative and in the masculine accusative."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Präteritum, Plusquamperfekt, Konjunktiv II and the passive",
+          "pointer": "Chapters 54 to 67 (Verben 3: Präteritum, Plusquamperfekt, verbs with prepositions, Konjunktiv II, passive, Futur I, werden, lassen)",
+          "book_exercises": "",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "What are the Präteritum forms of \"kommen\", \"sehen\" and \"sagen\" in the third person singular?",
+              "a": "\"kam\", \"sah\", \"sagte\"."
+            },
+            {
+              "q": "Form the Konjunktiv II of \"haben\", \"sein\" and \"können\" for \"ich\".",
+              "a": "\"ich hätte\", \"ich wäre\", \"ich könnte\"."
+            }
+          ],
+          "worked": {
+            "q": "Put into the passive, first in the present and then in the Präteritum: \"Die Firma repariert den Aufzug.\"",
+            "steps": [
+              "The accusative object \"den Aufzug\" becomes the nominative subject \"der Aufzug\".",
+              "The passive is \"werden\" plus Partizip II at the end: \"wird ... repariert\"; in the Präteritum \"wurde ... repariert\".",
+              "The doer can be added with \"von\" plus dative: \"von der Firma\"."
+            ],
+            "answer": "\"Der Aufzug wird (von der Firma) repariert.\" and \"Der Aufzug wurde (von der Firma) repariert.\""
+          },
+          "faded": {
+            "q": "Rewrite as an unreal condition: \"Ich habe keine Zeit, deshalb komme ich nicht mit.\"",
+            "given": [
+              "An unreal condition in the present uses Konjunktiv II in both clauses, and each fact is reversed."
+            ],
+            "todo": [
+              "Build the wenn-clause with \"hätte\".",
+              "Build the main clause with \"würde\" plus infinitive, verb directly after the comma."
+            ],
+            "answer": "\"Wenn ich Zeit hätte, würde ich mitkommen.\" (\"..., käme ich mit.\" is also correct.)"
+          },
+          "form_a": [
+            {
+              "q": "Put into the passive without naming a doer: \"Man hat das Fenster geöffnet.\" (Perfekt) and \"Man musste die Rechnung sofort bezahlen.\" (Präteritum with modal verb)",
+              "a": "\"Das Fenster ist geöffnet worden.\" and \"Die Rechnung musste sofort bezahlt werden.\" Marks: \"worden\", not \"geworden\" (2); modal verb conjugated, Partizip II before \"werden\" (2); new subjects in the nominative (1).",
+              "points": 5
+            },
+            {
+              "q": "Combine into one sentence in the past with \"als\" so that the order of events is clear (the film started first): \"Der Film fängt an. Wir kommen im Kino an.\"",
+              "a": "\"Als wir im Kino ankamen, hatte der Film schon angefangen.\" Marks: Plusquamperfekt for the earlier event (2), Präteritum in the als-clause with the verb last and joined (2), verb first in the main clause after the comma (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Put into the passive without naming a doer: \"Man hat den Vertrag unterschrieben.\" (Perfekt) and \"Man durfte den Raum nicht betreten.\" (Präteritum with modal verb)",
+              "a": "\"Der Vertrag ist unterschrieben worden.\" and \"Der Raum durfte nicht betreten werden.\" Marks: \"worden\", not \"geworden\" (2); modal verb conjugated, Partizip II before \"werden\" (2); new subjects in the nominative (1).",
+              "points": 5
+            },
+            {
+              "q": "Combine into one sentence in the past with \"als\" so that the order of events is clear (the bus left first): \"Der Bus fährt ab. Ich erreiche die Haltestelle.\"",
+              "a": "\"Als ich die Haltestelle erreichte, war der Bus schon abgefahren.\" Marks: Plusquamperfekt with \"war\" for the earlier event (2), Präteritum in the als-clause with the verb last (2), verb first in the main clause after the comma (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain when German uses Perfekt, Präteritum and Plusquamperfekt, and how Konjunktiv II differs from them in form and in use.",
+            "key_points": [
+              "The Perfekt is the normal past tense in speech.",
+              "The Präteritum is the tense of written narrative, and sein, haben and the modal verbs prefer it in speech too.",
+              "The Plusquamperfekt (hatte or war plus Partizip II) marks an event that came before another past event.",
+              "Konjunktiv II is built from the Präteritum stem, often with an umlaut (wäre, hätte, käme), or with würde plus infinitive.",
+              "Konjunktiv II marks unreality, wishes and polite requests; it does not mark past time."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Genitive, n-declension, relative, temporal and purpose clauses",
+          "pointer": "Chapters 68 to 85 (Nomen 2, Sätze und Satzverbindungen 2, Präpositionen 2, Adjektive 2)",
+          "book_exercises": "",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "Which case follows \"wegen\", \"trotz\" and \"während\" in standard written German?",
+              "a": "The genitive."
+            },
+            {
+              "q": "What decides the gender and number of a relative pronoun, and what decides its case?",
+              "a": "Gender and number come from the noun it refers to; the case comes from its role inside the relative clause."
+            }
+          ],
+          "worked": {
+            "q": "Join with a relative clause: \"Das ist der Kollege. Ich habe mit dem Kollegen in Wien gearbeitet.\"",
+            "steps": [
+              "The noun referred to is \"der Kollege\": masculine singular.",
+              "Inside the relative clause it follows \"mit\", which takes the dative: \"dem\".",
+              "The preposition moves to the front with the pronoun, and the conjugated verb goes to the end."
+            ],
+            "answer": "\"Das ist der Kollege, mit dem ich in Wien gearbeitet habe.\""
+          },
+          "faded": {
+            "q": "Join with a relative clause: \"Das sind die Kunden. Wir haben den Kunden gestern ein Angebot geschickt.\"",
+            "given": [
+              "The relative pronoun for the dative plural is \"denen\", not \"den\"."
+            ],
+            "todo": [
+              "Start the relative clause with the pronoun after a comma.",
+              "Move the conjugated verb to the end."
+            ],
+            "answer": "\"Das sind die Kunden, denen wir gestern ein Angebot geschickt haben.\""
+          },
+          "form_a": [
+            {
+              "q": "Replace the subordinate clause with a prepositional phrase in the genitive: \"Obwohl das Wetter schlecht war, fand das Fest statt.\"",
+              "a": "\"Trotz des schlechten Wetters fand das Fest statt.\" Marks: \"trotz\" (1), genitive article \"des\" (1), adjective ending -en (1), genitive -s on \"Wetters\" (1), verb in second position (1).",
+              "points": 5
+            },
+            {
+              "q": "Join with \"um ... zu\" or \"damit\", whichever is correct, and justify the choice: \"Ich spreche langsam. Die Gäste sollen mich verstehen.\"",
+              "a": "\"Ich spreche langsam, damit die Gäste mich verstehen.\" The two clauses have different subjects, so only \"damit\" is possible; \"sollen\" is dropped. 3 points for the sentence, 2 for the reason.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Replace the subordinate clause with a prepositional phrase in the genitive: \"Weil es stark regnete, wurde das Spiel abgesagt.\"",
+              "a": "\"Wegen des starken Regens wurde das Spiel abgesagt.\" Marks: \"wegen\" (1), genitive article \"des\" (1), adjective ending -en (1), genitive -s on \"Regens\" (1), verb in second position (1).",
+              "points": 5
+            },
+            {
+              "q": "Join with \"um ... zu\" or \"damit\", whichever fits better, and justify the choice: \"Sie lernt jeden Tag Vokabeln. Sie will die Prüfung bestehen.\"",
+              "a": "\"Sie lernt jeden Tag Vokabeln, um die Prüfung zu bestehen.\" Both clauses have the same subject, so \"um ... zu\" is the normal choice; \"will\" is dropped. 3 points for the sentence, 2 for the reason.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how a German relative clause is built and how the n-declension changes a noun.",
+            "key_points": [
+              "The relative pronoun takes gender and number from the noun it refers to.",
+              "Its case comes from its job inside the relative clause.",
+              "The forms equal the definite article except denen in the dative plural and dessen and deren in the genitive.",
+              "A preposition stands before the pronoun, the verb goes to the end, and commas enclose the clause.",
+              "Masculine nouns of the n-declension (der Kollege, der Herr, der Student) add -n or -en in every case except the nominative singular."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pimsleur_german",
+      "title": "Pimsleur German I, II, III and German Plus",
+      "authors": "Pimsleur Language Programs",
+      "kind": "audio",
+      "tier": "core",
+      "why": "The one audio course: daily spoken recall and shadowing material for the first two quarters of listening and speaking.",
+      "guide": "03_deutsch_c2/01_readings/digests/29_pimsleur_german_i_ii_iii_plus_w_instant_conversation_ge.md",
+      "edition": "Simon and Schuster, three levels of 30 lessons each and German Plus with 10 lessons",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q1",
+      "feeds": [
+        "listening",
+        "speaking"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Levels I and II: polite everyday exchanges at speaking speed",
+          "pointer": "German I, lessons 16 to 30 (lessons 1 to 15 only where a later lesson fails), then German II, lessons 1 to 30",
+          "book_exercises": "",
+          "hours": 18,
+          "pre": [
+            {
+              "q": "What share of correct, unprompted answers in a lesson is the usual signal to move on to the next lesson?",
+              "a": "About 80 percent. Below that, the lesson is repeated the next day."
+            },
+            {
+              "q": "Say aloud in German, without writing first: \"Excuse me, could you tell me where the station is?\"",
+              "a": "\"Entschuldigen Sie, könnten Sie mir sagen, wo der Bahnhof ist?\" The verb of the indirect question stands at the end."
+            }
+          ],
+          "worked": {
+            "q": "Turn the direct question into a polite indirect question, aloud, within three seconds: \"Wann fährt der nächste Zug nach Frankfurt?\"",
+            "steps": [
+              "Open with a polite frame: \"Könnten Sie mir sagen, ...\"",
+              "Keep the question word as the link.",
+              "Move the conjugated verb to the end of the clause."
+            ],
+            "answer": "\"Könnten Sie mir sagen, wann der nächste Zug nach Frankfurt fährt?\""
+          },
+          "faded": {
+            "q": "Do the same with a yes-or-no question: \"Ist dieser Platz noch frei?\"",
+            "given": [
+              "A yes-or-no question becomes an indirect question with \"ob\"."
+            ],
+            "todo": [
+              "Choose a polite frame such as \"Wissen Sie, ...\"",
+              "Move the conjugated verb to the end."
+            ],
+            "answer": "\"Wissen Sie, ob dieser Platz noch frei ist?\""
+          },
+          "form_a": [
+            {
+              "q": "Speaking task. Record yourself answering five prompts in German, each in a full sentence with \"Sie\" where a person is addressed and within four seconds: order a coffee and a mineral water; ask what something costs; say that you do not understand and ask the person to speak more slowly; ask where you can buy a ticket; say that you would like to pay.",
+              "a": "One point per prompt answered within four seconds with correct verb position and case. Models: \"Ich hätte gern einen Kaffee und ein Mineralwasser.\" \"Was kostet das?\" \"Ich verstehe Sie leider nicht. Könnten Sie bitte langsamer sprechen?\" \"Wo kann ich eine Fahrkarte kaufen?\" \"Ich möchte bitte zahlen.\"",
+              "points": 5
+            },
+            {
+              "q": "Turn both into polite indirect questions, first aloud and then in writing: \"Wo kann man hier Geld wechseln?\" and \"Hat das Museum heute geöffnet?\"",
+              "a": "\"Können Sie mir sagen, wo man hier Geld wechseln kann?\" and \"Wissen Sie, ob das Museum heute geöffnet hat?\" Marks: verb last in each (2 each), \"ob\" for the yes-or-no question (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Speaking task. Record yourself answering five prompts in German, each in a full sentence and within four seconds: reserve a table for two people for eight o'clock; ask how to get to the station; say that you have been learning German for two years; ask the person to repeat that; say that unfortunately you have no time tomorrow.",
+              "a": "One point per prompt answered within four seconds with correct verb position and case. Models: \"Ich möchte einen Tisch für zwei Personen für acht Uhr reservieren.\" \"Wie komme ich zum Bahnhof?\" \"Ich lerne seit zwei Jahren Deutsch.\" \"Könnten Sie das bitte wiederholen?\" \"Morgen habe ich leider keine Zeit.\"",
+              "points": 5
+            },
+            {
+              "q": "Turn both into polite indirect questions, first aloud and then in writing: \"Wie lange dauert die Fahrt nach München?\" and \"Kann man hier mit Karte zahlen?\"",
+              "a": "\"Können Sie mir sagen, wie lange die Fahrt nach München dauert?\" and \"Wissen Sie, ob man hier mit Karte zahlen kann?\" Marks: verb last in each (2 each), \"ob\" for the yes-or-no question (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how an audio course built on spaced recall trains speaking, and how a lesson must be used for that to work.",
+            "key_points": [
+              "Each prompt asks the learner to produce the answer before the speaker gives it.",
+              "Items come back at growing intervals, inside a lesson and across lessons.",
+              "One lesson of about 30 minutes a day, answered aloud at full voice.",
+              "The learner moves on at about 80 percent correct and repeats the lesson otherwise.",
+              "Nothing is written during the lesson; sentences that caused trouble are written into the review deck afterwards."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Level III and German Plus: longer turns, retelling and shadowing",
+          "pointer": "German III, lessons 1 to 30, and German Plus, lessons 1 to 10",
+          "book_exercises": "",
+          "hours": 20,
+          "pre": [
+            {
+              "q": "What is shadowing, and how far behind the speaker does the learner speak?",
+              "a": "Speaking along with the recording at full speed, about half a second behind it, copying rhythm and intonation."
+            },
+            {
+              "q": "Which tense do Germans normally use when telling a friend what happened yesterday, and which verbs usually stay in the Präteritum even then?",
+              "a": "The Perfekt; sein, haben and the modal verbs usually stay in the Präteritum (war, hatte, konnte, musste)."
+            }
+          ],
+          "worked": {
+            "q": "Retell aloud in the past, in four sentences with one \"weil\" and one \"dann\": yesterday, to the station, train late, important appointment, taxi, arrived on time.",
+            "steps": [
+              "Use the Perfekt for the events and the Präteritum for sein and haben.",
+              "Verbs of movement take \"sein\" as the auxiliary: \"bin gegangen\", \"bin angekommen\".",
+              "After \"weil\" the verb is last; after \"dann\" it comes directly."
+            ],
+            "answer": "\"Gestern bin ich zum Bahnhof gegangen. Der Zug hatte aber Verspätung. Weil ich einen wichtigen Termin hatte, habe ich ein Taxi genommen. Dann bin ich doch noch pünktlich angekommen.\""
+          },
+          "faded": {
+            "q": "Retell aloud in the past, in three sentences with one \"deshalb\": last weekend, friends in Hamburg, rain all day, museum instead of harbour tour, good dinner.",
+            "given": [
+              "First sentence: \"Letztes Wochenende habe ich Freunde in Hamburg besucht.\""
+            ],
+            "todo": [
+              "Give the reason for the change of plan with \"deshalb\" and choose the right auxiliary for \"gehen\".",
+              "Finish with one sentence in the Perfekt about the dinner."
+            ],
+            "answer": "\"Letztes Wochenende habe ich Freunde in Hamburg besucht. Leider hat es den ganzen Tag geregnet, deshalb sind wir ins Museum gegangen, statt eine Hafenrundfahrt zu machen. Am Abend haben wir sehr gut gegessen.\""
+          },
+          "form_a": [
+            {
+              "q": "Listening and speaking task. Shadow lesson 10 of German III for 10 minutes. Then record a 90-second retelling of its opening conversation in the past that uses these five expressions: \"zuerst\", \"danach\", \"weil\", \"eigentlich\", \"am Ende\". State what counts as done.",
+              "a": "One point each: the recording lasts 80 to 100 seconds; all five expressions are used with correct word order; every Perfekt has the right auxiliary; no pause is longer than three seconds; no English word is used.",
+              "points": 5
+            },
+            {
+              "q": "Someone asks: \"Warum sind Sie gestern nicht gekommen?\" You were ill. Answer aloud and then in writing in three ways: with \"weil\", with \"deshalb\", and with \"wegen\" plus a noun.",
+              "a": "\"Ich bin nicht gekommen, weil ich krank war.\" \"Ich war krank, deshalb bin ich nicht gekommen.\" \"Ich bin wegen einer Erkältung nicht gekommen.\" (\"wegen meiner Krankheit\" is also correct.) Marks: verb position in the first two (2 each), genitive after \"wegen\" (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Listening and speaking task. Shadow lesson 20 of German III for 10 minutes. Then record a 90-second retelling of its opening conversation in the past that uses these five expressions: \"zunächst\", \"anschließend\", \"obwohl\", \"allerdings\", \"schließlich\". State what counts as done.",
+              "a": "One point each: the recording lasts 80 to 100 seconds; all five expressions are used with correct word order; every Perfekt has the right auxiliary; no pause is longer than three seconds; no English word is used.",
+              "points": 5
+            },
+            {
+              "q": "Someone asks: \"Warum haben Sie die Stelle gewechselt?\" The journey to work was too long. Answer aloud and then in writing in three ways: with \"weil\", with \"deshalb\", and with \"wegen\" plus a noun.",
+              "a": "\"Ich habe die Stelle gewechselt, weil der Weg zur Arbeit zu lang war.\" \"Der Weg zur Arbeit war zu lang, deshalb habe ich die Stelle gewechselt.\" \"Ich habe die Stelle wegen des langen Arbeitswegs gewechselt.\" Marks: verb position in the first two (2 each), genitive after \"wegen\" (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to turn a 30-minute audio lesson into listening and speaking practice that can be measured.",
+            "key_points": [
+              "Shadow at normal speed about half a second behind the speaker, copying stress and sentence melody.",
+              "Retell the content from memory against a time limit and record it.",
+              "Play the recording back and count errors of auxiliary, verb position and case.",
+              "Take three to five sentences from each lesson into the review deck.",
+              "Log the minutes spoken toward the 100 hours of speaking the readiness check asks for."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kontext_b1",
+      "title": "Kontext B1+: Kursbuch mit Audios und Videos",
+      "authors": "Ute Koithan, Helen Schmitz, Tanja Sieber, Ralf Sonntag, Anna Pilaski",
+      "kind": "book",
+      "tier": "core",
+      "why": "The four-skill course book for the step from A2 to B1+, worked together with its Übungsbuch.",
+      "guide": "03_deutsch_c2/01_readings/digests/15_anna_pilaski_helen_schmitz_ute_koithan_kontext_b1_kursbuch_mit_audio.md",
+      "edition": "Ernst Klett Sprachen, 2021, 12 chapters",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q2",
+      "feeds": [
+        "reading",
+        "listening",
+        "writing",
+        "speaking"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Reporting the past, infinitive clauses, modal verbs and their alternatives",
+          "pointer": "Kapitel 1 to 3 of the Kursbuch, with the matching chapters of the Übungsbuch",
+          "book_exercises": "",
+          "hours": 12,
+          "pre": [
+            {
+              "q": "Which of these verbs take an infinitive with \"zu\": \"versuchen\", \"können\", \"vorhaben\", \"lassen\"?",
+              "a": "\"versuchen\" and \"vorhaben\". Modal verbs and \"lassen\" take the infinitive without \"zu\"."
+            },
+            {
+              "q": "Which verb prefixes can never be separated? Name at least five.",
+              "a": "be-, emp-, ent-, er-, ge-, miss-, ver-, zer-."
+            }
+          ],
+          "worked": {
+            "q": "Replace the modal verb with another expression and keep the meaning: \"Hier darf man nicht parken.\"",
+            "steps": [
+              "\"nicht dürfen\" expresses a prohibition.",
+              "Alternatives are \"Es ist verboten\" or \"Es ist nicht erlaubt\" plus an infinitive with \"zu\".",
+              "The infinitive with \"zu\" goes to the end, after a comma."
+            ],
+            "answer": "\"Es ist verboten, hier zu parken.\" (\"Es ist nicht erlaubt, hier zu parken.\" is also correct.)"
+          },
+          "faded": {
+            "q": "Replace the modal verb with another expression and keep the meaning: \"Ich kann morgen leider nicht kommen.\"",
+            "given": [
+              "\"können\" here expresses possibility: \"Es ist mir (nicht) möglich, ... zu ...\""
+            ],
+            "todo": [
+              "Form the infinitive of \"kommen\" with \"zu\" and put it at the end.",
+              "Keep \"leider\" in the main clause."
+            ],
+            "answer": "\"Es ist mir leider nicht möglich, morgen zu kommen.\""
+          },
+          "form_a": [
+            {
+              "q": "Rewrite without a modal verb, using the expression in brackets: \"Alle Mitarbeiter müssen an der Schulung teilnehmen.\" (verpflichtet sein) and \"Ich will nächstes Jahr ein Praktikum machen.\" (vorhaben)",
+              "a": "\"Alle Mitarbeiter sind verpflichtet, an der Schulung teilzunehmen.\" and \"Ich habe vor, nächstes Jahr ein Praktikum zu machen.\" Marks: \"teilzunehmen\" in one word with \"zu\" inside (2), \"vorhaben\" separated (1), \"zu machen\" at the end (1), commas (1).",
+              "points": 5
+            },
+            {
+              "q": "Writing task. Write 80 to 100 words about a mistake you learned from. Checklist: Perfekt for the events and Präteritum for \"sein\", \"haben\" and modal verbs; one clause with \"als\"; one infinitive clause with \"zu\"; one separable and one inseparable verb in the Perfekt.",
+              "a": "One point each: 80 to 100 words; tenses used as stated; als-clause with the verb last; infinitive clause with \"zu\" and a comma; correct participles for one separable and one inseparable verb. Model sentence: \"Als ich meine erste Stelle hatte, habe ich einmal vergessen, einen wichtigen Termin einzutragen.\"",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Rewrite without a modal verb, using the expression in brackets: \"Besucher dürfen im Labor nicht fotografieren.\" (erlaubt sein) and \"Sie kann komplizierte Texte schnell zusammenfassen.\" (in der Lage sein)",
+              "a": "\"Es ist Besuchern nicht erlaubt, im Labor zu fotografieren.\" and \"Sie ist in der Lage, komplizierte Texte schnell zusammenzufassen.\" Marks: dative \"Besuchern\" (1), \"zu fotografieren\" at the end (1), \"zusammenzufassen\" in one word with \"zu\" inside (2), commas (1).",
+              "points": 5
+            },
+            {
+              "q": "Writing task. Write 80 to 100 words about your first day in a new city. Checklist: Perfekt for the events and Präteritum for \"sein\", \"haben\" and modal verbs; one clause with \"als\"; one infinitive clause with \"zu\"; one separable and one inseparable verb in the Perfekt.",
+              "a": "One point each: 80 to 100 words; tenses used as stated; als-clause with the verb last; infinitive clause with \"zu\" and a comma; correct participles for one separable and one inseparable verb. Model sentence: \"Als ich am Bahnhof ankam, habe ich zuerst versucht, einen Stadtplan zu bekommen.\"",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how separable and inseparable verbs differ in stress, word order and participle.",
+            "key_points": [
+              "A separable prefix is stressed; an inseparable prefix is unstressed.",
+              "In a main clause the separable prefix goes to the end and closes the sentence bracket.",
+              "Partizip II: ge stands between prefix and stem (angekommen) or is missing (bekommen, verstanden).",
+              "With zu: between prefix and stem (anzukommen) or in front as a separate word (zu bekommen).",
+              "In a subordinate clause the separable verb is written as one word at the end (..., dass er ankommt)."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Adjective endings, genitive, cause, concession, consequence and comparison",
+          "pointer": "Kapitel 4 to 6 of the Kursbuch, with the matching chapters of the Übungsbuch",
+          "book_exercises": "",
+          "hours": 12,
+          "pre": [
+            {
+              "q": "What is the difference in word order after \"weil\", \"denn\" and \"deshalb\"?",
+              "a": "\"weil\" sends the verb to the end; \"denn\" stands outside the clause and normal main-clause order follows; \"deshalb\" fills the first position, so the verb comes directly after it."
+            },
+            {
+              "q": "Complete: \"Sie ist genauso alt ___ ich, aber größer ___ ich.\"",
+              "a": "\"wie\" after \"genauso\" plus the basic form; \"als\" after the comparative."
+            }
+          ],
+          "worked": {
+            "q": "Express the same causal link in three ways (weil, deshalb, wegen): \"Die Miete ist hoch. Viele Studenten wohnen bei den Eltern.\"",
+            "steps": [
+              "\"weil\" introduces the cause with the verb last.",
+              "\"deshalb\" introduces the result and is followed directly by the verb.",
+              "\"wegen\" needs a noun phrase in the genitive: \"der hohen Miete\"."
+            ],
+            "answer": "\"Viele Studenten wohnen bei den Eltern, weil die Miete hoch ist.\" \"Die Miete ist hoch, deshalb wohnen viele Studenten bei den Eltern.\" \"Wegen der hohen Miete wohnen viele Studenten bei den Eltern.\""
+          },
+          "faded": {
+            "q": "Express the same concession in three ways (obwohl, trotzdem, trotz): \"Die Miete ist hoch. Er zieht in die Innenstadt.\"",
+            "given": [
+              "\"Obwohl die Miete hoch ist, zieht er in die Innenstadt.\""
+            ],
+            "todo": [
+              "Write the version with \"trotzdem\" and check the verb position.",
+              "Write the version with \"trotz\" plus the genitive."
+            ],
+            "answer": "\"Die Miete ist hoch, trotzdem zieht er in die Innenstadt.\" \"Trotz der hohen Miete zieht er in die Innenstadt.\""
+          },
+          "form_a": [
+            {
+              "q": "Fill in the endings and justify each noun phrase by case and gender: \"Wegen d__ schlecht__ Wetter__ sind wir mit ein__ alt__ Bus in ein klein__ Dorf gefahren.\"",
+              "a": "\"Wegen des schlechten Wetters sind wir mit einem alten Bus in ein kleines Dorf gefahren.\" Genitive neuter after \"wegen\" (2); dative masculine after \"mit\" (1); accusative neuter after \"in\" with a direction, and since \"ein\" has no ending the adjective carries -es (2).",
+              "points": 5
+            },
+            {
+              "q": "Express the consequence in two ways, once with \"sodass\" and once with \"so ... dass\": \"Der Vortrag war langweilig. Einige Zuhörer sind eingeschlafen.\"",
+              "a": "\"Der Vortrag war langweilig, sodass einige Zuhörer eingeschlafen sind.\" and \"Der Vortrag war so langweilig, dass einige Zuhörer eingeschlafen sind.\" Marks: verb last in each (2 each), \"so\" placed before the adjective in the second (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Fill in the endings and justify each noun phrase by case and gender: \"Trotz d__ lang__ Fahrt sind wir nach ein__ kurz__ Pause in ein schön__ Museum gegangen.\"",
+              "a": "\"Trotz der langen Fahrt sind wir nach einer kurzen Pause in ein schönes Museum gegangen.\" Genitive feminine after \"trotz\" (2); dative feminine after \"nach\" (1); accusative neuter after \"in\" with a direction, and since \"ein\" has no ending the adjective carries -es (2).",
+              "points": 5
+            },
+            {
+              "q": "Express the consequence in two ways, once with \"sodass\" and once with \"so ... dass\": \"Der Koffer war schwer. Ich konnte ihn nicht allein tragen.\"",
+              "a": "\"Der Koffer war schwer, sodass ich ihn nicht allein tragen konnte.\" and \"Der Koffer war so schwer, dass ich ihn nicht allein tragen konnte.\" Marks: verb last in each (2 each), \"so\" placed before the adjective in the second (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to choose an adjective ending without looking at a table.",
+            "key_points": [
+              "The case signal (r, s, e, n or m) has to appear once in the noun phrase.",
+              "If the article shows the signal, the adjective takes -e or -en.",
+              "It takes -e only in the nominative singular and in the feminine and neuter accusative singular.",
+              "It takes -en everywhere else after an article: dative, genitive, plural and masculine accusative.",
+              "If there is no article, or the article has no ending (ein, mein, kein), the adjective carries the signal itself: ein alter Bus, ein kleines Dorf, kaltes Wasser."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Passive with modal verbs, verbs with prepositions, time clauses and purpose",
+          "pointer": "Kapitel 7 to 9 of the Kursbuch, with the matching chapters of the Übungsbuch",
+          "book_exercises": "",
+          "hours": 12,
+          "pre": [
+            {
+              "q": "Ask about the object of \"warten auf\", once for a person and once for a thing.",
+              "a": "\"Auf wen wartest du?\" and \"Worauf wartest du?\""
+            },
+            {
+              "q": "Which tense does the clause with \"nachdem\" take when the main clause is in the Präteritum?",
+              "a": "The Plusquamperfekt."
+            }
+          ],
+          "worked": {
+            "q": "Put into the passive, in the present and in the Präteritum: \"Man muss die Unterlagen bis Freitag einreichen.\"",
+            "steps": [
+              "The object \"die Unterlagen\" becomes the subject; it is plural.",
+              "The modal verb is conjugated and stands in second position.",
+              "Partizip II plus \"werden\" close the sentence: \"eingereicht werden\"."
+            ],
+            "answer": "\"Die Unterlagen müssen bis Freitag eingereicht werden.\" and \"Die Unterlagen mussten bis Freitag eingereicht werden.\""
+          },
+          "faded": {
+            "q": "Put into the passive, in the present and in the Präteritum: \"Man kann den Fehler leicht beheben.\"",
+            "given": [
+              "\"Der Fehler\" is the new subject, so the modal verb is singular: \"kann\"."
+            ],
+            "todo": [
+              "Add the Partizip II of \"beheben\" and \"werden\" at the end.",
+              "Change the modal verb to the Präteritum for the second sentence."
+            ],
+            "answer": "\"Der Fehler kann leicht behoben werden.\" and \"Der Fehler konnte leicht behoben werden.\""
+          },
+          "form_a": [
+            {
+              "q": "Join into one sentence with a da-word and an infinitive clause, then ask the matching question: \"Sie freut sich. Sie fängt bald die neue Stelle an.\" (sich freuen auf)",
+              "a": "\"Sie freut sich darauf, bald die neue Stelle anzufangen.\" Question: \"Worauf freut sie sich?\" Marks: \"darauf\" (1), comma and \"anzufangen\" in one word at the end (2), \"worauf\" (1), word order of the question (1).",
+              "points": 5
+            },
+            {
+              "q": "Join the two events first with \"nachdem\" and then with \"bevor\", keeping their order: \"Ich habe die E-Mail gelesen. Dann habe ich den Kunden angerufen.\"",
+              "a": "\"Nachdem ich die E-Mail gelesen hatte, rief ich den Kunden an.\" and \"Bevor ich den Kunden anrief, las ich die E-Mail.\" (Perfekt in the main clause is also accepted.) Marks: Plusquamperfekt after \"nachdem\" (2), verb last in both subordinate clauses (2), verb first in the main clause after the comma (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Join into one sentence with a da-word and a dass-clause, then ask the matching question: \"Er ärgert sich. Er hat den Zug verpasst.\" (sich ärgern über)",
+              "a": "\"Er ärgert sich darüber, dass er den Zug verpasst hat.\" Question: \"Worüber ärgert er sich?\" Marks: \"darüber\" (1), comma and verb last in the dass-clause (2), \"worüber\" (1), word order of the question (1).",
+              "points": 5
+            },
+            {
+              "q": "Join the two events first with \"nachdem\" and then with \"bevor\", keeping their order: \"Sie hat das Angebot geprüft. Dann hat sie den Vertrag unterschrieben.\"",
+              "a": "\"Nachdem sie das Angebot geprüft hatte, unterschrieb sie den Vertrag.\" and \"Bevor sie den Vertrag unterschrieb, prüfte sie das Angebot.\" (Perfekt in the main clause is also accepted.) Marks: Plusquamperfekt after \"nachdem\" (2), verb last in both subordinate clauses (2), verb first in the main clause after the comma (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain when the passive is the better choice and how the doer is named in it.",
+            "key_points": [
+              "The passive fits when the action or its result matters more than the doer, or the doer is unknown or obvious.",
+              "It is built with werden plus Partizip II, and the accusative object of the active sentence becomes the subject.",
+              "A doer is added with von plus dative; a means or cause with durch plus accusative.",
+              "With a modal verb: the modal is conjugated, and Partizip II plus werden stand at the end.",
+              "A dative object stays in the dative (Mir wurde geholfen), and verbs without an accusative object form only a subjectless passive (Hier wird gearbeitet)."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Konjunktiv II, two-part connectors and relative clauses with was and wo",
+          "pointer": "Kapitel 10 to 12 of the Kursbuch, with the matching chapters of the Übungsbuch",
+          "book_exercises": "",
+          "hours": 12,
+          "pre": [
+            {
+              "q": "Which relative word follows \"alles\", \"nichts\", \"etwas\" and \"das Beste\"?",
+              "a": "\"was\": \"Das ist alles, was ich weiß.\""
+            },
+            {
+              "q": "Name four two-part connectors and say which of them negates both parts.",
+              "a": "For example \"sowohl ... als auch\", \"nicht nur ... sondern auch\", \"entweder ... oder\", \"zwar ... aber\", \"je ... desto\"; \"weder ... noch\" negates both parts."
+            }
+          ],
+          "worked": {
+            "q": "Turn the fact into a polite request and into an unreal wish: \"Sie schicken mir die Unterlagen nicht.\"",
+            "steps": [
+              "A polite request uses \"könnten\" or \"würden\" in question form with \"bitte\".",
+              "An unreal wish uses \"wenn\" plus Konjunktiv II with \"doch\" or \"nur\", and the negation is dropped."
+            ],
+            "answer": "\"Könnten Sie mir bitte die Unterlagen schicken?\" and \"Wenn Sie mir doch die Unterlagen schicken würden!\""
+          },
+          "faded": {
+            "q": "Rewrite as an unreal condition in the past: \"Ich habe den Termin vergessen, deshalb war der Kunde verärgert.\"",
+            "given": [
+              "Past unreality uses \"hätte\" or \"wäre\" plus Partizip II in both clauses."
+            ],
+            "todo": [
+              "Reverse both facts: add a negation to each clause.",
+              "Start with the wenn-clause and put the conjugated verb of the main clause directly after the comma."
+            ],
+            "answer": "\"Wenn ich den Termin nicht vergessen hätte, wäre der Kunde nicht verärgert gewesen.\""
+          },
+          "form_a": [
+            {
+              "q": "Rewrite as an unreal condition in the past: \"Wir sind zu spät losgefahren, deshalb haben wir den Flug verpasst.\"",
+              "a": "\"Wenn wir nicht zu spät losgefahren wären, hätten wir den Flug nicht verpasst.\" (\"Wenn wir rechtzeitig losgefahren wären, ...\" is also correct.) Marks: \"wären\" with \"losgefahren\" (2), \"hätten ... verpasst\" (2), both facts reversed (1).",
+              "points": 5
+            },
+            {
+              "q": "Join each pair with the connector in brackets: \"Das Hotel war nicht sauber. Das Hotel war nicht ruhig.\" (weder ... noch) and \"Die Wohnung ist klein. Sie ist sehr hell.\" (zwar ... aber)",
+              "a": "\"Das Hotel war weder sauber noch ruhig.\" and \"Die Wohnung ist zwar klein, aber sehr hell.\" Marks: no extra \"nicht\" with \"weder ... noch\" (2), \"zwar\" after the verb (1), comma before \"aber\" (1), no repeated subject needed (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Rewrite as an unreal condition in the past: \"Er hat die Prüfung nicht bestanden, weil er nicht genug gelernt hat.\"",
+              "a": "\"Wenn er genug gelernt hätte, hätte er die Prüfung bestanden.\" Marks: \"hätte\" in the wenn-clause at the end (2), \"hätte ... bestanden\" with the verb directly after the comma (2), both negations removed (1).",
+              "points": 5
+            },
+            {
+              "q": "Join each pair with the connector in brackets: \"Sie spricht Spanisch. Sie spricht auch Portugiesisch.\" (sowohl ... als auch) and \"Man übt viel. Man spricht sicher.\" (je ... desto)",
+              "a": "\"Sie spricht sowohl Spanisch als auch Portugiesisch.\" and \"Je mehr man übt, desto sicherer spricht man.\" Marks: one verb only in the first sentence (1), comparatives \"mehr\" and \"sicherer\" (2), verb last after \"je\" (1), verb directly after \"desto\" plus comparative (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the forms of Konjunktiv II and its main uses.",
+            "key_points": [
+              "Present: würde plus infinitive, with own forms for sein, haben, the modal verbs and a few strong verbs (wäre, hätte, könnte, käme).",
+              "Past: hätte or wäre plus Partizip II; this one form covers all past tenses.",
+              "It expresses unreal conditions and wishes.",
+              "It makes requests, suggestions and criticism polite (Könnten Sie ...? Ich würde vorschlagen ...).",
+              "The conjunction wenn can be dropped if the verb moves to the front (Hätte ich Zeit, würde ich kommen)."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "erkundungen_b2",
+      "title": "Erkundungen B2: Integriertes Kurs- und Arbeitsbuch",
+      "authors": "Anne Buscha, Susanne Raven, Szilvia Szita",
+      "kind": "book",
+      "tier": "core",
+      "why": "The B2 course book: dense texts, systematic grammar in Teil C of each chapter, and the material for the B2 level check.",
+      "guide": "03_deutsch_c2/01_readings/digests/26_erkundungen_deutsch_als_fremdsprache_b2_anne_buscha_susanne_raven_sz.md",
+      "edition": "Schubert-Verlag, Leipzig, 2., veränderte Auflage 2016, 8 chapters",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q3",
+      "feeds": [
+        "reading",
+        "writing",
+        "speaking",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Modal verbs in the Perfekt, local expressions and the passive",
+          "pointer": "Kapitel 1 (Personen und Lebensläufe) and Kapitel 2 (Daheim und unterwegs), Teil A, C and D of each",
+          "book_exercises": "",
+          "hours": 13,
+          "pre": [
+            {
+              "q": "What is the Perfekt of \"Er musste lange warten\", and where do the two infinitives stand?",
+              "a": "\"Er hat lange warten müssen.\" The auxiliary is \"haben\", and the infinitive of the full verb and of the modal verb stand together at the end."
+            },
+            {
+              "q": "Which relative adverbs can replace \"in der\", \"aus der\" and \"in die\" after a place such as \"die Stadt\"?",
+              "a": "\"wo\", \"woher\" and \"wohin\": \"die Stadt, wo ich wohne\", \"die Stadt, woher ich komme\", \"die Stadt, wohin ich ziehe\"."
+            }
+          ],
+          "worked": {
+            "q": "Put the sentence into the Perfekt and then into a dass-clause after \"Ich weiß\": \"Sie konnte den Termin nicht einhalten.\"",
+            "steps": [
+              "A modal verb with an infinitive forms its Perfekt with \"haben\" and the infinitive instead of the participle: \"hat ... einhalten können\".",
+              "In a subordinate clause the conjugated \"haben\" does not go to the very end; it stands before the two infinitives."
+            ],
+            "answer": "\"Sie hat den Termin nicht einhalten können.\" and \"Ich weiß, dass sie den Termin nicht hat einhalten können.\""
+          },
+          "faded": {
+            "q": "Put the sentence into the Perfekt and then into a dass-clause after \"Er weiß\": \"Wir mussten das Hotel wechseln.\"",
+            "given": [
+              "Main clause: \"Wir haben das Hotel wechseln müssen.\""
+            ],
+            "todo": [
+              "Start the subordinate clause with \"dass\" and the subject.",
+              "Place \"haben\" before the two infinitives."
+            ],
+            "answer": "\"Er weiß, dass wir das Hotel haben wechseln müssen.\""
+          },
+          "form_a": [
+            {
+              "q": "Replace each paraphrase with a modal verb: \"Es ist nicht nötig, dass Sie das Formular heute ausfüllen.\" and \"Der Chef hat die Absicht, die Abteilung zu vergrößern.\"",
+              "a": "\"Sie müssen das Formular heute nicht ausfüllen.\" (or \"Sie brauchen das Formular heute nicht auszufüllen.\") and \"Der Chef will die Abteilung vergrößern.\" Marks: correct modal verb (1 each), infinitive without \"zu\" at the end (1 each), nothing of the paraphrase left over (1).",
+              "points": 5
+            },
+            {
+              "q": "Put into the passive without naming a doer: \"Man hat das Geschäft um 20 Uhr geschlossen.\" and the clause \"..., weil man die Altstadt renovieren muss.\"",
+              "a": "\"Das Geschäft ist um 20 Uhr geschlossen worden.\" and \"..., weil die Altstadt renoviert werden muss.\" Marks: \"worden\" (2), order \"renoviert werden muss\" with the modal verb last (2), subjects in the nominative (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Replace each paraphrase with a modal verb: \"Es ist verboten, in diesem Gebäude zu rauchen.\" and \"Sie ist imstande, drei Sprachen fließend zu sprechen.\"",
+              "a": "\"In diesem Gebäude darf man nicht rauchen.\" and \"Sie kann drei Sprachen fließend sprechen.\" Marks: correct modal verb (1 each), infinitive without \"zu\" at the end (1 each), nothing of the paraphrase left over (1).",
+              "points": 5
+            },
+            {
+              "q": "Put into the passive without naming a doer: \"Man hat die Brücke 1890 eröffnet.\" and the clause \"..., weil man den Bahnhof umbauen muss.\"",
+              "a": "\"Die Brücke ist 1890 eröffnet worden.\" and \"..., weil der Bahnhof umgebaut werden muss.\" Marks: \"worden\" (2), order \"umgebaut werden muss\" with the modal verb last (2), subjects in the nominative (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how modal verbs behave in the Perfekt and in subordinate clauses, and why the Präteritum is usually preferred.",
+            "key_points": [
+              "Used alone, a modal verb has a normal participle: Er hat es nicht gekonnt.",
+              "Used with an infinitive, it keeps the infinitive form in the Perfekt: Er hat warten müssen.",
+              "The auxiliary is always haben, whatever the full verb is.",
+              "In a subordinate clause the conjugated haben stands before the two infinitives.",
+              "The Präteritum (musste, konnte) is shorter and is the normal choice in speech and in writing."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "n-declension, cause and consequence in nominal form, Konjunktiv II, order in the middle field",
+          "pointer": "Kapitel 3 (Zwischen den Kulturen) and Kapitel 4 (Arbeit und Studium), Teil A, C and D of each; Kapitel 4 Teil B on business correspondence is worth adding",
+          "book_exercises": "",
+          "hours": 13,
+          "pre": [
+            {
+              "q": "Decline \"der Kunde\" in the accusative, dative and genitive singular.",
+              "a": "\"den Kunden\", \"dem Kunden\", \"des Kunden\"."
+            },
+            {
+              "q": "In the middle of a German sentence, what is the usual order of expressions of time, cause, manner and place?",
+              "a": "Time, cause, manner, place (temporal, kausal, modal, lokal)."
+            }
+          ],
+          "worked": {
+            "q": "Turn the causal clause into a prepositional phrase: \"Weil die Nachfrage stark gestiegen ist, stellt die Firma neue Mitarbeiter ein.\"",
+            "steps": [
+              "The verb becomes a noun: \"steigen\" gives \"der Anstieg\".",
+              "The subject of the clause becomes a genitive attribute: \"der Nachfrage\".",
+              "The adverb becomes an adjective with an ending: \"des starken Anstiegs\".",
+              "\"weil\" becomes \"wegen\" or \"aufgrund\" plus genitive; the main verb stays in second position."
+            ],
+            "answer": "\"Wegen des starken Anstiegs der Nachfrage stellt die Firma neue Mitarbeiter ein.\""
+          },
+          "faded": {
+            "q": "Turn the causal clause into a prepositional phrase: \"Weil die Preise ständig erhöht werden, verliert das Geschäft Kunden.\"",
+            "given": [
+              "\"erhöhen\" gives \"die Erhöhung\"; the subject of the passive clause becomes a genitive attribute: \"der Preise\"."
+            ],
+            "todo": [
+              "Turn the adverb \"ständig\" into an adjective with the right ending.",
+              "Choose \"wegen\" or \"aufgrund\" and keep the main verb in second position."
+            ],
+            "answer": "\"Wegen der ständigen Erhöhung der Preise verliert das Geschäft Kunden.\""
+          },
+          "form_a": [
+            {
+              "q": "Rewrite the first sentence as a polite request and the second as criticism after the event, both with Konjunktiv II: \"Schicken Sie mir den Bericht bis morgen!\" and \"Sie haben uns nicht rechtzeitig informiert.\"",
+              "a": "\"Könnten Sie mir den Bericht bitte bis morgen schicken?\" and \"Sie hätten uns rechtzeitig informieren sollen.\" (\"müssen\" is also correct.) Marks: question form with \"könnten\" or \"würden\" (2), \"hätten\" plus infinitive plus modal infinitive (2), negation removed (1).",
+              "points": 5
+            },
+            {
+              "q": "Correct the order of the words and name the two rules used: \"Ich habe gestern dem Kunden es im Büro wegen des Fehlers erklärt.\"",
+              "a": "\"Ich habe es dem Kunden gestern wegen des Fehlers im Büro erklärt.\" Rules: a pronoun object stands directly after the conjugated verb and before noun objects (2); adverbials follow the order time, cause, place (2); correct full sentence (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Rewrite the first sentence as a polite request and the second as criticism after the event, both with Konjunktiv II: \"Rufen Sie mich morgen zurück!\" and \"Sie haben die Rechnung nicht geprüft.\"",
+              "a": "\"Könnten Sie mich bitte morgen zurückrufen?\" and \"Sie hätten die Rechnung prüfen sollen.\" (\"müssen\" is also correct.) Marks: question form with \"könnten\" or \"würden\" (2), \"hätten\" plus infinitive plus modal infinitive (2), negation removed (1).",
+              "points": 5
+            },
+            {
+              "q": "Correct the order of the words and name the two rules used: \"Sie hat heute dem Chef ihn mit großer Freude in der Kantine vorgestellt.\"",
+              "a": "\"Sie hat ihn dem Chef heute mit großer Freude in der Kantine vorgestellt.\" Rules: a pronoun object stands directly after the conjugated verb and before noun objects (2); adverbials follow the order time, manner, place (2); correct full sentence (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the main rules for the order of elements in the middle field of a German main clause.",
+            "key_points": [
+              "The conjugated verb is second and the other verb parts close the sentence; the middle field lies between them.",
+              "Pronouns stand at the front of the middle field, accusative before dative.",
+              "With two noun objects, the dative usually comes before the accusative.",
+              "Adverbials tend to follow the order time, cause, manner, place.",
+              "Known information comes early, new or stressed information moves to the right, and nicht stands before the part it negates."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Time expressions and indirect speech with Konjunktiv I",
+          "pointer": "Kapitel 5 (Zeit und Tätigkeit) and Kapitel 6 (Spannung und Entspannung), Teil A, C and D of each",
+          "book_exercises": "",
+          "hours": 13,
+          "pre": [
+            {
+              "q": "Form the Konjunktiv I of \"haben\", \"sein\", \"kommen\" and \"müssen\" for \"er\".",
+              "a": "\"er habe\", \"er sei\", \"er komme\", \"er müsse\"."
+            },
+            {
+              "q": "Which form replaces the Konjunktiv I when it looks the same as the indicative, as in \"sie haben\"?",
+              "a": "The Konjunktiv II: \"sie hätten\"."
+            }
+          ],
+          "worked": {
+            "q": "Report in indirect speech with Konjunktiv I. Der Minister sagte: \"Ich habe von dem Plan nichts gewusst, und meine Mitarbeiter haben mich nicht informiert.\"",
+            "steps": [
+              "Pronouns shift to the view of the reporter: \"ich\" becomes \"er\", \"meine\" becomes \"seine\", \"mich\" becomes \"ihn\".",
+              "Any past tense becomes \"habe\" or \"sei\" plus Partizip II: \"er habe ... gewusst\".",
+              "The plural \"haben\" would look like the indicative, so the Konjunktiv II \"hätten\" replaces it."
+            ],
+            "answer": "\"Der Minister sagte, er habe von dem Plan nichts gewusst, und seine Mitarbeiter hätten ihn nicht informiert.\""
+          },
+          "faded": {
+            "q": "Report in indirect speech with Konjunktiv I, writing some days later. Die Sprecherin sagte: \"Das Unternehmen wird die Ergebnisse morgen veröffentlichen. Die Untersuchung ist abgeschlossen.\"",
+            "given": [
+              "The future is reported with \"werde\" plus infinitive."
+            ],
+            "todo": [
+              "Change \"ist\" to the Konjunktiv I.",
+              "Replace \"morgen\" with an expression that is still true when the report is read later."
+            ],
+            "answer": "\"Die Sprecherin sagte, das Unternehmen werde die Ergebnisse am nächsten Tag veröffentlichen. Die Untersuchung sei abgeschlossen.\""
+          },
+          "form_a": [
+            {
+              "q": "Report in indirect speech with Konjunktiv I. Der Zeuge sagte: \"Ich war um 22 Uhr zu Hause und konnte den Täter nicht sehen. Meine Nachbarn können das bestätigen.\"",
+              "a": "\"Der Zeuge sagte, er sei um 22 Uhr zu Hause gewesen und habe den Täter nicht sehen können. Seine Nachbarn könnten das bestätigen.\" Marks: \"sei ... gewesen\" (1), \"habe ... sehen können\" (2), \"könnten\" as the replacement form (1), pronouns shifted (1).",
+              "points": 5
+            },
+            {
+              "q": "Report the question and the request in indirect speech. Die Polizistin fragte den Mann: \"Wo waren Sie gestern Abend?\" and \"Zeigen Sie mir bitte Ihren Ausweis!\"",
+              "a": "\"Die Polizistin fragte den Mann, wo er am Abend zuvor gewesen sei.\" and \"Sie forderte ihn auf, ihr seinen Ausweis zu zeigen.\" (\"Sie sagte, er solle ihr seinen Ausweis zeigen.\" is also correct.) Marks: question word kept and verb last (1), \"gewesen sei\" (1), time expression shifted (1), request with an infinitive clause or \"solle\" (1), pronouns shifted (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Report in indirect speech with Konjunktiv I. Die Direktorin erklärte: \"Ich wusste von den Problemen nichts und musste erst die Berichte lesen. Die Abteilungsleiter haben zu spät reagiert.\"",
+              "a": "\"Die Direktorin erklärte, sie habe von den Problemen nichts gewusst und habe erst die Berichte lesen müssen. Die Abteilungsleiter hätten zu spät reagiert.\" Marks: \"habe ... gewusst\" (1), \"habe ... lesen müssen\" (2), \"hätten\" as the replacement form (1), pronouns shifted (1).",
+              "points": 5
+            },
+            {
+              "q": "Report the question and the request in indirect speech. Der Journalist fragte die Ministerin: \"Haben Sie den Vertrag gelesen?\" and \"Beantworten Sie bitte meine Frage!\"",
+              "a": "\"Der Journalist fragte die Ministerin, ob sie den Vertrag gelesen habe.\" and \"Er bat sie, seine Frage zu beantworten.\" (\"Er sagte, sie möge seine Frage beantworten.\" is also correct.) Marks: \"ob\" (1), verb last (1), \"gelesen habe\" (1), request with an infinitive clause or \"möge\" (1), pronouns shifted (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how indirect speech with Konjunktiv I works and why news writing uses it.",
+            "key_points": [
+              "It marks a statement as reported and leaves open whether the reporter thinks it is true.",
+              "Konjunktiv I is formed from the infinitive stem with e-endings (er habe, er komme); sein is irregular (er sei, sie seien).",
+              "Where the form equals the indicative, Konjunktiv II takes its place (sie hätten, sie kämen).",
+              "There is one past form for all past tenses of the original: habe or sei plus Partizip II.",
+              "Pronouns, and often expressions of time and place, shift to the view of the reporter; questions use ob or the question word, commands use sollen or mögen."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Passive substitutes and ways of expressing concession",
+          "pointer": "Kapitel 7 (Technik und Trends) and Kapitel 8 (Gesundheit und Umwelt), Teil A, C and D of each",
+          "book_exercises": "",
+          "hours": 13,
+          "pre": [
+            {
+              "q": "Name three constructions that can replace a passive with \"können\", such as \"kann repariert werden\".",
+              "a": "\"sich lassen\" plus infinitive; \"sein\" plus \"zu\" plus infinitive; \"sein\" plus an adjective ending in -bar."
+            },
+            {
+              "q": "What two meanings can \"sein\" plus \"zu\" plus infinitive have?",
+              "a": "Possibility (\"kann gemacht werden\") or necessity (\"muss gemacht werden\"); the context decides."
+            }
+          ],
+          "worked": {
+            "q": "Rewrite in three ways without \"werden\": \"Das Problem kann nicht gelöst werden.\"",
+            "steps": [
+              "With \"sich lassen\": the subject stays, the infinitive goes to the end.",
+              "With \"sein\" plus \"zu\" plus infinitive.",
+              "With an adjective in -bar formed from the verb stem: \"lösbar\"."
+            ],
+            "answer": "\"Das Problem lässt sich nicht lösen.\" \"Das Problem ist nicht zu lösen.\" \"Das Problem ist nicht lösbar.\""
+          },
+          "faded": {
+            "q": "Rewrite without \"werden\", then turn the result into a noun phrase with an attribute before the noun: \"Die Rechnung muss innerhalb von 14 Tagen bezahlt werden.\"",
+            "given": [
+              "Necessity can only be expressed by \"sein\" plus \"zu\" plus infinitive; \"sich lassen\" and -bar express possibility."
+            ],
+            "todo": [
+              "Write the sentence with \"ist ... zu bezahlen\".",
+              "Form the attribute with \"zu\" plus Partizip I and an adjective ending: \"die ... zu bezahlende Rechnung\"."
+            ],
+            "answer": "\"Die Rechnung ist innerhalb von 14 Tagen zu bezahlen.\" and \"die innerhalb von 14 Tagen zu bezahlende Rechnung\""
+          },
+          "form_a": [
+            {
+              "q": "Rewrite with the construction in brackets and say whether the sentence expresses possibility or necessity: \"Diese Software kann leicht bedient werden.\" (sich lassen) and \"Die Sicherheitsvorschriften müssen beachtet werden.\" (sein + zu)",
+              "a": "\"Diese Software lässt sich leicht bedienen.\" (possibility) and \"Die Sicherheitsvorschriften sind zu beachten.\" (necessity). 2 points per sentence, 1 for both labels.",
+              "points": 5
+            },
+            {
+              "q": "Express the concession in three ways (obwohl; trotzdem or dennoch; trotz plus noun): \"Die Firma machte hohe Verluste. Sie zahlte den Managern Prämien.\"",
+              "a": "\"Obwohl die Firma hohe Verluste machte, zahlte sie den Managern Prämien.\" \"Die Firma machte hohe Verluste, trotzdem zahlte sie den Managern Prämien.\" \"Trotz hoher Verluste zahlte die Firma den Managern Prämien.\" Marks: verb positions (1 each), genitive plural \"hoher Verluste\" (2).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Rewrite with the construction in brackets and say whether the sentence expresses possibility or necessity: \"Der Text kann kaum gelesen werden.\" (adjective in -bar) and \"Der Antrag muss bis zum 31. März gestellt werden.\" (sein + zu)",
+              "a": "\"Der Text ist kaum lesbar.\" (possibility) and \"Der Antrag ist bis zum 31. März zu stellen.\" (necessity). 2 points per sentence, 1 for both labels.",
+              "points": 5
+            },
+            {
+              "q": "Express the concession in three ways (obwohl; trotzdem or dennoch; trotz plus noun): \"Der Arzt warnte ihn mehrmals. Er rauchte weiter.\"",
+              "a": "\"Obwohl der Arzt ihn mehrmals warnte, rauchte er weiter.\" \"Der Arzt warnte ihn mehrmals, trotzdem rauchte er weiter.\" \"Trotz mehrmaliger Warnung des Arztes rauchte er weiter.\" Marks: verb positions (1 each), genitive \"mehrmaliger Warnung des Arztes\" (2).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why written German uses substitutes for the passive and what each of them can express.",
+            "key_points": [
+              "They avoid a string of werden-forms and make sentences shorter.",
+              "sich lassen plus infinitive stands for a passive with können only.",
+              "sein plus zu plus infinitive stands for a passive with können or with müssen.",
+              "An adjective in -bar expresses possibility and is formed mostly from verbs with an accusative object.",
+              "zu plus Partizip I before a noun (die zu prüfende Rechnung) is the attributive form of sein plus zu."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "schreibtraining_b2",
+      "title": "Schreibtraining Deutsch für den Beruf B2",
+      "authors": "Nicole Fernandes",
+      "kind": "book",
+      "tier": "core",
+      "why": "Workplace text types and register, which the weekly writing assignments and the B2 writing check are built on.",
+      "guide": "03_deutsch_c2/01_readings/digests/20_schreibtraining_deutsch_fuer_den_beruf_b2_nicole_fernandes.md",
+      "edition": "telc gGmbH, Frankfurt am Main, 1. Auflage 2018",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q4",
+      "feeds": [
+        "writing",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Text types at work: request, offer, complaint, minutes, notice of termination",
+          "pointer": "Teil I, Schreibübungen: the twelve sections from Bewerbung to Businessplan",
+          "book_exercises": "",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "How do you open and close a formal German email to an organisation when you do not know the name of the reader?",
+              "a": "\"Sehr geehrte Damen und Herren,\" then the text starts in lower case; the close is \"Mit freundlichen Grüßen\" without a comma, followed by the name."
+            },
+            {
+              "q": "What is the difference between a Verlaufsprotokoll and an Ergebnisprotokoll?",
+              "a": "The first records the course of the discussion in order, with who said what; the second records only decisions, tasks, persons responsible and deadlines."
+            }
+          ],
+          "worked": {
+            "q": "Rewrite as one polite sentence for a formal email: \"Schicken Sie mir sofort ein Angebot, ich warte schon lange.\"",
+            "steps": [
+              "Remove the imperative and the reproach.",
+              "Use a request in Konjunktiv II: \"Ich wäre Ihnen dankbar, wenn ...\"",
+              "Replace the pressure with a neutral deadline."
+            ],
+            "answer": "\"Ich wäre Ihnen dankbar, wenn Sie mir bis Freitag ein Angebot zusenden könnten.\""
+          },
+          "faded": {
+            "q": "Rewrite in neutral formal register, in two sentences: \"Ihre Lieferung ist schon wieder kaputt angekommen, das ist eine Frechheit.\"",
+            "given": [
+              "State the fact with a neutral frame: \"Leider mussten wir feststellen, dass ...\""
+            ],
+            "todo": [
+              "Replace \"kaputt\" and \"schon wieder\" with neutral words.",
+              "Replace the insult with a concrete request using \"bitten um\"."
+            ],
+            "answer": "\"Leider mussten wir feststellen, dass Ihre Lieferung erneut beschädigt bei uns angekommen ist. Wir bitten Sie um umgehenden Ersatz.\""
+          },
+          "form_a": [
+            {
+              "q": "Writing task. Write a complaint of 100 to 120 words to a supplier: 20 monitors were ordered, 18 arrived, and two of those have damaged screens. Checklist: subject line; formal salutation and close; an order number and date (invented); facts in neutral register; one request in Konjunktiv II with a dated deadline; the connectors \"da\", \"daher\" and \"andernfalls\".",
+              "a": "One point each: form (subject line, salutation with comma and lower-case start, close without comma); all facts present (20, 18, 2, order reference); neutral register with no reproach; Konjunktiv II request with a date; the three connectors with correct word order (verb last after \"da\", verb directly after \"daher\" and \"andernfalls\"). Model sentence: \"Da zwei der gelieferten Monitore beschädigt sind, bitten wir Sie, diese bis zum 15. Mai zu ersetzen; andernfalls sehen wir uns gezwungen, vom Vertrag zurückzutreten.\"",
+              "points": 5
+            },
+            {
+              "q": "Find and correct the five errors of form or register in this email: \"Sehr geehrter Frau Schneider. ich wollte mal fragen, ob ihr mir die Unterlagen schicken könnt. Mit freundlichen Grüßen,\"",
+              "a": "One point each: \"geehrte\", not \"geehrter\"; a comma after the salutation, not a full stop; \"wollte mal fragen\" is too casual; \"ihr ... könnt\" must be the formal \"Sie ... könnten\"; no comma after the close. Corrected: \"Sehr geehrte Frau Schneider, ich möchte Sie bitten, mir die Unterlagen zuzusenden. Mit freundlichen Grüßen\"",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Writing task. Write a request of 100 to 120 words to a training provider: a German course in your company for eight employees at level B2, starting in September. Checklist: subject line; formal salutation and close; the needs stated (participants, level, start, hours per week); one indirect question; one request in Konjunktiv II for an offer with a dated deadline; the connectors \"da\", \"außerdem\" and \"sofern\".",
+              "a": "One point each: form (subject line, salutation with comma and lower-case start, close without comma); all needs present; one indirect question with the verb last; Konjunktiv II request with a date; the three connectors with correct word order (verb last after \"da\" and \"sofern\", verb directly after \"außerdem\"). Model sentence: \"Da wir acht Mitarbeiterinnen und Mitarbeiter auf dem Niveau B2 schulen möchten, bitten wir Sie um ein Angebot; außerdem würden wir gern wissen, ob der Kurs in unseren Räumen stattfinden kann.\"",
+              "points": 5
+            },
+            {
+              "q": "Find and correct the five errors of form or register in this email: \"Sehr geehrte Herr Dr. Braun, Leider kann ich morgen nicht kommen, weil ich hab einen anderen Termin. Sag mir bitte Bescheid, ob Donnerstag geht. Mit freundlichen Grüßen\"",
+              "a": "One point each: \"geehrter\", not \"geehrte\"; \"leider\" in lower case after the salutation; verb last after \"weil\" and the full form \"habe\"; the informal imperative \"Sag\" must become a request with \"Sie\"; \"ob Donnerstag geht\" is too casual. Corrected: \"Sehr geehrter Herr Dr. Braun, leider kann ich morgen nicht kommen, weil ich einen anderen Termin habe. Bitte teilen Sie mir mit, ob Ihnen der Donnerstag passt. Mit freundlichen Grüßen\"",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the fixed parts of a formal German business email and the rules of register that go with them.",
+            "key_points": [
+              "The subject line names the matter in a few words, without a full stop.",
+              "The salutation is Sehr geehrte Frau X, Sehr geehrter Herr X or Sehr geehrte Damen und Herren, followed by a comma, and the text starts in lower case.",
+              "Sie, Ihnen and Ihr are written with a capital letter throughout.",
+              "Requests use Konjunktiv II or bitten; facts are stated neutrally, without particles such as mal or halt and without reproach.",
+              "The email ends with the next step or a deadline, then Mit freundlichen Grüßen without a comma, the name, and any attachments."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Scenarios: one situation carried through several messages and registers",
+          "pointer": "Teil II, Szenarien A to F (job search, chat with colleagues, finding cover, company party, planning meeting, self-employment)",
+          "book_exercises": "",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "How does a chat message to a colleague differ in register from an email to a customer? Give two markers for each.",
+              "a": "Chat: \"du\" or first names, particles and short sentences (\"Kannst du mal kurz ...?\"). Customer email: \"Sie\", full sentences, Konjunktiv II, fixed opening and close."
+            },
+            {
+              "q": "Which verb forms keep the minutes of a meeting neutral?",
+              "a": "Konjunktiv I for what people said (\"Herr X sagt, die Frist sei zu kurz\") and present tense or passive for decisions (\"Es wird beschlossen, ...\")."
+            }
+          ],
+          "worked": {
+            "q": "Write the same request in two registers: ask a colleague by chat, and a client by email, to move the meeting on Tuesday at 10:00 to Wednesday.",
+            "steps": [
+              "Decide who reads each text and which form of address fits.",
+              "Chat: \"du\", a softening particle or \"vielleicht\", a short reason.",
+              "Email: salutation, a request in Konjunktiv II, the exact time and a concrete alternative."
+            ],
+            "answer": "Chat: \"Hallo Jana, können wir das Meeting am Dienstag vielleicht auf Mittwoch verschieben? Bei mir ist leider etwas dazwischengekommen.\" Email: \"Sehr geehrter Herr Weber, leider muss ich Sie bitten, unseren Termin am Dienstag um 10 Uhr zu verschieben. Wäre es Ihnen möglich, den Termin auf Mittwoch zur gleichen Zeit zu verlegen?\""
+          },
+          "faded": {
+            "q": "You are ill and will be away until Thursday. The chat message to the team is given; write the formal email to the personnel office.",
+            "given": [
+              "Chat: \"Hallo zusammen, ich bin leider krank und falle bis Donnerstag aus. Könnt ihr bitte meine Termine übernehmen?\""
+            ],
+            "todo": [
+              "Open with a salutation and \"hiermit teile ich Ihnen mit, dass ...\".",
+              "State the length of absence with \"voraussichtlich bis einschließlich\".",
+              "Mention the medical certificate (\"Arbeitsunfähigkeitsbescheinigung\") and close formally."
+            ],
+            "answer": "\"Sehr geehrte Frau Krause, hiermit teile ich Ihnen mit, dass ich erkrankt bin und voraussichtlich bis einschließlich Donnerstag nicht arbeiten kann. Die Arbeitsunfähigkeitsbescheinigung reiche ich umgehend nach. Mit freundlichen Grüßen\""
+          },
+          "form_a": [
+            {
+              "q": "Turn these notes into three sentences of an Ergebnisprotokoll in the present tense, at least one of them passive: \"Sommerfest: 12. Juli; Budget 2.000 EUR ok; Frau Öztürk: Catering-Angebote bis 1. Juni\".",
+              "a": "Model: \"Das Sommerfest findet am 12. Juli statt. Ein Budget von 2.000 EUR wird genehmigt. Frau Öztürk holt bis zum 1. Juni Angebote für das Catering ein.\" One point each: three full sentences; present tense; at least one passive; date, amount, person and deadline all present; no opinion and no direct speech.",
+              "points": 5
+            },
+            {
+              "q": "Report these two contributions for a Verlaufsprotokoll in Konjunktiv I. Herr Aydin: \"Der Termin ist zu früh, wir brauchen mehr Zeit.\" Frau Lang: \"Ich kann zwei Kollegen aus meinem Team abgeben.\"",
+              "a": "\"Herr Aydin wendet ein, der Termin sei zu früh; man brauche mehr Zeit.\" and \"Frau Lang bietet an, sie könne zwei Kollegen aus ihrem Team abgeben.\" Marks: \"sei\" (1), \"brauche\" with \"man\" or \"das Team\" as subject (1), \"könne\" (1), pronouns shifted to \"sie\" and \"ihrem\" (1), a reporting verb other than \"sagen\" (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Turn these notes into three sentences of an Ergebnisprotokoll in the present tense, at least one of them passive: \"Schichtplan August: Entwurf bis 15. Juli; Urlaubsanträge nur noch online; Herr Novak: Schulung neues System, 20. Juli\".",
+              "a": "Model: \"Der Entwurf des Schichtplans für August wird bis zum 15. Juli vorgelegt. Urlaubsanträge werden nur noch online gestellt. Herr Novak führt am 20. Juli eine Schulung für das neue System durch.\" One point each: three full sentences; present tense; at least one passive; both dates, the person and the task all present; no opinion and no direct speech.",
+              "points": 5
+            },
+            {
+              "q": "Report these two contributions for a Verlaufsprotokoll in Konjunktiv I. Frau Berger: \"Die Kosten sind zu hoch, wir müssen ein zweites Angebot einholen.\" Herr Kim: \"Ich habe schon mit einem anderen Anbieter gesprochen.\"",
+              "a": "\"Frau Berger gibt zu bedenken, die Kosten seien zu hoch; man müsse ein zweites Angebot einholen.\" and \"Herr Kim teilt mit, er habe schon mit einem anderen Anbieter gesprochen.\" Marks: \"seien\" (1), \"müsse\" with \"man\" as subject (1), \"habe ... gesprochen\" (1), pronoun shifted to \"er\" (1), a reporting verb other than \"sagen\" (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to plan a workplace text before writing the first sentence.",
+            "key_points": [
+              "Name the reader and what the reader should do after reading.",
+              "The purpose fixes the text type and its form: email, note, minutes or form.",
+              "The relation to the reader fixes the register: du and particles, or Sie and Konjunktiv II.",
+              "Order the content: reason for writing, facts, request, deadline or next step.",
+              "Proofread against a fixed list: verb position, case after prepositions, capital Sie, comma before subordinate clauses."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "grammatik_aktiv_b2c1",
+      "title": "Grammatik aktiv B2/C1: Verstehen, Üben, Sprechen",
+      "authors": "Friederike Jin, Ute Voß",
+      "kind": "book",
+      "tier": "core",
+      "why": "The grammar drill book for the structures that separate B2 from C1: subjective modal verbs, nominal style and participial attributes.",
+      "edition": "Cornelsen, 2017, first edition",
+      "access": "To buy or borrow",
+      "checked": "memory",
+      "quarter": "Q5",
+      "feeds": [
+        "writing",
+        "speaking",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Modal verbs for conclusions and reported claims",
+          "pointer": "The verb chapters on modal verbs in their subjective use, with the chapters on Konjunktiv I and II and on verb-noun combinations (chapter numbers not checked)",
+          "book_exercises": "",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "What does \"Er soll sehr reich sein\" mean, and what does \"Er will sehr reich sein\" mean?",
+              "a": "With \"sollen\" other people say so. With \"wollen\" he claims it himself, and the speaker signals doubt."
+            },
+            {
+              "q": "Replace each verb-noun combination with a simple verb: \"eine Entscheidung treffen\", \"in Frage stellen\", \"zur Verfügung stehen\".",
+              "a": "\"entscheiden\"; \"bezweifeln\"; \"verfügbar sein\" (also \"bereitstehen\")."
+            }
+          ],
+          "worked": {
+            "q": "Rewrite each sentence with a modal verb that carries the judgement of the speaker: \"Ich bin sicher, dass er den Zug verpasst hat.\" and \"Vielleicht hat er den Zug verpasst.\"",
+            "steps": [
+              "Certainty is expressed by \"müssen\", mere possibility by \"können\" or \"könnte\".",
+              "The modal verb stays in the present; the past is carried by the perfect infinitive: \"verpasst haben\"."
+            ],
+            "answer": "\"Er muss den Zug verpasst haben.\" and \"Er kann den Zug verpasst haben.\" (\"könnte\" is also correct.)"
+          },
+          "faded": {
+            "q": "Rewrite each sentence with a modal verb: \"Man sagt, dass die Firma Tausende Stellen gestrichen hat.\" and \"Der Angeklagte behauptet, dass er zur Tatzeit im Ausland gewesen ist.\"",
+            "given": [
+              "What others say is reported with \"sollen\"; what the subject claims about himself with \"wollen\"."
+            ],
+            "todo": [
+              "Build the perfect infinitive with \"haben\" for the first sentence.",
+              "Build the perfect infinitive with \"sein\" for the second sentence."
+            ],
+            "answer": "\"Die Firma soll Tausende Stellen gestrichen haben.\" and \"Der Angeklagte will zur Tatzeit im Ausland gewesen sein.\""
+          },
+          "form_a": [
+            {
+              "q": "Rewrite each sentence with a modal verb: \"Wahrscheinlich hat sie den Vertrag schon unterschrieben.\" and \"Angeblich ist der Minister gestern zurückgetreten.\"",
+              "a": "\"Sie dürfte den Vertrag schon unterschrieben haben.\" and \"Der Minister soll gestern zurückgetreten sein.\" Marks: \"dürfte\" for probability (1), \"soll\" for hearsay (1), perfect infinitive with \"haben\" (1) and with \"sein\" (1), adverbs \"wahrscheinlich\" and \"angeblich\" removed (1).",
+              "points": 5
+            },
+            {
+              "q": "Explain the difference in meaning and rewrite the second sentence without a modal verb: \"Er musste den Bericht schreiben.\" and \"Er muss den Bericht geschrieben haben.\"",
+              "a": "The first states an obligation in the past. The second is a conclusion drawn now about a past event: \"Ich bin sicher, dass er den Bericht geschrieben hat.\" (also \"Er hat den Bericht sicher geschrieben.\"). 2 points per meaning, 1 for the rewrite.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Rewrite each sentence with a modal verb: \"Es ist möglich, dass der Brief verloren gegangen ist.\" and \"Die Zeugin behauptet, dass sie nichts gehört hat.\"",
+              "a": "\"Der Brief kann verloren gegangen sein.\" (\"könnte\" is also correct.) and \"Die Zeugin will nichts gehört haben.\" Marks: \"kann\" or \"könnte\" for possibility (1), \"will\" for a claim about oneself (1), perfect infinitive with \"sein\" (1) and with \"haben\" (1), the introductory clauses removed (1).",
+              "points": 5
+            },
+            {
+              "q": "Explain the difference in meaning and rewrite the second sentence without a modal verb: \"Sie sollte den Kunden anrufen.\" and \"Sie soll den Kunden angerufen haben.\"",
+              "a": "The first states a past instruction or a piece of advice. The second reports what others say about a past event: \"Angeblich hat sie den Kunden angerufen.\" (also \"Man sagt, dass sie den Kunden angerufen hat.\"). 2 points per meaning, 1 for the rewrite.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the subjective use of the German modal verbs as a scale of certainty and of source.",
+            "key_points": [
+              "müssen marks a conclusion the speaker is nearly certain of.",
+              "dürfte marks probability; können and könnte mark mere possibility.",
+              "sollen passes on what other people claim.",
+              "wollen passes on what the subject claims about himself or herself, with a hint of doubt.",
+              "A past event is expressed by the perfect infinitive (gemacht haben, gegangen sein) while the modal verb stays in the present."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Nominal style, participial attributes, and connectors with their prepositions",
+          "pointer": "The noun, adjective and sentence chapters on nominalisation, extended participial attributes, and verbal and nominal connectors (chapter numbers not checked)",
+          "book_exercises": "",
+          "hours": 10,
+          "pre": [
+            {
+              "q": "Give a preposition that corresponds to each conjunction: \"weil\", \"obwohl\", \"wenn\" (condition), \"damit\", \"nachdem\".",
+              "a": "\"wegen\" or \"aufgrund\"; \"trotz\"; \"bei\"; \"zu\" or \"zwecks\"; \"nach\"."
+            },
+            {
+              "q": "Turn each attribute into a relative clause: \"die gestern gelieferten Waren\" and \"die steigenden Preise\".",
+              "a": "\"die Waren, die gestern geliefert wurden\" and \"die Preise, die steigen\"."
+            }
+          ],
+          "worked": {
+            "q": "Turn into nominal style: \"Nachdem der Vertrag unterzeichnet worden war, begann die Firma sofort damit, die Anlage zu bauen.\"",
+            "steps": [
+              "\"nachdem\" becomes \"nach\" plus dative; \"unterzeichnen\" becomes \"die Unterzeichnung\", and the subject of the passive clause becomes a genitive: \"des Vertrags\".",
+              "\"bauen\" becomes \"der Bau\"; its object becomes a genitive: \"der Anlage\".",
+              "\"damit\" disappears because \"beginnen mit\" now takes the noun directly."
+            ],
+            "answer": "\"Nach der Unterzeichnung des Vertrags begann die Firma sofort mit dem Bau der Anlage.\""
+          },
+          "faded": {
+            "q": "Turn into nominal style: \"Obwohl die Kosten gestiegen sind, wird das Projekt fortgesetzt, damit die Versorgung gesichert wird.\"",
+            "given": [
+              "\"obwohl\" becomes \"trotz\" plus genitive: \"trotz der gestiegenen Kosten\"."
+            ],
+            "todo": [
+              "Turn the damit-clause into \"zu\" plus a noun in -ung.",
+              "Attach \"die Versorgung\" as a genitive and place the phrase before the participle."
+            ],
+            "answer": "\"Trotz der gestiegenen Kosten wird das Projekt zur Sicherung der Versorgung fortgesetzt.\""
+          },
+          "form_a": [
+            {
+              "q": "Turn into verbal style, as you would say it aloud: \"Bei Nichteinhaltung der Frist erfolgt eine Kündigung des Vertrags.\"",
+              "a": "\"Wenn die Frist nicht eingehalten wird, wird der Vertrag gekündigt.\" (also \"Wenn Sie die Frist nicht einhalten, kündigen wir den Vertrag.\"). Marks: \"wenn\" for \"bei\" (1), negation as \"nicht\" (1), both nouns turned into verbs (2), verb positions (1).",
+              "points": 5
+            },
+            {
+              "q": "Turn the relative clause into an attribute before the noun: \"Die Maßnahmen, die von der Regierung im letzten Jahr beschlossen wurden, zeigen erste Wirkung.\"",
+              "a": "\"Die von der Regierung im letzten Jahr beschlossenen Maßnahmen zeigen erste Wirkung.\" Marks: Partizip II (1), ending -en (1), participle directly before the noun (1), the other parts in unchanged order between article and participle (1), no commas (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Turn into verbal style, as you would say it aloud: \"Wegen der Verzögerung der Lieferung war eine Verschiebung des Projektstarts notwendig.\"",
+              "a": "\"Weil sich die Lieferung verzögerte, musste der Projektstart verschoben werden.\" (also \"Weil sich die Lieferung verzögert hat, mussten wir den Projektstart verschieben.\"). Marks: \"weil\" for \"wegen\" (1), reflexive \"sich verzögern\" (1), \"notwendig\" expressed by \"müssen\" (1), both nouns turned into verbs (1), verb positions (1).",
+              "points": 5
+            },
+            {
+              "q": "Turn the relative clause into an attribute before the noun: \"Die Zahl der Menschen, die in Großstädten allein leben, nimmt ständig zu.\"",
+              "a": "\"Die Zahl der in Großstädten allein lebenden Menschen nimmt ständig zu.\" Marks: Partizip I (1), ending -en (1), participle directly before the noun (1), the other parts in unchanged order between article and participle (1), no commas (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to unpack an extended participial attribute when reading and how to build one when writing.",
+            "key_points": [
+              "The attribute sits between the article and its noun, so the reader first finds the article and the noun that belongs to it.",
+              "The participle stands last before the noun and carries the adjective ending.",
+              "Partizip I is active and simultaneous: die steigenden Preise.",
+              "Partizip II is passive or completed: die beschlossenen Maßnahmen.",
+              "To build one, drop the relative pronoun and the auxiliary, keep the remaining parts in the same order before the noun, and put the participle last."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "erkundungen_c1",
+      "title": "Erkundungen C1: Integriertes Kurs- und Arbeitsbuch",
+      "authors": "Anne Buscha, Susanne Raven, Gisela Linthout",
+      "kind": "book",
+      "tier": "core",
+      "why": "The C1 course book: argument, nominal style and indirect speech on long texts, and the material for the C1 level check.",
+      "guide": "03_deutsch_c2/01_readings/digests/24_erkundungen_c1_deutsch_als_fremdsprache_anne_buscha.md",
+      "edition": "Schubert-Verlag, Leipzig, 8 chapters and an appendix with a practice paper",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q6",
+      "feeds": [
+        "reading",
+        "writing",
+        "speaking",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Connectors and word order, adjectives with prepositions",
+          "pointer": "Kapitel 1 (Reden wir mal übers Wetter) and Kapitel 2 (Glück und andere Gefühle), Teil A, C and D of each",
+          "book_exercises": "",
+          "hours": 14,
+          "pre": [
+            {
+              "q": "Which preposition and case follow \"stolz\", \"abhängig\", \"zufrieden\" and \"interessiert\"?",
+              "a": "\"stolz auf\" plus accusative; \"abhängig von\" plus dative; \"zufrieden mit\" plus dative; \"interessiert an\" plus dative."
+            },
+            {
+              "q": "How does the position of \"allerdings\", \"folglich\" and \"dennoch\" differ from that of \"aber\" and \"denn\"?",
+              "a": "They are adverbs: they fill the first position or stand in the middle field, and the verb stays second. \"aber\" and \"denn\" stand outside the clause and change nothing."
+            }
+          ],
+          "worked": {
+            "q": "Join the pair with \"dennoch\" in first position, then move \"dennoch\" into the middle field: \"Das Wetter war schlecht. Die Veranstaltung fand im Freien statt.\"",
+            "steps": [
+              "In first position the adverb is followed directly by the conjugated verb.",
+              "In the middle field it stands after the conjugated verb, and the subject returns to first position."
+            ],
+            "answer": "\"Das Wetter war schlecht, dennoch fand die Veranstaltung im Freien statt.\" and \"Das Wetter war schlecht; die Veranstaltung fand dennoch im Freien statt.\""
+          },
+          "faded": {
+            "q": "Join the pair with \"folglich\" in first position, then move \"folglich\" into the middle field: \"Es hatte wochenlang nicht geregnet. Die Ernte fiel schlechter aus als erwartet.\"",
+            "given": [
+              "\"Es hatte wochenlang nicht geregnet, folglich fiel die Ernte schlechter aus als erwartet.\""
+            ],
+            "todo": [
+              "Put the subject \"die Ernte\" in first position.",
+              "Place \"folglich\" directly after the conjugated verb."
+            ],
+            "answer": "\"Es hatte wochenlang nicht geregnet; die Ernte fiel folglich schlechter aus als erwartet.\""
+          },
+          "form_a": [
+            {
+              "q": "Fill in the prepositions and endings: \"Sie ist ___ ihr__ neu__ Stelle sehr zufrieden und ___ ihr__ erst__ Erfolg stolz.\"",
+              "a": "\"Sie ist mit ihrer neuen Stelle sehr zufrieden und auf ihren ersten Erfolg stolz.\" Marks: \"mit\" (1), dative feminine \"ihrer neuen\" (1), \"auf\" (1), accusative masculine \"ihren ersten\" (2).",
+              "points": 5
+            },
+            {
+              "q": "Writing task. Write a statement of 120 to 150 words on the claim that small talk is a waste of time. Checklist: your position in the first sentence; two arguments and one counterargument; the connectors \"zwar ... aber\", \"einerseits ... andererseits\" and \"folglich\"; one adjective with a prepositional object; neutral register.",
+              "a": "One point each: 120 to 150 words with the position stated first; two arguments, one counterargument and a closing sentence; the three connectors with correct word order (verb directly after \"folglich\", \"einerseits\" and \"andererseits\"); one adjective with the right preposition and case; no colloquial particles and \"ich finde\" at most once.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Fill in the prepositions and endings: \"Er ist ___ sein__ Kollegen sehr beliebt, aber ___ d__ ständig__ Kritik des Chefs nicht gewöhnt.\"",
+              "a": "\"Er ist bei seinen Kollegen sehr beliebt, aber an die ständige Kritik des Chefs nicht gewöhnt.\" Marks: \"bei\" (1), dative plural \"seinen\" (1), \"an\" (1), accusative feminine \"die ständige\" (2).",
+              "points": 5
+            },
+            {
+              "q": "Writing task. Write a statement of 120 to 150 words on the claim that happiness can be learned. Checklist: your position in the first sentence; two arguments and one counterargument; the connectors \"sowohl ... als auch\", \"nicht nur ... sondern auch\" and \"dennoch\"; one adjective with a prepositional object; neutral register.",
+              "a": "One point each: 120 to 150 words with the position stated first; two arguments, one counterargument and a closing sentence; the three connectors used correctly (verb directly after \"dennoch\" in first position); one adjective with the right preposition and case; no colloquial particles and \"ich finde\" at most once.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the groups of German connectors by the word order each one causes.",
+            "key_points": [
+              "Coordinating conjunctions (und, aber, denn, sondern, oder) stand outside the clause and leave its order unchanged.",
+              "Subordinating conjunctions (weil, obwohl, während, sodass) send the conjugated verb to the end, and a comma separates the clauses.",
+              "Conjunctional adverbs (deshalb, dennoch, folglich, allerdings) fill the first position or stand in the middle field; the verb stays second.",
+              "Two-part connectors mix these types: after je the verb is last, after desto plus comparative it follows directly.",
+              "A subordinate clause in front counts as the first position, so the main verb comes directly after the comma."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Konjunktiv II in the past, genitive prepositions, relative clauses and participial attributes",
+          "pointer": "Kapitel 3 (Erfolge und Niederlagen) and Kapitel 4 (Fortschritt und Umwelt), Teil A, C and D of each",
+          "book_exercises": "",
+          "hours": 14,
+          "pre": [
+            {
+              "q": "Name five prepositions that take the genitive, apart from \"wegen\", \"trotz\" and \"während\".",
+              "a": "For example \"aufgrund\", \"infolge\", \"anlässlich\", \"mithilfe\", \"angesichts\", \"innerhalb\", \"außerhalb\", \"hinsichtlich\"."
+            },
+            {
+              "q": "Join as an unreal comparison: \"Er tut so. Er weiß alles.\"",
+              "a": "\"Er tut so, als ob er alles wüsste.\" or \"Er tut so, als wüsste er alles.\""
+            }
+          ],
+          "worked": {
+            "q": "Express as criticism after the event, first as a main clause and then after \"Ich finde, dass\": \"Der Trainer hat die Mannschaft nicht früher gewarnt.\"",
+            "steps": [
+              "Past Konjunktiv II with a modal verb: \"hätte\" plus infinitive plus modal infinitive.",
+              "The negation is dropped because the criticism states what should have happened.",
+              "In the subordinate clause \"hätte\" stands before the two infinitives."
+            ],
+            "answer": "\"Der Trainer hätte die Mannschaft früher warnen müssen.\" and \"Ich finde, dass der Trainer die Mannschaft früher hätte warnen müssen.\""
+          },
+          "faded": {
+            "q": "Express as criticism after the event, first as a main clause and then after \"Es ist klar, dass\": \"Die Firma hat die Kunden nicht informiert.\"",
+            "given": [
+              "Main clause: \"Die Firma hätte die Kunden informieren müssen.\""
+            ],
+            "todo": [
+              "Start the subordinate clause with \"dass\" and the subject.",
+              "Place \"hätte\" before the two infinitives."
+            ],
+            "answer": "\"Es ist klar, dass die Firma die Kunden hätte informieren müssen.\""
+          },
+          "form_a": [
+            {
+              "q": "Turn the relative clause into an attribute before the noun, and turn the attribute of the second phrase into a relative clause: \"Die Energie, die durch Windkraft erzeugt wird, ist klimafreundlich.\" and \"der ständig wachsende Energieverbrauch der Industrieländer\".",
+              "a": "\"Die durch Windkraft erzeugte Energie ist klimafreundlich.\" and \"der Energieverbrauch der Industrieländer, der ständig wächst\". Marks: Partizip II with ending -e (2), word order inside the attribute (1), relative pronoun \"der\" (1), \"wächst\" at the end (1).",
+              "points": 5
+            },
+            {
+              "q": "Replace each subordinate clause with the preposition in brackets plus a noun phrase: \"Weil das Wasser knapp ist, wurden Sparmaßnahmen eingeführt.\" (aufgrund) and \"Als das Unternehmen 100 Jahre alt wurde, erschien eine Festschrift.\" (anlässlich)",
+              "a": "\"Aufgrund der Wasserknappheit wurden Sparmaßnahmen eingeführt.\" and \"Anlässlich des hundertjährigen Bestehens des Unternehmens erschien eine Festschrift.\" (\"des hundertjährigen Jubiläums\" is also correct.) Marks: genitive after each preposition (2 each), verb in second position (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Turn the relative clause into an attribute before the noun, and turn the attribute of the second phrase into a relative clause: \"Die Daten, die im letzten Jahr gesammelt wurden, werden jetzt ausgewertet.\" and \"die schnell schmelzenden Gletscher der Alpen\".",
+              "a": "\"Die im letzten Jahr gesammelten Daten werden jetzt ausgewertet.\" and \"die Gletscher der Alpen, die schnell schmelzen\". Marks: Partizip II with ending -en (2), word order inside the attribute (1), relative pronoun \"die\" (1), \"schmelzen\" at the end (1).",
+              "points": 5
+            },
+            {
+              "q": "Replace each subordinate clause with the preposition in brackets plus a noun phrase: \"Weil die Temperaturen steigen, verändert sich die Landwirtschaft.\" (infolge) and \"Obwohl die Kritik heftig war, hielt die Regierung an dem Projekt fest.\" (ungeachtet)",
+              "a": "\"Infolge der steigenden Temperaturen verändert sich die Landwirtschaft.\" (\"Infolge des Temperaturanstiegs\" is also correct.) and \"Ungeachtet der heftigen Kritik hielt die Regierung an dem Projekt fest.\" Marks: genitive after each preposition (2 each), verb in second position (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how German expresses criticism, regret and unreal comparison about the past with Konjunktiv II.",
+            "key_points": [
+              "The past Konjunktiv II is hätte or wäre plus Partizip II.",
+              "With a modal verb it is hätte plus infinitive plus modal infinitive: hätte warnen müssen.",
+              "In a subordinate clause hätte stands before the two infinitives.",
+              "Regret is expressed as a wish: Hätte ich doch früher angefangen! or Wenn ich doch früher angefangen hätte!",
+              "An unreal comparison uses als ob with the verb last or als with the verb directly after it."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Adjectives and participles as nouns, contrast, indirect speech",
+          "pointer": "Kapitel 5 (Das Reich der Sinne) and Kapitel 6 (Geschichte und Politik), Teil A, C and D of each",
+          "book_exercises": "",
+          "hours": 14,
+          "pre": [
+            {
+              "q": "Give the forms: \"der Deutsche\" in the dative singular, the same noun after \"ein\" in the nominative, and the nominative plural without an article.",
+              "a": "\"dem Deutschen\", \"ein Deutscher\", \"Deutsche\"."
+            },
+            {
+              "q": "Name two conjunctions, two adverbs and one preposition that express contrast.",
+              "a": "Conjunctions: \"während\", \"wohingegen\". Adverbs: \"dagegen\", \"hingegen\" (also \"jedoch\"). Preposition: \"im Gegensatz zu\" plus dative."
+            }
+          ],
+          "worked": {
+            "q": "Fill in the endings: \"Viele Angestellt__ und einige Vorsitzend__ sprachen mit dem Abgeordnet__ über die Sorgen der Arbeitslos__.\"",
+            "steps": [
+              "Adjectives and participles used as nouns keep their adjective endings.",
+              "After \"viele\" and \"einige\" in the nominative plural the ending is -e.",
+              "After \"dem\" (dative) and after \"der\" (genitive plural) the ending is -en."
+            ],
+            "answer": "\"Viele Angestellte und einige Vorsitzende sprachen mit dem Abgeordneten über die Sorgen der Arbeitslosen.\""
+          },
+          "faded": {
+            "q": "Fill in the endings: \"Ein Reisend__ fragte den Beamt__, ob alle Reisend__ ihre Ausweise zeigen müssten.\"",
+            "given": [
+              "\"Der Beamte\" follows the same pattern: \"ein Beamter\", \"den Beamten\"."
+            ],
+            "todo": [
+              "Choose the ending for the masculine nominative after \"ein\".",
+              "Choose the ending for the nominative plural after \"alle\"."
+            ],
+            "answer": "\"Ein Reisender fragte den Beamten, ob alle Reisenden ihre Ausweise zeigen müssten.\""
+          },
+          "form_a": [
+            {
+              "q": "Report in indirect speech with Konjunktiv I. Die Historikerin sagte: \"Die Mauer wurde 1961 gebaut. Viele Familien konnten sich jahrelang nicht sehen. Niemand hat das vorhergesehen.\"",
+              "a": "\"Die Historikerin sagte, die Mauer sei 1961 gebaut worden. Viele Familien hätten sich jahrelang nicht sehen können. Niemand habe das vorhergesehen.\" Marks: \"sei ... gebaut worden\" (2), \"hätten ... sehen können\" as the replacement form (2), \"habe ... vorhergesehen\" (1).",
+              "points": 5
+            },
+            {
+              "q": "Express the contrast in two ways, with \"während\" and with \"im Gegensatz zu\": \"Im Westen stiegen die Löhne schnell. Im Osten blieben sie niedrig.\"",
+              "a": "\"Während die Löhne im Westen schnell stiegen, blieben sie im Osten niedrig.\" and \"Im Gegensatz zum Westen, wo die Löhne schnell stiegen, blieben sie im Osten niedrig.\" Marks: verb last after \"während\" (1), verb first in the main clause after the comma (1), dative after \"zu\" (1), verb in second position after the prepositional phrase (1), meaning kept (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Report in indirect speech with Konjunktiv I. Der Zeitzeuge erzählte: \"Die Grenze wurde 1989 geöffnet. Wir sind sofort nach Berlin gefahren. Meine Eltern konnten es kaum glauben.\"",
+              "a": "\"Der Zeitzeuge erzählte, die Grenze sei 1989 geöffnet worden. Sie seien sofort nach Berlin gefahren. Seine Eltern hätten es kaum glauben können.\" Marks: \"sei ... geöffnet worden\" (2), \"seien ... gefahren\" with the pronoun shifted (1), \"hätten ... glauben können\" as the replacement form (2).",
+              "points": 5
+            },
+            {
+              "q": "Express the contrast in two ways, with \"dagegen\" and with \"wohingegen\": \"Frischer Fisch verdirbt schnell. Geräucherter Fisch hält sich wochenlang.\"",
+              "a": "\"Frischer Fisch verdirbt schnell, geräucherter Fisch dagegen hält sich wochenlang.\" and \"Frischer Fisch verdirbt schnell, wohingegen sich geräucherter Fisch wochenlang hält.\" Marks: \"dagegen\" placed after the contrasted element or after the verb (2), verb last after \"wohingegen\" (2), meaning kept (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how adjectives and participles used as nouns are declined, with der Angestellte as the example.",
+            "key_points": [
+              "They are written with a capital letter and keep the endings of an adjective before a noun.",
+              "After the definite article: der Angestellte, den, dem and des Angestellten, plural die Angestellten.",
+              "After ein: ein Angestellter, eine Angestellte.",
+              "Without an article in the plural: Angestellte, genitive Angestellter.",
+              "This differs from the n-declension (der Kollege, ein Kollege), where the article does not change the noun; der Beamte follows the adjective pattern (ein Beamter)."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Nominalisation, nouns with prepositions, verb prefixes",
+          "pointer": "Kapitel 7 (Ton, Bild und Wort) and Kapitel 8 (Lebenswege), Teil A, C and D of each; then the practice paper in the appendix",
+          "book_exercises": "",
+          "hours": 14,
+          "pre": [
+            {
+              "q": "Which prepositions follow \"die Teilnahme\", \"das Interesse\", \"die Angst\" and \"der Einfluss\"?",
+              "a": "\"die Teilnahme an\" plus dative; \"das Interesse an\" plus dative; \"die Angst vor\" plus dative; \"der Einfluss auf\" plus accusative."
+            },
+            {
+              "q": "What does \"übersetzen\" mean with the stress on the prefix, and what with the stress on the stem? Give the Partizip II of each.",
+              "a": "Stress on the prefix (separable): to ferry across, \"übergesetzt\". Stress on the stem (inseparable): to translate, \"übersetzt\"."
+            }
+          ],
+          "worked": {
+            "q": "Turn the two dass-clauses into noun phrases: \"Die Kritiker lobten, dass der Roman spannend aufgebaut ist und dass die Autorin genau beobachtet.\"",
+            "steps": [
+              "\"aufbauen\" gives \"der Aufbau\"; \"der Roman\" becomes a genitive; the adverb \"spannend\" becomes an adjective.",
+              "\"beobachten\" gives \"die Beobachtungen\"; \"die Autorin\" becomes a genitive; \"genau\" becomes an adjective.",
+              "\"loben\" takes the accusative, so both noun phrases stand in the accusative."
+            ],
+            "answer": "\"Die Kritiker lobten den spannenden Aufbau des Romans und die genauen Beobachtungen der Autorin.\""
+          },
+          "faded": {
+            "q": "Turn the dass-clause into a noun phrase: \"Die Besucher beschwerten sich darüber, dass die Ausstellung schlecht organisiert war.\"",
+            "given": [
+              "\"sich beschweren über\" keeps its preposition and takes the accusative; \"organisieren\" gives \"die Organisation\"."
+            ],
+            "todo": [
+              "Turn the adverb \"schlecht\" into an adjective with the right ending.",
+              "Attach \"die Ausstellung\" as a genitive."
+            ],
+            "answer": "\"Die Besucher beschwerten sich über die schlechte Organisation der Ausstellung.\""
+          },
+          "form_a": [
+            {
+              "q": "Turn each subordinate clause into a noun phrase: \"Der Dirigent bestand darauf, dass die Probe pünktlich beginnt.\" and \"Bevor das Konzert begann, wurden die Instrumente gestimmt.\"",
+              "a": "\"Der Dirigent bestand auf dem pünktlichen Beginn der Probe.\" and \"Vor Beginn des Konzerts wurden die Instrumente gestimmt.\" (\"Vor dem Beginn\" is also correct.) Marks: \"auf\" plus dative (1), adjective ending (1), genitive attributes (2), \"vor\" for \"bevor\" with the verb in second position (1).",
+              "points": 5
+            },
+            {
+              "q": "Separable or inseparable? Put each sentence into the Perfekt and say where the stress falls: \"Der Autor (umschreiben) das letzte Kapitel völlig.\" (he wrote it again) and \"Sie (umschreiben) das schwierige Wort mit einfachen Begriffen.\" (she paraphrased it)",
+              "a": "\"Der Autor hat das letzte Kapitel völlig umgeschrieben.\" (separable, stress on \"um\") and \"Sie hat das schwierige Wort mit einfachen Begriffen umschrieben.\" (inseparable, stress on \"schrei\"). 2 points per participle, 1 for both stress patterns.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Turn each subordinate clause into a noun phrase: \"Die Fotografin hofft darauf, dass ihre Bilder bald veröffentlicht werden.\" and \"Nachdem die Ausstellung eröffnet worden war, kamen täglich Hunderte Besucher.\"",
+              "a": "\"Die Fotografin hofft auf die baldige Veröffentlichung ihrer Bilder.\" and \"Nach der Eröffnung der Ausstellung kamen täglich Hunderte Besucher.\" Marks: \"auf\" plus accusative (1), \"baldige\" from \"bald\" (1), genitive attributes (2), \"nach\" for \"nachdem\" with the verb in second position (1).",
+              "points": 5
+            },
+            {
+              "q": "Separable or inseparable? Put each sentence into the Perfekt and say where the stress falls: \"Die Polizei (durchsuchen) die ganze Wohnung.\" and \"Der Lehrer (durchlesen) den Aufsatz zweimal.\"",
+              "a": "\"Die Polizei hat die ganze Wohnung durchsucht.\" (inseparable, stress on \"such\") and \"Der Lehrer hat den Aufsatz zweimal durchgelesen.\" (separable, stress on \"durch\"). 2 points per participle, 1 for both stress patterns.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the steps that turn a verbal sentence into nominal style, and what happens to the subject, the object and the adverb.",
+            "key_points": [
+              "The verb becomes a noun: with -ung, as a capitalised infinitive, or as a stem noun such as der Aufbau.",
+              "The conjunction becomes a preposition: weil to wegen, bevor to vor, obwohl to trotz.",
+              "The subject of an intransitive verb, or the object of a transitive verb, becomes a genitive attribute.",
+              "The doer of a transitive verb is added with durch: die Entdeckung Amerikas durch Kolumbus.",
+              "An adverb becomes an adjective with an ending, and a prepositional object keeps its preposition."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "schopenhauer_aphorismen",
+      "title": "Aphorismen zur Lebensweisheit",
+      "authors": "Arthur Schopenhauer",
+      "kind": "book",
+      "tier": "core",
+      "why": "C2 reading in nineteenth-century educated prose: long periods, nominal style and a sustained argument to summarise and answer.",
+      "guide": "03_deutsch_c2/01_readings/digests/54_aphorismen_zur_lebensweisheit_arthur_schopenhauer_schopenhauer_arthu.md",
+      "edition": "First published 1851 in Parerga und Paralipomena, volume 1; any complete edition with the Einleitung and Kapitel I to VI",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q7",
+      "feeds": [
+        "reading",
+        "writing",
+        "speaking"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "The three-part division: what one is and what one has",
+          "pointer": "Einleitung and Kapitel I to III (Grundeinteilung; Von dem, was einer ist; Von dem, was einer hat)",
+          "book_exercises": "",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "Into which three classes does Schopenhauer divide what decides the lot of a human being? Give his German terms.",
+              "a": "\"was einer ist\", \"was einer hat\" and \"was einer vorstellt\": personality, property, and what one is in the eyes of others."
+            },
+            {
+              "q": "What does the word \"Eudämonologie\" in the introduction announce, and what reservation does the author attach to it?",
+              "a": "A guide to living as pleasantly and happily as possible. He adds that it takes the ordinary, practical standpoint and sets aside the higher metaphysical and ethical view of his main philosophy."
+            }
+          ],
+          "worked": {
+            "q": "Rewrite in plain modern German with verbs instead of nouns, keeping the claim. The sentence is written in the manner of Kapitel II and is not a quotation: \"Die Heiterkeit des Gemüts ist zur Erlangung des Glücks von größerer Wichtigkeit als der Besitz äußerer Güter.\"",
+            "steps": [
+              "\"von Wichtigkeit sein\" becomes \"wichtig sein\", here in the comparative.",
+              "\"zur Erlangung des Glücks\" becomes a clause of purpose: \"um glücklich zu werden\".",
+              "\"die Heiterkeit des Gemüts\" and \"der Besitz äußerer Güter\" become infinitive phrases: \"heiter zu sein\", \"viel zu besitzen\"."
+            ],
+            "answer": "\"Um glücklich zu werden, ist es wichtiger, heiter zu sein, als viel zu besitzen.\""
+          },
+          "faded": {
+            "q": "Rewrite in plain modern German with verbs instead of nouns. The sentence is written in the manner of Kapitel II and is not a quotation: \"Der Mangel an geistigen Bedürfnissen hat die Abhängigkeit von äußeren Zerstreuungen zur Folge.\"",
+            "given": [
+              "\"zur Folge haben\" can be replaced by a clause with \"wer\" followed by the main clause."
+            ],
+            "todo": [
+              "Turn \"Mangel an geistigen Bedürfnissen\" into a clause with \"keine ... haben\".",
+              "Turn \"Abhängigkeit von\" into \"angewiesen sein auf\" plus accusative."
+            ],
+            "answer": "\"Wer keine geistigen Bedürfnisse hat, ist auf äußere Zerstreuungen angewiesen.\""
+          },
+          "form_a": [
+            {
+              "q": "Kapitel II names two enemies of human happiness. Give the two German nouns, state which outer condition of life produces each, and write the link between them as one sentence of your own with \"je ... desto\".",
+              "a": "\"Schmerz\" and \"Langeweile\" (2). Want and privation produce pain; security and abundance produce boredom (1). Model: \"Je weiter man sich vom Schmerz entfernt, desto näher kommt man der Langeweile.\" Verb last after \"je\", comparative and verb directly after \"desto\" (2).",
+              "points": 5
+            },
+            {
+              "q": "Writing task. Summarise in 80 to 100 words of your own German why, for Schopenhauer, \"was einer ist\" outweighs \"was einer hat\". Checklist: at least three reported claims in Konjunktiv I; the reporting verbs \"behaupten\", \"begründen\" and \"folgern\"; no quotation longer than four words.",
+              "a": "One point each: personality is constant and goes with a person everywhere, while property is external and can be lost; the same events affect people differently according to their mind; health and cheerfulness are named as the chief goods; three correct Konjunktiv I forms (for example \"sei\", \"könne\", \"hänge ... ab\"); the three reporting verbs within 80 to 100 words.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Kapitel III borrows a three-part division of human needs. From whom is it taken, what are the three classes, and to what does Schopenhauer compare wealth? Write the comparison as one sentence of your own with \"je ... desto\".",
+              "a": "From Epicurus (1). Natural and necessary needs; natural but not necessary needs; needs that are neither natural nor necessary (2). Wealth is compared to sea water. Model: \"Je mehr man davon trinkt, desto durstiger wird man.\" Verb last after \"je\", comparative and verb directly after \"desto\" (2).",
+              "points": 5
+            },
+            {
+              "q": "Writing task. Summarise in 80 to 100 words of your own German how Kapitel II describes the \"Philister\". Checklist: at least three reported claims in Konjunktiv I; the reporting verbs \"bezeichnen\", \"zuschreiben\" and \"schließen\"; no quotation longer than four words.",
+              "a": "One point each: the Philister is defined as a person without intellectual needs; he therefore has no intellectual pleasures and only sensual ones remain real to him; he seeks compensation in vanity, that is in wealth, rank and influence; three correct Konjunktiv I forms (for example \"habe\", \"kenne\", \"bleibe\"); the three reporting verbs within 80 to 100 words.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the basic division of Kapitel I and the argument Schopenhauer gives for ranking its three parts.",
+            "key_points": [
+              "The three classes are was einer ist, was einer hat and was einer vorstellt.",
+              "What one is means personality in the widest sense: health, strength, beauty, temperament, moral character and intelligence.",
+              "The division is set beside the three kinds of goods in Aristotle.",
+              "The world a person lives in depends on how that person takes it in, so the subjective side weighs most.",
+              "Personality stays with a person and cannot be taken away, while property and reputation depend on chance and on other people."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Honour, rank and fame: the opinion of others",
+          "pointer": "Kapitel IV (Von dem, was einer vorstellt)",
+          "book_exercises": "",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "How does Kapitel IV define \"Ehre\" objectively and subjectively?",
+              "a": "Objectively it is the opinion others have of our worth; subjectively it is our fear of that opinion."
+            },
+            {
+              "q": "According to Kapitel IV, what is the difference between honour and fame in how each is acquired and lost?",
+              "a": "Honour is presumed in everyone and only has to be kept; once lost it is hard to restore. Fame has to be earned by exceptional achievement and reaches few people."
+            }
+          ],
+          "worked": {
+            "q": "Turn into a neutral summary in indirect speech with Konjunktiv I. The sentences paraphrase Kapitel IV and are not quotations: \"Der Mensch legt viel zu großen Wert auf die Meinung anderer. Diese Meinung kann sein Glück nicht unmittelbar berühren, denn sie existiert nur in fremden Köpfen.\"",
+            "steps": [
+              "Add a reporting clause: \"Schopenhauer schreibt, ...\"",
+              "Third person singular Konjunktiv I: \"legt\" becomes \"lege\", \"kann\" becomes \"könne\", \"existiert\" becomes \"existiere\".",
+              "The clause after \"denn\" also stays in Konjunktiv I because it is still part of the reported argument."
+            ],
+            "answer": "\"Schopenhauer schreibt, der Mensch lege viel zu großen Wert auf die Meinung anderer. Diese Meinung könne sein Glück nicht unmittelbar berühren, denn sie existiere nur in fremden Köpfen.\""
+          },
+          "faded": {
+            "q": "Turn into indirect speech with Konjunktiv I. The sentences paraphrase Kapitel IV and are not quotations: \"Der Ruhm folgt dem Verdienst nicht immer. Viele große Werke sind erst nach dem Tod ihres Urhebers anerkannt worden.\"",
+            "given": [
+              "\"folgt\" becomes \"folge\" after the reporting clause \"Schopenhauer meint, ...\""
+            ],
+            "todo": [
+              "Put the plural perfect passive \"sind ... anerkannt worden\" into Konjunktiv I.",
+              "Check that the form differs from the indicative."
+            ],
+            "answer": "\"Schopenhauer meint, der Ruhm folge dem Verdienst nicht immer. Viele große Werke seien erst nach dem Tod ihres Urhebers anerkannt worden.\""
+          },
+          "form_a": [
+            {
+              "q": "Kapitel IV distinguishes several kinds of honour. Name three of them in German, state the main objection Schopenhauer raises against the \"ritterliche Ehre\", and report that objection in one sentence with Konjunktiv I.",
+              "a": "Three of \"bürgerliche Ehre\", \"Amtsehre\", \"Sexualehre\", \"ritterliche Ehre\" (2). Objection: knightly honour depends not on what a man does but on what is done or said to him, and an insult is wiped out by force, in the duel, instead of by proof (2). Model: \"Schopenhauer wendet ein, die ritterliche Ehre hänge nicht davon ab, was jemand tue, sondern davon, was ihm widerfahre.\" (1)",
+              "points": 5
+            },
+            {
+              "q": "Turn from nominal into verbal style and name the conjunction that now carries the causal link. The sentence is written in the manner of Kapitel IV and is not a quotation: \"Die Überschätzung der Meinung anderer ist die Ursache vieler unnötiger Leiden.\"",
+              "a": "\"Weil man die Meinung anderer überschätzt, leidet man oft unnötig.\" (also \"Wer die Meinung anderer überschätzt, leidet oft unnötig.\"). Marks: \"überschätzen\" as verb (1), \"leiden\" as verb (1), \"viele unnötige\" turned into adverbs (1), \"weil\" named for \"Ursache\" (1), verb positions (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Kapitel IV says that fame can be won along two paths. Name them in German, say which one Schopenhauer ranks higher and why, and report the reason in one sentence with Konjunktiv I.",
+              "a": "\"Taten\" and \"Werke\" (2). Works rank higher: a deed passes and survives only in memory, and it depends on opportunity, while a work lasts and can be judged again by later ages (2). Model: \"Schopenhauer erklärt, Taten seien vergänglich, während Werke fortbestünden.\" (1)",
+              "points": 5
+            },
+            {
+              "q": "Turn from nominal into verbal style and name the conjunction that now carries the causal link. The sentence is written in the manner of Kapitel IV and is not a quotation: \"Die Abhängigkeit des Ruhmes vom Urteil der Zeitgenossen ist der Grund für seine häufige Verspätung.\"",
+              "a": "\"Weil der Ruhm vom Urteil der Zeitgenossen abhängt, kommt er oft zu spät.\" (also \"..., verspätet er sich oft.\"). Marks: \"abhängen von\" as verb (1), \"Verspätung\" turned into a verb phrase (1), \"häufig\" turned into the adverb \"oft\" or \"häufig\" (1), \"weil\" named for \"Grund\" (1), verb positions (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the case Schopenhauer makes against valuing the opinion of others, and the distinction he draws between honour and fame.",
+            "key_points": [
+              "What others think of us exists in their heads and reaches our own well-being only indirectly.",
+              "Its real value is practical: it affects how others treat us and deal with us.",
+              "Honour is defined as the opinion of others about our worth and, on our side, the fear of that opinion.",
+              "Honour is presumed in everyone and only has to be kept; fame has to be earned and reaches few.",
+              "Fame rests on deeds or on works, and what counts is deserving it, not having it."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Maxims for conduct and the ages of life",
+          "pointer": "Kapitel V (Paränesen und Maximen, sections A to D) and Kapitel VI (Vom Unterschiede der Lebensalter)",
+          "book_exercises": "",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "Which rule, taken from Aristotle, opens the general maxims of Kapitel V?",
+              "a": "The prudent person aims at freedom from pain, not at pleasure."
+            },
+            {
+              "q": "Into which four groups are the maxims of Kapitel V arranged?",
+              "a": "General maxims; conduct toward ourselves; conduct toward others; conduct toward the course of the world and fate."
+            }
+          ],
+          "worked": {
+            "q": "A maxim in the spirit of Kapitel V says that one should use the present and not live only for the future. Apply it to this case as an unreal condition in the past: \"Er hat immer nur für die Zukunft geplant und die Gegenwart versäumt.\"",
+            "steps": [
+              "Past unreality needs \"hätte\" or \"wäre\" plus Partizip II in both clauses.",
+              "Each fact is reversed: the plan is negated, the loss is negated.",
+              "The wenn-clause comes first and the main clause starts with its conjugated verb."
+            ],
+            "answer": "\"Wenn er nicht immer nur für die Zukunft geplant hätte, hätte er die Gegenwart nicht versäumt.\""
+          },
+          "faded": {
+            "q": "A maxim in the spirit of Kapitel V advises limiting the circle of one's activities. Apply it to this case as an unreal condition in the past: \"Sie hat zu viele Verpflichtungen übernommen und ist deshalb nie zur Ruhe gekommen.\"",
+            "given": [
+              "The wenn-clause: \"Wenn sie nicht so viele Verpflichtungen übernommen hätte, ...\""
+            ],
+            "todo": [
+              "Build the main clause with \"wäre\" and the Partizip II of \"kommen\".",
+              "Reverse \"nie\" into a positive statement."
+            ],
+            "answer": "\"Wenn sie nicht so viele Verpflichtungen übernommen hätte, wäre sie zur Ruhe gekommen.\""
+          },
+          "form_a": [
+            {
+              "q": "Section B of Kapitel V argues for solitude. State the argument in two sentences of your own German, the first with \"nur\" and \"solange\", the second with \"folglich\"; then add one objection a modern reader could raise, in one sentence with \"allerdings\".",
+              "a": "Content: a person can be wholly himself only while alone, since society demands constraint; so whoever does not love solitude does not love freedom (2). Model: \"Ganz er selbst kann der Mensch nur sein, solange er allein ist. Folglich liebt, wer die Einsamkeit nicht liebt, auch die Freiheit nicht. Allerdings braucht der Mensch andere, um sich überhaupt zu entwickeln.\" Verb last after \"solange\" (1), verb directly after \"folglich\" (1), a relevant objection with the verb directly after \"allerdings\" (1).",
+              "points": 5
+            },
+            {
+              "q": "Kapitel VI contrasts how life looks from youth and from old age. Write the contrast as one sentence of your own with \"während\", and add one sentence with \"je ... desto\" about how fast time seems to pass.",
+              "a": "Content: to the young, life appears as an endlessly long future; to the old, as a very short past; and the years seem to pass faster the older one gets (2). Model: \"Während dem jungen Menschen das Leben als endlose Zukunft erscheint, blickt der alte auf eine kurze Vergangenheit zurück. Je älter man wird, desto schneller scheint die Zeit zu vergehen.\" Verb last after \"während\" and verb first in the main clause (2), \"je ... desto\" with two comparatives (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Section C of Kapitel V names two qualities to carry through the world in dealing with others. Give the two German nouns, say what each protects against, and use both in one sentence of your own with \"sowohl ... als auch\".",
+              "a": "\"Vorsicht\" and \"Nachsicht\" (2). Caution protects against harm and loss; forbearance protects against quarrels (2). Model: \"Im Umgang mit anderen braucht man sowohl Vorsicht als auch Nachsicht.\" (1)",
+              "points": 5
+            },
+            {
+              "q": "Kapitel VI assigns a \"Text\" and a \"Kommentar\" to the parts of a life. State which years are which, and express the idea in one sentence of your own that contains an extended attribute with a participle before the noun.",
+              "a": "The first forty years supply the text; the following thirty supply the commentary (2). Model: \"Die in den ersten vierzig Jahren gesammelten Erfahrungen werden in den folgenden dreißig Jahren gedeutet.\" Participle directly before the noun with the ending -en (2), correct sentence (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the negative idea of happiness that runs through the maxims of Kapitel V.",
+            "key_points": [
+              "For Schopenhauer pain is what is positively felt, while pleasure and happiness are the absence of pain.",
+              "A life is therefore to be judged by the evils it escaped, not by the pleasures it contained.",
+              "The first rule follows: aim at freedom from pain, not at pleasure.",
+              "Expectations should be kept low, because contentment depends on the relation between what one claims and what one gets.",
+              "The present, health and peace of mind count for more than possessions, and independence in solitude for more than society."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "remarque_im_westen",
+      "title": "Im Westen nichts Neues",
+      "authors": "Erich Maria Remarque",
+      "kind": "book",
+      "tier": "core",
+      "why": "C2 reading in modern literary prose with spoken soldier language, used for commentary on narration and for long spoken answers.",
+      "guide": "03_deutsch_c2/01_readings/digests/60_im_westen_nichts_neues_remarque_erich_maria.md",
+      "edition": "First published 1929; any complete edition with the motto and chapters I to XII",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q8",
+      "feeds": [
+        "reading",
+        "speaking"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Narrator, tense and the language of the front",
+          "pointer": "Motto and chapters I to VI",
+          "book_exercises": "",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "In which grammatical person and tense is the novel mainly told, and what effect does that tense have?",
+              "a": "First person, often as \"wir\", in the present tense. The events seem to happen as they are read, with no survivor looking back."
+            },
+            {
+              "q": "What does the short motto before chapter I say the book is not meant to be, and what does it say it attempts?",
+              "a": "It is to be neither an accusation nor a confession. It attempts to report on a generation that was destroyed by the war even where it escaped its shells."
+            }
+          ],
+          "worked": {
+            "q": "The narrator recalls the speeches of his teacher Kantorek. Turn this invented sentence of direct speech into indirect speech with Konjunktiv I, as the narrator, one of the pupils addressed, might report it: \"Ihr seid die Hoffnung des Landes, und das Vaterland braucht euch.\"",
+            "steps": [
+              "The narrator belongs to the group addressed, so \"ihr\" becomes \"wir\" and \"euch\" becomes \"uns\".",
+              "\"ihr seid\" becomes \"wir seien\"; \"braucht\" becomes \"brauche\"."
+            ],
+            "answer": "\"Kantorek sagte, wir seien die Hoffnung des Landes, und das Vaterland brauche uns.\""
+          },
+          "faded": {
+            "q": "Turn this invented sentence of the drill corporal Himmelstoß into indirect speech, reported by one of the recruits: \"Ich werde euch schon zu Soldaten machen. Ihr habt noch nichts gelernt.\"",
+            "given": [
+              "\"ich werde\" becomes \"er werde\"; \"euch\" becomes \"uns\"."
+            ],
+            "todo": [
+              "Change \"ihr habt gelernt\" to the first person plural.",
+              "Check whether the Konjunktiv I form differs from the indicative; if not, use the Konjunktiv II."
+            ],
+            "answer": "\"Himmelstoß drohte, er werde uns schon zu Soldaten machen. Wir hätten noch nichts gelernt.\""
+          },
+          "form_a": [
+            {
+              "q": "Chapter I opens with the company receiving double rations. State the reason and the two numbers involved, then explain the irony in two German sentences of your own, one with \"obwohl\" and one with \"wegen\" plus a noun.",
+              "a": "Food had been prepared for 150 men, and only 80 came back from the front (2). The men eat well because their comrades are dead or wounded (1). Model: \"Obwohl die Soldaten endlich satt werden, verdanken sie das dem Tod ihrer Kameraden. Wegen der hohen Verluste bekommt jeder Überlebende die doppelte Portion.\" Verb last after \"obwohl\" (1), genitive after \"wegen\" (1).",
+              "points": 5
+            },
+            {
+              "q": "Rewrite this invented front-line sentence in the Präteritum, then say in one English sentence what the narrative would lose if the whole novel were told that way: \"Wir hocken im Unterstand, zählen die Einschläge und warten, bis das Feuer nachlässt.\"",
+              "a": "\"Wir hockten im Unterstand, zählten die Einschläge und warteten, bis das Feuer nachließ.\" (4, one per verb) The past tense would imply a narrator who survived and looks back, and the reader would lose the sense that the outcome is still open (1).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "In chapter VI the company is counted again after the long battle. Give the number that went into the line and the number that is left, then comment on the effect of the bare numbers in two German sentences of your own, one with \"statt ... zu\" and one in the passive.",
+              "a": "150 men went in and 32 are left (2). The count replaces any description of feeling and so makes the loss more striking (1). Model: \"Statt die Gefühle der Überlebenden zu beschreiben, nennt der Erzähler nur die Zahl. Das Ausmaß der Verluste wird nicht erklärt, sondern gezeigt.\" Infinitive clause with \"statt ... zu\" (1), correct passive (1).",
+              "points": 5
+            },
+            {
+              "q": "Rewrite this invented front-line sentence in the Präteritum, then say in one English sentence what the present tense of the novel adds: \"Wir kriechen durch den Graben, hören die Verwundeten rufen und wissen, dass wir ihnen nicht helfen können.\"",
+              "a": "\"Wir krochen durch den Graben, hörten die Verwundeten rufen und wussten, dass wir ihnen nicht helfen konnten.\" (4, one per verb) The present tense puts the reader inside the moment with the soldiers and withholds the knowledge of who survives (1).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how the first six chapters set school and authority against the experience of the front.",
+            "key_points": [
+              "The teacher Kantorek talked the class into volunteering, and the narrator says that the authority of such men broke with the first deaths.",
+              "Himmelstoß, a postman in civilian life, shows what a little power does to a small man.",
+              "Comradeship with Kat, Kropp, Müller and Tjaden is the one value that holds.",
+              "Older soldiers have a job and a family to return to; the twenty-year-olds have nothing yet, which is the idea of a lost generation.",
+              "The boots of the dying Kemmerich show practical need replacing sentiment: things outlast the men who wear them."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Leave, the face of the enemy, and the ending",
+          "pointer": "Chapters VII to XII",
+          "book_exercises": "",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "What changes in grammatical person and tense in the final paragraph of the novel?",
+              "a": "It switches to the third person and the past tense: an unnamed voice reports that the narrator fell in October 1918."
+            },
+            {
+              "q": "What is ironic about the title once the last paragraph has been read?",
+              "a": "On the day the narrator dies the army report says that there is nothing new to report from the western front: one death is no news."
+            }
+          ],
+          "worked": {
+            "q": "In chapter IX the narrator speaks to the French soldier he has stabbed in the shell hole. Summarise his change of view in three sentences of indirect speech with Konjunktiv I, without quoting.",
+            "steps": [
+              "Pick three claims: before, the other man was only an idea to him; now he sees a human being like himself; he promises to write to the family.",
+              "Past statements take \"habe\" plus Partizip II; present statements take the simple Konjunktiv I.",
+              "Vary the reporting verbs: \"sagen\", \"erkennen\", \"versprechen\"."
+            ],
+            "answer": "\"Paul sagt zu dem Toten, er habe in ihm zuvor nur einen Gedanken gesehen, nicht einen Menschen. Jetzt erkenne er, dass der andere ein Mensch wie er selbst sei. Er verspricht, er wolle der Familie schreiben.\""
+          },
+          "faded": {
+            "q": "In chapter VII the narrator is on leave and cannot talk to his family about the front. Summarise in three sentences of indirect speech: he cannot speak about it; the people at home have a wrong picture of the war; he should never have gone on leave.",
+            "given": [
+              "First sentence: \"Paul stellt fest, er könne über die Front nicht sprechen.\""
+            ],
+            "todo": [
+              "\"sie haben\" looks like the indicative, so use the Konjunktiv II for the second sentence.",
+              "A Konjunktiv II in the original thought stays unchanged in indirect speech: use it for the third sentence."
+            ],
+            "answer": "\"Paul stellt fest, er könne über die Front nicht sprechen. Die Leute zu Hause hätten ein falsches Bild vom Krieg. Er hätte nie auf Urlaub fahren sollen.\""
+          },
+          "form_a": [
+            {
+              "q": "Name the man the narrator kills in chapter IX and his civilian trade, and say how the narrator learns both. Then write one German sentence of your own with \"indem\" that explains how the novel gives the enemy a face.",
+              "a": "Gérard Duval, a printer (typesetter) (2). The narrator finds the name and trade in the papers of the dead man, in the wallet that also holds letters and a picture of wife and child (1). Model: \"Der Roman gibt dem Feind ein Gesicht, indem er ihm einen Namen, einen Beruf und eine Familie gibt.\" Verb last after \"indem\" (1), correct dative \"dem Feind\" and \"ihm\" (1).",
+              "points": 5
+            },
+            {
+              "q": "Speaking task. Record a three-minute talk in German on whether the last paragraph turns the novel into an accusation in spite of its motto. Checklist: your thesis within the first 20 seconds; two pieces of evidence named by chapter; one concession with \"zwar ... aber\"; one sentence in Konjunktiv I that reports what the motto says; a closing sentence.",
+              "a": "One point per item on the checklist, with the talk lasting 170 to 190 seconds. Suitable evidence: the change to the third person and the wording of the army report in chapter XII, the Duval scene in chapter IX, the hospital in chapter X. Model for the Konjunktiv I sentence: \"Im Motto heißt es, das Buch solle weder eine Anklage noch ein Bekenntnis sein.\"",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "State how Katczinsky dies in chapter XI and why the narrator does not notice it at first. Then write one German sentence of your own with \"ohne ... zu\" or \"ohne dass\" that captures the scene.",
+              "a": "Kat is wounded in the shin and the narrator carries him on his back to the dressing station (1). On the way a splinter strikes Kat in the head; the narrator learns that he is dead only on arrival, from the orderly (2). Model: \"Paul trägt Kat zum Verbandsplatz, ohne zu bemerken, dass ein Splitter ihn am Kopf getroffen hat.\" Infinitive clause or verb-last clause after \"ohne\" (1), correct dass-clause (1).",
+              "points": 5
+            },
+            {
+              "q": "Speaking task. Record a three-minute talk in German on whether chapter VII shows that the home the soldiers are said to defend no longer exists for them. Checklist: your thesis within the first 20 seconds; two pieces of evidence named by scene; one contrast with \"einerseits ... andererseits\"; one sentence in Konjunktiv I that reports what a civilian tells the narrator; a closing sentence.",
+              "a": "One point per item on the checklist, with the talk lasting 170 to 190 seconds. Suitable evidence: the narrator cannot answer the questions of his mother and father; the men at the inn explain to him how the war should be fought; his own room and books no longer speak to him. Model for the Konjunktiv I sentence: \"Einer der Herren am Stammtisch erklärt ihm, man müsse nur endlich durchbrechen.\"",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how the ending changes the way the whole book is read.",
+            "key_points": [
+              "Twelve chapters are told in the first person and the present tense, so the reader assumes the narrator is still alive.",
+              "His classmates and friends die one by one; with the death of Kat in chapter XI he is the last of them.",
+              "The final paragraph changes to the third person and the past tense: an outside voice takes over.",
+              "He falls in October 1918, shortly before the armistice, on a day so quiet that the army report has nothing to say.",
+              "The sentence of that report gives the book its title and sets the view of the army against the weight of one life."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kontext_b1_uebungsbuch",
+      "title": "Kontext B1+: Übungsbuch mit Audios",
+      "authors": "Helen Schmitz, Ute Koithan, Tanja Mayr-Sieber",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The workbook to the core Kursbuch; its exercises are done inside the Kursbuch units and no separate mastery is claimed.",
+      "guide": "03_deutsch_c2/01_readings/digests/17_helen_schmitz_ute_koithan_tanja_mayr_sieber_kontext_b1_uebungsbuch_m.md"
+    },
+    {
+      "id": "begegnungen_a2",
+      "title": "Begegnungen A2+: Integriertes Kurs- und Arbeitsbuch",
+      "authors": "Anne Buscha, Szilvia Szita",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Named as a stage 1 anchor; consulted to patch single A2 topics that the first grammar units expose.",
+      "guide": "03_deutsch_c2/01_readings/digests/04_begegnungen_deutsch_als_fremdsprache_a2_integriertes_kurs_und_arbeit.md"
+    },
+    {
+      "id": "perspektive_deutsch",
+      "title": "Perspektive Deutsch: Kommunikation am Arbeitsplatz A2-B1, Übungsbuch",
+      "authors": "Lourdes Ros, Susanne Anane, Roberta Basilico",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Named in the weekly workplace assignments as a source of scenarios; used for those and not worked through.",
+      "guide": "03_deutsch_c2/01_readings/digests/18_perspektive_deutsch_kommunikation_am_arbeitsplatz_a2_b1_uebungsbuch_.md"
+    },
+    {
+      "id": "pruefung_express_dtz",
+      "title": "Prüfung Express: Deutsch-Test für Zuwanderer A2, B1",
+      "authors": "Franziska Bader",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A timed sample paper for the B1 gate on the ladder; used once as a check.",
+      "guide": "03_deutsch_c2/01_readings/digests/16_franziska_bader_pruefung_express_deutsch_test_fuer_zuwanderer_a2_b1_.md"
+    },
+    {
+      "id": "sicher_b2_1",
+      "title": "Sicher! aktuell B2.1: Kurs- und Arbeitsbuch, Lektion 1-6",
+      "authors": "Michaela Perlmann-Balme, Susanne Schwalb, Magdalena Matussek",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Named as a stage 2 anchor; a second B2 course at the same level, so it serves only as extra reading and listening texts.",
+      "guide": "03_deutsch_c2/01_readings/digests/19_michaela_perlmann_balme_susanne_schwalb_magdalena_matussek_sicher_ak.md"
+    },
+    {
+      "id": "kontext_b2_uebungsbuch",
+      "title": "Kontext B2: Übungsbuch mit Audios",
+      "authors": "Stefanie Dengler, Ute Koithan, Tanja Mayr-Sieber, Helen Schmitz",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Extra B2 listening and exercise material when a unit of the B2 course book needs more practice.",
+      "guide": "03_deutsch_c2/01_readings/digests/22_stefanie_dengler_ute_koithan_tanja_mayr_sieber_helen_schmitz_kontext.md"
+    },
+    {
+      "id": "kontext_c1_uebungsbuch",
+      "title": "Kontext C1: Übungsbuch mit Audios",
+      "authors": "Stefanie Dengler, Ute Koithan, Anna Pohlschmidt, Daniela Schmeiser, Helen Schmitz, Tanja Sieber",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Named as a stage 3 anchor; supplies C1 listening tracks and extra exercises beside the C1 course book.",
+      "guide": "03_deutsch_c2/01_readings/digests/21_stefanie_dengler_ute_koithan_anna_pohlschmidt_daniela_schmeiser_hele.md"
+    },
+    {
+      "id": "testdaf_muster_4",
+      "title": "TestDaF Musterprüfung 4",
+      "authors": "TestDaF-Institut",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "A published four-skill paper with an answer key, used as timed material for the B2 and C1 level checks.",
+      "guide": "03_deutsch_c2/01_readings/digests/23_testdaf_institut_testdaf_musterpruefung_4_test_deutsch_als_fremdspra.md"
+    },
+    {
+      "id": "goethe_c2_modellsatz",
+      "title": "Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom, Modellsatz and Übungssatz",
+      "authors": "Goethe-Institut",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "The published C2 model papers from which the reading and listening defences are drawn; they must stay unseen until the defence."
+    },
+    {
+      "id": "telc_c2_uebungstest",
+      "title": "telc Deutsch C2: Übungstest 1",
+      "authors": "telc gGmbH",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "The third published C2 paper in the defence bank for reading and listening; it must stay unseen until the defence."
+    },
+    {
+      "id": "linguaphone_german",
+      "title": "Linguaphone German (Deutsch)",
+      "authors": "Linguaphone Institute",
+      "kind": "audio",
+      "tier": "reference",
+      "why": "Dialogue recordings used as extra shadowing material; the one audio course worked through is Pimsleur.",
+      "guide": "03_deutsch_c2/01_readings/digests/28_linguaphone_german_deutsch.md"
+    },
+    {
+      "id": "duden_wortschatztrainer",
+      "title": "Duden Wortschatztrainer Deutsch als Fremdsprache",
+      "authors": "Dudenredaktion, Nathalie Vogelwiesche, Susanne Krauß, Goranka Rocco",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Vocabulary exercises by topic, consulted when a writing task shows a gap in a word field.",
+      "guide": "03_deutsch_c2/01_readings/digests/30_dudenredaktion_herausgeber_nathalie_vogelwiesche_autor_susanne_kraus.md"
+    },
+    {
+      "id": "hentschel_grammatik",
+      "title": "Deutsche Grammatik (De Gruyter Lexikon)",
+      "authors": "Elke Hentschel (editor)",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A linguistic lexicon of grammar terms, looked up when a C1 or C2 structure needs an exact description.",
+      "guide": "03_deutsch_c2/01_readings/digests/34_deutsche_grammatik_de_gruyter_lexikon_elke_hentschel.md"
+    },
+    {
+      "id": "granzow_emden",
+      "title": "Deutsche Grammatik verstehen und unterrichten",
+      "authors": "Matthias Granzow-Emden",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Explains the field model of the German sentence that the lecture notes use; consulted for word-order questions.",
+      "guide": "03_deutsch_c2/01_readings/digests/37_deutsche_grammatik_verstehen_und_unterrichten_matthias_granzow_emden.md"
+    },
+    {
+      "id": "schnack_wortschatz_b1",
+      "title": "Deutsch intensiv: Wortschatz B1",
+      "authors": "Arwen Schnack",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Topic vocabulary for the B1 quarter, mined for review cards and not worked through.",
+      "guide": "03_deutsch_c2/01_readings/digests/45_deutsch_intensiv_wortschatz_b1_arwen_schnack.md"
+    },
+    {
+      "id": "schnack_wortschatz_b2",
+      "title": "Deutsch intensiv: Wortschatz B2",
+      "authors": "Arwen Schnack",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Topic vocabulary for the B2 quarters, mined for review cards and not worked through.",
+      "guide": "03_deutsch_c2/01_readings/digests/44_deutsch_intensiv_wortschatz_b2_arwen_schnack.md"
+    },
+    {
+      "id": "swick_575_verbs",
+      "title": "Webster's New World 575+ German Verbs",
+      "authors": "Edward Swick",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Conjugation tables, looked up when a strong verb form is in doubt.",
+      "guide": "03_deutsch_c2/01_readings/digests/48_websters_new_world_575_german_verbs_websters_new_world_edward_swick.md"
+    },
+    {
+      "id": "dictionary_a_l",
+      "title": "German-English dictionary 1 (A-L)",
+      "authors": "No author stated",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Lookup tool only.",
+      "guide": "03_deutsch_c2/01_readings/digests/49_german_english_dictionary_1_a_l_81274_entries.md"
+    },
+    {
+      "id": "dictionary_m_z",
+      "title": "German-English dictionary 2 (M-Z)",
+      "authors": "No author stated",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Lookup tool only.",
+      "guide": "03_deutsch_c2/01_readings/digests/50_german_english_dictionary_2_m_z_81274_entries_ditions_ebooksfrance.md"
+    },
+    {
+      "id": "klein_dritte_hand",
+      "title": "Learning German through Storytelling: Die dritte Hand",
+      "authors": "André Klein",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A graded detective story for easy extensive reading in the first two quarters; read for volume, with no test.",
+      "guide": "03_deutsch_c2/01_readings/digests/53_andre_klein_learning_german_through_storytelling_die_dritte_hand_a_d.md"
+    },
+    {
+      "id": "klein_mord_am_morgen",
+      "title": "Learning German through Storytelling: Mord am Morgen",
+      "authors": "André Klein",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A graded detective story for easy extensive reading in the first two quarters; read for volume, with no test.",
+      "guide": "03_deutsch_c2/01_readings/digests/61_klein_andr_learning_german_through_storytelling_mord_am_morgen_a_det.md"
+    },
+    {
+      "id": "winkler_westen_1",
+      "title": "Der lange Weg nach Westen, Band 1: Deutsche Geschichte vom Ende des Alten Reiches bis zum Untergang der Weimarer Republik",
+      "authors": "Heinrich August Winkler",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Named as a C2 anchor; chapters are read for extensive C2 input and as topics for spoken commentary, with no unit tests.",
+      "guide": "03_deutsch_c2/01_readings/digests/55_der_lange_weg_nach_westen_deutsche_geschichte_i_vom_ende_des_alten_r.md"
+    },
+    {
+      "id": "winkler_westen_2",
+      "title": "Der lange Weg nach Westen, Band 2: Deutsche Geschichte vom Dritten Reich bis zur Wiedervereinigung",
+      "authors": "Heinrich August Winkler",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Named as a C2 anchor; chapters are read for extensive C2 input and as topics for spoken commentary, with no unit tests.",
+      "guide": "03_deutsch_c2/01_readings/digests/56_der_lange_weg_nach_westen_deutsche_geschichte_ii_vom_dritten_reich_b.md"
+    },
+    {
+      "id": "wehler_kaiserreich",
+      "title": "Das Deutsche Kaiserreich 1871-1918 (Deutsche Geschichte, Band 9)",
+      "authors": "Hans-Ulrich Wehler",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Named as a C2 anchor; dense academic prose used for single reading sessions on nominal style.",
+      "guide": "03_deutsch_c2/01_readings/digests/57_deutsche_geschichte_bd_9_das_deutsche_kaiserreich_1871_1918_hans_ulr.md"
+    },
+    {
+      "id": "duden_deutsche_geschichte",
+      "title": "Duden Allgemeinbildung: Deutsche Geschichte",
+      "authors": "Alexander Emmerich, Kay Peter Jankrift and others",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Short overview articles, looked up for background when a history text or a C2 paper assumes it.",
+      "guide": "03_deutsch_c2/01_readings/digests/59_duden_allgemeinbildung_deutsche_geschichte_2_aktualisierte_auflage_a.md"
+    },
+    {
+      "id": "spiegel_napoleon",
+      "title": "Spiegel Geschichte 1/2021: Napoleon und die Deutschen",
+      "authors": "Spiegel-Verlag",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Magazine articles in press register, used as models for the Feuilleton writing tasks.",
+      "guide": "03_deutsch_c2/01_readings/digests/62_spiegel_geschichte_012021_napoleon_und_die_deutschen_spiegel_verlag.md"
+    },
+    {
+      "id": "grammatik_aktiv_a1b1_epub",
+      "title": "Grammatik aktiv A1-B1 (e-book copy)",
+      "authors": "Friederike Jin, Ute Voß",
+      "kind": "book",
+      "tier": "out",
+      "why": "A second copy of the core grammar book in another file format.",
+      "guide": "03_deutsch_c2/01_readings/digests/39_grammatik_aktiv_deutsch_als_fremdsprache_2_aktualisierte_ausgabe_a1_.md"
+    },
+    {
+      "id": "erkundungen_b2_copy",
+      "title": "Erkundungen B2 (second copy)",
+      "authors": "Anne Buscha, Susanne Raven, Szilvia Szita",
+      "kind": "book",
+      "tier": "out",
+      "why": "A second scan of the core B2 course book.",
+      "guide": "03_deutsch_c2/01_readings/digests/27_erkundungen_deutsch_als_fremdsprache_b2_integriertes_kurs_und_arbeit.md"
+    },
+    {
+      "id": "erkundungen_c1_copy",
+      "title": "Erkundungen C1 (second copy)",
+      "authors": "Anne Buscha, Susanne Raven, Gisela Linthout",
+      "kind": "book",
+      "tier": "out",
+      "why": "A second copy of the core C1 course book.",
+      "guide": "03_deutsch_c2/01_readings/digests/25_erkundungen_c1_deutsch_als_fremdsprache_anne_buscha.md"
+    },
+    {
+      "id": "daf_kompakt_a2",
+      "title": "DaF kompakt neu A2: Kurs- und Übungsbuch",
+      "authors": "Birgit Braun and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A2 course book; the course starts at A2 and closes gaps with the grammar book instead.",
+      "guide": "03_deutsch_c2/01_readings/digests/01_deutsch_als_fremdsprache_birgit_braun_daf_kompakt_neu_a2_kursbuch_ku.md"
+    },
+    {
+      "id": "menschen_a2_1_arbeitsbuch",
+      "title": "Menschen A2.1: Arbeitsbuch",
+      "authors": "Anna Breitsameter, Sabine Glas-Peters, Angela Pude",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A2 workbook below the starting level of the course.",
+      "guide": "03_deutsch_c2/01_readings/digests/02_anna_breitsameter_sabine_glas_peters_angela_pude_menschen_a_2_1_deut.md"
+    },
+    {
+      "id": "menschen_a2_1_kursbuch",
+      "title": "Menschen A2.1: Kursbuch",
+      "authors": "Charlotte Habersack, Angela Pude, Franz Specht",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A2 course book below the starting level of the course.",
+      "guide": "03_deutsch_c2/01_readings/digests/06_charlotte_habersack_angela_pude_franz_specht_menschen_a_2_1_deutsch_.md"
+    },
+    {
+      "id": "begegnungen_a1",
+      "title": "Begegnungen A1+: Integriertes Kurs- und Arbeitsbuch",
+      "authors": "Anne Buscha, Szilvia Szita",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A1 course book, below the starting level of the course.",
+      "guide": "03_deutsch_c2/01_readings/digests/03_begegnungen_deutsch_als_fremdsprache_a1_integriertes_kurs_und_arbeit.md"
+    },
+    {
+      "id": "akademie_deutsch_a2",
+      "title": "Akademie Deutsch A2+, Band 2",
+      "authors": "Britta Schenk, Sandra Bleiner, Sabrina Schmohl",
+      "kind": "book",
+      "tier": "out",
+      "why": "Another A2 course book at a level already covered.",
+      "guide": "03_deutsch_c2/01_readings/digests/05_britta_schenk_sandra_bleiner_sabrina_schmohl_akademie_deutsch_a2_ban.md"
+    },
+    {
+      "id": "lextra_grammatik_a1a2",
+      "title": "Lextra Deutsch als Fremdsprache: Grammatik A1-A2",
+      "authors": "Cornelsen (Lextra)",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A1 to A2 grammar that the core grammar book already covers.",
+      "guide": "03_deutsch_c2/01_readings/digests/07_daf_deutsch_als_fremdsprache_a1_a2_lextra_grammatik_deutsch_als_frem.md"
+    },
+    {
+      "id": "schritte_plus_neu_1",
+      "title": "Schritte plus neu 1 (A1.1): Kurs- und Arbeitsbuch",
+      "authors": "Daniela Niebisch and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A1 course book, below the starting level of the course.",
+      "guide": "03_deutsch_c2/01_readings/digests/08_daniela_niebisch_schritte_plus_neu_1_a1_1_kurs_und_arbeitsbuch_huebe.md"
+    },
+    {
+      "id": "schritte_plus_neu_2",
+      "title": "Schritte plus neu 2 (A1.2): Kurs- und Arbeitsbuch",
+      "authors": "Daniela Niebisch and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A1 course book, below the starting level of the course.",
+      "guide": "03_deutsch_c2/01_readings/digests/09_daniela_niebisch_schritte_plus_neu_2_a1_2_kurs_und_arbeitsbuch_huebe.md"
+    },
+    {
+      "id": "schritte_plus_neu_3",
+      "title": "Schritte plus neu 3 (A2.1): Kurs- und Arbeitsbuch",
+      "authors": "Daniela Niebisch and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A2 course book at a level already covered.",
+      "guide": "03_deutsch_c2/01_readings/digests/10_daniela_niebisch_schritte_plus_neu_3_a1_2_kurs_und_arbeitsbuch_huebe.md"
+    },
+    {
+      "id": "schritte_plus_neu_4",
+      "title": "Schritte plus neu 4 (A2.2): Kurs- und Arbeitsbuch",
+      "authors": "Daniela Niebisch and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A2 course book at a level already covered.",
+      "guide": "03_deutsch_c2/01_readings/digests/11_daniela_niebisch_schritte_plus_neu_4_a2_2_kurs_und_arbeitsbuch_huebe.md"
+    },
+    {
+      "id": "miteinander_a2_1",
+      "title": "Miteinander: Deutsch für Alltag und Beruf A2.1",
+      "authors": "Franz Specht, Dagmar Giersberg, Dörte Weers and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A2 course book at a level already covered.",
+      "guide": "03_deutsch_c2/01_readings/digests/12_miteinander_deutsch_fuer_alltag_und_beruf_a2_1_franz_specht_dagmar_g.md"
+    },
+    {
+      "id": "miteinander_a2_2",
+      "title": "Miteinander: Deutsch für Alltag und Beruf A2.2",
+      "authors": "Andrea K. Heckert, Daniela Niebisch and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A2 course book at a level already covered.",
+      "guide": "03_deutsch_c2/01_readings/digests/13_miteinander_deutsch_fuer_alltag_und_beruf_a2_2_andrea_k_heckert_dani.md"
+    },
+    {
+      "id": "netzwerk_neu_a2",
+      "title": "Netzwerk neu A2: Intensivtrainer",
+      "authors": "Paul Rusch",
+      "kind": "book",
+      "tier": "out",
+      "why": "An A2 exercise book at a level already covered.",
+      "guide": "03_deutsch_c2/01_readings/digests/14_paul_rusch_netzwerk_neu_a2_intensivtrainer_deutsch_als_fremdsprache_.md"
+    },
+    {
+      "id": "pmp_verb_tenses",
+      "title": "Practice Makes Perfect: German Verb Tenses",
+      "authors": "Astrid Henschel",
+      "kind": "book",
+      "tier": "out",
+      "why": "English-medium verb drills that duplicate the core grammar book.",
+      "guide": "03_deutsch_c2/01_readings/digests/31_henschel_astrid_practice_makes_perfect_01_practice_makes_perfect_ger.md"
+    },
+    {
+      "id": "hallo_grammatik_b1",
+      "title": "Deutsch aber hallo: Grammatikübungen B1",
+      "authors": "Hans Witzlinger",
+      "kind": "book",
+      "tier": "out",
+      "why": "B1 grammar worksheets that duplicate the core grammar book.",
+      "guide": "03_deutsch_c2/01_readings/digests/32_deutsch_aber_hallo_grammatikuebungen_b1_witzlinger_hanz.md"
+    },
+    {
+      "id": "hallo_grammatik_b2",
+      "title": "Deutsch aber hallo: Grammatikübungen B2",
+      "authors": "Hans Witzlinger",
+      "kind": "book",
+      "tier": "out",
+      "why": "B2 grammar worksheets that duplicate the grammar in the B2 course book.",
+      "guide": "03_deutsch_c2/01_readings/digests/33_deutsch_aber_hallo_grammatikuebungen_b2_witzlinger_hanz.md"
+    },
+    {
+      "id": "richter_uebungen_b1b2",
+      "title": "Deutsche Grammatik Übungen Level B1-B2",
+      "authors": "Jan Richter",
+      "kind": "book",
+      "tier": "out",
+      "why": "Grammar worksheets at a level the core sources already cover.",
+      "guide": "03_deutsch_c2/01_readings/digests/35_deutsche_grammatik_uebungen_level_b1_b2_ueber_200_seiten_arbeitsblae.md"
+    },
+    {
+      "id": "pahlow_grammatik",
+      "title": "Deutsche Grammatik mit Übungen",
+      "authors": "Heike Pahlow",
+      "kind": "book",
+      "tier": "out",
+      "why": "A school grammar with exercises that duplicates the core grammar books.",
+      "guide": "03_deutsch_c2/01_readings/digests/36_deutsche_grammatik_mit_uebungen_heike_pahlow.md"
+    },
+    {
+      "id": "pmp_conversation",
+      "title": "Practice Makes Perfect: German Conversation",
+      "authors": "Ed Swick",
+      "kind": "book",
+      "tier": "out",
+      "why": "English-medium dialogue drills; spoken practice comes from the audio course and the recordings.",
+      "guide": "03_deutsch_c2/01_readings/digests/40_swick_practice_makes_perfect_01_practice_makes_perfect_german_conver.md"
+    },
+    {
+      "id": "pmp_sentence_builder",
+      "title": "Practice Makes Perfect: German Sentence Builder",
+      "authors": "Ed Swick",
+      "kind": "book",
+      "tier": "out",
+      "why": "English-medium sentence drills that duplicate the core grammar books.",
+      "guide": "03_deutsch_c2/01_readings/digests/41_swick_ed_practice_makes_perfect_01_practice_makes_perfect_german_sen.md"
+    },
+    {
+      "id": "pmp_intermediate_grammar",
+      "title": "Practice Makes Perfect: Intermediate German Grammar",
+      "authors": "Ed Swick",
+      "kind": "book",
+      "tier": "out",
+      "why": "An English-medium grammar that duplicates the core grammar books.",
+      "guide": "03_deutsch_c2/01_readings/digests/42_swick_ed_practice_makes_perfect_01_practice_makes_perfect_intermedia.md"
+    },
+    {
+      "id": "wolf_1001_phrases",
+      "title": "1001 Easy German Phrases",
+      "authors": "M. Charlotte Wolf",
+      "kind": "book",
+      "tier": "out",
+      "why": "A phrase book below the starting level of the course.",
+      "guide": "03_deutsch_c2/01_readings/digests/43_1001_easy_german_phrases_m_charlotte_wolf.md"
+    },
+    {
+      "id": "wilkes_phrase_book",
+      "title": "German Visual Phrase Book",
+      "authors": "Angela Wilkes",
+      "kind": "book",
+      "tier": "out",
+      "why": "A travel phrase book below the starting level of the course.",
+      "guide": "03_deutsch_c2/01_readings/digests/46_german_visual_phrase_book_angela_wilkes.md"
+    },
+    {
+      "id": "moser_2001_words",
+      "title": "2,001 Most Useful German Words",
+      "authors": "Joseph W. Moser",
+      "kind": "book",
+      "tier": "out",
+      "why": "A basic word list; vocabulary is mined from the texts actually read.",
+      "guide": "03_deutsch_c2/01_readings/digests/47_moser_joseph_w_2_001_most_useful_german_words_dover_language_guides_.md"
+    },
+    {
+      "id": "wortbuch_pics",
+      "title": "German picture word book (file: german wortbuch pics)",
+      "authors": "No author stated",
+      "kind": "book",
+      "tier": "out",
+      "why": "A picture dictionary below the starting level of the course.",
+      "guide": "03_deutsch_c2/01_readings/digests/51_german_wortbuch_pics.md"
+    },
+    {
+      "id": "pons_250_raetsel",
+      "title": "250 Rätsel Deutsch als Fremdsprache",
+      "authors": "PONS",
+      "kind": "book",
+      "tier": "out",
+      "why": "A puzzle book; it serves no part of the assessment.",
+      "guide": "03_deutsch_c2/01_readings/digests/52_pons_250_raetsel_deutsch_als_fremdsprache_pons_verlag_2015.md"
+    },
+    {
+      "id": "poetzl_germanen",
+      "title": "Die Germanen: Geschichte und Mythos",
+      "authors": "Norbert F. Pötzl (editor)",
+      "kind": "book",
+      "tier": "out",
+      "why": "Popular history that adds nothing the other history titles do not offer for C2 reading.",
+      "guide": "03_deutsch_c2/01_readings/digests/58_die_germanen_geschichte_und_mythos_norbert_f_poetzl.md"
+    }
+  ]
+}

@@ -2,7 +2,8 @@
 """
 Session log for the study program (`ledger/chain.jsonl`).
 
-Each line is one logged event: a study session, a card review, a score or a note.
+Each line is one logged event: a study session, a card review, a score, a note or a
+closed-book sitting of a reading unit (`gym_reading.py`).
 Every line stores the SHA-256 hash of the previous line, so a line cannot be edited
 or removed later without `verify_chain.py` noticing. That makes the log tamper-evident.
 It does not make it true: a session logged with `log` is a typed-in number, and is
@@ -37,7 +38,7 @@ GENESIS_PREV_HASH = "0" * 64
 
 BLOCKS = ("deep", "practice", "lab", "exam")
 EVIDENCE = ("traced", "timed", "self_reported")
-KINDS = ("study", "review", "score", "note", "genesis")
+KINDS = ("study", "review", "score", "note", "mastery", "genesis")
 
 
 def load_program() -> dict:
@@ -103,7 +104,7 @@ def append_block(
 
     # A timed or traced session must carry the value fetched when it started. If that fetch failed, a value
     # fetched now would sit at the end of the session and contradict the claimed start, so the line goes without.
-    if beacon is None and not (kind == "study" and evidence in ("timed", "traced")):
+    if beacon is None and not (kind in ("study", "mastery") and evidence in ("timed", "traced")):
         beacon = gym_anchor.beacon()
 
     LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)

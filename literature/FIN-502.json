@@ -1,0 +1,1566 @@
+{
+  "course": "FIN-502",
+  "note": "The reading prepares the CFA Level I exam, sat at a test centre, and the two full mock exams that gate it. One core source, the official curriculum, is worked through topic area by topic area with hours in proportion to the exam weights.",
+  "sources": [
+    {
+      "id": "cfa_l1_curriculum",
+      "title": "CFA Program Level I Curriculum",
+      "authors": "CFA Institute",
+      "kind": "standard",
+      "tier": "core",
+      "why": "It is the only text the exam is written from, and every exam question maps to one of its learning outcome statements.",
+      "edition": "The curriculum year of the registered exam window",
+      "access": "Provided by CFA Institute on exam registration",
+      "checked": "memory",
+      "quarter": "Q3",
+      "feeds": [
+        "outside",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Rates, returns and the time value of money",
+          "pointer": "Quantitative Methods: the learning modules on rates and returns and on the time value of money in finance",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "Two annuities pay the same amount for the same number of periods, but one pays at the start of each period. Which is worth more today, and by what factor?",
+              "a": "The annuity due. Every payment arrives one period earlier, so its present value is the ordinary annuity's present value times (1 + r)."
+            },
+            {
+              "q": "A fund's yearly returns vary. Which is larger, the arithmetic or the geometric mean return, and which one tells you what a buy-and-hold investor earned per year?",
+              "a": "The arithmetic mean is larger (they are equal only if every return is the same). The geometric mean is the compound rate actually earned."
+            }
+          ],
+          "worked": {
+            "q": "An account quotes 6% a year compounded monthly. Find the effective annual rate, then use it to value five payments of EUR 4,000 made at the end of each of the next five years.",
+            "steps": [
+              "Effective annual rate: (1 + 0.06/12)^12 - 1 = 6.1678%.",
+              "The payments are annual, so discount at the effective annual rate, not at 6%.",
+              "Ordinary annuity factor: (1 - (1 + 0.061678)^-5) / 0.061678 = 4.1932.",
+              "Present value: 4,000 x 4.1932 = EUR 16,772.83."
+            ],
+            "answer": "Effective annual rate 6.1678%; present value EUR 16,772.83."
+          },
+          "faded": {
+            "q": "An account quotes 8% a year compounded quarterly. Value six annual payments of EUR 2,500, the first paid today.",
+            "given": [
+              "Effective annual rate: (1 + 0.08/4)^4 - 1 = 8.2432%."
+            ],
+            "todo": [
+              "Find the ordinary annuity factor for six payments at the effective annual rate.",
+              "Multiply by (1 + rate) because the payments come at the start of each year, then by 2,500."
+            ],
+            "answer": "Ordinary annuity factor 4.5890; annuity due value EUR 12,418.12."
+          },
+          "form_a": [
+            {
+              "q": "A saver deposits USD 300 at the end of every month for 10 years into an account paying a stated annual rate of 4.8% compounded monthly, then makes no more deposits and leaves the balance for 5 more years at the same rate. Find the balance when the deposits stop and the balance at the end.",
+              "a": "Monthly rate 0.40%. Balance after 120 deposits: 300 x ((1 + 0.0040)^120 - 1) / 0.0040 = USD 46,089.59. Left for 60 more months: USD 58,563.31. Marks: 1 for the monthly rate and period count, 2 for the annuity future value, 2 for the final balance.",
+              "points": 5
+            },
+            {
+              "q": "A fund returns +20%, -10%, +5% in three successive years. An investor puts in EUR 100 at the start of year 1 and a further EUR 100 at the start of year 2, and withdraws nothing. Find the arithmetic mean return, the time-weighted (geometric) annual return, the value at the end of year 3 and the money-weighted annual return.",
+              "a": "Arithmetic mean 5.00%. Geometric: (1.20 x 0.90 x 1.05)^(1/3) - 1 = 4.28%. End value EUR 207.90. Money-weighted return is the rate r that solves 100 + 100/(1+r)^1 = 207.90/(1+r)^3, which is r = 1.56%. Marks: 1 arithmetic, 1 geometric, 1 end value, 2 money-weighted return.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A saver deposits USD 450 at the end of every month for 8 years into an account paying a stated annual rate of 6.0% compounded monthly, then makes no more deposits and leaves the balance for 7 more years at the same rate. Find the balance when the deposits stop and the balance at the end.",
+              "a": "Monthly rate 0.50%. Balance after 96 deposits: 450 x ((1 + 0.0050)^96 - 1) / 0.0050 = USD 55,272.84. Left for 84 more months: USD 84,035.15. Marks: 1 for the monthly rate and period count, 2 for the annuity future value, 2 for the final balance.",
+              "points": 5
+            },
+            {
+              "q": "A fund returns -15%, +25%, +10% in three successive years. An investor puts in EUR 200 at the start of year 1 and a further EUR 300 at the start of year 3, and withdraws nothing. Find the arithmetic mean return, the time-weighted (geometric) annual return, the value at the end of year 3 and the money-weighted annual return.",
+              "a": "Arithmetic mean 6.67%. Geometric: (0.85 x 1.25 x 1.10)^(1/3) - 1 = 5.34%. End value EUR 563.75. Money-weighted return is the rate r that solves 200 + 300/(1+r)^2 = 563.75/(1+r)^3, which is r = 6.77%. Marks: 1 arithmetic, 1 geometric, 1 end value, 2 money-weighted return.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain to a client why the time-weighted and the money-weighted return on the same account can differ, and which one should be used to judge the manager.",
+            "key_points": [
+              "The time-weighted return chains the sub-period returns, so the size and timing of deposits and withdrawals do not affect it.",
+              "The money-weighted return is the internal rate of return of the investor's own cash flows, so periods with more money invested count for more.",
+              "Adding money before a good period lifts the money-weighted return above the time-weighted one; adding before a bad period pulls it below.",
+              "The manager does not control client cash flows, so the manager is judged on the time-weighted return.",
+              "The money-weighted return answers a different question: what this investor earned on the money actually put in."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Estimation, hypothesis tests and simple regression",
+          "pointer": "Quantitative Methods: the learning modules on estimation and inference, hypothesis testing, tests of independence and simple linear regression",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "A test returns a p-value of 0.03. At which of the 5% and 1% significance levels is the null hypothesis rejected, and why?",
+              "a": "At 5% only. The null is rejected when the p-value is below the significance level; 0.03 is below 0.05 and above 0.01."
+            },
+            {
+              "q": "Define a Type I error, a Type II error and the power of a test, and say what happens to power if the significance level is lowered from 5% to 1% with the same sample.",
+              "a": "Type I: rejecting a true null. Type II: failing to reject a false null. Power is one minus the probability of a Type II error. A lower significance level makes rejection harder, so power falls."
+            }
+          ],
+          "worked": {
+            "q": "Over 36 months a strategy's mean monthly return is 1.1% with sample standard deviation 2.4%. Test H0: mean <= 0.5% against Ha: mean > 0.5% at the 5% level. The one-tailed critical t value with 35 degrees of freedom is 1.690.",
+            "steps": [
+              "Standard error of the mean: 2.4 / sqrt(36) = 0.40.",
+              "Test statistic: (1.1 - 0.5) / 0.40 = 1.50.",
+              "The alternative is one-sided to the right, so reject only if t exceeds 1.690.",
+              "1.50 is below 1.690."
+            ],
+            "answer": "t = 1.50; do not reject H0. The sample does not show a mean above 0.5% at the 5% level."
+          },
+          "faded": {
+            "q": "A sample of 25 quarterly tracking differences has mean 0.2% and sample standard deviation 1.5%. Test H0: mean = 1.0% against Ha: mean not equal to 1.0% at the 5% level. The two-tailed critical t value with 24 degrees of freedom is 2.064.",
+            "given": [
+              "Standard error: 1.5 / sqrt(25) = 0.30."
+            ],
+            "todo": [
+              "Compute the test statistic.",
+              "Compare its absolute value with 2.064 and state the decision."
+            ],
+            "answer": "t = -2.667; its absolute value exceeds 2.064, so reject H0."
+          },
+          "form_a": [
+            {
+              "q": "A sample of 49 yearly fund returns has mean 8.4% and sample standard deviation 5.6%. Test H0: mean >= 10% against Ha: mean < 10%. The one-tailed critical t values with 48 degrees of freedom are 2.407 at the 1% level and 1.677 at the 5% level; the two-tailed 5% value is 2.011. Give the test statistic, the decision at each level and the 95% confidence interval for the mean.",
+              "a": "Standard error 5.6/sqrt(49) = 0.8000. t = (8.4 - 10)/0.8000 = -2.000. At 1% the critical value is -2.407: do not reject H0. At 5% it is -1.677: reject H0. 95% interval: 8.4 +/- 2.011 x 0.8000 = 6.79% to 10.01%. Marks: 1 standard error, 1 statistic, 2 decisions, 1 interval.",
+              "points": 5
+            },
+            {
+              "q": "A regression of a fund's excess return on the market's excess return over 30 months gives a slope of 1.25 with standard error 0.20, a regression sum of squares of 180 and a residual sum of squares of 120. The two-tailed 5% critical t value with 28 degrees of freedom is 2.048. Test whether the slope differs from 1, and give the coefficient of determination, the F statistic and the standard error of estimate.",
+              "a": "t = (1.25 - 1)/0.20 = 1.250; |t| < 2.048, so do not reject the hypothesis that the slope is 1. R squared = 180/300 = 0.60. Mean squared error = 120/28 = 4.2857; F = 180/4.2857 = 42.00. Standard error of estimate = sqrt(4.2857) = 2.070. Marks: 2 slope test, 1 each for the other three.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A sample of 64 monthly excess returns of a strategy has mean 0.9% and sample standard deviation 3.2%. Test H0: mean <= 0% against Ha: mean > 0%. The one-tailed critical t values with 63 degrees of freedom are 2.387 at the 1% level and 1.669 at the 5% level; the two-tailed 5% value is 1.998. Give the test statistic, the decision at each level and the 95% confidence interval for the mean.",
+              "a": "Standard error 3.2/sqrt(64) = 0.4000. t = (0.9 - 0)/0.4000 = 2.250. At 1% the critical value is 2.387: do not reject H0. At 5% it is 1.669: reject H0. 95% interval: 0.9 +/- 1.998 x 0.4000 = 0.10% to 1.70%. Marks: 1 standard error, 1 statistic, 2 decisions, 1 interval.",
+              "points": 5
+            },
+            {
+              "q": "A regression of a stock's excess return on the market's excess return over 42 months gives a slope of 0.70 with standard error 0.12, a regression sum of squares of 90 and a residual sum of squares of 160. The two-tailed 5% critical t value with 40 degrees of freedom is 2.021. Test whether the slope differs from 1, and give the coefficient of determination, the F statistic and the standard error of estimate.",
+              "a": "t = (0.70 - 1)/0.12 = -2.500; |t| > 2.021, so reject the hypothesis that the slope is 1. R squared = 90/250 = 0.36. Mean squared error = 160/40 = 4.0000; F = 90/4.0000 = 22.50. Standard error of estimate = sqrt(4.0000) = 2.000. Marks: 2 slope test, 1 each for the other three.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what a p-value of 0.03 on a test of a manager's alpha does and does not tell an investor.",
+            "key_points": [
+              "It is the probability of a result at least this extreme if the null hypothesis (zero alpha) were true.",
+              "It is not the probability that the null hypothesis is true.",
+              "It leads to rejection at the 5% level and not at the 1% level.",
+              "Statistical significance is not economic significance: the alpha may be too small to survive fees, costs and taxes.",
+              "If many managers or many strategies were tested, some low p-values appear by chance, so the result needs out-of-sample support."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Firms, market structures, the business cycle and policy",
+          "pointer": "Economics: the learning modules on the firm and market structures, understanding business cycles, fiscal policy and monetary policy",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Why does a profit-maximising monopolist never choose an output where demand is inelastic?",
+              "a": "Where demand is inelastic, marginal revenue is negative. Cutting output would raise revenue and lower cost, so profit could not be at its maximum there."
+            },
+            {
+              "q": "A central bank wants to tighten policy. Name its three classic tools and the direction each moves.",
+              "a": "Raise the policy rate, sell securities in open market operations, and raise the reserve requirement."
+            }
+          ],
+          "worked": {
+            "q": "A monopolist faces demand P = 100 - 2Q and has constant marginal cost of 20. Find the profit-maximising output and price, and the price elasticity of demand at that point.",
+            "steps": [
+              "Total revenue is 100Q - 2Q^2, so marginal revenue is 100 - 4Q.",
+              "Set marginal revenue equal to marginal cost: 100 - 4Q = 20, so Q = 20.",
+              "Price from the demand curve: 100 - 2 x 20 = 60.",
+              "Elasticity: (dQ/dP) x P/Q = (-0.5) x 60/20 = -1.5.",
+              "Check: marginal revenue = P x (1 + 1/elasticity) = 60 x (1 - 1/1.5) = 20, equal to marginal cost."
+            ],
+            "answer": "Q = 20, P = 60, elasticity -1.5 (elastic, as it must be)."
+          },
+          "faded": {
+            "q": "A monopolist faces demand P = 80 - Q and has marginal cost 20 + Q. Find its output and price, the output and price a competitive industry with the same costs would reach, and the deadweight loss from monopoly.",
+            "given": [
+              "Marginal revenue is 80 - 2Q. Setting 80 - 2Q = 20 + Q gives Q = 20 and P = 60."
+            ],
+            "todo": [
+              "Find the competitive outcome where price equals marginal cost.",
+              "The deadweight loss is the triangle between demand and marginal cost over the lost units: half of (monopoly price minus marginal cost at the monopoly output) times the lost output."
+            ],
+            "answer": "Competitive: Q = 30, P = 50. Marginal cost at Q = 20 is 40, so deadweight loss = 0.5 x (60 - 40) x (30 - 20) = 100."
+          },
+          "form_a": [
+            {
+              "q": "An industry has firms with market shares of 35, 25, 20, 10, 5, 5 percent. Compute the four-firm concentration ratio and the Herfindahl-Hirschman index (shares as whole numbers). Then recompute both after the firms with 20 and 10 percent merge, and say which measure registers the merger better.",
+              "a": "Before: four-firm ratio 90%, index 2400. After: shares 35, 30, 25, 5, 5; four-firm ratio 95%, index 2800, a rise of 400 (twice the product of the merging shares). The concentration ratio moves by 5 points; the index moves much more because it squares shares and uses every firm. Marks: 2 before, 2 after, 1 comparison.",
+              "points": 5
+            },
+            {
+              "q": "In an economy the marginal propensity to consume is 0.8 and the tax rate on income is 25%. The government raises its spending by 40 billion. Find the fiscal multiplier and the change in output it implies. Separately, money supply grows 6% a year, real output grows 2% and velocity is constant: what inflation rate does the quantity theory imply?",
+              "a": "Multiplier = 1/(1 - 0.8 x (1 - 0.25)) = 2.500. Output changes by +100.0 billion. Quantity theory: M x V = P x Y, so inflation = 1.06/1.02 - 1 = 3.92% (about 4% by the growth-rate approximation). Marks: 2 multiplier, 1 output change, 2 inflation.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "An industry has firms with market shares of 40, 20, 15, 15, 10 percent. Compute the four-firm concentration ratio and the Herfindahl-Hirschman index (shares as whole numbers). Then recompute both after the firms with 15 and 15 percent merge, and say which measure registers the merger better.",
+              "a": "Before: four-firm ratio 90%, index 2550. After: shares 40, 30, 20, 10; four-firm ratio 100%, index 3000, a rise of 450 (twice the product of the merging shares). The concentration ratio moves by 10 points; the index moves much more because it squares shares and uses every firm. Marks: 2 before, 2 after, 1 comparison.",
+              "points": 5
+            },
+            {
+              "q": "In an economy the marginal propensity to consume is 0.6 and the tax rate on income is 25%. The government cuts its spending by 22 billion. Find the fiscal multiplier and the change in output it implies. Separately, money supply grows 9% a year, real output grows 3% and velocity is constant: what inflation rate does the quantity theory imply?",
+              "a": "Multiplier = 1/(1 - 0.6 x (1 - 0.25)) = 1.818. Output changes by -40.0 billion. Quantity theory: M x V = P x Y, so inflation = 1.09/1.03 - 1 = 5.83% (about 6% by the growth-rate approximation). Marks: 2 multiplier, 1 output change, 2 inflation.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how a cut in the central bank's policy rate is meant to reach inflation, and why it can fail to do so.",
+            "key_points": [
+              "Lower policy rate pulls down short-term market rates and, through expectations, longer rates.",
+              "Cheaper credit and higher asset prices raise consumption and investment.",
+              "A lower rate tends to weaken the currency, which raises net exports and import prices.",
+              "Higher aggregate demand closes the output gap and pushes inflation up, with a lag.",
+              "It can fail: banks may not lend, households may not borrow, long rates may not follow, or rates may already be near zero (a liquidity trap)."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "International trade, capital flows and exchange rates",
+          "pointer": "Economics: the learning modules on international trade, capital flows and the foreign exchange market, and exchange rate calculations",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "The quote USD/EUR moves from 1.10 to 1.20. Which currency has appreciated, and by what percentage against the other?",
+              "a": "The euro (the base currency): 1.20/1.10 - 1 = 9.09%. The dollar has depreciated by 1 - 1.10/1.20 = 8.33% against the euro."
+            },
+            {
+              "q": "Why does the currency with the higher interest rate trade at a forward discount?",
+              "a": "Otherwise an investor could borrow the low-rate currency, invest in the high-rate one and lock in the exchange rate for a riskless profit. The forward discount offsets the interest advantage."
+            }
+          ],
+          "worked": {
+            "q": "Spot USD/EUR is 1.0800. One-year interest rates are 5% in USD and 3% in EUR. Find the one-year forward rate and say whether the euro trades at a forward premium or discount.",
+            "steps": [
+              "USD is the price currency and EUR the base currency.",
+              "Forward = spot x (1 + price-currency rate) / (1 + base-currency rate).",
+              "1.0800 x 1.05 / 1.03 = 1.1010.",
+              "The forward is above spot by 210 points, so the euro (lower rate) trades at a forward premium."
+            ],
+            "answer": "Forward USD/EUR 1.1010; euro at a premium of about 1.94%."
+          },
+          "faded": {
+            "q": "Spot JPY/USD is 150.00. The 90-day rates are 0.5% a year in JPY and 5.0% a year in USD (simple interest, 360-day year). Find the 90-day forward rate and the forward points.",
+            "given": [
+              "Forward = 150.00 x (1 + 0.005 x 90/360) / (1 + 0.05 x 90/360)."
+            ],
+            "todo": [
+              "Evaluate the two interest factors and the forward rate.",
+              "Forward points are forward minus spot; state the sign and which currency is at a discount."
+            ],
+            "answer": "Forward 148.33; forward points -1.67 yen, so the dollar (higher rate) trades at a forward discount."
+          },
+          "form_a": [
+            {
+              "q": "Interbank quotes are USD/EUR 1.1000 and JPY/USD 150.0000 (price currency / base currency, no spreads). A dealer quotes JPY/EUR 166.0000. Find the implied cross rate, and the profit from a triangular arbitrage that starts and ends with USD 1,000,000.",
+              "a": "Implied JPY/EUR = 1.1000 x 150.0000 = 165.0000. The dealer's quote is higher: the dealer prices EUR too high in JPY, so sell EUR for JPY at the dealer. Route: USD to EUR at 1.1000 gives EUR 909,090.91; EUR to JPY at the dealer's 166.00 gives JPY 150,909,090.91; JPY to USD at 150.00 gives USD 1,006,060.61. Profit USD 6,060.61. Marks: 2 cross rate, 1 direction, 2 profit.",
+              "points": 5
+            },
+            {
+              "q": "Spot CHF/USD is 0.9000. The 180-day interest rates are 2.0% a year in CHF and 4.0% a year in USD (simple interest, 360-day year). A bank quotes the 180-day forward at 0.8950. Find the no-arbitrage forward rate and the profit from covered interest arbitrage on USD 1,000,000 of spot notional.",
+              "a": "Fair forward = 0.9000 x (1 + 0.02 x 180/360) / (1 + 0.04 x 180/360) = 0.8912. The quoted forward is above fair value, so USD is too dear forward: sell USD forward. Borrow CHF 900,000.00, buy USD 1,000,000.00 spot, invest to USD 1,020,000.00, sell that forward for CHF 912,900.00, repay CHF 909,000.00. Profit CHF 3,900.00. Marks: 2 fair forward, 1 direction, 2 profit.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Interbank quotes are USD/GBP 1.2500 and CHF/USD 0.8800 (price currency / base currency, no spreads). A dealer quotes CHF/GBP 1.0900. Find the implied cross rate, and the profit from a triangular arbitrage that starts and ends with USD 1,000,000.",
+              "a": "Implied CHF/GBP = 1.2500 x 0.8800 = 1.1000. The dealer's quote is lower: the dealer prices GBP too low in CHF, so buy GBP with CHF at the dealer. Route: USD to CHF at 0.8800 gives CHF 880,000.00; CHF to GBP at the dealer's 1.0900 gives GBP 807,339.45; GBP to USD at 1.2500 gives USD 1,009,174.31. Profit USD 9,174.31. Marks: 2 cross rate, 1 direction, 2 profit.",
+              "points": 5
+            },
+            {
+              "q": "Spot USD/EUR is 1.0500. The 90-day interest rates are 6.0% a year in USD and 2.0% a year in EUR (simple interest, 360-day year). A bank quotes the 90-day forward at 1.0550. Find the no-arbitrage forward rate and the profit from covered interest arbitrage on EUR 1,000,000 of spot notional.",
+              "a": "Fair forward = 1.0500 x (1 + 0.06 x 90/360) / (1 + 0.02 x 90/360) = 1.0604. The quoted forward is below fair value, so EUR is too cheap forward: buy EUR forward. Borrow EUR 1,000,000.00, sell it spot for USD 1,050,000.00, invest to USD 1,065,750.00, convert forward into EUR 1,010,189.57, repay EUR 1,005,000.00. Profit EUR 5,189.57. Marks: 2 fair forward, 1 direction, 2 profit.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a country that runs a current account deficit must run a capital and financial account surplus, and what that means for who is financing whom.",
+            "key_points": [
+              "The balance of payments must balance: every payment abroad is matched by a receipt from abroad.",
+              "A current account deficit means the country spends more on foreign goods, services and income payments than it earns.",
+              "The gap is paid for by selling assets to foreigners or borrowing from them, which is a capital and financial account surplus.",
+              "Equivalently, domestic saving falls short of domestic investment plus the government deficit, and foreign saving fills the gap.",
+              "Whether this is a problem depends on what the inflows finance (productive investment or consumption) and on whether foreigners stay willing to hold the claims."
+            ]
+          }
+        },
+        {
+          "id": "u05",
+          "title": "Corporate issuers: governance, working capital, capital allocation and capital structure",
+          "pointer": "Corporate Issuers: all learning modules, from organisational forms and stakeholders through working capital and liquidity, capital investments and capital allocation, capital structure and business models",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 11,
+          "pre": [
+            {
+              "q": "Two mutually exclusive projects rank differently by NPV and by IRR. Which rule decides, and what is the underlying reason?",
+              "a": "NPV. It measures the value added at the opportunity cost of capital; IRR implicitly assumes cash flows are reinvested at the IRR and takes no account of project size."
+            },
+            {
+              "q": "Why can adding some debt lower a company's weighted average cost of capital, and why does the effect reverse at high leverage?",
+              "a": "Interest is tax deductible and debt is cheaper than equity, so the tax shield lowers the average cost. At high leverage the expected costs of financial distress and the rising costs of both debt and equity outweigh the shield."
+            }
+          ],
+          "worked": {
+            "q": "A project costs 500 today and returns 150, 200, 250 and 100 at the end of years 1 to 4. The required return is 10%. Find the NPV and the IRR and decide.",
+            "steps": [
+              "Present values at 10%: 136.36, 165.29, 187.83, 68.30.",
+              "NPV = 557.78 - 500 = 57.78.",
+              "IRR: the rate that makes NPV zero, found with the cash flow keys or by trial: 15.32%.",
+              "NPV is positive and the IRR is above 10%, so both rules agree."
+            ],
+            "answer": "NPV = 57.78; IRR = 15.32%; accept."
+          },
+          "faded": {
+            "q": "A company has debt with a market value of 400 and equity with a market value of 600. Its pre-tax cost of debt is 6%, the tax rate is 25%, its equity beta is 1.2, the risk-free rate is 3% and the equity risk premium is 5%. Find the weighted average cost of capital.",
+            "given": [
+              "Cost of equity by CAPM: 3% + 1.2 x 5% = 9%."
+            ],
+            "todo": [
+              "Find the after-tax cost of debt.",
+              "Weight the two costs by market values."
+            ],
+            "answer": "After-tax cost of debt 4.5%; WACC = 0.4 x 4.5% + 0.6 x 9% = 7.2%."
+          },
+          "form_a": [
+            {
+              "q": "A company has revenue of 7,300, cost of goods sold of 5,110, inventory of 700, receivables of 600 and payables of 420 (use a 365-day year and cost of goods sold for the payables period). Find the cash conversion cycle. Its supplier offers terms of 2/10 net 40: what effective annual rate does the company pay if it skips the discount and pays on day 40?",
+              "a": "Days of inventory 50.0, days of sales outstanding 30.0, days of payables 30.0; cash conversion cycle = 50.0 + 30.0 - 30.0 = 50.0 days. Cost of trade credit = (1 + 2/98)^(365/30) - 1 = 27.86%. Marks: 3 for the cycle, 2 for the cost of trade credit.",
+              "points": 5
+            },
+            {
+              "q": "Two mutually exclusive projects have these yearly cash flows from year 0 (millions): X: -1000, +600, +500, +300; Y: -1000, +100, +300, +1150. The required return is 8%. Compute each project's NPV and IRR and say which project to accept and why.",
+              "a": "NPV of X = 222.37, IRR of X = 21.48%. NPV of Y = 262.70, IRR of Y = 18.01%. The rankings conflict. Accept Y: NPV measures the value added at the firm's actual cost of capital, while IRR assumes reinvestment at the IRR and ignores scale and timing. Marks: 2 NPVs, 2 IRRs, 1 decision with reason.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A company has revenue of 9,125, cost of goods sold of 6,570, inventory of 1080, receivables of 500 and payables of 720 (use a 365-day year and cost of goods sold for the payables period). Find the cash conversion cycle. Its supplier offers terms of 1/15 net 45: what effective annual rate does the company pay if it skips the discount and pays on day 45?",
+              "a": "Days of inventory 60.0, days of sales outstanding 20.0, days of payables 40.0; cash conversion cycle = 60.0 + 20.0 - 40.0 = 40.0 days. Cost of trade credit = (1 + 1/99)^(365/30) - 1 = 13.01%. Marks: 3 for the cycle, 2 for the cost of trade credit.",
+              "points": 5
+            },
+            {
+              "q": "Two mutually exclusive projects have these yearly cash flows from year 0 (millions): X: -800, +500, +400, +150; Y: -800, +50, +250, +900. The required return is 7%. Compute each project's NPV and IRR and say which project to accept and why.",
+              "a": "NPV of X = 139.11, IRR of X = 18.21%. NPV of Y = 199.76, IRR of Y = 16.30%. The rankings conflict. Accept Y: NPV measures the value added at the firm's actual cost of capital, while IRR assumes reinvestment at the IRR and ignores scale and timing. Marks: 2 NPVs, 2 IRRs, 1 decision with reason.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the Modigliani-Miller view of capital structure with and without corporate taxes, and why real companies do not finance themselves almost entirely with debt.",
+            "key_points": [
+              "Without taxes or frictions, firm value does not depend on the mix of debt and equity.",
+              "As leverage rises, the cost of equity rises in line with the debt-to-equity ratio, which leaves the weighted average cost unchanged in that world.",
+              "With corporate taxes, interest is deductible, so debt adds a tax shield and value rises with leverage.",
+              "Costs of financial distress and agency costs of debt grow with leverage and offset the tax shield.",
+              "The static trade-off theory puts the optimum where the marginal tax benefit equals the marginal distress cost; in practice managers also follow a pecking order and target credit ratings."
+            ]
+          }
+        },
+        {
+          "id": "u06",
+          "title": "Income statements, balance sheets and cash flow statements",
+          "pointer": "Financial Statement Analysis: the learning modules introducing financial statement analysis and analysing income statements, balance sheets and statements of cash flows",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "How can a company report rising net income and negative cash flow from operations in the same year?",
+              "a": "Revenue is recognised before cash arrives. Growth in receivables and inventory, or a fall in payables, absorbs cash that net income does not show."
+            },
+            {
+              "q": "A convertible bond would raise earnings per share if converted. How is it treated in diluted earnings per share?",
+              "a": "It is antidilutive and is left out. Diluted earnings per share can never be higher than basic."
+            }
+          ],
+          "worked": {
+            "q": "A company reports net income of 120, depreciation of 40, a gain on the sale of equipment of 10, an increase in receivables of 25, a decrease in inventory of 15 and an increase in payables of 5. Interest expense was 20 (in operating cash flow), the tax rate is 30%, capital expenditure was 60 and net borrowing was 10. Find CFO, FCFF and FCFE.",
+            "steps": [
+              "Start from net income and add back depreciation, a non-cash charge: 120 + 40 = 160.",
+              "Subtract the gain on sale: it belongs in investing cash flow. 160 - 10 = 150.",
+              "Working capital: receivables up uses cash (-25), inventory down frees cash (+15), payables up frees cash (+5). CFO = 145.",
+              "FCFF = CFO + interest x (1 - tax rate) - capital expenditure = 145 + 14 - 60 = 99.",
+              "FCFE = CFO - capital expenditure + net borrowing = 145 - 60 + 10 = 95."
+            ],
+            "answer": "CFO 145, FCFF 99, FCFE 95."
+          },
+          "faded": {
+            "q": "A company earns net income of 500 million with 200 million ordinary shares outstanding. It has convertible bonds with a par value of 1,000 million and a 5% coupon, convertible into 40 million shares; the tax rate is 30%. Find basic and diluted earnings per share.",
+            "given": [
+              "Basic earnings per share = 500/200 = 2.50."
+            ],
+            "todo": [
+              "Add back the after-tax interest saved on conversion to the numerator.",
+              "Add the conversion shares to the denominator and check that the result is below basic."
+            ],
+            "answer": "Diluted = (500 + 50 x 0.7)/(200 + 40) = 2.229, below 2.50, so the bonds are dilutive."
+          },
+          "form_a": [
+            {
+              "q": "For the year a company reports net income of 310, depreciation of 95, a loss on the sale of equipment of 12, an increase in receivables of 40, an increase in inventory of 22 and a decrease in payables of 18. Interest expense was 30 (classified in operating cash flow), the tax rate is 25%, capital expenditure was 140 and net borrowing was 45. Find cash flow from operations, free cash flow to the firm and free cash flow to equity.",
+              "a": "CFO = 310 + 95 + 12 - 40 - 22 - 18 = 337. FCFF = CFO + interest x (1 - tax rate) - capital expenditure = 337 + 22.5 - 140 = 219.5. FCFE = CFO - capital expenditure + net borrowing = 337 - 140 + 45 = 242. Marks: 3 CFO, 1 FCFF, 1 FCFE.",
+              "points": 5
+            },
+            {
+              "q": "A company earns net income of 800 million, pays preferred dividends of 50 million and has 300 million ordinary shares outstanding all year. It also has 60 million options outstanding with an exercise price of 20; the average share price for the year was 30. Find basic and diluted earnings per share.",
+              "a": "Basic = (800 - 50)/300 = 2.500. Treasury stock method: exercise raises 60 x 20 = 1200, which buys back 40.00 million shares at 30; net new shares 20.00 million. Diluted = 750/320.00 = 2.344. Marks: 1 basic, 2 net new shares, 2 diluted.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "For the year a company reports net income of 84, depreciation of 36, a gain on the sale of equipment of 9, a decrease in receivables of 14, an increase in inventory of 20 and an increase in payables of 11. Interest expense was 16 (classified in operating cash flow), the tax rate is 20%, capital expenditure was 70 and net repayment of debt was 5. Find cash flow from operations, free cash flow to the firm and free cash flow to equity.",
+              "a": "CFO = 84 + 36 - 9 + 14 - 20 + 11 = 116. FCFF = CFO + interest x (1 - tax rate) - capital expenditure = 116 + 12.8 - 70 = 58.8. FCFE = CFO - capital expenditure + net borrowing = 116 - 70 - 5 = 41. Marks: 3 CFO, 1 FCFF, 1 FCFE.",
+              "points": 5
+            },
+            {
+              "q": "A company earns net income of 450 million, pays preferred dividends of 30 million and has 150 million ordinary shares outstanding all year. It also has 40 million options outstanding with an exercise price of 24; the average share price for the year was 32. Find basic and diluted earnings per share.",
+              "a": "Basic = (450 - 30)/150 = 2.800. Treasury stock method: exercise raises 40 x 24 = 960, which buys back 30.00 million shares at 32; net new shares 10.00 million. Diluted = 420/160.00 = 2.625. Marks: 1 basic, 2 net new shares, 2 diluted.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how to build cash collected from customers and cash paid to suppliers (the direct method) from an income statement and two balance sheets.",
+            "key_points": [
+              "Cash collected from customers is revenue minus the increase in receivables (plus any increase in unearned revenue).",
+              "Purchases are cost of goods sold plus the increase in inventory.",
+              "Cash paid to suppliers is purchases minus the increase in payables.",
+              "Non-cash items such as depreciation are left out; gains and losses on disposals belong to investing.",
+              "The direct and indirect methods give the same cash flow from operations; only the presentation differs."
+            ]
+          }
+        },
+        {
+          "id": "u07",
+          "title": "Inventories and long-term assets",
+          "pointer": "Financial Statement Analysis: the learning modules on analysis of inventories and analysis of long-term assets",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "Prices are rising and inventory quantities are stable. Compared with FIFO, what does LIFO do to cost of goods sold, taxes, ending inventory and the current ratio?",
+              "a": "Higher cost of goods sold, lower taxable income and taxes, lower ending inventory and a lower current ratio."
+            },
+            {
+              "q": "A company capitalises a cost that a competitor expenses. In the year of the outlay, how do their net income, cash flow from operations and cash flow from investing compare?",
+              "a": "The capitalising company shows higher net income and higher cash flow from operations, and a larger investing outflow. Total cash flow is the same."
+            }
+          ],
+          "worked": {
+            "q": "A US company using LIFO reports inventory of 400, cost of goods sold of 2,000 and net income of 150. Its LIFO reserve rose from 80 to 110 during the year and the tax rate is 30%. Restate inventory, cost of goods sold and net income to FIFO, and state the effect on retained earnings.",
+            "steps": [
+              "FIFO inventory = LIFO inventory + LIFO reserve = 400 + 110 = 510.",
+              "FIFO cost of goods sold = LIFO cost of goods sold - change in the reserve = 2,000 - 30 = 1,970.",
+              "Pre-tax income rises by 30, so net income rises by 30 x (1 - 0.30) = 21, to 171.",
+              "Cumulative effect: retained earnings are higher by the reserve after tax, 110 x 0.70 = 77."
+            ],
+            "answer": "FIFO inventory 510, cost of goods sold 1,970, net income 171; retained earnings higher by 77."
+          },
+          "faded": {
+            "q": "An asset costs 1,000, has a salvage value of 100 and a five-year life. Find depreciation in years 1 and 2 under the straight-line method and under the double-declining-balance method.",
+            "given": [
+              "Straight line: (1,000 - 100)/5 = 180 in each year."
+            ],
+            "todo": [
+              "The double-declining rate is twice the straight-line rate, applied to the opening carrying amount without deducting salvage.",
+              "Compute year 1, reduce the carrying amount, and compute year 2."
+            ],
+            "answer": "Double-declining rate 40%: year 1 is 400, year 2 is 0.40 x 600 = 240. Reported income is lower in the early years under the accelerated method."
+          },
+          "form_a": [
+            {
+              "q": "A retailer starts the year with 100 units at a cost of 10 each, then buys 200 units at 12 and later 300 units at 14. It sells 450 units at 20 each. Using a periodic system, find cost of goods sold, ending inventory and gross profit under FIFO, LIFO and weighted average cost.",
+              "a": "Goods available: 600 units costing 7,600; revenue 9,000. FIFO: cost of goods sold 5,500, ending inventory 2,100, gross profit 3,500. LIFO: 6,000, 1,600, 3,000. Weighted average: unit cost 12.6667, cost of goods sold 5,700.00, ending inventory 1,900.00, gross profit 3,300.00. With rising costs FIFO shows the highest profit and inventory. Marks: 2 FIFO, 2 LIFO, 1 weighted average.",
+              "points": 5
+            },
+            {
+              "q": "A machine has a carrying amount of 900. Its expected undiscounted future cash flows total 950, its fair value is 780, costs to sell are 30 and its value in use is 800. Find the impairment loss under IFRS and under US GAAP.",
+              "a": "IFRS: recoverable amount is the higher of fair value less costs to sell (750) and value in use (800), which is 800; loss = 900 - 800 = 100. US GAAP: recoverability test compares the carrying amount with undiscounted cash flows; 950 is above 900, so the asset is not impaired and no loss is recorded. Marks: 3 IFRS, 2 US GAAP.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A retailer starts the year with 150 units at a cost of 20 each, then buys 250 units at 22 and later 200 units at 25. It sells 500 units at 36 each. Using a periodic system, find cost of goods sold, ending inventory and gross profit under FIFO, LIFO and weighted average cost.",
+              "a": "Goods available: 600 units costing 13,500; revenue 18,000. FIFO: cost of goods sold 11,000, ending inventory 2,500, gross profit 7,000. LIFO: 11,500, 2,000, 6,500. Weighted average: unit cost 22.5000, cost of goods sold 11,250.00, ending inventory 2,250.00, gross profit 6,750.00. With rising costs FIFO shows the highest profit and inventory. Marks: 2 FIFO, 2 LIFO, 1 weighted average.",
+              "points": 5
+            },
+            {
+              "q": "A machine has a carrying amount of 600. Its expected undiscounted future cash flows total 560, its fair value is 500, costs to sell are 20 and its value in use is 520. Find the impairment loss under IFRS and under US GAAP.",
+              "a": "IFRS: recoverable amount is the higher of fair value less costs to sell (480) and value in use (520), which is 520; loss = 600 - 520 = 80. US GAAP: recoverability test compares the carrying amount with undiscounted cash flows; 560 is below 600, so the asset is impaired and written down to fair value: loss = 600 - 500 = 100. Marks: 3 IFRS, 2 US GAAP.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how capitalising an outlay instead of expensing it changes reported profit over time, the cash flow statement and the main ratios.",
+            "key_points": [
+              "In the first year profit is higher because only the depreciation, not the whole outlay, is charged.",
+              "In later years profit is lower because depreciation continues; over the asset's life total profit is the same.",
+              "The outlay is shown in investing, not operating, cash flow, so cash flow from operations is higher.",
+              "Assets and equity are higher at first, so leverage ratios look better; return on assets and on equity are higher in year one and lower afterwards.",
+              "An analyst comparing companies should adjust both to the same treatment, for example by treating capitalised interest or development costs as expenses."
+            ]
+          }
+        },
+        {
+          "id": "u08",
+          "title": "Long-term liabilities, income taxes, reporting quality and ratio analysis",
+          "pointer": "Financial Statement Analysis: the learning modules on long-term liabilities and equity, income taxes, financial reporting quality and financial analysis techniques",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "Give one common transaction that creates a deferred tax liability and say why.",
+              "a": "Accelerated depreciation for tax with straight-line depreciation in the accounts. Taxable income is lower than accounting profit now and higher later, so tax is postponed."
+            },
+            {
+              "q": "A company has a large deferred tax liability and the enacted tax rate is cut. What happens to the liability and to income tax expense in that year?",
+              "a": "The liability is remeasured at the lower rate and falls; the fall reduces income tax expense and raises net income."
+            }
+          ],
+          "worked": {
+            "q": "Equipment costing 600 is depreciated straight-line over three years in the accounts and at 300, 200 and 100 for tax. Profit before depreciation and tax is 500 and the tax rate is 25%. For year 1 find taxable income, taxes payable, the deferred tax liability and income tax expense.",
+            "steps": [
+              "Accounting profit before tax: 500 - 200 = 300. Taxable income: 500 - 300 = 200.",
+              "Taxes payable: 200 x 0.25 = 50.",
+              "Carrying amount 400 and tax base 300 at year end: a taxable temporary difference of 100.",
+              "Deferred tax liability: 100 x 0.25 = 25, up from zero.",
+              "Income tax expense = taxes payable + increase in the liability = 50 + 25 = 75, which is 25% of 300."
+            ],
+            "answer": "Taxable income 200, taxes payable 50, deferred tax liability 25, income tax expense 75."
+          },
+          "faded": {
+            "q": "A company accrues warranty expense of 80 in its accounts but may deduct only the 30 actually paid this year. Accounting profit before tax is 400 and the tax rate is 30%. Find taxable income, taxes payable, the deferred tax item created and income tax expense.",
+            "given": [
+              "Taxable income adds back the 50 of warranty expense not yet deductible: 400 + 50 = 450."
+            ],
+            "todo": [
+              "Compute taxes payable.",
+              "The 50 will be deductible later: decide whether that is a deferred tax asset or liability, size it, and combine it with taxes payable."
+            ],
+            "answer": "Taxes payable 135; deferred tax asset 15; income tax expense 135 - 15 = 120, which is 30% of 400."
+          },
+          "form_a": [
+            {
+              "q": "At year end an asset's carrying amount is 1,000 and its tax base is 700. The opening deferred tax liability was 60. The tax rate for the current year is 30%, and a rate of 25% has been enacted for later years. Taxable income for the year is 400. Find the closing deferred tax balance, taxes payable and income tax expense.",
+              "a": "Temporary difference 300, measured at the rate expected on reversal: 300 x 0.25 = 75 closing liability. Taxes payable = 400 x 0.3 = 120. The deferred tax liability moves from 60 to 75, a change of +15; income tax expense = 120 + 15 = 135. Marks: 2 closing balance, 1 payable, 2 expense.",
+              "points": 5
+            },
+            {
+              "q": "A company issues a 3-year bond with a face value of 1,000 and a 4% annual coupon when the market rate is 6%. Using the effective interest method, find the issue proceeds, interest expense in years 1 and 2 and the carrying amount at the end of year 2.",
+              "a": "Proceeds = present value of the coupons and face at 6% = 946.54. Year 1 interest expense = 946.54 x 0.06 = 56.79; carrying amount 963.33. Year 2 interest expense = 57.80; carrying amount 981.13. The bond was issued at a discount, so interest expense is above the coupon of 40 and the carrying amount moves towards face value. Marks: 2 proceeds, 2 interest expenses, 1 carrying amount.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "At year end an asset's carrying amount is 800 and its tax base is 1,100 (an accounting impairment is not yet deductible). The opening deferred tax asset was 100. The tax rate for the current year is 25%, and a rate of 30% has been enacted for later years. Taxable income for the year is 600. Find the closing deferred tax balance, taxes payable and income tax expense.",
+              "a": "Temporary difference 300, measured at the rate expected on reversal: 300 x 0.3 = 90 closing asset. Taxes payable = 600 x 0.25 = 150. The deferred tax asset moves from 100 to 90, a change of -10; income tax expense = 150 + 10 = 160. Marks: 2 closing balance, 1 payable, 2 expense.",
+              "points": 5
+            },
+            {
+              "q": "A company issues a 3-year bond with a face value of 1,000 and a 7% annual coupon when the market rate is 5%. Using the effective interest method, find the issue proceeds, interest expense in years 1 and 2 and the carrying amount at the end of year 2.",
+              "a": "Proceeds = present value of the coupons and face at 5% = 1,054.46. Year 1 interest expense = 1,054.46 x 0.05 = 52.72; carrying amount 1,037.19. Year 2 interest expense = 51.86; carrying amount 1,019.05. The bond was issued at a premium, so interest expense is below the coupon of 70 and the carrying amount moves towards face value. Marks: 2 proceeds, 2 interest expenses, 1 carrying amount.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain when an analyst should treat a deferred tax liability as debt, when as equity, and what difference the choice makes.",
+            "key_points": [
+              "A deferred tax liability arises when tax has been postponed by temporary differences, typically accelerated tax depreciation.",
+              "If the differences are expected to reverse and the tax to be paid, it is a liability.",
+              "If the company keeps investing so that new differences replace reversing ones, the tax may never be paid in aggregate, and the balance is closer to equity.",
+              "Treating it as equity lowers debt-to-equity and other leverage ratios; treating it as debt raises them.",
+              "The same judgement applies in reverse to deferred tax assets: without likely future taxable profit they need a valuation allowance."
+            ]
+          }
+        },
+        {
+          "id": "u09",
+          "title": "Market organisation, security market indexes and market efficiency",
+          "pointer": "Equity Investments: the learning modules on market organisation and structure, security market indexes, market efficiency and the overview of equity securities",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 9,
+          "pre": [
+            {
+              "q": "One stock in an index doubles while the others are flat. In which kind of index does the effect depend on that stock's share price, and in which on its market value?",
+              "a": "In a price-weighted index the effect depends on the share price; in a market-capitalisation-weighted index it depends on the company's market value."
+            },
+            {
+              "q": "If a market is semi-strong-form efficient, what can and cannot be expected to earn abnormal returns?",
+              "a": "Neither technical analysis nor analysis of public fundamental information earns abnormal returns on average after costs; only private information could."
+            }
+          ],
+          "worked": {
+            "q": "An investor buys 1,000 shares at 50 with an initial margin of 40% and a maintenance margin of 25%. The loan costs 4% a year and the stock pays a dividend of 1.00. Ignore commissions. Find the margin call price, and the return on equity if the shares are sold at 56 after one year.",
+            "steps": [
+              "Equity put in: 1,000 x 50 x 0.40 = 20,000. Loan: 30,000.",
+              "Margin call when (P - 30)/P = 0.25, so P = 50 x (1 - 0.40)/(1 - 0.25) = 40.",
+              "Sale 56,000 + dividends 1,000 - loan 30,000 - interest 1,200 = 25,800.",
+              "Return on equity: 25,800/20,000 - 1 = 29.0%, against 14% for an unleveraged holder (6 gain plus 1 dividend on 50)."
+            ],
+            "answer": "Margin call at 40; leveraged return 29.0%."
+          },
+          "faded": {
+            "q": "Three stocks start at prices of 10, 40 and 50 with 1,000, 100 and 200 shares outstanding. They end at 12, 40 and 45. Find the return on a price-weighted and on a market-capitalisation-weighted index.",
+            "given": [
+              "Price-weighted: sum of prices goes from 100 to 97, a return of -3.0%."
+            ],
+            "todo": [
+              "Compute each company's market value at the start and at the end.",
+              "Divide total end value by total start value."
+            ],
+            "answer": "Market values go from 10,000 + 4,000 + 10,000 = 24,000 to 12,000 + 4,000 + 9,000 = 25,000: 4.17%. The two indexes disagree in sign because the highest-priced stock fell while the lowest-priced stock, which has a large market value, rose."
+          },
+          "form_a": [
+            {
+              "q": "An investor buys 500 shares at 80 on margin with an initial margin of 50% and a maintenance margin of 30%. The margin loan costs 6% a year, commission is 0.10 a share on each trade, and the stock pays a dividend of 2.00 a share. After one year the shares are sold at 72. Find the price that triggers a margin call and the return on the investor's own money.",
+              "a": "Margin call price = 80 x (1 - 0.5)/(1 - 0.3) = 57.14. Own money in: 500 x 80 x 0.5 + commission 50 = 20,050. Loan 20,000. Out: sale 36,000 - commission 50 + dividends 1,000 - loan 20,000 - interest 1,200 = 15,750. Return = 15,750/20,050 - 1 = -21.45%. Marks: 2 margin call price, 3 return.",
+              "points": 5
+            },
+            {
+              "q": "An index holds three stocks. Starting prices are A 20, B 50, C 100 with 500, 200, 50 shares outstanding; a period later the prices are 24, 45, 110. Find the period return of a price-weighted, a market-capitalisation-weighted and an equal-weighted index. Then stock C splits 2-for-1 at the end of the period: find the new divisor of the price-weighted index.",
+              "a": "Price-weighted: 179/170 - 1 = 5.29%. Capitalisation-weighted: 26,500/25,000 - 1 = 6.00%. Equal-weighted: average of 20.0%, -10.0%, 10.0% = 6.67%. Index level before the split 179/3 = 59.6667; prices after the split sum to 124; new divisor = 124/59.6667 = 2.0782. Marks: 1 each for the three returns, 2 for the divisor.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "An investor buys 400 shares at 60 on margin with an initial margin of 60% and a maintenance margin of 35%. The margin loan costs 5% a year, commission is 0.05 a share on each trade, and the stock pays a dividend of 1.50 a share. After one year the shares are sold at 69. Find the price that triggers a margin call and the return on the investor's own money.",
+              "a": "Margin call price = 60 x (1 - 0.6)/(1 - 0.35) = 36.92. Own money in: 400 x 60 x 0.6 + commission 20 = 14,420. Loan 9,600. Out: sale 27,600 - commission 20 + dividends 600 - loan 9,600 - interest 480 = 18,100. Return = 18,100/14,420 - 1 = 25.52%. Marks: 2 margin call price, 3 return.",
+              "points": 5
+            },
+            {
+              "q": "An index holds three stocks. Starting prices are A 30, B 60, C 90 with 400, 150, 100 shares outstanding; a period later the prices are 27, 66, 99. Find the period return of a price-weighted, a market-capitalisation-weighted and an equal-weighted index. Then stock C splits 3-for-1 at the end of the period: find the new divisor of the price-weighted index.",
+              "a": "Price-weighted: 192/180 - 1 = 6.67%. Capitalisation-weighted: 30,600/30,000 - 1 = 2.00%. Equal-weighted: average of -10.0%, 10.0%, 10.0% = 3.33%. Index level before the split 192/3 = 64.0000; prices after the split sum to 126; new divisor = 126/64.0000 = 1.9688. Marks: 1 each for the three returns, 2 for the divisor.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the three forms of market efficiency and what each implies for an investor choosing between active and passive management.",
+            "key_points": [
+              "Weak form: prices reflect all past price and volume data, so technical analysis does not earn abnormal returns.",
+              "Semi-strong form: prices reflect all public information, so fundamental analysis of public data does not earn abnormal returns either.",
+              "Strong form: prices reflect private information too; evidence rejects this, which is why insider trading rules exist.",
+              "If a market is at least semi-strong efficient, active managers on average fail to beat the market after fees, which favours passive management.",
+              "Reported anomalies do not settle the matter: many vanish after costs, risk adjustment or publication, and some are data mining."
+            ]
+          }
+        },
+        {
+          "id": "u10",
+          "title": "Company analysis and equity valuation",
+          "pointer": "Equity Investments: the learning modules on company analysis (past and present, and forecasting), industry and competitive analysis, and equity valuation concepts and basic tools",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 9,
+          "pre": [
+            {
+              "q": "In the constant-growth dividend model, what happens to the value of a share as the growth rate approaches the required return, and what does that tell you about using the model?",
+              "a": "The value grows without limit. The model only works for a stable company whose perpetual growth rate is clearly below the required return."
+            },
+            {
+              "q": "A company's return on equity equals its required return. Does retaining more earnings raise its justified P/E?",
+              "a": "No. Retained earnings earn exactly the required return, so growth adds no value; the justified forward P/E stays at 1/r whatever the payout."
+            }
+          ],
+          "worked": {
+            "q": "A company has just paid a dividend of 2.00. Dividends are expected to grow 12% a year for three years and 4% a year after that. The required return is 9%. Value the share.",
+            "steps": [
+              "Dividends for years 1 to 3: 2.2400, 2.5088, 2.8099.",
+              "Year 4 dividend: 2.8099 x 1.04 = 2.9223.",
+              "Terminal value at year 3: 2.9223/(0.09 - 0.04) = 58.45.",
+              "Present values at 9%: dividends 2.0550, 2.1116, 2.1697; terminal value 45.13.",
+              "Sum: 51.47."
+            ],
+            "answer": "Value 51.47 a share; about 88% of it comes from the terminal value."
+          },
+          "faded": {
+            "q": "A company has a return on equity of 12%, pays out half of its earnings and has a required return of 10%. Find the justified forward P/E and the justified trailing P/E.",
+            "given": [
+              "Sustainable growth = return on equity x retention rate = 0.12 x 0.5 = 6%."
+            ],
+            "todo": [
+              "Forward P/E is the payout ratio divided by (required return minus growth).",
+              "The trailing P/E uses last year's earnings, which are lower by the growth factor."
+            ],
+            "answer": "Forward P/E = 0.5/(0.10 - 0.06) = 12.5; trailing P/E = 12.5 x 1.06 = 13.25."
+          },
+          "form_a": [
+            {
+              "q": "A company has just paid a dividend of EUR 1.50 a share. Dividends are expected to grow 10% a year for 2 years and 3% a year after that. The required return is 8% and the share trades at EUR 36.00. Value the share and say whether it looks overvalued or undervalued.",
+              "a": "Dividends: 1.6500, 1.8150; the next one is 1.8695. Terminal value at year 2 = 1.8695/(0.08 - 0.03) = 37.39. Present values of dividends 1.5278, 1.5561; of the terminal value 32.06. Value = EUR 35.14. The price of 36.00 is above value, so the share looks overvalued. Marks: 1 dividends, 2 terminal value, 1 total, 1 verdict.",
+              "points": 5
+            },
+            {
+              "q": "A company earns a return on equity of 14% and pays out 30% of earnings. The required return is 12%. Next year's earnings per share are expected to be 5.00, book value per share is 35.71 and the share price is 60.00. Find the sustainable growth rate, the justified forward P/E, the justified P/B, and compare the justified price with the market price.",
+              "a": "Growth = 0.14 x (1 - 0.3) = 9.80%. Justified forward P/E = 0.3/(0.12 - 0.0980) = 13.64. Justified P/B = (0.14 - 0.0980)/(0.12 - 0.0980) = 1.909. Justified price = 13.64 x 5.00 = 68.18 (the same as 1.909 x 35.71 = 68.18). The market price of 60.00 is a P/E of 12.00, below the justified multiple: undervalued. Marks: 1 growth, 2 P/E, 1 P/B, 1 comparison.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A company has just paid a dividend of EUR 3.00 a share. Dividends are expected to grow 15% a year for 3 years and 5% a year after that. The required return is 11% and the share trades at EUR 60.00. Value the share and say whether it looks overvalued or undervalued.",
+              "a": "Dividends: 3.4500, 3.9675, 4.5626; the next one is 4.7908. Terminal value at year 3 = 4.7908/(0.11 - 0.05) = 79.85. Present values of dividends 3.1081, 3.2201, 3.3362; of the terminal value 58.38. Value = EUR 68.05. The price of 60.00 is below value, so the share looks undervalued. Marks: 1 dividends, 2 terminal value, 1 total, 1 verdict.",
+              "points": 5
+            },
+            {
+              "q": "A company earns a return on equity of 16% and pays out 50% of earnings. The required return is 11%. Next year's earnings per share are expected to be 4.00, book value per share is 25.00 and the share price is 72.00. Find the sustainable growth rate, the justified forward P/E, the justified P/B, and compare the justified price with the market price.",
+              "a": "Growth = 0.16 x (1 - 0.5) = 8.00%. Justified forward P/E = 0.5/(0.11 - 0.0800) = 16.67. Justified P/B = (0.16 - 0.0800)/(0.11 - 0.0800) = 2.667. Justified price = 16.67 x 4.00 = 66.67 (the same as 2.667 x 25.00 = 66.67). The market price of 72.00 is a P/E of 18.00, above the justified multiple: overvalued. Marks: 1 growth, 2 P/E, 1 P/B, 1 comparison.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain when an analyst would value a share with a dividend discount model, with free cash flow to equity, and with price multiples, and the main weakness of each.",
+            "key_points": [
+              "Dividend discount models suit mature companies whose dividends track earnings; they fail for companies that pay no or arbitrary dividends.",
+              "Free cash flow to equity suits companies whose dividends differ from what they could pay, or when valuing control; it is sensitive to forecasts of investment and borrowing.",
+              "Both present value models depend heavily on the terminal growth rate and the required return.",
+              "Multiples are quick and reflect current market pricing of comparable companies, but they import the market's errors and depend on truly comparable peers and accounting.",
+              "A justified multiple derived from fundamentals (payout, growth, required return) links the two approaches and shows which assumption a market multiple implies."
+            ]
+          }
+        },
+        {
+          "id": "u11",
+          "title": "Bond features, valuation, yield measures and the term structure",
+          "pointer": "Fixed Income: the learning modules on instrument features, cash flows and types, issuance and markets, bond valuation (prices and yields), yield and yield spread measures, and the term structure (spot, par and forward rates)",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 9,
+          "pre": [
+            {
+              "q": "A bond trades at a discount and its yield does not change. What happens to its price as maturity approaches, and why?",
+              "a": "It rises towards par (pull to par), because fewer below-market coupons remain to be discounted and the face value is nearer."
+            },
+            {
+              "q": "The spot curve slopes upward. Are forward rates above or below the spot rates of the same maturity, and why?",
+              "a": "Above. A longer spot rate is an average of the shorter spot rate and the forward rates; for the average to rise, the forward rates must exceed it."
+            }
+          ],
+          "worked": {
+            "q": "Annual spot rates for one, two and three years are 3%, 4% and 5%. Price a three-year bond with a 5% annual coupon per 100 of par and find its yield to maturity.",
+            "steps": [
+              "Discount each cash flow at its own spot rate: 5/1.03 = 4.8544, 5/1.04^2 = 4.6228, 105/1.05^3 = 90.7029.",
+              "Price = 100.1801.",
+              "The yield to maturity is the single rate that discounts the three cash flows to this price; solve with the calculator (N = 3, PMT = 5, FV = 100, PV = minus the price).",
+              "Yield to maturity = 4.934%."
+            ],
+            "answer": "Price 100.1801; yield to maturity 4.934%, slightly below the three-year spot rate."
+          },
+          "faded": {
+            "q": "Annual spot rates are 2.0% for one year, 3.0% for two years and 3.5% for three years. Find the one-year rate one year forward and the one-year rate two years forward.",
+            "given": [
+              "One year forward: 1.03^2/1.02 - 1 = 4.010%."
+            ],
+            "todo": [
+              "Set up the same no-arbitrage equation between the two-year and three-year spot rates.",
+              "Solve for the forward rate."
+            ],
+            "answer": "One-year rate two years forward: 1.035^3/1.03^2 - 1 = 4.507%."
+          },
+          "form_a": [
+            {
+              "q": "A bond pays a 5% coupon semiannually and yields 6% (semiannual bond basis). It has 6 coupons left and settles 60 days into the current 180-day coupon period (30/360). Per 100 of par find the full price, the accrued interest and the flat price.",
+              "a": "Price at the last coupon date: 6 periods, 2.5 per period, 3.0% per period: 97.2914. Full price = 97.2914 x (1 + 0.03)^(60/180) = 98.2547. Accrued interest = 2.5 x 60/180 = 0.8333. Flat price = 97.4214. Marks: 2 price at the coupon date, 1 full price, 1 accrued interest, 1 flat price.",
+              "points": 5
+            },
+            {
+              "q": "Annual spot rates for one, two and three years are 2.0%, 2.5%, 3.0%. Price a three-year bond with a 4% annual coupon per 100 of par, find its yield to maturity, and find the two-year rate one year forward.",
+              "a": "Price = 4/1.020 + 4/1.025^2 + 104/1.030^3 = 102.9036. Yield to maturity (single rate that gives this price) = 2.974%, a little below the three-year spot rate because the earlier coupons are discounted at lower rates. Two-year rate one year forward = ((1 + 0.03)^3/(1 + 0.02))^(1/2) - 1 = 3.504%. Marks: 2 price, 1 yield, 2 forward rate.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A bond pays a 7% coupon semiannually and yields 5% (semiannual bond basis). It has 8 coupons left and settles 120 days into the current 180-day coupon period (30/360). Per 100 of par find the full price, the accrued interest and the flat price.",
+              "a": "Price at the last coupon date: 8 periods, 3.5 per period, 2.5% per period: 107.1701. Full price = 107.1701 x (1 + 0.025)^(120/180) = 108.9489. Accrued interest = 3.5 x 120/180 = 2.3333. Flat price = 106.6156. Marks: 2 price at the coupon date, 1 full price, 1 accrued interest, 1 flat price.",
+              "points": 5
+            },
+            {
+              "q": "Annual spot rates for one, two and three years are 3.0%, 3.5%, 4.5%. Price a three-year bond with a 6% annual coupon per 100 of par, find its yield to maturity, and find the two-year rate one year forward.",
+              "a": "Price = 6/1.030 + 6/1.035^2 + 106/1.045^3 = 104.3137. Yield to maturity (single rate that gives this price) = 4.433%, a little below the three-year spot rate because the earlier coupons are discounted at lower rates. Two-year rate one year forward = ((1 + 0.045)^3/(1 + 0.03))^(1/2) - 1 = 5.258%. Marks: 2 price, 1 yield, 2 forward rate.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain under what conditions an investor who buys a coupon bond actually earns its yield to maturity, and what happens to the realised return if rates move after purchase.",
+            "key_points": [
+              "The yield to maturity is realised only if the bond is held to maturity, the issuer pays in full and on time, and every coupon is reinvested at that same yield.",
+              "If rates rise, coupons are reinvested at higher rates (a gain) but the price falls if the bond is sold before maturity (a loss).",
+              "If rates fall, the opposite: reinvestment income falls and the sale price rises.",
+              "For a short horizon price risk dominates; for a long horizon reinvestment risk dominates.",
+              "The two offset when the investment horizon equals the bond's Macaulay duration (for a single parallel shift in yields)."
+            ]
+          }
+        },
+        {
+          "id": "u12",
+          "title": "Interest rate risk, credit risk and securitisation",
+          "pointer": "Fixed Income: the learning modules on interest rate risk and return, yield-based and curve-based duration and convexity, credit risk, credit analysis for government and corporate issuers, and asset-backed and mortgage-backed securities",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 9,
+          "pre": [
+            {
+              "q": "Two bonds have the same maturity and yield, but one has a lower coupon. Which has the higher duration, and why?",
+              "a": "The lower-coupon bond. More of its value sits in the final payment, so the weighted average time to its cash flows is longer."
+            },
+            {
+              "q": "Write expected credit loss in terms of two quantities, and say which one collateral and seniority mainly change.",
+              "a": "Expected loss = probability of default x loss given default. Collateral and seniority mainly reduce loss given default (they raise recovery)."
+            }
+          ],
+          "worked": {
+            "q": "A three-year bond pays a 6% annual coupon and yields 5%. Find its price, Macaulay duration and modified duration per 100 of par, and estimate the percentage price change for a 50 basis point rise in yield.",
+            "steps": [
+              "Present values of 6, 6 and 106 at 5%: 5.7143, 5.4422, 91.5668; price 102.7232.",
+              "Weight each time by its share of the price: (1 x 5.7143 + 2 x 5.4422 + 3 x 91.5668)/102.7232 = 2.8358 years.",
+              "Modified duration = 2.8358/1.05 = 2.7007.",
+              "Price change for +0.50%: -2.7007 x 0.005 = -1.350%."
+            ],
+            "answer": "Price 102.7232; Macaulay duration 2.8358; modified duration 2.7007; about -1.35% for +50 basis points."
+          },
+          "faded": {
+            "q": "A 10-year 4% annual coupon bond is priced at 100.0000 at a yield of 4%. Its price is 102.0532 at 3.75% and 97.9973 at 4.25%. Find the approximate modified duration and approximate convexity, and estimate the percentage price change for a 100 basis point rise in yield.",
+            "given": [
+              "Approximate modified duration = (102.0532 - 97.9973)/(2 x 0.0025 x 100) = 8.112."
+            ],
+            "todo": [
+              "Approximate convexity = (price down-yield + price up-yield - 2 x initial price)/(yield change squared x initial price).",
+              "Percentage change = -duration x change + 0.5 x convexity x change squared, with the change equal to 0.01."
+            ],
+            "answer": "Convexity 80.76; estimated change -7.708% (duration alone gives -8.112%; the exact change is -7.722%)."
+          },
+          "form_a": [
+            {
+              "q": "A 4-year bond has an annual coupon of 3% and yields 4%. Per 100 of par find its price, Macaulay duration and modified duration. For a position of 10 million par, find the money duration, then use modified duration alone to estimate the price per 100 if the yield rises by 60 basis points, and compare with the exact price.",
+              "a": "Price 96.3701. Macaulay duration 3.8250 years; modified duration 3.8250/1.04 = 3.6779. Market value 9.6370 million, money duration 35.443 million per 100% change in yield. Estimate: 96.3701 x (1 - 3.6779 x 0.0060) = 94.2435. Exact price at 4.60%: 94.2734. The exact price is higher by 0.0299 because of convexity. Marks: 1 price, 2 durations, 1 money duration, 1 estimate and comparison.",
+              "points": 5
+            },
+            {
+              "q": "A corporate bond has a one-year probability of default of 2.5% and an expected recovery rate of 40%. It trades at a spread of 2.2% over the government curve, with a modified duration of 6.2 and convexity of 48. Find the expected loss rate, say whether the spread more than covers it, and estimate the percentage price change if the spread widens by 80 basis points.",
+              "a": "Loss given default = 1 - 0.4 = 0.60. Expected loss = 0.025 x 0.60 = 1.50% a year. The spread of 2.2% exceeds it by 0.70%, which pays for liquidity, taxes and the risk that losses turn out worse than expected. Price change = -6.2 x 0.008 + 0.5 x 48 x 0.008^2 = -4.806%. Marks: 2 expected loss, 1 comparison, 2 price change.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A 5-year bond has an annual coupon of 8% and yields 6%. Per 100 of par find its price, Macaulay duration and modified duration. For a position of 25 million par, find the money duration, then use modified duration alone to estimate the price per 100 if the yield falls by 40 basis points, and compare with the exact price.",
+              "a": "Price 108.4247. Macaulay duration 4.3422 years; modified duration 4.3422/1.06 = 4.0964. Market value 27.1062 million, money duration 111.039 million per 100% change in yield. Estimate: 108.4247 x (1 + 4.0964 x 0.0040) = 110.2013. Exact price at 5.60%: 110.2206. The exact price is higher by 0.0193 because of convexity. Marks: 1 price, 2 durations, 1 money duration, 1 estimate and comparison.",
+              "points": 5
+            },
+            {
+              "q": "A corporate bond has a one-year probability of default of 4.0% and an expected recovery rate of 35%. It trades at a spread of 3.4% over the government curve, with a modified duration of 4.5 and convexity of 26. Find the expected loss rate, say whether the spread more than covers it, and estimate the percentage price change if the spread widens by 120 basis points.",
+              "a": "Loss given default = 1 - 0.35 = 0.65. Expected loss = 0.04 x 0.65 = 2.60% a year. The spread of 3.4% exceeds it by 0.80%, which pays for liquidity, taxes and the risk that losses turn out worse than expected. Price change = -4.5 x 0.012 + 0.5 x 26 x 0.012^2 = -5.213%. Marks: 2 expected loss, 1 comparison, 2 price change.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how a securitisation with senior and subordinated tranches, and a mortgage structure with sequential or planned amortisation classes, redistributes risk among investors.",
+            "key_points": [
+              "The pool's cash flows are passed to a special purpose entity that is separate from the originator, so investors bear the pool's risk and not the originator's.",
+              "Credit tranching: losses hit the subordinated tranches first, so the senior tranche has a higher rating and a lower yield.",
+              "Total risk is not removed, only redistributed; the junior tranches earn a higher yield for absorbing more of it.",
+              "Time tranching: prepayments are directed so that some classes get more stable cash flows and others absorb the variability.",
+              "Contraction risk (rates fall, prepayments speed up, money returns when reinvestment rates are low) and extension risk (rates rise, prepayments slow) are thereby shifted towards the support or later classes."
+            ]
+          }
+        },
+        {
+          "id": "u13",
+          "title": "Forward commitments: forwards, futures and swaps",
+          "pointer": "Derivatives: the learning modules on derivative instrument and market features, forward commitment features, arbitrage, replication and the cost of carry, and the pricing and valuation of forwards, futures and swaps",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Why is the value of a forward contract zero to both sides when it is agreed, even though the forward price is not zero?",
+              "a": "The forward price is set so that the present value of what each side gives equals the present value of what it receives. Any other price would let one side lock in a riskless profit."
+            },
+            {
+              "q": "A futures contract and a forward contract on the same asset and date can have different prices. What feature causes this, and when is the futures price higher?",
+              "a": "Daily settlement. If futures prices are positively correlated with interest rates, gains arrive when rates are high and can be reinvested, so the futures price is higher than the forward price."
+            }
+          ],
+          "worked": {
+            "q": "A share trades at 50.00 and will pay a dividend of 1.00 in three months. The risk-free rate is 4% a year with annual compounding. Find the no-arbitrage price of a nine-month forward.",
+            "steps": [
+              "Carrying the share means paying 50 now and collecting the dividend on the way, so remove the dividend's present value from the spot price.",
+              "Present value of the dividend: 1/1.04^0.25 = 0.9902.",
+              "Adjusted spot: 49.0098.",
+              "Grow at the risk-free rate for nine months: 49.0098 x 1.04^0.75 = 50.4728."
+            ],
+            "answer": "Forward price 50.47."
+          },
+          "faded": {
+            "q": "Annual spot rates are 3.0%, 3.5% and 4.0% for one, two and three years. Find the fixed rate on a three-year interest rate swap with annual payments.",
+            "given": [
+              "Discount factors: 0.970874, 0.933511, 0.888996."
+            ],
+            "todo": [
+              "The fixed rate makes the fixed leg worth par: rate x sum of discount factors + last discount factor = 1.",
+              "Solve for the rate."
+            ],
+            "answer": "Swap rate = (1 - 0.888996)/2.793381 = 3.974%."
+          },
+          "form_a": [
+            {
+              "q": "A share trades at USD 64.00 and will pay one dividend of USD 1.60 in 6 months. The risk-free rate is 5% a year with annual compounding. Find the no-arbitrage price of a 12-month forward. Then, 6 months later and after the dividend has been paid, the share trades at USD 70.00 and the rate is unchanged: find the value of the long forward position.",
+              "a": "Forward price = (64.00 - 1.60/1.05^0.5) x 1.05^1 = 65.5605. Value of the long = spot - present value of the forward price over the remaining 0.5 years = 70.00 - 65.5605/1.05^0.5 = +6.0195 per share (a gain to the long, the opposite for the short). Marks: 3 forward price, 2 value.",
+              "points": 5
+            },
+            {
+              "q": "A commodity trades at USD 80.00 a unit. Storage for one year costs USD 2.00 a unit, paid today, and the risk-free rate is 5% a year. A one-year forward is quoted at USD 88.00. Find the no-arbitrage forward price and set out the arbitrage, with its profit per unit.",
+              "a": "Fair forward = (80.00 + 2.00) x 1.05 = 86.10. The quote of 88.00 is too high: sell the forward, borrow 82.00, buy the commodity and pay storage. In one year deliver for 88.00 and repay 82.00 x 1.05 = 86.10. Profit 1.90 a unit at delivery with no outlay. Marks: 2 fair price, 2 the trades, 1 profit.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A share trades at USD 120.00 and will pay one dividend of USD 3.00 in 6 months. The risk-free rate is 3% a year with annual compounding. Find the no-arbitrage price of a 12-month forward. Then, 6 months later and after the dividend has been paid, the share trades at USD 110.00 and the rate is unchanged: find the value of the long forward position.",
+              "a": "Forward price = (120.00 - 3.00/1.03^0.5) x 1.03^1 = 120.5553. Value of the long = spot - present value of the forward price over the remaining 0.5 years = 110.00 - 120.5553/1.03^0.5 = -8.7867 per share (a loss to the long, the opposite for the short). Marks: 3 forward price, 2 value.",
+              "points": 5
+            },
+            {
+              "q": "A share that pays no dividend trades at USD 40.00 and can be sold short with full use of the proceeds. The risk-free rate is 6% a year with annual compounding. A six-month forward is quoted at USD 40.50. Find the no-arbitrage forward price and set out the arbitrage, with its profit per share.",
+              "a": "Fair forward = 40.00 x 1.06^0.5 = 41.1825. The quote of 40.50 is too low: buy the forward, sell the share short and lend the 40.00. In six months the loan pays 41.1825; buy the share through the forward for 40.50 and return it. Profit 0.6825 a share at delivery with no outlay. Marks: 2 fair price, 2 the trades, 1 profit.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why an interest rate swap can be seen as a series of forward contracts, and why its fixed rate is one number even though forward rates differ by period.",
+            "key_points": [
+              "Each swap payment exchanges a fixed amount for a floating amount on one date, which is what a forward rate agreement does.",
+              "A series of forward rate agreements priced at market would each have a different fixed rate, the forward rate for its period.",
+              "A swap uses one fixed rate for every period, chosen so that the swap is worth zero at the start.",
+              "So the individual implied forwards are off-market: some have positive value and some negative, and they sum to zero.",
+              "After the start the swap's value moves with rates: the fixed-rate payer gains when rates rise."
+            ]
+          }
+        },
+        {
+          "id": "u14",
+          "title": "Contingent claims: option values, put-call parity and the binomial model",
+          "pointer": "Derivatives: the learning modules on contingent claim features, the pricing and valuation of options, option replication using put-call parity, and valuing a derivative using a one-period binomial model",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Why is it never worth exercising an American call early on a share that pays no dividend?",
+              "a": "Exercising gives up the remaining time value and pays the exercise price sooner than needed. Selling the call, or holding it, is worth at least as much as exercising."
+            },
+            {
+              "q": "State the lowest value a European put can have before expiry on a non-dividend share, in terms of the share price and the exercise price.",
+              "a": "The larger of zero and the present value of the exercise price minus the share price."
+            }
+          ],
+          "worked": {
+            "q": "A share trades at 52.00. A European call with exercise price 50 and six months to expiry costs 5.10. The risk-free rate is 4% a year with annual compounding and there is no dividend. Find the no-arbitrage price of the European put with the same terms.",
+            "steps": [
+              "Put-call parity: call + present value of the exercise price = put + share.",
+              "Present value of 50 for half a year: 50/1.04^0.5 = 49.0290.",
+              "Put = 5.10 + 49.0290 - 52.00 = 2.1290."
+            ],
+            "answer": "Put price 2.13."
+          },
+          "faded": {
+            "q": "A share trades at 100. In one period it will be 120 or 85, and the risk-free rate for the period is 3%. Value a one-period European call with exercise price 100 and give the hedge ratio.",
+            "given": [
+              "Risk-neutral probability of the up move: (1.03 - 0.85)/(1.20 - 0.85) = 0.5143."
+            ],
+            "todo": [
+              "Find the call's payoff in each state.",
+              "Take the risk-neutral expected payoff and discount at 3%; the hedge ratio is the spread of payoffs over the spread of share prices."
+            ],
+            "answer": "Payoffs 20 and 0; call value 0.5143 x 20/1.03 = 9.9861; hedge ratio 20/35 = 0.5714."
+          },
+          "form_a": [
+            {
+              "q": "A share trades at USD 80.00. European options on it with exercise price 75 and 12 months to expiry trade at 11.00 for the call and 2.00 for the put. The risk-free rate is 5% a year with annual compounding and the share pays no dividend. Check put-call parity and, if it fails, set out the arbitrage and the profit per share today.",
+              "a": "Present value of 75: 71.4286. Call + present value of exercise price = 82.4286; put + share = 82.0000. Parity fails by 0.4286. The call side is dear. Sell the call and borrow 71.4286 (receive 82.4286); buy the put and the share (pay 82.0000). At expiry, if the share is above 75 the call is exercised against you and you deliver the share for 75; if it is below, you exercise the put and sell the share for 75. Either way you receive 75, which repays the loan: net zero in every state. Profit today 0.4286 a share. Marks: 2 both sides of parity, 2 trades, 1 profit.",
+              "points": 5
+            },
+            {
+              "q": "A share trades at 60. Over one period it will either rise by a factor of 1.25 or fall by a factor of 0.8; the risk-free rate for the period is 4%. Using a one-period binomial model, value a European put with exercise price 60, give its hedge ratio, and use put-call parity to get the value of the matching call.",
+              "a": "Share prices 75 or 48; put payoffs 0 and 12. Risk-neutral probability of the up move = (1 + 0.04 - 0.8)/(1.25 - 0.8) = 0.5333. Put value = (0.5333 x 0 + 0.4667 x 12)/1.04 = 5.3846. Hedge ratio = change in option payoff / change in share price = -0.4444. Parity: call - put = 60 - 60/1.04 = 2.3077, so the call is worth 7.6923. Marks: 1 probability, 2 option value, 1 hedge ratio, 1 parity value.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A share trades at USD 45.00. European options on it with exercise price 50 and 6 months to expiry trade at 1.50 for the call and 5.60 for the put. The risk-free rate is 6% a year with annual compounding and the share pays no dividend. Check put-call parity and, if it fails, set out the arbitrage and the profit per share today.",
+              "a": "Present value of 50: 48.5643. Call + present value of exercise price = 50.0643; put + share = 50.6000. Parity fails by 0.5357. The put side is dear. Sell the put and sell the share short (receive 50.6000); buy the call and lend 48.5643 (pay 50.0643). At expiry the loan returns 50. If the share is above 50 you exercise the call; if it is below, the put is exercised against you. Either way you pay 50 for one share and return it to close the short: net zero in every state. Profit today 0.5357 a share. Marks: 2 both sides of parity, 2 trades, 1 profit.",
+              "points": 5
+            },
+            {
+              "q": "A share trades at 40. Over one period it will either rise by a factor of 1.3 or fall by a factor of 0.75; the risk-free rate for the period is 5%. Using a one-period binomial model, value a European call with exercise price 44, give its hedge ratio, and use put-call parity to get the value of the matching put.",
+              "a": "Share prices 52 or 30; call payoffs 8 and 0. Risk-neutral probability of the up move = (1 + 0.05 - 0.75)/(1.3 - 0.75) = 0.5455. Call value = (0.5455 x 8 + 0.4545 x 0)/1.05 = 4.1558. Hedge ratio = change in option payoff / change in share price = 0.3636. Parity: call - put = 40 - 44/1.05 = -1.9048, so the put is worth 6.0606. Marks: 1 probability, 2 option value, 1 hedge ratio, 1 parity value.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how each of five inputs moves the value of a European call and a European put: the share price, the exercise price, volatility, the risk-free rate and time to expiry.",
+            "key_points": [
+              "A higher share price raises the call and lowers the put.",
+              "A higher exercise price lowers the call and raises the put.",
+              "Higher volatility raises both, because losses are capped and gains are not.",
+              "A higher risk-free rate raises the call and lowers the put, through the present value of the exercise price.",
+              "More time usually raises both, with one exception: a deep in-the-money European put can lose value with more time, because the exercise price is received later."
+            ]
+          }
+        },
+        {
+          "id": "u15",
+          "title": "Alternative investments: structures, fees and performance",
+          "pointer": "Alternative Investments: the learning modules on alternative investment features, methods and structures, and on alternative investment performance and returns",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "What is a high-water mark, and whose interest does it protect?",
+              "a": "The highest value after fees on which an incentive fee has been paid. The manager earns no further incentive fee until the value exceeds it, which protects investors from paying twice for the same gain."
+            },
+            {
+              "q": "What is the difference between a hard and a soft hurdle rate?",
+              "a": "With a hard hurdle the incentive fee is charged only on the return above the hurdle. With a soft hurdle, once the hurdle is cleared the fee is charged on the whole return."
+            }
+          ],
+          "worked": {
+            "q": "A hedge fund starts the year with 100 million and earns 20% before fees. It charges a 2% management fee on year-end assets and a 20% incentive fee on the gain net of the management fee above a 5% hard hurdle. Find the total fee and the investors' net return.",
+            "steps": [
+              "Year-end value before fees: 120. Management fee: 2% of 120 = 2.4.",
+              "Gain net of the management fee: 120 - 2.4 - 100 = 17.6.",
+              "Hard hurdle of 5% on 100 is 5, so the incentive fee is 20% of (17.6 - 5) = 2.52.",
+              "Total fee 4.92; value to investors 115.08."
+            ],
+            "answer": "Total fee 4.92 million; net return 15.08%."
+          },
+          "faded": {
+            "q": "Take the same fund and year, but with a soft hurdle of 5%. Find the incentive fee and the investors' net return.",
+            "given": [
+              "The management fee is unchanged at 2.4 and the gain net of it is 17.6, which is above the hurdle amount of 5."
+            ],
+            "todo": [
+              "Decide what amount the 20% is charged on once a soft hurdle is cleared.",
+              "Subtract both fees from 120 and compute the net return."
+            ],
+            "answer": "Incentive fee 20% of 17.6 = 3.52; total fee 5.92; net return 14.08%."
+          },
+          "form_a": [
+            {
+              "q": "A hedge fund starts with USD 200 million and earns gross returns of +15%, -8%, +12% over three years. It charges a management fee of 1.5% of year-end assets before fees, and an incentive fee of 20% of the gain above a high-water mark, computed on the year-end value before fees with no deduction for the management fee. The high-water mark is the highest value after fees, starting at 200. There are no flows. Find the fees each year, the value after fees each year and the investors' annualised net return.",
+              "a": "Year 1: value before fees 230.000, management fee 3.450, incentive fee 6.000, value after fees 220.550. Year 2: value before fees 202.906, management fee 3.044, incentive fee 0.000, value after fees 199.862. Year 3: value before fees 223.846, management fee 3.358, incentive fee 0.659, value after fees 219.829. No incentive fee is earned in the loss year, and in year 3 only the gain above the year 1 mark of 220.550 is charged. Annualised net return = (219.829/200)^(1/3) - 1 = 3.20%. Marks: 1 for each year, 1 for the high-water mark logic, 1 for the net return.",
+              "points": 5
+            },
+            {
+              "q": "A private equity fund invests USD 100 million and returns USD 130 million one year later. Carried interest is 20% and the hurdle rate is 8%. Find the general partner's carried interest (a) with a hard hurdle and (b) with a soft hurdle applied through a 100% catch-up, showing the three steps of the distribution of profit in (b).",
+              "a": "Profit 30; hurdle amount 8. (a) Hard hurdle: 0.2 x (30 - 8) = 4.4. (b) Step 1: limited partners take the first 8. Step 2: the general partner takes 100% of the next amounts until it holds 20% of profit paid so far, which needs 2; available 22, so it takes 2. Step 3: the remaining 20 is split 80/20, giving the general partner 4. Total carried interest 6, which is 20.0% of profit (the full carry on all profit). Marks: 2 for (a), 3 for (b).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A hedge fund starts with USD 150 million and earns gross returns of +10%, -12%, +25% over three years. It charges a management fee of 2.0% of year-end assets before fees, and an incentive fee of 15% of the gain above a high-water mark, computed on the year-end value before fees with no deduction for the management fee. The high-water mark is the highest value after fees, starting at 150. There are no flows. Find the fees each year, the value after fees each year and the investors' annualised net return.",
+              "a": "Year 1: value before fees 165.000, management fee 3.300, incentive fee 2.250, value after fees 159.450. Year 2: value before fees 140.316, management fee 2.806, incentive fee 0.000, value after fees 137.510. Year 3: value before fees 171.887, management fee 3.438, incentive fee 1.866, value after fees 166.584. No incentive fee is earned in the loss year, and in year 3 only the gain above the year 1 mark of 159.450 is charged. Annualised net return = (166.584/150)^(1/3) - 1 = 3.56%. Marks: 1 for each year, 1 for the high-water mark logic, 1 for the net return.",
+              "points": 5
+            },
+            {
+              "q": "A private equity fund invests USD 200 million and returns USD 218 million one year later. Carried interest is 20% and the hurdle rate is 8%. Find the general partner's carried interest (a) with a hard hurdle and (b) with a soft hurdle applied through a 100% catch-up, showing the three steps of the distribution of profit in (b).",
+              "a": "Profit 18; hurdle amount 16. (a) Hard hurdle: 0.2 x (18 - 16) = 0.4. (b) Step 1: limited partners take the first 16. Step 2: the general partner takes 100% of the next amounts until it holds 20% of profit paid so far, which needs 4; available 2, so it takes 2. Step 3: the remaining 0 is split 80/20, giving the general partner 0. Total carried interest 2, which is 11.1% of profit (the catch-up was not completed). Marks: 2 for (a), 3 for (b).",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the difference between a deal-by-deal and a whole-of-fund distribution waterfall, and what a clawback provision does.",
+            "key_points": [
+              "Deal-by-deal (American): the general partner takes carried interest as each profitable deal is realised.",
+              "Whole-of-fund (European): carried interest is paid only after limited partners have received back their capital, and any hurdle, on the fund as a whole.",
+              "Deal-by-deal pays the general partner earlier and can overpay it if later deals lose money.",
+              "A clawback obliges the general partner to return carried interest already received if, over the fund's life, it has taken more than its agreed share of total profit.",
+              "Example: two deals of 50 each, the first returns 90 and the second 30 with 20% carry and no hurdle. Deal-by-deal pays 8 on the first deal; total profit is 20, so the entitlement is 4 and 4 is clawed back."
+            ]
+          }
+        },
+        {
+          "id": "u16",
+          "title": "Private capital, real assets, hedge funds and digital assets",
+          "pointer": "Alternative Investments: the learning modules on investments in private capital (equity and debt), real estate and infrastructure, natural resources, hedge funds, and the introduction to digital assets",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "What is the J-curve of a private equity fund, and what causes it?",
+              "a": "Net returns are negative in the early years and turn positive later. Fees and set-up costs are charged on committed capital from the start, while gains on investments are realised only years later."
+            },
+            {
+              "q": "Why do appraisal-based real estate indexes show lower volatility and lower correlation with shares than listed property shares do?",
+              "a": "Appraisals are infrequent and anchored on earlier values, which smooths the return series. The smoothing understates true risk and correlation."
+            }
+          ],
+          "worked": {
+            "q": "A limited partner pays capital calls of 40 million today and 30 million at the end of year 1, and receives 20 million at the end of year 3 and 50 million at the end of year 4. At the end of year 4 the remaining holdings are valued at 45 million. Find DPI, RVPI, TVPI and the internal rate of return, treating the residual value as a final cash flow.",
+            "steps": [
+              "Paid-in capital: 40 + 30 = 70. Distributions: 20 + 50 = 70.",
+              "DPI = 70/70 = 1.000; RVPI = 45/70 = 0.643; TVPI = 1.643.",
+              "Cash flows by year: -40, -30, 0, +20, +95 (the 50 distribution plus the 45 residual value).",
+              "Solve for the rate that sets their present value to zero: 15.70%."
+            ],
+            "answer": "DPI 1.000, RVPI 0.643, TVPI 1.643, internal rate of return 15.70%."
+          },
+          "faded": {
+            "q": "A property produces net operating income of 1.2 million a year and is valued at a capitalisation rate of 6%. It is financed with a 60% loan at 5%, interest only. Find the value, the debt service coverage ratio, the cash yield on equity, and the fall in equity value if the capitalisation rate rises to 7%.",
+            "given": [
+              "Value = 1.2/0.06 = 20 million; loan 12 million; equity 8 million; interest 0.6 million."
+            ],
+            "todo": [
+              "Coverage is net operating income over debt service; the cash yield is income after interest over equity.",
+              "Revalue at 7%, keep the loan at 12 million, and compare the new equity with 8 million."
+            ],
+            "answer": "Coverage 2.0; cash yield on equity 0.6/8 = 7.5%; new value 17.14 million, equity 5.14 million, a fall of 35.7% for a 14.3% fall in property value."
+          },
+          "form_a": [
+            {
+              "q": "A limited partner pays capital calls of USD 60 million today, USD 40 million at the end of year 1, and receives distributions of USD 10 million at the end of year 2, USD 30 million at the end of year 3, USD 70 million at the end of year 4. At the end of year 4 the remaining holdings are valued at USD 50 million. Find DPI, RVPI, TVPI and the internal rate of return, treating the residual value as a final cash flow.",
+              "a": "Paid-in capital 100. DPI = 110/100 = 1.100. RVPI = 50/100 = 0.500. TVPI = 1.600. Cash flows by year: -60, -40, +10, +30, +120; internal rate of return 15.41%. Only the DPI part is realised; the rest depends on the valuation of 50. Marks: 1 each for the three multiples, 2 for the internal rate of return.",
+              "points": 5
+            },
+            {
+              "q": "Crude oil trades at a spot price of 70.00 and an investor buys a futures contract at 72.00, fully collateralised with bills yielding 4% a year. 3 months later, close to expiry, the spot price and the futures price are both 71.00. Name the shape of the futures curve at the start, and split the investor's return into spot price return, roll return and collateral return.",
+              "a": "The futures price was above spot: contango. Futures price return = 71.00/72.00 - 1 = -1.389%. Spot return = 71.00/70.00 - 1 = 1.429%. Roll return = the difference = -2.817% (negative in contango). Collateral return = 4% x 3/12 = 1.000%. Total = -0.389%. Marks: 1 curve shape, 1 spot, 2 roll, 1 total.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A limited partner pays capital calls of USD 25 million today, USD 25 million at the end of year 2, and receives distributions of USD 15 million at the end of year 3, USD 40 million at the end of year 5. At the end of year 5 the remaining holdings are valued at USD 20 million. Find DPI, RVPI, TVPI and the internal rate of return, treating the residual value as a final cash flow.",
+              "a": "Paid-in capital 50. DPI = 55/50 = 1.100. RVPI = 20/50 = 0.400. TVPI = 1.500. Cash flows by year: -25, 0, -25, +15, 0, +60; internal rate of return 11.86%. Only the DPI part is realised; the rest depends on the valuation of 20. Marks: 1 each for the three multiples, 2 for the internal rate of return.",
+              "points": 5
+            },
+            {
+              "q": "Copper trades at a spot price of 90.00 and an investor buys a futures contract at 87.00, fully collateralised with bills yielding 6% a year. 2 months later, close to expiry, the spot price and the futures price are both 91.00. Name the shape of the futures curve at the start, and split the investor's return into spot price return, roll return and collateral return.",
+              "a": "The futures price was below spot: backwardation. Futures price return = 91.00/87.00 - 1 = 4.598%. Spot return = 91.00/90.00 - 1 = 1.111%. Roll return = the difference = 3.487% (positive in backwardation). Collateral return = 6% x 2/12 = 1.000%. Total = 5.598%. Marks: 1 curve shape, 1 spot, 2 roll, 1 total.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why index returns for hedge funds and private assets tend to overstate performance and understate risk.",
+            "key_points": [
+              "Survivorship bias: funds that fail or stop reporting drop out, leaving the better ones in the record.",
+              "Backfill and selection bias: funds choose whether and when to report, and add their earlier good history when they join.",
+              "Stale or appraisal-based pricing smooths returns, which lowers measured volatility and correlation with listed markets.",
+              "Illiquidity, leverage and option-like strategies create tail risk that standard deviation and a short history do not capture.",
+              "Returns are reported after fees that differ by investor, and interim private-fund returns depend on the manager's own valuations."
+            ]
+          }
+        },
+        {
+          "id": "u17",
+          "title": "Portfolio risk and return and the capital asset pricing model",
+          "pointer": "Portfolio Management: the two learning modules on portfolio risk and return",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "Why does the market pay a risk premium for systematic risk and not for the risk specific to one company?",
+              "a": "Company-specific risk can be removed at no cost by diversifying, so no one needs to be paid to bear it. Systematic risk remains in every diversified portfolio."
+            },
+            {
+              "q": "What does the slope of the capital allocation line measure?",
+              "a": "The extra expected return per unit of total risk of the risky portfolio: its Sharpe ratio."
+            }
+          ],
+          "worked": {
+            "q": "A portfolio puts 60% in a share fund (expected return 10%, standard deviation 20%) and 40% in a bond fund (expected return 5%, standard deviation 10%); the correlation is 0.3 and the risk-free rate is 2%. Find the expected return, standard deviation and Sharpe ratio.",
+            "steps": [
+              "Expected return: 0.6 x 10% + 0.4 x 5% = 8%.",
+              "Variance: 0.36 x 0.04 + 0.16 x 0.01 + 2 x 0.6 x 0.4 x 0.3 x 0.20 x 0.10 = 0.01888.",
+              "Standard deviation: square root = 13.74%, below the weighted average of 16% because the correlation is less than 1.",
+              "Sharpe ratio: (8% - 2%)/13.74% = 0.4367."
+            ],
+            "answer": "Expected return 8%, standard deviation 13.74%, Sharpe ratio 0.437."
+          },
+          "faded": {
+            "q": "A share has a covariance with the market of 0.027; the market's variance is 0.0225. The risk-free rate is 3% and the expected market return is 9%. An analyst forecasts a return of 11.5% for the share. Find its beta and required return, and say whether it plots above or below the security market line.",
+            "given": [
+              "Beta = covariance with the market / variance of the market = 0.027/0.0225 = 1.2."
+            ],
+            "todo": [
+              "Apply the capital asset pricing model to get the required return.",
+              "Compare the forecast with the required return and interpret the difference."
+            ],
+            "answer": "Required return 3% + 1.2 x 6% = 10.2%. The forecast is 1.3% higher, so the share plots above the line and looks undervalued."
+          },
+          "form_a": [
+            {
+              "q": "A portfolio puts 50% in asset 1 (expected return 12%, standard deviation 25%) and the rest in asset 2 (expected return 6%, standard deviation 8%); the correlation is 0.2. The risk-free rate is 3%. Find the portfolio's expected return, standard deviation and Sharpe ratio. Then find the weight in this portfolio, with the rest lent or borrowed at the risk-free rate, that gives a standard deviation of 9%, and the expected return of that mix.",
+              "a": "Expected return 9.00%. Variance = 0.5^2 x 0.25^2 + 0.5^2 x 0.08^2 + 2 x 0.5 x 0.5 x 0.2 x 0.25 x 0.08 = 0.019225; standard deviation 13.87%. Sharpe ratio = (0.0900 - 0.03)/0.1387 = 0.4327. Weight = 0.09/0.1387 = 0.6491 (lending 35.1% at the risk-free rate); expected return = 0.03 + 0.6491 x (0.0900 - 0.03) = 6.89%. Marks: 1 return, 2 standard deviation, 1 Sharpe ratio, 1 mix.",
+              "points": 5
+            },
+            {
+              "q": "Over the same period a fund returned 12% with a standard deviation of 18% and a beta of 1.1; the market returned 10% with a standard deviation of 15%; the risk-free rate was 3%. Compute the fund's Sharpe ratio, Treynor ratio, Jensen's alpha and M-squared, and say whether it beat the market on a risk-adjusted basis by each measure.",
+              "a": "Sharpe = (0.12 - 0.03)/0.18 = 0.5000, against the market's 0.4667. Treynor = (0.12 - 0.03)/1.1 = 0.0818, against the market's 0.0700. Jensen's alpha = 0.12 - (0.03 + 1.1 x 0.07) = 1.30%. M-squared = 0.03 + 0.5000 x 0.15 = 10.50%, which is 0.50% relative to the market. Total-risk measures (Sharpe, M-squared): beat the market. Systematic-risk measures (Treynor, alpha): beat the market. Marks: 1 for each of the four measures, 1 for the verdicts.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A portfolio puts 70% in asset 1 (expected return 9%, standard deviation 18%) and the rest in asset 2 (expected return 4%, standard deviation 6%); the correlation is -0.1. The risk-free rate is 2%. Find the portfolio's expected return, standard deviation and Sharpe ratio. Then find the weight in this portfolio, with the rest lent or borrowed at the risk-free rate, that gives a standard deviation of 16%, and the expected return of that mix.",
+              "a": "Expected return 7.50%. Variance = 0.7^2 x 0.18^2 + 0.3^2 x 0.06^2 + 2 x 0.7 x 0.3 x (-0.1) x 0.18 x 0.06 = 0.015746; standard deviation 12.55%. Sharpe ratio = (0.0750 - 0.02)/0.1255 = 0.4383. Weight = 0.16/0.1255 = 1.2751 (borrowing 27.5% at the risk-free rate); expected return = 0.02 + 1.2751 x (0.0750 - 0.02) = 9.01%. Marks: 1 return, 2 standard deviation, 1 Sharpe ratio, 1 mix.",
+              "points": 5
+            },
+            {
+              "q": "Over the same period a fund returned 11% with a standard deviation of 24% and a beta of 0.8; the market returned 9% with a standard deviation of 16%; the risk-free rate was 2%. Compute the fund's Sharpe ratio, Treynor ratio, Jensen's alpha and M-squared, and say whether it beat the market on a risk-adjusted basis by each measure.",
+              "a": "Sharpe = (0.11 - 0.02)/0.24 = 0.3750, against the market's 0.4375. Treynor = (0.11 - 0.02)/0.8 = 0.1125, against the market's 0.0700. Jensen's alpha = 0.11 - (0.02 + 0.8 x 0.07) = 3.40%. M-squared = 0.02 + 0.3750 x 0.16 = 8.00%, which is -1.00% relative to the market. Total-risk measures (Sharpe, M-squared): lagged the market. Systematic-risk measures (Treynor, alpha): beat the market. Marks: 1 for each of the four measures, 1 for the verdicts.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why adding shares to a portfolio lowers its risk only up to a point, and how the capital market line and the security market line differ.",
+            "key_points": [
+              "Portfolio variance depends on the covariances between holdings; with correlations below 1 the portfolio's risk is less than the weighted average of the holdings' risks.",
+              "As the number of holdings grows, company-specific risk averages out and risk approaches the average covariance, which is systematic risk.",
+              "Systematic risk cannot be diversified away and is measured by beta.",
+              "The capital market line plots expected return against total risk and holds only for efficient portfolios, which mix the market portfolio with the risk-free asset.",
+              "The security market line plots expected return against beta and holds for every security and portfolio; a point above it signals a positive alpha."
+            ]
+          }
+        },
+        {
+          "id": "u18",
+          "title": "Portfolio planning, behavioural biases and risk management",
+          "pointer": "Portfolio Management: the learning modules on the portfolio management overview, basics of portfolio planning and construction, the behavioural biases of individuals, and the introduction to risk management",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 7,
+          "pre": [
+            {
+              "q": "A client is willing to take high risk but has a short horizon and large fixed spending needs. Which governs the risk tolerance written into the investment policy statement?",
+              "a": "The lower of the two: here the limited ability to take risk. Willingness above ability is not acted on; the adviser explains the gap to the client."
+            },
+            {
+              "q": "How do cognitive errors and emotional biases differ in how an adviser should respond to them?",
+              "a": "Cognitive errors come from faulty reasoning or information processing and can often be corrected with education and better information. Emotional biases come from feelings and are harder to correct, so the adviser more often has to adapt to them."
+            }
+          ],
+          "worked": {
+            "q": "An investor has a portfolio of EUR 2,000,000 and needs EUR 70,000 a year in today's money, after costs of 0.5% a year, with expected inflation of 2%. Find the required nominal return, by adding and by compounding.",
+            "steps": [
+              "Real spending rate: 70,000/2,000,000 = 3.5%.",
+              "Adding: 3.5% + 2.0% + 0.5% = 6.0%.",
+              "Compounding: 1.035 x 1.02 x 1.005 - 1 = 6.10%.",
+              "The compounded figure is the more exact; the gap grows with the size of the components."
+            ],
+            "answer": "About 6.0% by adding and 6.10% by compounding."
+          },
+          "faded": {
+            "q": "A portfolio of 1,000,000 has a policy of 60% shares and 40% bonds with a band of plus or minus 5 percentage points. Shares then return +20% and bonds -5%. Is the band breached, and what trade restores the policy weights?",
+            "given": [
+              "Shares 600,000 x 1.20 = 720,000; bonds 400,000 x 0.95 = 380,000; total 1,100,000."
+            ],
+            "todo": [
+              "Compute the new share weight and compare it with the band of 55% to 65%.",
+              "Find the share holding that is 60% of the new total and the trade needed to reach it."
+            ],
+            "answer": "Share weight 65.45%, outside the band. Target shares 660,000: sell 60,000 of shares and buy bonds."
+          },
+          "form_a": [
+            {
+              "q": "A foundation has a portfolio of USD 50,000,000 and must spend USD 2,000,000 a year in today's money while keeping the portfolio's real value. Expected inflation is 2.5% and costs are 0.4% a year. Find the required nominal return, both by adding and by compounding. Its policy is 70% shares and 30% bonds with a rebalancing band of plus or minus 5 percentage points. After a year in which shares return -20% and bonds +4% (ignore spending), is the band breached, and what trade restores the policy weights?",
+              "a": "Spending rate 4.00%. Required return: 4.00% + 2.5% + 0.4% = 6.90% by adding; 1.0400 x 1.025 x 1.004 - 1 = 7.03% by compounding. Shares 28,000,000, bonds 15,600,000, total 43,600,000; share weight 64.22%, which is outside the band of 65% to 75%. Buy USD 2,520,000 of shares and sell bonds to return to 70%. Marks: 2 required return, 2 weight and band test, 1 trade.",
+              "points": 5
+            },
+            {
+              "q": "A client keeps school-fee money in one account in cash and what he calls play money in a second account in speculative shares. He never looks at the two together, and the combined share weight is far above the limit in his investment policy statement. In the second account he refuses to sell a share that is down 40% until it gets back to what he paid, while he sells winners quickly. Name the two biases, classify each as a cognitive error or an emotional bias, and give one fitting response to each.",
+              "a": "First: mental accounting, a cognitive error (information processing); the money is treated differently by label and not as one portfolio. Response: show the combined allocation and its risk against the policy limit. Second: loss aversion, shown as the disposition effect (holding losers, selling winners), an emotional bias. Response: it is hard to remove, so agree rules in advance such as a sell discipline, and judge each holding on its prospects and not on its purchase price. Marks: 1 for each bias named, 1 for each classification, 1 for two fitting responses.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A foundation has a portfolio of USD 80,000,000 and must spend USD 3,600,000 a year in today's money while keeping the portfolio's real value. Expected inflation is 2.0% and costs are 0.5% a year. Find the required nominal return, both by adding and by compounding. Its policy is 50% shares and 50% bonds with a rebalancing band of plus or minus 5 percentage points. After a year in which shares return +30% and bonds -4% (ignore spending), is the band breached, and what trade restores the policy weights?",
+              "a": "Spending rate 4.50%. Required return: 4.50% + 2.0% + 0.5% = 7.00% by adding; 1.0450 x 1.020 x 1.005 - 1 = 7.12% by compounding. Shares 52,000,000, bonds 38,400,000, total 90,400,000; share weight 57.52%, which is outside the band of 45% to 55%. Sell USD 6,800,000 of shares and buy bonds to return to 50%. Marks: 2 required return, 2 weight and band test, 1 trade.",
+              "points": 5
+            },
+            {
+              "q": "After three profitable trades a client sells her diversified fund, puts the money into four technology shares, trades every week and says her picks cannot miss. Separately, when choosing a pension option she picks the plan described as having a 90% chance of meeting her goal and rejects the identical plan described as having a 10% chance of a shortfall. Name the two biases, classify each as a cognitive error or an emotional bias, and give one fitting response to each.",
+              "a": "First: overconfidence (with illusion of control), an emotional bias; she overrates her skill on a small sample and underrates risk. Response: keep a record of every trade and compare results with a benchmark after costs, and set concentration limits. Second: framing bias, a cognitive error (information processing); the same facts lead to different choices depending on wording. Response: restate the choices in neutral, identical terms and look at outcomes, not descriptions. Marks: 1 for each bias named, 1 for each classification, 1 for two fitting responses.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the main parts of a risk management framework for an investment organisation and the ways a risk can be handled once it is measured.",
+            "key_points": [
+              "Risk governance: the board sets the organisation's goals and its risk tolerance, top down.",
+              "Risk identification and measurement: financial risks (market, credit, liquidity) and non-financial risks (operational, legal, model, settlement), with measures such as standard deviation, beta, duration and value at risk.",
+              "Risk budgeting: the tolerated total is allocated across activities or managers.",
+              "Risks are then modified: avoided, accepted (self-insured, with diversification), transferred (insurance) or shifted (derivatives).",
+              "Monitoring, reporting and review close the loop; the aim is to take the risks the organisation is paid for and suited to, not to minimise risk."
+            ]
+          }
+        },
+        {
+          "id": "u19",
+          "title": "Ethics: the Code and Standards I to III",
+          "pointer": "Ethical and Professional Standards: the learning modules on ethics and trust in the investment profession, the Code of Ethics and Standards of Professional Conduct, and the guidance for Standards I (Professionalism), II (Integrity of Capital Markets) and III (Duties to Clients)",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 9,
+          "pre": [
+            {
+              "q": "A member works in a country whose securities law is less strict than the Code and Standards. Which must she follow, and under which Standard?",
+              "a": "The stricter of the two, here the Code and Standards. Standard I(A) Knowledge of the Law."
+            },
+            {
+              "q": "What makes information material, and what makes it nonpublic?",
+              "a": "Material: disclosing it would probably move the security's price, or a reasonable investor would want to know it before deciding. Nonpublic: it has not been made available to the market in general."
+            }
+          ],
+          "worked": {
+            "q": "In an airport lounge an analyst overhears the finance chief of a company he covers say on the phone that quarterly earnings, to be announced next week, will fall 30% short of guidance. He cuts his rating to sell and phones his clients. Which Standard applies, is it violated, and what should he have done?",
+            "steps": [
+              "Is the information material? Yes: a large earnings shortfall would move the price.",
+              "Is it nonpublic? Yes: it will not be announced until next week.",
+              "How he came by it does not matter; possessing it is enough.",
+              "He acted on it and caused others to act, which Standard II(A) Material Nonpublic Information forbids.",
+              "Correct conduct: do not trade or change the rating on that basis, tell the firm's compliance function, and if possible urge the company to disclose."
+            ],
+            "answer": "Standard II(A) Material Nonpublic Information is violated. He should have held the rating, informed compliance and encouraged public disclosure."
+          },
+          "faded": {
+            "q": "An analyst studies a retailer's public filings, counts cars in its parking lots, and talks to several suppliers, each of whom gives a small, individually unimportant detail about orders. She concludes that sales will fall and issues a sell recommendation before results. Has she violated a Standard?",
+            "given": [
+              "None of the supplier details is material on its own, and the filings and car counts are public or her own observation."
+            ],
+            "todo": [
+              "Decide whether a conclusion built from public information and nonmaterial nonpublic details is itself forbidden.",
+              "Name the Standard that covers the case and the record she should keep."
+            ],
+            "answer": "No violation of Standard II(A) Material Nonpublic Information: this is the mosaic theory. She should keep the records that support the conclusion, as Standard V(C) Record Retention requires."
+          },
+          "form_a": [
+            {
+              "q": "A portfolio manager receives a small allocation of an oversubscribed initial public offering. She gives all of it to her three largest accounts, which pay performance fees, and to her own personal account. Several smaller accounts for which the issue is equally suitable receive nothing. Name the Standard chiefly violated, a second Standard also violated, and the correct allocation.",
+              "a": "Chiefly Standard III(B) Fair Dealing: suitable clients must be treated fairly, and favouring accounts by size or fee is not fair. Also Standard VI(B) Priority of Transactions: her own account took shares ahead of clients. Correct: allocate pro rata by order size among all accounts for which the issue is suitable, under a written allocation policy disclosed to clients, and take nothing for her own account while client demand is unfilled. Marks: 2 for III(B) with reason, 1 for VI(B), 2 for the correct allocation.",
+              "points": 5
+            },
+            {
+              "q": "A mining company invites an analyst to inspect a mine that no commercial airline serves. The company flies him there on its chartered aircraft, then pays for three nights at a resort and golf for him and his spouse. He writes a favourable report and does not tell his employer who paid. Name the Standard, say which parts of the trip are acceptable and which are not, and say what he should have done.",
+              "a": "Standard I(B) Independence and Objectivity. The charter flight to a site with no commercial service is acceptable (best practice is still for his own firm to pay where it can). The resort stay, the golf and the spouse's costs are gifts that could reasonably be expected to compromise his objectivity, so accepting them is a violation. He should have declined or paid for them himself and told his employer about the arrangements. Marks: 2 Standard, 2 the split between acceptable and not, 1 remedy.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "An adviser's client is a retired teacher whose written investment policy statement names income and preservation of capital as objectives and a low tolerance for risk. The adviser moves 40% of the portfolio into a leveraged fund that tracks a single technology index, because he expects high returns, and the client agrees by phone. Name the Standard, say whether the client's verbal agreement cures the problem, and say what the adviser should have done.",
+              "a": "Standard III(C) Suitability is violated. The investment must be judged against the client's written objectives and constraints and in the context of the whole portfolio; a leveraged, concentrated position does not fit income and capital preservation with low risk tolerance. Verbal consent does not cure it. He should have reviewed the client's circumstances, updated the policy statement only if they had truly changed, and otherwise not made the investment. Marks: 2 Standard, 1 consent does not cure, 2 correct conduct.",
+              "points": 5
+            },
+            {
+              "q": "A fund manager's marketing brochure reproduces four paragraphs of a broker's research report word for word without naming the source, and tells prospects that the equity fund has a guaranteed annual return of 6%. Name the Standard, list the two separate violations, and say how each would be put right.",
+              "a": "Standard I(C) Misrepresentation, twice. First, plagiarism: copying another's work without acknowledgement; remedy: name the author and source or write original text. Second, guaranteeing the return on an investment that is inherently risky; remedy: remove the guarantee and describe expected returns and risks accurately. Marks: 1 Standard, 2 for each violation with its remedy.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the mosaic theory and where its protection ends.",
+            "key_points": [
+              "An analyst may reach a material conclusion by combining public information with nonmaterial nonpublic information.",
+              "Acting on such a conclusion does not violate Standard II(A) Material Nonpublic Information, even though the conclusion itself would be material if the company announced it.",
+              "The protection ends as soon as any single input is both material and nonpublic.",
+              "Information is not public merely because it was told to a group of analysts; selective disclosure leaves it nonpublic.",
+              "The analyst should keep records of the sources and reasoning, to show how the conclusion was reached."
+            ]
+          }
+        },
+        {
+          "id": "u20",
+          "title": "Ethics: Standards IV to VII",
+          "pointer": "Ethical and Professional Standards: the guidance for Standards IV (Duties to Employers), V (Investment Analysis, Recommendations, and Actions), VI (Conflicts of Interest) and VII (Responsibilities as a CFA Institute Member or CFA Candidate)",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 9,
+          "pre": [
+            {
+              "q": "A member wants to do paid consulting in her spare time for a company that competes with her employer. What must she do first, and which Standard says so?",
+              "a": "Tell her employer the nature, duration and pay of the work and get its consent before starting. Standard IV(A) Loyalty; the pay itself also falls under Standard IV(B) Additional Compensation Arrangements, which requires written consent."
+            },
+            {
+              "q": "A person has passed the Level I exam and is registered for Level II. How may she describe herself, and which Standard governs this?",
+              "a": "As a Level II candidate in the CFA Program, and she may state that she passed Level I. She may not use a partial designation or imply a credential. Standard VII(B) Reference to CFA Institute, the CFA Designation, and the CFA Program."
+            }
+          ],
+          "worked": {
+            "q": "A portfolio manager plans to start her own firm. While still employed she registers the new company in the evenings, copies her employer's client list with contact details to a private drive, and emails her largest clients to ask them to follow her. Which Standard applies and which of the three acts violate it?",
+            "steps": [
+              "The Standard is IV(A) Loyalty: while employed she must act for the benefit of her employer.",
+              "Preparing to leave in her own time, such as registering a company, is allowed provided it does not conflict with her duties.",
+              "The client list is the employer's property; copying it is misappropriation and a violation.",
+              "Soliciting the employer's clients before leaving is a violation.",
+              "After she leaves, and absent a non-compete agreement, she may contact former clients using public sources, not the copied list."
+            ],
+            "answer": "Standard IV(A) Loyalty. Registering the company is permitted; copying the client list and soliciting clients before leaving both violate it."
+          },
+          "faded": {
+            "q": "A desk head is told that one of his traders may be buying for a personal account just before large client orders. He speaks to the trader, who promises it will not happen again, and takes no further step. Has the desk head met his duties?",
+            "given": [
+              "The Standard is IV(C) Responsibilities of Supervisors: a supervisor must make reasonable efforts to see that those under his supervision comply."
+            ],
+            "todo": [
+              "Decide whether accepting the trader's assurance is a reasonable response to a suspected violation.",
+              "List what the supervisor should do at once."
+            ],
+            "answer": "No: Standard IV(C) Responsibilities of Supervisors is violated. He should investigate promptly, restrict or monitor the trader's activity until the inquiry ends, and report under the firm's procedures. The trader's conduct itself falls under Standard VI(B) Priority of Transactions."
+          },
+          "form_a": [
+            {
+              "q": "An analyst issues a buy report on a biotechnology company. His only sources are one conversation with its management and the output of a vendor's valuation model whose assumptions he has not examined. The report states that regulatory approval will come next year and does not mention what happens to the share if it does not. Name the two Standards violated and the reason for each.",
+              "a": "Standard V(A) Diligence and Reasonable Basis: one management conversation and an unexamined third-party model are not adequate research; he must understand a model's assumptions and limits before relying on it. Standard V(B) Communication with Clients and Prospective Clients: approval is his opinion and is presented as fact, and the report omits a significant risk. Marks: 1 for each Standard, 1 for each reason, 1 for stating what a compliant report would contain (opinion labelled as such and the main risks).",
+              "points": 5
+            },
+            {
+              "q": "A financial adviser sends clients who need wills to an estate lawyer, who pays him 10% of the fees those clients generate. The adviser has told neither his employer nor the clients. Name the Standard and say exactly what must be disclosed, to whom and when.",
+              "a": "Standard VI(C) Referral Fees. He must disclose to his employer and to each client or prospective client, before they act on the referral, that he is paid for it, and the nature and estimated value of the payment, so that they can judge his objectivity and the full cost of the service. Marks: 2 Standard, 1 to whom, 1 when, 1 what.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A research team of five issues a sell recommendation reached by a documented process that included each member's analysis. One member, a charterholder, would have rated the share a hold, but she regards the process as sound and the conclusion as having a reasonable basis. The report carries all five names. Has she violated a Standard by leaving her name on it?",
+              "a": "No. Under Standard V(A) Diligence and Reasonable Basis a member need not agree with a group conclusion; she may keep her name on the report if she believes the process was sound and the recommendation has a reasonable and adequate basis. She should document her difference of opinion with the team, and may ask for her name to be removed if she does not accept the basis. Marks: 2 for no violation, 2 for the reason under V(A), 1 for documenting the dissent.",
+              "points": 5
+            },
+            {
+              "q": "A portfolio manager decides that his client funds will start buying a thinly traded share the next morning. That evening he buys the share in his spouse's account, in which he has a beneficial interest and which is not a client of the firm. Name the Standard, explain why the spouse's account is caught, and say what he should have done.",
+              "a": "Standard VI(B) Priority of Transactions. Client transactions take priority over trades in which a member has beneficial ownership, and an account of a spouse in which he has an interest counts as his own; trading ahead of the client orders is front-running. He should have waited until the client orders were complete and followed the firm's pre-clearance and reporting rules for personal trading. Marks: 2 Standard, 1 beneficial ownership, 2 correct conduct.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what Standard VII(A) and Standard VII(B) allow and forbid for a candidate who has just sat an exam and for a charterholder describing the designation.",
+            "key_points": [
+              "Standard VII(A) Conduct as Participants in CFA Institute Programs forbids anything that compromises the integrity of the exams, including cheating and disclosing exam content.",
+              "A candidate may not reveal specific questions or the topics that were or were not tested, in any forum.",
+              "A candidate or member may still express opinions about CFA Institute and the programme; disagreement is not a violation.",
+              "Standard VII(B) Reference to CFA Institute, the CFA Designation, and the CFA Program forbids misrepresenting or exaggerating what membership, the designation or candidacy means, such as implying superior performance.",
+              "The designation may be used only by a charterholder in good standing (dues paid and the annual professional conduct statement filed); candidacy may be stated only while registered for an exam, and no partial designation exists."
+            ]
+          }
+        },
+        {
+          "id": "u21",
+          "title": "Ethics: the Global Investment Performance Standards and applying the Standards",
+          "pointer": "Ethical and Professional Standards: the learning modules introducing the Global Investment Performance Standards (GIPS) and on ethics application",
+          "book_exercises": "The practice problems at the end of each learning module named in the pointer.",
+          "hours": 8,
+          "pre": [
+            {
+              "q": "Who can claim compliance with the GIPS standards: a firm, a composite, a fund or an individual manager?",
+              "a": "Only a firm (or asset owner), and only for the firm as a whole. A single composite, product or person cannot claim compliance."
+            },
+            {
+              "q": "Is verification required for a firm to claim GIPS compliance, and what does verification cover?",
+              "a": "No, it is voluntary. An independent third party tests, for the whole firm, whether composite and fund policies meet the requirements and whether calculation and presentation procedures are designed and implemented to comply. It does not vouch for any single composite's numbers."
+            }
+          ],
+          "worked": {
+            "q": "A portfolio is worth 100 million at the start of a month. On day 10 it is worth 104 million just before a client adds 20 million. At month end it is worth 127.1 million. Find the time-weighted return and say why performance standards ask for this measure.",
+            "steps": [
+              "Split the month at the external cash flow.",
+              "Sub-period 1: 104/100 - 1 = 4.0%.",
+              "Sub-period 2 starts at 104 + 20 = 124: 127.1/124 - 1 = 2.5%.",
+              "Link the sub-periods: 1.04 x 1.025 - 1 = 6.60%.",
+              "The client, not the manager, decided the size and timing of the contribution, so it should not affect the measured result."
+            ],
+            "answer": "Time-weighted return 6.60%."
+          },
+          "faded": {
+            "q": "A firm that claims GIPS compliance builds its balanced composite as follows: it removes two portfolios that performed badly and were closed last year from the composite's history, and it leaves out a portfolio whose client dictates every trade. Which of the two choices is acceptable?",
+            "given": [
+              "A composite must include all actual, fee-paying, discretionary portfolios managed to the composite's strategy."
+            ],
+            "todo": [
+              "Decide whether a closed portfolio's past returns stay in the composite's history.",
+              "Decide whether a portfolio whose client dictates the trades is discretionary."
+            ],
+            "answer": "Removing the closed portfolios is not acceptable: their returns must stay in the history up to the last full period they were managed, or the record suffers from survivorship bias. Leaving out the client-directed portfolio is acceptable, because it is non-discretionary."
+          },
+          "form_a": [
+            {
+              "q": "A composite holds three portfolios with starting values of 50, 30, 20 million and returns for the quarter of +4.0%, +6.0%, -1.0%. Find the composite return, weighting by starting value. Separately, a portfolio is worth USD 80.0 million at the start of a month, USD 78.4 million just before a client contribution of USD 20.0 million, and USD 101.35 million at month end. Find its time-weighted return for the month.",
+              "a": "Composite return = (50 x 4.0 + 30 x 6.0 + 20 x -1.0)/100 = 3.60%. Sub-period 1: 78.4/80.0 - 1 = -2.00%. Sub-period 2 starts at 98.4: 101.35/98.4 - 1 = 3.00%. Time-weighted return = 0.9800 x 1.0300 - 1 = 0.94%. Marks: 2 composite return, 1 each sub-period, 1 linked return.",
+              "points": 5
+            },
+            {
+              "q": "An asset manager's advertisement says that its global equity composite is GIPS compliant, although the firm's other composites do not follow the standards, and illustrates its record with the returns of its five best-performing accounts, described as representative. Identify what is wrong with the compliance claim and which Standard of Professional Conduct the performance illustration violates.",
+              "a": "The compliance claim is invalid: compliance is claimed by a firm for the whole firm, never for one composite, and partial compliance cannot be claimed. The illustration violates Standard III(D) Performance Presentation, which requires performance information to be fair, accurate and complete; hand-picked best accounts are not representative. The false compliance claim is also a misrepresentation under Standard I(C) Misrepresentation. A fair presentation would show the composite of all similar accounts, including closed ones. Marks: 2 firm-wide claim, 2 Standard III(D) with reason, 1 remedy or I(C).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A composite holds three portfolios with starting values of 40, 35, 25 million and returns for the quarter of -2.0%, +3.0%, +5.0%. Find the composite return, weighting by starting value. Separately, a portfolio is worth USD 60.0 million at the start of a month, USD 63.0 million just before a client withdrawal of USD 15.0 million, and USD 47.04 million at month end. Find its time-weighted return for the month.",
+              "a": "Composite return = (40 x -2.0 + 35 x 3.0 + 25 x 5.0)/100 = 1.50%. Sub-period 1: 63.0/60.0 - 1 = 5.00%. Sub-period 2 starts at 48.0: 47.04/48.0 - 1 = -2.00%. Time-weighted return = 1.0500 x 0.9800 - 1 = 2.90%. Marks: 2 composite return, 1 each sub-period, 1 linked return.",
+              "points": 5
+            },
+            {
+              "q": "A portfolio manager leaves a GIPS-compliant firm. His new personal brochure says that he is GIPS compliant and shows the old firm's composite record as his own performance, without saying where it was earned or that he was one of a team of four, and using files he took without permission. Identify what is wrong with the compliance claim and which Standards of Professional Conduct the performance record and the files violate.",
+              "a": "An individual cannot claim GIPS compliance; only a firm can. Showing the record as his own violates Standard III(D) Performance Presentation (and is a misrepresentation under Standard I(C) Misrepresentation): he must state that it was earned at the former firm and describe his actual role. Taking the performance files without the employer's permission violates Standard IV(A) Loyalty, because the records are the employer's property. Marks: 1 individual cannot claim, 2 Standard III(D) with the required disclosures, 2 Standard IV(A) with reason.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why the GIPS standards exist and name their main requirements for a firm that wants to claim compliance.",
+            "key_points": [
+              "They exist so that prospective clients can compare managers' records, which requires fair representation and full disclosure and removes cherry-picking of accounts and periods.",
+              "Compliance is voluntary and is claimed for the whole firm as held out to clients, not for a product or person.",
+              "All actual, fee-paying, discretionary portfolios must be placed in at least one composite defined by strategy, with membership rules set in advance.",
+              "Returns are time-weighted for most portfolios, and the record builds to at least ten years.",
+              "Verification by an independent third party is recommended and not required; where local law conflicts with the standards, the firm follows the law and discloses the conflict."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "standards_handbook",
+      "title": "Standards of Practice Handbook",
+      "authors": "CFA Institute",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The full guidance and worked cases behind Standards I to VII, consulted when an ethics unit or a missed mock question needs the official reasoning."
+    },
+    {
+      "id": "ba_ii_plus_guidebook",
+      "title": "BA II Plus Calculator Guidebook",
+      "authors": "Texas Instruments",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The key sequences for the time value, cash flow, interest conversion and statistics worksheets that the calculator drills in the recitations rely on."
+    },
+    {
+      "id": "bacon_performance",
+      "title": "Practical Portfolio Performance Measurement and Attribution",
+      "authors": "Carl R. Bacon",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Named in the course outline for return calculation and Brinson-Fachler attribution in the spreadsheet labs; it goes beyond what the Level I exam asks."
+    }
+  ]
+}

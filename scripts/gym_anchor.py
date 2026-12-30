@@ -195,7 +195,7 @@ def check_lines(prefix: str, lines: list[dict], online: bool = False) -> tuple[l
             born = round_time(b["round"])
             if born > ts + CLOCK_SLACK:
                 problems.append(f"{where}: claims {line['timestamp_utc']} but contains a beacon value first published at {born:%Y-%m-%dT%H:%M:%SZ}")
-            if line.get("evidence") in ("timed", "traced") and line.get("kind") == "study":
+            if line.get("evidence") in ("timed", "traced") and line.get("kind") in ("study", "mastery"):
                 start = ts - timedelta(minutes=float(line.get("duration_min", 0.0)))
                 if abs(born - start) > START_WINDOW:
                     problems.append(f"{where}: beacon is {abs(born - start).total_seconds():.0f} s away from the claimed session start")

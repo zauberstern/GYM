@@ -46,5 +46,6 @@
 
 - **Pass bar:** CFA Level I exam passed.
 - **Readiness check before the outside assessment:** Two full mock exams at 70% or higher.
+- **Reading units and tests:** [`reading/FIN-502/`](../reading/FIN-502/README.md). Each core source is split into units with a closed-book test; `make reading` shows which are open.
 - **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
 - **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#fin-502).

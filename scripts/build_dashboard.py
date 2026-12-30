@@ -37,6 +37,8 @@ HANDBOOK = [
     ("03_assessment_guide.pdf", "Assessment guide", "Assessment weeks, mock exams and oral exam rubric"),
     ("04_methods_and_verification.pdf", "Methods and verification", "Study methods with sources; what the logs can show"),
     ("05_advanced_courses.pdf", "Advanced courses", "The mathematics foundation and the four electives"),
+    ("06_problem_sets.pdf", "Problem sets", "Every reading unit: questions before reading, a worked and a faded problem, two closed-book test forms"),
+    ("07_answer_keys.pdf", "Answer keys", "Marking keys for both test forms of every reading unit"),
 ]
 
 # One palette for every output: midnight and gold for the university, paper and ink for reading.
@@ -292,6 +294,10 @@ def render_readme(stats: dict) -> str:
     )
     scale_block = "\n".join(f"- {x}" for x in scale_sentences(stats))
     xp = stats_xp_rules(stats)
+    reading_table = "\n".join(
+        f"| [`{code}`](reading/{code}/README.md) | {core} | {ref} | {out} | {units} | {g(hours)} | {passed} | {kept} |"
+        for code, core, ref, out, units, hours, passed, kept in reading_rows(stats)
+    )
 
     recent = [b for b in stats["recent"]]
     if recent:
@@ -366,6 +372,16 @@ Scheduled in quarters 5 to 8, after the foundation. See the [schedule](00_SCHEDU
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
 {table('advanced')}
 
+## Reading
+
+A source counts as read here only when each of its units has been passed twice with the book closed: once on a test form the public beacon picks, and again on the other form at least {stats['reading']['rule']['retest_gap_days']} days later. A sitting is {stats['reading']['sitting_max']} points, and {stats['reading']['pass_points']} passes. {reading_sentence(stats)}
+
+| Course | Core sources | Reference | Set aside | Units | Hours | Passed | Retained |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{reading_table}
+
+The sources, units and tests are in [`reading/`](reading/README.md); the order to read them in is [`reading/PLAN.md`](reading/PLAN.md). Self-marked sittings show practice; they are not an outside result.
+
 ## How this compares
 
 {scale_block}
@@ -429,7 +445,27 @@ def stats_xp_rules(stats: dict) -> str:
     ph = x["per_hour"]
     return (f"XP per logged hour: {ph['traced']} traced, {ph['timed']} timed, {ph['self_reported']} self-reported. "
             f"{x['per_card_review']} per card review, {x['per_timed_mock']} per timed mock, {x['per_note']} per published note, "
-            f"{x['per_unit_earned']} per unit earned from an outside result. {x['over_cap']}")
+            f"{x['per_unit_earned']} per unit earned from an outside result. "
+            f"{x['per_unit_passed']} per reading unit passed closed-book, {x['per_unit_retained']} more when it is passed again on the other form, "
+            f"{x['per_mixed_set']} per mixed set passed. {x['reading_rule']} {x['over_cap']}")
+
+
+def reading_sentence(stats: dict) -> str:
+    r = stats["reading"]
+    bank = ("The problem bank's hash is on the commitment register." if r["bank_registered"]
+            else "The problem bank's hash is not on the commitment register yet, so sittings earn no XP until `make syllabus` is run.")
+    return (f"{r['core']} of the {r['sources']} listed sources are core reading, split into {r['units']} units of {r['hours']:,g} hours in all. "
+            f"{r['passed']} unit(s) passed closed-book, {r['retained']} passed again on the other form at least {r['rule']['retest_gap_days']} days later, "
+            f"{r['due']} due for that second sitting. {bank}")
+
+
+def reading_rows(stats: dict) -> list[tuple]:
+    rows = []
+    for c in stats["courses"]:
+        r = stats["reading"]["courses"].get(c["code"])
+        if r:
+            rows.append((c["code"], r["core"], r["reference"], r["out"], r["units"], r["hours"], r["passed"], r["retained"]))
+    return rows
 
 
 # ----------------------------------------------------------------------------- site
@@ -614,6 +650,11 @@ def render_html(stats: dict) -> str:
     else:
         log_block = '<p class="empty">The session log has no entries yet.</p>'
 
+    reading_html = "".join(
+        f'<tr><td class="code"><a href="{blob}reading/{e(code)}/README.md">{e(code)}</a></td><td class="num">{core}</td><td class="num">{ref}</td><td class="num">{out}</td>'
+        f'<td class="num">{units}</td><td class="num">{g(hours)}</td><td class="num">{passed}</td><td class="num">{kept}</td></tr>'
+        for code, core, ref, out, units, hours, passed, kept in reading_rows(stats)
+    )
     books = "".join(f'<tr><td><a href="handbook/{e(name)}">{e(title)}</a></td><td>{e(desc)}</td></tr>' for name, title, desc in HANDBOOK if (HANDBOOK_DIR / name).exists())
     tiers = "".join(f"<tr><td class='code'>{e(k)}</td><td>{e(v)}</td></tr>" for k, v in stats["evidence_tiers"].items())
     end = anchor_date(stats)
@@ -642,7 +683,7 @@ def render_html(stats: dict) -> str:
   <p class="state">{e(state_sentence(stats))}</p>
   <p class="asof">Generated from the ledger as it stood on {end.strftime('%d %B %Y')}.</p>
   <nav>
-    <a href="#standing">Standing</a><a href="#courses">Courses</a><a href="#record">Record</a><a href="#evidence">Evidence</a><a href="#scale">Scale</a><a href="#week">This week</a><a href="#log">Session log</a><a href="#handbook">Handbook</a><a href="#check">Check it yourself</a>
+    <a href="#standing">Standing</a><a href="#courses">Courses</a><a href="#record">Record</a><a href="#reading">Reading</a><a href="#evidence">Evidence</a><a href="#scale">Scale</a><a href="#week">This week</a><a href="#log">Session log</a><a href="#handbook">Handbook</a><a href="#check">Check it yourself</a>
     <a href="{e(p['repo_url'])}">Repository</a>
   </nav>
 
@@ -659,7 +700,7 @@ def render_html(stats: dict) -> str:
       <ul class="keys">
         <li>{lit} of {len(stats['courses'])} lights lit on the seal; {sum(study_days(stats))} of the last 364 days carry a session.</li>
         <li>{e(standing_sentence(stats))}</li>
-        <li>XP so far: {parts['hours']:,} from hours, {parts['card_reviews']:,} from card reviews, {parts['timed_mocks']:,} from timed mocks, {parts['notes']:,} from notes, {parts['outside_results']:,} from outside results.</li>
+        <li>XP so far: {parts['hours']:,} from hours, {parts['card_reviews']:,} from card reviews, {parts['timed_mocks']:,} from timed mocks, {parts['notes']:,} from notes, {parts['reading']:,} from reading units, {parts['outside_results']:,} from outside results.</li>
         <li>Kept weeks (5 or more study days, inside the {stats['caps']['weekly_hours_cap']}-hour cap): {st['kept_weeks']}. Current run {st['kept_run']}, best {st['kept_run_best']}.</li>
       </ul>
     </div>
@@ -682,6 +723,11 @@ def render_html(stats: dict) -> str:
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('foundation')}</tbody></table></div>
   <h3>Advanced electives: {g(stats['advanced']['units_earned'])} of {g(stats['advanced']['units'])} units earned</h3>
   <div class="scroll"><table><thead>{head_row}</thead><tbody>{course_rows('advanced')}</tbody></table></div>
+
+  <h2 id="reading">Reading</h2>
+  <p>A source counts as read only when each of its units has been passed twice with the book closed: once on a test form the public beacon picks, and again on the other form at least {stats['reading']['rule']['retest_gap_days']} days later. A sitting is {stats['reading']['sitting_max']} points and {stats['reading']['pass_points']} passes. {e(reading_sentence(stats).replace('`', ''))}</p>
+  <div class="scroll"><table><thead><tr><th>Course</th><th class="num">Core sources</th><th class="num">Reference</th><th class="num">Set aside</th><th class="num">Units</th><th class="num">Hours</th><th class="num">Passed</th><th class="num">Retained</th></tr></thead><tbody>{reading_html}</tbody></table></div>
+  <p class="small">Sources, units and tests: <a href="{blob}reading/README.md">reading/</a>. Reading order: <a href="{blob}reading/PLAN.md">reading/PLAN.md</a>. Self-marked sittings show practice; they are not an outside result.</p>
 
   <h2 id="evidence">Evidence</h2>
   <p>Listed from most to least trustworthy. Only the first line is meant to persuade anyone.</p>

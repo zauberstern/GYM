@@ -46,5 +46,6 @@ Practice reviews from an AI model are useful for finding holes before submission
 - **Readiness check before the outside assessment:** 10-page proposal, self-reviewed against a published checklist after a critique by an AI model.
 - **Recorded defences needed:** 1 on beacon-picked course material. Each is registered before it starts and published whether it passes or fails.
 - **Pass mark for a defence:** The picked figure is regenerated live and matches the published one, and each picked claim is answered with its supporting result on screen.
+- **Reading units and tests:** [`reading/RES-901/`](../reading/RES-901/README.md). Each core source is split into units with a closed-book test; `make reading` shows which are open.
 - **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
 - **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#res-901).

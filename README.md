@@ -70,6 +70,28 @@ Scheduled in quarters 5 to 8, after the foundation. See the [schedule](00_SCHEDU
 | `QNT-801` | [Probability, Machine Learning & Quantitative Methods](10_stochastic_ml_rl_and_quant/README.md) | 6 | 0 / 180 | none | Reproducible replication repository and a public leaderboard (B) | None yet |
 | `RES-901` | [Independent Research Project](11_independent_research/README.md) | 8 | 0 / 240 | none | Public preprint, reproducible artifact and a recorded defence (B) | None yet |
 
+## Reading
+
+A source counts as read here only when each of its units has been passed twice with the book closed: once on a test form the public beacon picks, and again on the other form at least 7 days later. A sitting is 15 points, and 12 passes. 60 of the 300 listed sources are core reading, split into 178 units of 1,144 hours in all. 0 unit(s) passed closed-book, 0 passed again on the other form at least 7 days later, 0 due for that second sitting. The problem bank's hash is not on the commitment register yet, so sittings earn no XP until `make syllabus` is run.
+
+| Course | Core sources | Reference | Set aside | Units | Hours | Passed | Retained |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [`ALG-601`](reading/ALG-601/README.md) | 4 | 7 | 2 | 13 | 70 | 0 | 0 |
+| [`SYS-601`](reading/SYS-601/README.md) | 5 | 23 | 28 | 13 | 70 | 0 | 0 |
+| [`CLD-502`](reading/CLD-502/README.md) | 4 | 11 | 5 | 13 | 60 | 0 | 0 |
+| [`GER-402`](reading/GER-402/README.md) | 9 | 26 | 30 | 26 | 300 | 0 | 0 |
+| [`DBS-701`](reading/DBS-701/README.md) | 7 | 16 | 4 | 14 | 80 | 0 | 0 |
+| [`FIN-501`](reading/FIN-501/README.md) | 3 | 13 | 4 | 5 | 15 | 0 | 0 |
+| [`MUS-101`](reading/MUS-101/README.md) | 4 | 4 | 1 | 5 | 9 | 0 | 0 |
+| [`FIN-502`](reading/FIN-502/README.md) | 1 | 3 | 0 | 21 | 150 | 0 | 0 |
+| [`MTH-501`](reading/MTH-501/README.md) | 4 | 1 | 0 | 22 | 150 | 0 | 0 |
+| [`SIL-701`](reading/SIL-701/README.md) | 5 | 10 | 6 | 13 | 60 | 0 | 0 |
+| [`THY-801`](reading/THY-801/README.md) | 3 | 10 | 5 | 13 | 70 | 0 | 0 |
+| [`QNT-801`](reading/QNT-801/README.md) | 5 | 27 | 3 | 12 | 60 | 0 | 0 |
+| [`RES-901`](reading/RES-901/README.md) | 6 | 1 | 0 | 8 | 50 | 0 | 0 |
+
+The sources, units and tests are in [`reading/`](reading/README.md); the order to read them in is [`reading/PLAN.md`](reading/PLAN.md). Self-marked sittings show practice; they are not an outside result.
+
 ## How this compares
 
 - All 13 courses come to 3,435 planned hours, 64% of a three-year bachelor's degree of 180 credits (5,400 hours on the same scale).
@@ -94,9 +116,9 @@ Rank and XP are the game layer. They are computed from the ledger by `scripts/gy
 | Master | 25,000 | 8 |
 | Laureate | 40,000 | 13 |
 
-XP per logged hour: 10 traced, 6 timed, 3 self-reported. 1 per card review, 20 per timed mock, 5 per published note, 300 per unit earned from an outside result. Hours beyond the weekly cap earn no XP.
+XP per logged hour: 10 traced, 6 timed, 3 self-reported. 1 per card review, 20 per timed mock, 5 per published note, 300 per unit earned from an outside result. 15 per reading unit passed closed-book, 25 more when it is passed again on the other form, 10 per mixed set passed. Reading earns XP only for a unit passed, or passed again a week later, in a closed-book sitting that the tool timed, that outside clocks bracket, and whose answer key was registered beforehand. Pages read and sittings typed in afterwards earn none. Hours beyond the weekly cap earn no XP.
 
-<img src="assets/status/honours.svg" width="100%" alt="Honours earned: 0 of 12" />
+<img src="assets/status/honours.svg" width="100%" alt="Honours earned: 0 of 18" />
 
 <img src="assets/status/activity.svg" width="100%" alt="Logged hours per day over 16 weeks" />
 
@@ -128,6 +150,8 @@ No sessions logged yet. The first one starts Quarter 1: see [`00_START_HERE.md`]
 - [Assessment guide](handbook/03_assessment_guide.pdf): assessment weeks, mock exams and oral exam rubric
 - [Methods and verification](handbook/04_methods_and_verification.pdf): study methods with sources; what the logs can show
 - [Advanced courses](handbook/05_advanced_courses.pdf): the mathematics foundation and the four electives
+- [Problem sets](handbook/06_problem_sets.pdf): every reading unit: questions before reading, a worked and a faded problem, two closed-book test forms
+- [Answer keys](handbook/07_answer_keys.pdf): marking keys for both test forms of every reading unit
 
 ## Check it yourself
 

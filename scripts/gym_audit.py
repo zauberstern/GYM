@@ -7,7 +7,11 @@ It fails (exit 1) when:
   - a course is marked passed without a proof link, or has an unknown status,
   - `ledger/external_proofs.json` and `program.json` list different courses,
   - `00_REQUIREMENTS.md` states units or hours that differ from `program.json`,
-  - a quarter's planned weekly hours exceed the weekly cap.
+  - a quarter's planned weekly hours exceed the weekly cap,
+  - the source register in `literature/` breaks one of its rules (a core source without
+    units, a unit without two test forms and a key, reading hours that do not fit the
+    course's quarters, a required defence part that no source feeds),
+  - a reading sitting on the log names a unit that does not exist or a score above its maximum.
 
 Otherwise it prints the full report: results, hours by how they were recorded,
 scores, and predicted against measured card recall.
@@ -22,6 +26,8 @@ from pathlib import Path
 
 import gym_anchor
 import gym_commit
+import gym_literature
+import gym_reading
 import gym_replay
 from gym_telemetry import compute_stats, load_results, units_for
 from verify_chain import verify
@@ -66,6 +72,22 @@ def check_requirements_doc(program: dict) -> list[str]:
     return problems
 
 
+def reading_rows(program: dict, lit: dict) -> str:
+    """The reading table of 00_REQUIREMENTS.md, as the register gives it."""
+    rows = []
+    for c in program["courses"]:
+        core = gym_literature.core_sources(lit.get(c["code"]) or {"sources": []})
+        hours = sum(u["hours"] for s in core for u in s.get("units", []))
+        rows.append(f"| `{c['code']}` | {len(core)} | {sum(len(s.get('units', [])) for s in core)} | {hours:g} | {round(100 * hours / c['hours'])}% |")
+    return "\n".join(rows)
+
+
+def check_reading_doc(program: dict, lit: dict) -> list[str]:
+    text = (ROOT / "00_REQUIREMENTS.md").read_text(encoding="utf-8")
+    missing = [r for r in reading_rows(program, lit).split("\n") if r not in text]
+    return [f"00_REQUIREMENTS.md: the reading table should have the row {r}" for r in missing]
+
+
 def check_program_doc(program: dict) -> list[str]:
     """00_PROGRAM.md states the program's scale; the figures must be the ones program.json gives."""
     text = (ROOT / "00_PROGRAM.md").read_text(encoding="utf-8")
@@ -107,6 +129,9 @@ def main() -> None:
     program = json.loads((ROOT / "program.json").read_text(encoding="utf-8"))
     problems = check_results(program, load_results()) + check_requirements_doc(program) + check_workload(program)
     problems += check_program_doc(program) + ([] if ok_r else [msg_r]) + anchor_problems + replay_problems + gym_commit.check(program, load_results())
+    from gym_tracker import read_chain
+    lit = gym_literature.load_all(program)
+    problems += gym_literature.check_all(program) + check_reading_doc(program, lit) + gym_reading.check(program, read_chain(), gym_commit.read_register(), lit)
 
     s = compute_stats()
     h = s["hours"]
@@ -120,6 +145,9 @@ def main() -> None:
     print(f"Hours logged       {h['total']:g} (traced {h['by_evidence']['traced']:g}, timed {h['by_evidence']['timed']:g}, self-reported {h['by_evidence']['self_reported']:g}) on {h['active_days']} day(s)")
     print(f"Deep work          {h['deep_avg_per_day']:g} h per active day; over the {s['caps']['deep_work_hours_per_day_cap']} h cap on {h['days_over_deep_cap']} day(s)")
     print(f"Traced jumps       {s['review_flags']} marked for review")
+    r = s["reading"]
+    print(f"Reading            {r['core']} core sources of {r['sources']} listed, {r['units']} units, {r['hours']:g} h; {r['passed']} passed closed-book, {r['retained']} retained on the second form, {r['due']} due")
+    print(f"                   {r['sittings']} sitting(s), {r['sittings_clocked']} timed by the tool; problem bank {r['bank_sha256'][:12]} " + ("is on the commitment register" if r["bank_registered"] else "is not on the commitment register yet (run `make syllabus`)"))
     cal = s["reviews"]["calibration"]
     if cal["n"]:
         note = "" if cal["enough"] else " (too few reviews to judge)"

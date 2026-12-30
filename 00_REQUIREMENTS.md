@@ -56,6 +56,26 @@ Scheduled in quarters 5 to 8. If a core course an elective builds on has no resu
 | `MUS-101` | 45 h | 180 sessions of 15 minutes |
 | `FIN-501` | 60 h | 20 practice builds and 4 recorded builds at 2 to 3 hours each |
 
+## Reading
+
+The sources each course names are listed in [`literature/`](literature/README.md) and sorted into core, reference and set aside. Core sources are split into units, and each unit has a closed-book test: two problems and one explanation, 15 points, 12 to pass. A unit is retained when it is passed a second time on the other form at least 7 days later. The hours for reading are part of the course hours in the tables above. Reading units prepare for the pass bars; they are not part of any bar and earn no units.
+
+| Course | Core sources | Units | Reading hours | Share of course hours |
+| :--- | ---: | ---: | ---: | ---: |
+| `ALG-601` | 4 | 13 | 70 | 23% |
+| `SYS-601` | 5 | 13 | 70 | 33% |
+| `CLD-502` | 4 | 13 | 60 | 33% |
+| `GER-402` | 9 | 26 | 300 | 33% |
+| `DBS-701` | 7 | 14 | 80 | 27% |
+| `FIN-501` | 3 | 5 | 15 | 25% |
+| `MUS-101` | 4 | 5 | 9 | 20% |
+| `FIN-502` | 1 | 21 | 150 | 50% |
+| `MTH-501` | 4 | 22 | 150 | 50% |
+| `SIL-701` | 5 | 13 | 60 | 25% |
+| `THY-801` | 3 | 13 | 70 | 39% |
+| `QNT-801` | 5 | 12 | 60 | 33% |
+| `RES-901` | 6 | 8 | 50 | 21% |
+
 ## Rules
 
 1. **The pass bar is the one in `program.json`.** Files inside a course folder describe drills, mock exams and stretch targets. Where they ask for more than the pass bar, the extra is stretch work.

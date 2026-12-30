@@ -42,5 +42,6 @@
 - **Pass bar:** SAA-C03 passed (AWS pass mark 720 of 1000) and SAP-C02 passed (AWS pass mark 750 of 1000), each with a public Credly badge.
 - **Stretch:** Terraform repository for the 19 labs with a clean Checkov scan in CI.
 - **Readiness check before the outside assessment:** Two timed practice exams at 80% or higher before booking each exam.
+- **Reading units and tests:** [`reading/CLD-502/`](../reading/CLD-502/README.md). Each core source is split into units with a closed-book test; `make reading` shows which are open.
 - **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
 - **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#cld-502).

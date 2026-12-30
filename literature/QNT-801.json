@@ -1,0 +1,1198 @@
+{
+  "course": "QNT-801",
+  "note": "The reading supports ten worked derivations, a leakage check that can be defended, and enough reinforcement learning and pricing background to rerun and explain a replication on camera. Twelve units of five hours each; everything else is consulted when a lab needs it.",
+  "sources": [
+    {
+      "id": "uml",
+      "title": "Understanding Machine Learning: From Theory to Algorithms",
+      "authors": "Shai Shalev-Shwartz and Shai Ben-David",
+      "kind": "book",
+      "tier": "core",
+      "why": "The source for the generalisation derivations in the readiness check: finite classes, VC dimension, Rademacher complexity and PAC-Bayes.",
+      "edition": "Cambridge University Press, 2014",
+      "access": "Free online: https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/",
+      "checked": "memory",
+      "quarter": "Q7",
+      "feeds": [
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "PAC learning and finite hypothesis classes",
+          "pointer": "Chapters 2 to 4: empirical risk minimisation, the PAC and agnostic PAC models, uniform convergence for finite classes",
+          "book_exercises": "End-of-chapter exercises of Chapters 2 to 4; pick the ones on sample complexity of finite classes",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "What does the realizability assumption say, and what does dropping it change in the guarantee you can ask of a learner?",
+              "a": "Realizability: some hypothesis in the class has true error zero. Without it (agnostic case) the learner can only be asked to come within $\\epsilon$ of the best hypothesis in the class, and the sample complexity grows like $1/\\epsilon^2$ instead of $1/\\epsilon$."
+            },
+            {
+              "q": "A training set is drawn i.i.d. and a learner picks, from 1000 fixed hypotheses, one with zero training error. Why is a union bound the natural tool for bounding the chance that the pick is bad?",
+              "a": "The pick depends on the sample, so no single-hypothesis bound applies to it. The event that the pick is bad is contained in the event that at least one bad hypothesis looks perfect on the sample, and the probability of that union is at most the sum of the 1000 single-hypothesis probabilities."
+            }
+          ],
+          "worked": {
+            "q": "A finite class has $|H| = 1000$ and the realizable assumption holds. How many i.i.d. examples guarantee that, with probability at least $0.99$, every ERM hypothesis has true error at most $0.05$? Derive the bound, then evaluate it.",
+            "steps": [
+              "Fix a hypothesis with true error above $\\epsilon$. It is consistent with one random example with probability below $1-\\epsilon$, so with $m$ examples with probability below $(1-\\epsilon)^m \\le e^{-\\epsilon m}$.",
+              "Union bound over at most $|H|$ bad hypotheses: the chance that any bad hypothesis is consistent is at most $|H| e^{-\\epsilon m}$.",
+              "Set $|H| e^{-\\epsilon m} \\le \\delta$ and solve: $m \\ge \\ln(|H|/\\delta)/\\epsilon$.",
+              "Evaluate: $\\ln(1000/0.01) = \\ln(10^5) = 11.513$, divided by $0.05$ gives $230.26$."
+            ],
+            "answer": "$m \\ge \\ln(|H|/\\delta)/\\epsilon = 230.26$, so 231 examples."
+          },
+          "faded": {
+            "q": "Same class ($|H| = 1000$), but now without realizability. Using Hoeffding's inequality for losses in $[0,1]$ and a union bound, how many examples guarantee that with probability at least $0.99$ ERM is within $0.05$ of the best hypothesis in the class?",
+            "given": [
+              "Hoeffding for one hypothesis: $P(|L_S(h) - L_D(h)| > \\epsilon') \\le 2 e^{-2 m \\epsilon'^2}$.",
+              "If every hypothesis has $|L_S - L_D| \\le \\epsilon/2$, then ERM is within $\\epsilon$ of the best hypothesis."
+            ],
+            "todo": [
+              "Union bound over $|H|$ hypotheses with $\\epsilon' = \\epsilon/2$ and solve $2|H| e^{-m\\epsilon^2/2} \\le \\delta$ for $m$.",
+              "Evaluate $2\\ln(2|H|/\\delta)/\\epsilon^2$ at the given numbers."
+            ],
+            "answer": "$m \\ge 2\\ln(2|H|/\\delta)/\\epsilon^2 = 2 \\ln(200000)/0.0025 = 9764.9$, so 9765 examples."
+          },
+          "form_a": [
+            {
+              "q": "The class is all conjunctions of literals over 10 Boolean variables (each variable appears plain, negated or not at all). Under realizability, how many examples make every ERM hypothesis have true error at most $0.1$ with probability at least $0.95$? State the size of the class and the bound you use.",
+              "a": "$|H| = 3^{10} = 59049$ (59050 if the always-false hypothesis is added; the result is the same). $m \\ge \\ln(|H|/\\delta)/\\epsilon = \\ln(59049/0.05)/0.1 = 139.8$, so 140 examples.",
+              "points": 5
+            },
+            {
+              "q": "A model is chosen by ERM from $2^{20}$ candidate configurations using $m = 5000$ held-out examples and the 0-1 loss; nothing is assumed about realizability. With probability at least $0.99$, how far can the training error of any candidate be from its true error, and how far can the chosen one be from the best candidate? Give both numbers and the reason for the factor between them.",
+              "a": "Uniform convergence radius: $\\sqrt{\\ln(2|H|/\\delta)/(2m)} = \\sqrt{\\ln(2^{21}/0.01)/10000} = 0.0438$. ERM is within twice that, $0.0875$, of the best candidate: the gap is paid once for the chosen hypothesis (true error at most training error plus radius) and once for the best one (training error at most true error plus radius).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "The class is every Boolean function of 4 binary features. Under realizability, how many examples make every ERM hypothesis have true error at most $0.02$ with probability at least $0.99$? State the size of the class and the bound you use.",
+              "a": "There are $2^4 = 16$ inputs, so $|H| = 2^{16} = 65536$. $m \\ge \\ln(|H|/\\delta)/\\epsilon = \\ln(65536/0.01)/0.02 = 784.8$, so 785 examples.",
+              "points": 5
+            },
+            {
+              "q": "A rule is chosen by ERM from the $3^{15}$ conjunctions over 15 Boolean variables using $m = 20000$ examples and the 0-1 loss; nothing is assumed about realizability. With probability at least $0.95$, how far can the training error of any conjunction be from its true error, and how far can the chosen one be from the best conjunction? Give both numbers and the reason for the factor between them.",
+              "a": "Uniform convergence radius: $\\sqrt{\\ln(2 \\cdot 3^{15}/0.05)/(2 \\cdot 20000)} = 0.0225$. ERM is within twice that, $0.0449$, of the best conjunction: one radius for the chosen hypothesis and one for the best hypothesis, joined by the fact that ERM has the smaller training error.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain, without notes, why empirical risk minimisation over a finite class generalises, and why the agnostic case needs more data.",
+            "key_points": [
+              "A hypothesis with true error above $\\epsilon$ survives $m$ i.i.d. examples with probability at most $(1-\\epsilon)^m \\le e^{-\\epsilon m}$.",
+              "The ERM output depends on the sample, so the argument must hold for all bad hypotheses at once: union bound over the class.",
+              "Solving $|H|e^{-\\epsilon m} \\le \\delta$ gives $m \\ge \\ln(|H|/\\delta)/\\epsilon$: logarithmic in the class size and in $1/\\delta$.",
+              "Without realizability one needs every training error close to its true error (uniform convergence), from Hoeffding plus the union bound.",
+              "That costs $1/\\epsilon^2$ instead of $1/\\epsilon$, and ERM is within twice the uniform convergence radius of the best hypothesis."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "VC dimension and the growth function",
+          "pointer": "Chapter 5 (no free lunch, in brief) and Chapter 6: shattering, VC dimension, Sauer's lemma, the fundamental theorem",
+          "book_exercises": "Exercises of Chapter 6 on computing the VC dimension of concrete classes",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "What does it mean for a hypothesis class to shatter a set of points?",
+              "a": "Restricted to that set, the class realises every one of the $2^m$ possible labellings of its $m$ points."
+            },
+            {
+              "q": "To prove that a class has VC dimension exactly $d$, which two statements must be shown, and which of them quantifies over all point sets?",
+              "a": "First, some set of $d$ points is shattered (one example is enough). Second, no set of $d+1$ points is shattered; this one must hold for every set of $d+1$ points."
+            }
+          ],
+          "worked": {
+            "q": "On the real line let $h_{t,s}(x) = s$ if $x \\ge t$ and $-s$ otherwise, with $t$ real and $s \\in \\{-1,+1\\}$ (a threshold that may point either way). Find the VC dimension of this class with a full argument.",
+            "steps": [
+              "Lower bound: take two points $x_1 < x_2$. Labelling $(+,+)$: $s=+1$, $t \\le x_1$. Labelling $(-,-)$: $s=-1$, $t \\le x_1$. Labelling $(-,+)$: $s=+1$, $x_1 < t \\le x_2$. Labelling $(+,-)$: $s=-1$, $x_1 < t \\le x_2$. All four are realised, so the VC dimension is at least 2.",
+              "Upper bound: take any three points $x_1 < x_2 < x_3$. Every hypothesis is constant on each side of $t$, so along the line its label changes at most once.",
+              "The labelling $(+,-,+)$ changes twice, so it is not realised and no three points are shattered."
+            ],
+            "answer": "VC dimension 2."
+          },
+          "faded": {
+            "q": "Let the class be all unions of two closed intervals on the real line (a point is labelled 1 if it lies in either interval). Find its VC dimension with a full argument.",
+            "given": [
+              "Lower bound: for four points $x_1 < x_2 < x_3 < x_4$, any labelling has its 1-labelled points in at most two runs of consecutive points, and each run can be covered by one interval that avoids the 0-labelled points."
+            ],
+            "todo": [
+              "Conclude that four points are shattered.",
+              "For five points in increasing order, name a labelling that needs three separate runs of ones and explain why two intervals cannot produce it."
+            ],
+            "answer": "VC dimension 4. Five points labelled $(1,0,1,0,1)$ have three runs of ones separated by zeros; an interval covering two of the ones would also cover the zero between them, so three intervals would be needed."
+          },
+          "form_a": [
+            {
+              "q": "Let $H$ be the class of indicators of unit-length intervals $[a, a+1]$ on the real line, with $a$ real. Find the VC dimension and prove both directions.",
+              "a": "VC dimension 2. Shattered pair: the points $0$ and $0.5$. Neither: $a = 5$. Only $0$: $a = -0.9$. Only $0.5$: $a = 0.4$. Both: $a = -0.2$. No three points $x_1 < x_2 < x_3$ are shattered: an interval containing $x_1$ and $x_3$ contains $x_2$, so the labelling $(1,0,1)$ is impossible. (Two points further apart than 1 are not shattered, which is why the pair must be chosen.)",
+              "points": 5
+            },
+            {
+              "q": "A class has VC dimension 3. By Sauer's lemma, at most how many distinct labellings can it produce on 10 points, and what fraction of all labellings is that? Then say in one sentence why this polynomial count is what makes learning possible.",
+              "a": "At most $\\sum_{i=0}^{3} \\binom{10}{i} = 1 + 10 + 45 + 120 = 176$ of the $2^{10} = 1024$ labellings, a fraction of $0.172$. Once $m$ exceeds the VC dimension the count grows like $m^d$ instead of $2^m$, so a union bound over the labellings actually realised on the sample still goes to zero as $m$ grows.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Let $H$ be the class of functions $h_c(x) = 1$ if $|x - c| \\ge 1$ and $0$ otherwise on the real line, with $c$ real (everything outside an open window of width 2). Find the VC dimension and prove both directions.",
+              "a": "VC dimension 2. Shattered pair: the points $0$ and $1$. Both labelled 1: $c = 10$. Both 0: $c = 0.5$. Only $0$ labelled 1: $c = 1.5$. Only $1$ labelled 1: $c = -0.5$. No three points $x_1 < x_2 < x_3$ are shattered: the labelling $(0,1,0)$ needs $x_1$ and $x_3$ inside the window and $x_2$ outside it, impossible because the window is an interval.",
+              "points": 5
+            },
+            {
+              "q": "A class has VC dimension 4. By Sauer's lemma, at most how many distinct labellings can it produce on 12 points, and what fraction of all labellings is that? Then say in one sentence why a class of infinite VC dimension cannot be PAC learned.",
+              "a": "At most $\\sum_{i=0}^{4} \\binom{12}{i} = 1 + 12 + 66 + 220 + 495 = 794$ of the $2^{12} = 4096$ labellings, a fraction of $0.194$. With infinite VC dimension, for every sample size there is a shattered set of twice that size, and the no-free-lunch argument on that set shows the unseen half can be labelled either way, so no sample size works for all distributions.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what the VC dimension measures and how it replaces the size of the class in a generalisation bound.",
+            "key_points": [
+              "It is the size of the largest set of points on which the class realises all labellings.",
+              "A lower bound needs one shattered set; an upper bound needs an argument for every set of the next size.",
+              "Sauer's lemma: with VC dimension $d$ the number of labellings on $m$ points is at most $\\sum_{i \\le d} \\binom{m}{i}$, polynomial in $m$.",
+              "The union bound is taken over labellings of the sample (growth function), not over the possibly infinite class.",
+              "Fundamental theorem: a binary class is PAC learnable exactly when its VC dimension is finite, with sample complexity growing linearly in $d$."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Rademacher complexity and PAC-Bayes bounds",
+          "pointer": "Chapter 26 (Rademacher complexity, Massart's lemma, linear classes) and Chapter 31 (PAC-Bayes)",
+          "book_exercises": "Exercises of Chapters 26 and 31",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Rademacher complexity asks how well a class can correlate with random signs on the sample. Why is that a measure of the capacity to overfit?",
+              "a": "Random signs are pure noise. A class that can find a member correlating with almost any noise pattern on the sample can fit labels that carry no signal, so its training error says little about its true error."
+            },
+            {
+              "q": "A PAC-Bayes bound charges a learned distribution $Q$ over hypotheses for its distance from a prior $P$. Which distance is used, and when must $P$ be fixed?",
+              "a": "The Kullback-Leibler divergence $KL(Q \\| P)$. The prior must be fixed before seeing the training sample; the posterior may depend on it."
+            }
+          ],
+          "worked": {
+            "q": "For a finite set $A$ of vectors in $R^m$ define $R(A) = \\frac{1}{m} E_\\sigma \\max_{a \\in A} \\sum_i \\sigma_i a_i$ with independent uniform signs $\\sigma_i$. Compute $R(A)$ exactly for $A = \\{(1,1), (1,-1)\\}$.",
+            "steps": [
+              "For signs $(\\sigma_1,\\sigma_2)$ the two inner products are $\\sigma_1 + \\sigma_2$ and $\\sigma_1 - \\sigma_2$.",
+              "Their maximum is $\\sigma_1 + |\\sigma_2| = \\sigma_1 + 1$.",
+              "Its expectation is $0 + 1 = 1$. Divide by $m = 2$."
+            ],
+            "answer": "$R(A) = 1/2$."
+          },
+          "faded": {
+            "q": "With the same definition, compute $R(A)$ exactly for $A = \\{(1,1,1), (-1,1,1), (1,1,-1)\\}$ in $R^3$.",
+            "given": [
+              "The three inner products are $\\sigma_1+\\sigma_2+\\sigma_3$, $-\\sigma_1+\\sigma_2+\\sigma_3$ and $\\sigma_1+\\sigma_2-\\sigma_3$; all contain $\\sigma_2$, which has mean zero and can be pulled out of the maximum."
+            ],
+            "todo": [
+              "Tabulate $\\max(\\sigma_1+\\sigma_3, -\\sigma_1+\\sigma_3, \\sigma_1-\\sigma_3)$ over the four sign pairs.",
+              "Average and divide by $m = 3$."
+            ],
+            "answer": "The maximum is 2 for three of the four sign pairs and 0 when both signs are $-1$, so its mean is $1.5$ and $R(A) = 1.5/3 = 1/2$."
+          },
+          "form_a": [
+            {
+              "q": "With $R(A) = \\frac{1}{m} E_\\sigma \\max_{a \\in A} \\sum_i \\sigma_i a_i$, compute $R(A)$ exactly for $A = \\{(1,1,1), (1,-1,-1)\\}$ in $R^3$. Show the reduction you use.",
+              "a": "The inner products are $\\sigma_1 + (\\sigma_2+\\sigma_3)$ and $\\sigma_1 - (\\sigma_2+\\sigma_3)$, so the maximum is $\\sigma_1 + |\\sigma_2+\\sigma_3|$. $E|\\sigma_2+\\sigma_3| = (2+0+0+2)/4 = 1$ and $E\\sigma_1 = 0$, so the mean is 1 and $R(A) = 1/3$.",
+              "points": 5
+            },
+            {
+              "q": "A stochastic classifier draws weights from $Q = N(w, \\sigma^2 I)$; the prior is $P = N(0, \\sigma^2 I)$. Given $\\|w\\|^2 = 50$, $\\sigma = 0.5$, $m = 50000$ training examples, $\\delta = 0.05$ and empirical error $L_S(Q) = 0.08$, evaluate the bound $L_D(Q) \\le L_S(Q) + \\sqrt{(KL(Q\\|P) + \\ln(m/\\delta))/(2(m-1))}$. Is it vacuous?",
+              "a": "$KL = \\|w\\|^2/(2\\sigma^2) = 50/0.5 = 100$. $\\ln(m/\\delta) = \\ln(10^6) = 13.816$. Square root term: $\\sqrt{113.816/99998} = 0.0337$. Bound: $L_D(Q) \\le 0.1137$. Not vacuous: it is far below 1 (and below the 0.5 of random guessing on a balanced binary task).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "With $R(A) = \\frac{1}{m} E_\\sigma \\max_{a \\in A} \\sum_i \\sigma_i a_i$, compute $R(A)$ exactly for the three unit coordinate vectors $A = \\{(1,0,0), (0,1,0), (0,0,1)\\}$ in $R^3$. Show the reduction you use.",
+              "a": "The inner products are $\\sigma_1, \\sigma_2, \\sigma_3$, so the maximum is $+1$ unless all three signs are $-1$ (probability $1/8$), when it is $-1$. Mean: $7/8 - 1/8 = 3/4$. $R(A) = (3/4)/3 = 1/4$.",
+              "points": 5
+            },
+            {
+              "q": "A stochastic classifier draws weights from $Q = N(w, \\sigma^2 I)$; the prior is $P = N(0, \\sigma^2 I)$. Given $\\|w\\|^2 = 36$, $\\sigma = 0.2$, $m = 20000$ training examples, $\\delta = 0.01$ and empirical error $L_S(Q) = 0.05$, evaluate the bound $L_D(Q) \\le L_S(Q) + \\sqrt{(KL(Q\\|P) + \\ln(m/\\delta))/(2(m-1))}$. Which single change to the setup shrinks the bound fastest, and why?",
+              "a": "$KL = \\|w\\|^2/(2\\sigma^2) = 36/0.08 = 450$. $\\ln(m/\\delta) = \\ln(2 \\cdot 10^6) = 14.509$. Square root term: $\\sqrt{464.509/39998} = 0.1078$. Bound: $L_D(Q) \\le 0.1578$. The KL term dominates the logarithm, so reducing it (a larger $\\sigma$ if the empirical error tolerates the noise, or a prior centred nearer the solution, chosen without the training sample) helps most.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how a data-dependent complexity measure (Rademacher complexity) and a PAC-Bayes bound each turn a training error into a statement about the true error.",
+            "key_points": [
+              "Rademacher complexity is the expected best correlation between the loss class and random signs on the sample, divided by $m$.",
+              "The expected largest gap between true and training error over the class is at most twice the Rademacher complexity (symmetrisation); a concentration term in $\\sqrt{\\ln(1/\\delta)/m}$ makes it hold with high probability.",
+              "For a finite set Massart's lemma gives $R \\le \\max_a \\|a\\| \\sqrt{2\\ln|A|}/m$; for linear predictors with bounded norms it gives a rate of $1/\\sqrt{m}$ with no dependence on the dimension.",
+              "PAC-Bayes bounds the average true error of a posterior $Q$ by its average training error plus a term in $\\sqrt{(KL(Q\\|P) + \\ln(m/\\delta))/m}$.",
+              "The prior must not depend on the training sample; a bound is non-vacuous only if the computed number is below the trivial error level."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hazan_oco",
+      "title": "Introduction to Online Convex Optimization",
+      "authors": "Elad Hazan",
+      "kind": "book",
+      "tier": "core",
+      "why": "The source for the regret derivations (online gradient descent, Hedge, bandit feedback) and the regret-curve checks in the labs.",
+      "edition": "MIT Press, 2022, second edition",
+      "access": "Free online: https://arxiv.org/abs/1909.05207",
+      "checked": "memory",
+      "quarter": "Q7",
+      "feeds": [
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Gradient descent and online gradient descent",
+          "pointer": "Chapter 2 (basic concepts in convex optimisation, gradient descent) and Chapter 3 (first-order algorithms for online convex optimisation)",
+          "book_exercises": "Exercises of Chapters 2 and 3",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "In online convex optimisation, what is regret measured against, and why is a regret that grows like $\\sqrt{T}$ counted as success?",
+              "a": "Against the best single fixed point in the feasible set chosen in hindsight for the whole loss sequence. Regret of order $\\sqrt{T}$ means the average regret per round goes to zero."
+            },
+            {
+              "q": "After a gradient step leaves a convex feasible set, the iterate is projected back. Which property of Euclidean projection onto a convex set keeps the regret proof intact?",
+              "a": "Projection does not increase the distance to any point of the set: $\\|\\Pi(y) - u\\| \\le \\|y - u\\|$ for every feasible $u$, so the potential $\\|x_t - u\\|^2$ used in the proof can only improve."
+            }
+          ],
+          "worked": {
+            "q": "The feasible set is the Euclidean unit ball in $R^2$. At $x_t = (0.6, 0.8)$ the loss is linear, $f_t(x) = -x_1 + 2x_2$, and the step size is $\\eta = 0.5$. Compute the next iterate of online gradient descent.",
+            "steps": [
+              "Gradient: $g = (-1, 2)$.",
+              "Unprojected step: $y = x_t - \\eta g = (0.6 + 0.5, 0.8 - 1.0) = (1.1, -0.2)$.",
+              "$\\|y\\| = \\sqrt{1.21 + 0.04} = 1.118 > 1$, so project by dividing by the norm."
+            ],
+            "answer": "$x_{t+1} = (0.984, -0.179)$."
+          },
+          "faded": {
+            "q": "Same unit ball and the same point $x_t = (0.6, 0.8)$, but the loss is $f_t(x) = (x_1 + x_2 - 2)^2$ and $\\eta = 0.5$. Compute the next iterate of online gradient descent.",
+            "given": [
+              "The gradient of $(a^\\top x - b)^2$ is $2(a^\\top x - b)a$; here the residual is $0.6 + 0.8 - 2 = -0.6$."
+            ],
+            "todo": [
+              "Form the gradient and the unprojected point.",
+              "Check the norm and project onto the unit ball if needed."
+            ],
+            "answer": "$g = (-1.2, -1.2)$, $y = (1.2, 1.4)$, $\\|y\\| = 1.844$, so $x_{t+1} = y/\\|y\\| = (0.651, 0.759)$."
+          },
+          "form_a": [
+            {
+              "q": "The feasible set is the Euclidean unit ball in $R^2$. At $x_t = (0.8, 0.6)$ the loss is $f_t(x) = (3x_1 - 4x_2 - 1)^2$ and the step size is $\\eta = 0.1$. Compute the gradient, the unprojected point and the next iterate of online gradient descent.",
+              "a": "Residual: $2.4 - 2.4 - 1 = -1$. Gradient: $2(-1)(3,-4) = (-6, 8)$. Unprojected: $y = (0.8 + 0.6, 0.6 - 0.8) = (1.4, -0.2)$ with norm $\\sqrt{2} = 1.414$. Projected: $x_{t+1} = (0.990, -0.141)$.",
+              "points": 5
+            },
+            {
+              "q": "Online gradient descent with a fixed step $\\eta$ on a set of diameter $D = 2$ with gradient norms at most $G = 5$ satisfies regret $\\le D^2/(2\\eta) + \\eta G^2 T/2$. For $T = 10000$ find the step that minimises the bound, the resulting bound, and the number of rounds needed for the average regret per round to be at most $0.01$.",
+              "a": "Minimise over $\\eta$: $\\eta = D/(G\\sqrt{T}) = 2/500 = 0.004$. Bound: $GD\\sqrt{T} = 10 \\cdot 100 = 1000$ (average $0.1$ per round). Average regret $GD/\\sqrt{T} \\le 0.01$ needs $T \\ge (10/0.01)^2 = 10^6$ rounds.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "The feasible set is the Euclidean ball of radius 2 in $R^2$. At $x_t = (1.2, 1.6)$ the loss is $f_t(x) = (x_1 - 2x_2 + 4)^2$ and the step size is $\\eta = 0.1$. Compute the gradient, the unprojected point and the next iterate of online gradient descent.",
+              "a": "Residual: $1.2 - 3.2 + 4 = 2$. Gradient: $2(2)(1,-2) = (4, -8)$. Unprojected: $y = (1.2 - 0.4, 1.6 + 0.8) = (0.8, 2.4)$ with norm $2.530 > 2$. Projected: $x_{t+1} = 2y/\\|y\\| = (0.632, 1.897)$.",
+              "points": 5
+            },
+            {
+              "q": "Online gradient descent with a fixed step $\\eta$ on a set of diameter $D = 4$ with gradient norms at most $G = 3$ satisfies regret $\\le D^2/(2\\eta) + \\eta G^2 T/2$. For $T = 40000$ find the step that minimises the bound, the resulting bound, and the number of rounds needed for the average regret per round to be at most $0.02$.",
+              "a": "Minimise over $\\eta$: $\\eta = D/(G\\sqrt{T}) = 4/600 = 0.00667$. Bound: $GD\\sqrt{T} = 12 \\cdot 200 = 2400$ (average $0.06$ per round). Average regret $GD/\\sqrt{T} \\le 0.02$ needs $T \\ge (12/0.02)^2 = 360000$ rounds.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Derive, in words and formulas, the $O(GD\\sqrt{T})$ regret bound of online gradient descent and say what changes for strongly convex losses.",
+            "key_points": [
+              "Convexity turns regret into a sum of linear terms: $f_t(x_t) - f_t(u) \\le g_t^\\top (x_t - u)$.",
+              "Expanding $\\|x_{t+1} - u\\|^2 \\le \\|x_t - \\eta g_t - u\\|^2$ (projection does not increase distance) gives $g_t^\\top(x_t-u) \\le (\\|x_t-u\\|^2 - \\|x_{t+1}-u\\|^2)/(2\\eta) + \\eta\\|g_t\\|^2/2$.",
+              "Summing telescopes the distance terms to at most $D^2/(2\\eta)$ and leaves $\\eta G^2 T/2$.",
+              "Balancing the two terms gives $\\eta = D/(G\\sqrt{T})$ and regret $GD\\sqrt{T}$; a decreasing step $D/(G\\sqrt{t})$ needs no knowledge of $T$ and costs a constant factor.",
+              "For $\\alpha$-strongly convex losses the step $1/(\\alpha t)$ gives regret of order $(G^2/\\alpha)\\log T$."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Experts, regularisation and bandit feedback",
+          "pointer": "Chapter 1 (the experts problem and Hedge), Chapter 5 (regularisation, follow the regularised leader, multiplicative updates) and Chapter 6 (bandit convex optimisation and EXP3)",
+          "book_exercises": "Exercises of Chapters 5 and 6",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Hedge with $N$ experts, losses in $[0,1]$ and learning rate $\\epsilon$ has regret at most $\\epsilon T + \\ln N/\\epsilon$. For $N = 8$ and $T = 800$, which $\\epsilon$ minimises the bound and what is the bound?",
+              "a": "$\\epsilon = \\sqrt{\\ln N/T} = \\sqrt{2.079/800} = 0.051$, giving $2\\sqrt{T\\ln N} = 81.6$."
+            },
+            {
+              "q": "In a bandit problem only the loss of the chosen arm is seen. How can a full loss vector be estimated without bias from that single number?",
+              "a": "Importance weighting: set the estimate of the chosen arm to its observed loss divided by the probability with which it was chosen, and zero for the others. Each coordinate then has expectation equal to the true loss."
+            }
+          ],
+          "worked": {
+            "q": "Hedge runs on 3 experts with learning rate $\\epsilon = 0.5$, starting from equal weights. In round 1 the losses are $(1, 0, 0.5)$. Give the distribution used in round 2.",
+            "steps": [
+              "Multiply each weight by $e^{-\\epsilon \\cdot loss}$: $(e^{-0.5}, 1, e^{-0.25}) = (0.6065, 1, 0.7788)$.",
+              "Sum: $2.3853$.",
+              "Normalise."
+            ],
+            "answer": "$p_2 = (0.254, 0.419, 0.327)$."
+          },
+          "faded": {
+            "q": "Continue the worked example: in round 2 the losses are $(0, 1, 1)$. Give the expected loss of Hedge in round 2 and the distribution used in round 3.",
+            "given": [
+              "$p_2 = (0.2543, 0.4192, 0.3265)$ and the unnormalised weights are $(0.6065, 1, 0.7788)$."
+            ],
+            "todo": [
+              "Expected loss is the inner product of $p_2$ with the round 2 losses.",
+              "Multiply the weights of experts 2 and 3 by $e^{-0.5}$ and normalise."
+            ],
+            "answer": "Expected loss $0.4192 + 0.3265 = 0.746$. New weights $(0.6065, 0.6065, 0.4724)$, so $p_3 = (0.360, 0.360, 0.280)$."
+          },
+          "form_a": [
+            {
+              "q": "Hedge runs on 3 experts with learning rate $\\epsilon = 1$ from equal weights. Losses are $(1,0,0)$ in round 1 and $(1,1,0)$ in round 2. Give the distribution used in round 2, the expected loss of Hedge in round 2 and the distribution used in round 3.",
+              "a": "$p_2 \\propto (e^{-1}, 1, 1)$, so $p_2 = (0.155, 0.422, 0.422)$. Expected loss in round 2: $0.155 + 0.422 = 0.578$. $p_3 \\propto (e^{-2}, e^{-1}, 1)$, so $p_3 = (0.090, 0.245, 0.665)$.",
+              "points": 5
+            },
+            {
+              "q": "EXP3 holds the distribution $p = (0.5, 0.3, 0.2)$ over three arms, pulls arm 3 and observes loss $0.6$. With learning rate $\\eta = 0.1$ and update $p_i \\propto p_i e^{-\\eta \\hat\\ell_i}$, give the loss estimate vector, show that it is unbiased, and give the new distribution.",
+              "a": "$\\hat\\ell = (0, 0, 0.6/0.2) = (0, 0, 3)$. Unbiased: arm $i$ is pulled with probability $p_i$ and then estimated as $\\ell_i/p_i$, otherwise 0, so $E\\hat\\ell_i = p_i \\cdot \\ell_i/p_i = \\ell_i$. New weights $(0.5, 0.3, 0.2e^{-0.3}) = (0.5, 0.3, 0.1482)$, normalised: $(0.527, 0.316, 0.156)$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Hedge runs on 4 experts with learning rate $\\epsilon = \\ln 2$ from equal weights. Losses are $(1,0,1,0)$ in round 1 and $(1,1,0,0)$ in round 2. Give the distribution used in round 2, the expected loss of Hedge in round 2 and the distribution used in round 3, as exact fractions.",
+              "a": "Each unit of loss halves a weight. After round 1 the weights are $(1/2, 1, 1/2, 1)$, so $p_2 = (1/6, 1/3, 1/6, 1/3)$. Expected loss in round 2: $1/6 + 1/3 = 1/2$. After round 2 the weights are $(1/4, 1/2, 1/2, 1)$, so $p_3 = (1/9, 2/9, 2/9, 4/9)$.",
+              "points": 5
+            },
+            {
+              "q": "EXP3 holds the distribution $p = (0.6, 0.3, 0.1)$ over three arms, pulls arm 2 and observes loss $0.9$. With learning rate $\\eta = 0.2$ and update $p_i \\propto p_i e^{-\\eta \\hat\\ell_i}$, give the loss estimate vector, state its variance problem in one sentence, and give the new distribution.",
+              "a": "$\\hat\\ell = (0, 0.9/0.3, 0) = (0, 3, 0)$. The estimate is unbiased but its size scales like $1/p_i$, so rarely pulled arms get huge estimates and the variance grows as probabilities shrink. New weights $(0.6, 0.3e^{-0.6}, 0.1) = (0.6, 0.1646, 0.1)$, normalised: $(0.694, 0.190, 0.116)$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how Hedge arises from regularisation and how EXP3 adapts it to bandit feedback, including what each costs in regret.",
+            "key_points": [
+              "Following the leader without regularisation is unstable: an adversary can make the leader change every round and force linear regret.",
+              "Adding a regulariser and minimising cumulative loss plus regulariser (follow the regularised leader) stabilises the iterates; with negative entropy on the simplex this is the multiplicative update of Hedge.",
+              "Hedge regret with losses in $[0,1]$ is at most $\\epsilon T + \\ln N/\\epsilon$, which is $2\\sqrt{T \\ln N}$ at the best $\\epsilon$.",
+              "EXP3 feeds Hedge an importance-weighted estimate: observed loss divided by the pull probability for the chosen arm, zero elsewhere, which is unbiased.",
+              "The variance of that estimate costs a factor of about $\\sqrt{N}$: regret of order $\\sqrt{T N \\ln N}$ instead of $\\sqrt{T \\ln N}$."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "afml",
+      "title": "Advances in Financial Machine Learning",
+      "authors": "Marcos López de Prado",
+      "kind": "book",
+      "tier": "core",
+      "why": "The source for the data-leakage check the repository must ship: overlapping labels, purged and embargoed cross-validation and the deflated Sharpe ratio; the same habits protect a competition entry from an overfitted validation score.",
+      "edition": "Wiley, 2018",
+      "access": "To buy or borrow",
+      "checked": "memory",
+      "quarter": "Q7",
+      "feeds": [
+        "artifact",
+        "outside",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Labels that overlap, sample uniqueness and purged k-fold",
+          "pointer": "Chapter 3 (labelling, the triple-barrier method), Chapter 4 (sample weights, concurrency and uniqueness) and Chapter 7 (cross-validation in finance: purging and embargo)",
+          "book_exercises": "Exercises at the end of Chapters 3, 4 and 7; do the ones that ask for code on your own price series",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Three labels use the day ranges 1 to 3, 3 to 5 and 4 to 5. Define the average uniqueness of a label and compute it for each of the three.",
+              "a": "On each day count the labels in force (concurrency); a label's average uniqueness is the mean of 1/concurrency over its own days. Concurrency by day is 1, 1, 2, 2, 2. Label 1: $(1 + 1 + 1/2)/3 = 5/6$. Label 2: $(1/2 + 1/2 + 1/2)/3 = 1/2$. Label 3: $1/2$."
+            },
+            {
+              "q": "A triple-barrier label has a profit-taking barrier at +2 percent, a stop-loss at -1 percent and a vertical barrier after 5 days. Daily closes relative to entry are +0.5, +1.2, -1.3, +2.4 and +3.0 percent. Which barrier is touched first and what is the label?",
+              "a": "The stop-loss on day 3 (-1.3 percent is beyond -1 percent) before the profit barrier is reached on day 4. The label is -1, and its span is 3 days, not 5."
+            }
+          ],
+          "worked": {
+            "q": "A series has $T = 1000$ daily observations, labels with horizon $h = 10$, 5 folds and an embargo of $e = 5$. Observations are indexed $0$ to $T-1$ and the label of observation $i$ uses the days $i$ to $i+h$. Folds are contiguous blocks in time order. A training observation is purged if its label days overlap the days used by any test label, and an embargo then removes the next $e$ training observations after the last day used by a test label. Ignore the fact that the last few labels run past the sample. For the third fold, list what is removed and give the size of the training set. Then give the total number of removed observations summed over all five folds.",
+            "steps": [
+              "Fold 3 tests observations 400 to 599; its labels use days 400 to 609.",
+              "Before the test block: observation $i$ overlaps if $i + 10 \\ge 400$, so 390 to 399 are purged (10).",
+              "After the test block: observations 600 to 609 start inside the days used by test labels, so they are purged (10). The embargo removes 610 to 614 (5).",
+              "Training size: $1000 - 200 - 25 = 775$.",
+              "Fold 1 has nothing before it: $10 + 5 = 15$ removed. Folds 2, 3, 4: 25 each. Fold 5 has nothing after it: 10 removed. Total $15 + 75 + 10 = 100$."
+            ],
+            "answer": "Fold 3: purge 390 to 399 and 600 to 609, embargo 610 to 614, training size 775. Over all folds 100 observations are removed."
+          },
+          "faded": {
+            "q": "A series has $T = 600$ observations, labels with horizon $h = 5$, 3 folds and an embargo of $e = 6$. Observations are indexed $0$ to $T-1$ and the label of observation $i$ uses the days $i$ to $i+h$. Folds are contiguous blocks in time order. A training observation is purged if its label days overlap the days used by any test label, and an embargo then removes the next $e$ training observations after the last day used by a test label. Ignore the fact that the last few labels run past the sample. Give the training size of each fold and the total number of removed observations.",
+            "given": [
+              "Fold 2 tests 200 to 399; its labels use days 200 to 404. Purged before: 195 to 199 (5). Purged after: 400 to 404 (5). Embargo: 405 to 410 (6). Training size $600 - 200 - 16 = 384$."
+            ],
+            "todo": [
+              "Do the same for fold 1, which has no observations before it.",
+              "Do the same for fold 3, which has no observations after it.",
+              "Add the removed counts."
+            ],
+            "answer": "Training sizes 389, 384 and 395. Removed: $11 + 16 + 5 = 32$."
+          },
+          "form_a": [
+            {
+              "q": "A series has $T = 1500$ observations, labels with horizon $h = 20$, 6 folds and an embargo of $e = 15$. Observations are indexed $0$ to $T-1$ and the label of observation $i$ uses the days $i$ to $i+h$. Folds are contiguous blocks in time order. A training observation is purged if its label days overlap the days used by any test label, and an embargo then removes the next $e$ training observations after the last day used by a test label. Ignore the fact that the last few labels run past the sample. Give the index ranges removed for fold 3 and its training size, the training sizes of folds 1 and 6, and the total number of removed observations over all folds.",
+              "a": "Fold 3 tests 500 to 749 (labels use days up to 769). Purged: 480 to 499 (20) and 750 to 769 (20); embargo 770 to 784 (15); training size $1500 - 250 - 55 = 1195$. Fold 1: only the 35 after it are removed, training size 1215. Fold 6: only the 20 before it, training size 1230. Total removed: $35 + 4 \\cdot 55 + 20 = 275$.",
+              "points": 5
+            },
+            {
+              "q": "Four labels use the day ranges 1 to 3, 2 to 4, 3 to 6 and 6 to 7. Compute the concurrency on each day, the average uniqueness of each label and the mean over the four labels. What does a mean well below 1 imply for bootstrap sampling of these observations?",
+              "a": "Concurrency on days 1 to 7: 1, 2, 3, 2, 1, 2, 1. Uniqueness: label 1 $(1 + 1/2 + 1/3)/3 = 11/18$; label 2 $(1/2 + 1/3 + 1/2)/3 = 4/9$; label 3 $(1/3 + 1/2 + 1 + 1/2)/4 = 7/12$; label 4 $(1/2 + 1)/2 = 3/4$. Mean $43/72 = 0.597$. The observations are not independent, so a standard bootstrap draws far more redundant samples than its size suggests; draw fewer samples per tree (about the mean uniqueness as a fraction) or use a sequential bootstrap, and weight by uniqueness.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A series has $T = 1200$ observations, labels with horizon $h = 15$, 4 folds and an embargo of $e = 12$. Observations are indexed $0$ to $T-1$ and the label of observation $i$ uses the days $i$ to $i+h$. Folds are contiguous blocks in time order. A training observation is purged if its label days overlap the days used by any test label, and an embargo then removes the next $e$ training observations after the last day used by a test label. Ignore the fact that the last few labels run past the sample. Give the index ranges removed for fold 2 and its training size, the training sizes of folds 1 and 4, and the total number of removed observations over all folds.",
+              "a": "Fold 2 tests 300 to 599 (labels use days up to 614). Purged: 285 to 299 (15) and 600 to 614 (15); embargo 615 to 626 (12); training size $1200 - 300 - 42 = 858$. Fold 1: only the 27 after it are removed, training size 873. Fold 4: only the 15 before it, training size 885. Total removed: $27 + 2 \\cdot 42 + 15 = 126$.",
+              "points": 5
+            },
+            {
+              "q": "Four labels use the day ranges 1 to 4, 2 to 3, 4 to 6 and 5 to 8. Compute the concurrency on each day, the average uniqueness of each label and the mean over the four labels. Which label should get the largest sample weight if weights follow uniqueness, and why is that sensible?",
+              "a": "Concurrency on days 1 to 8: 1, 2, 2, 2, 2, 2, 1, 1. Uniqueness: label 1 $(1 + 1/2 + 1/2 + 1/2)/4 = 5/8$; label 2 $(1/2 + 1/2)/2 = 1/2$; label 3 $(1/2 + 1/2 + 1/2)/3 = 1/2$; label 4 $(1/2 + 1/2 + 1 + 1)/4 = 3/4$. Mean $19/32 = 0.594$. Label 4 gets the largest weight: more of its return is information no other label shares, so it adds the most independent evidence.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why ordinary k-fold cross-validation leaks in finance and how purging and an embargo repair it.",
+            "key_points": [
+              "Labels are built from returns over a horizon, so labels of nearby observations share the same future returns and are not independent.",
+              "With ordinary k-fold, training observations next to the test block carry information about test labels, which inflates the score.",
+              "Purging removes every training observation whose label interval overlaps the interval of any test label.",
+              "The embargo removes a further stretch of training observations right after the test block, because serially correlated features can leak forward even without label overlap.",
+              "The folds are not shuffled, and every preprocessing step (scaling, feature selection) is fitted on the training part only."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Backtest overfitting, combinatorial purged cross-validation and the deflated Sharpe ratio",
+          "pointer": "Chapter 11 (the dangers of backtesting), Chapter 12 (backtesting through cross-validation, combinatorial purged cross-validation) and Chapter 14 (backtest statistics: probabilistic and deflated Sharpe ratio)",
+          "book_exercises": "Exercises at the end of Chapters 11, 12 and 14",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "You try 100 strategy variants with no skill on the same history and report the best Sharpe ratio. Why is that number not an estimate of anything useful, and which quantity should it be compared with?",
+              "a": "It is the maximum of 100 noisy estimates, which is positive and large by selection alone. It should be compared with the expected maximum Sharpe ratio of that many unskilled trials, which grows with the number of trials and the variance across them."
+            },
+            {
+              "q": "A walk-forward backtest produces one path through history. What does combinatorial purged cross-validation produce instead, and why does that matter for judging a strategy?",
+              "a": "Many backtest paths, each assembled from out-of-sample predictions of different train and test splits. That gives a distribution of the performance statistic instead of one value, so it is harder to overfit a single path."
+            }
+          ],
+          "worked": {
+            "q": "A strategy has an estimated Sharpe ratio of $0.10$ per day over $T = 500$ days, with return skewness $-0.5$ and kurtosis $5$. Compute the probabilistic Sharpe ratio against a benchmark of zero, $PSR = \\Phi\\left((\\hat{SR} - SR^*)\\sqrt{T-1} / \\sqrt{1 - \\gamma_3 \\hat{SR} + \\frac{\\gamma_4 - 1}{4}\\hat{SR}^2}\\right)$. A calculator with the standard normal distribution function is allowed.",
+            "steps": [
+              "Variance term: $1 - (-0.5)(0.10) + \\frac{5-1}{4}(0.10)^2 = 1 + 0.05 + 0.01 = 1.06$.",
+              "Statistic: $0.10 \\cdot \\sqrt{499}/\\sqrt{1.06} = 2.2338/1.0296 = 2.170$.",
+              "$\\Phi(2.170) = 0.985$."
+            ],
+            "answer": "$PSR(0) = 0.985$."
+          },
+          "faded": {
+            "q": "The strategy of the worked example was the best of $N = 100$ trials whose daily Sharpe ratios have variance $V = 0.0025$. The expected maximum of unskilled trials is $SR_0 = \\sqrt{V}\\left((1-\\gamma)\\Phi^{-1}(1 - 1/N) + \\gamma\\Phi^{-1}(1 - 1/(Ne))\\right)$ with $\\gamma = 0.5772$; use $\\Phi^{-1}(0.99) = 2.3263$ and $\\Phi^{-1}(1 - 1/(100e)) = 2.6802$. Compute $SR_0$ and the deflated Sharpe ratio $PSR(SR_0)$. A calculator with the standard normal distribution function is allowed.",
+            "given": [
+              "The variance term $1.06$ and $\\sqrt{T-1} = 22.338$ are unchanged from the worked example."
+            ],
+            "todo": [
+              "Evaluate $SR_0 = 0.05(0.4228 \\cdot 2.3263 + 0.5772 \\cdot 2.6802)$.",
+              "Recompute the statistic with $\\hat{SR} - SR_0$ in the numerator and apply $\\Phi$."
+            ],
+            "answer": "$SR_0 = 0.1265$. Statistic $(0.10 - 0.1265) \\cdot 22.338/1.0296 = -0.576$, so $DSR = \\Phi(-0.576) = 0.282$. The strategy is not distinguishable from the best of 100 unskilled trials."
+          },
+          "form_a": [
+            {
+              "q": "Combinatorial purged cross-validation splits the history into $N = 10$ groups and tests on $k = 2$ of them at a time. How many train and test splits are there, in how many splits does a given group serve as a test group, and how many complete backtest paths result? Give the formulas.",
+              "a": "Splits: $\\binom{10}{2} = 45$. A given group is tested in $\\binom{9}{1} = 9$ splits. Each split tests $k$ of the $N$ groups, so the paths number $\\frac{k}{N}\\binom{N}{k} = \\frac{2}{10} \\cdot 45 = 9$.",
+              "points": 5
+            },
+            {
+              "q": "A strategy has daily Sharpe ratio $0.08$ over $T = 1000$ days, skewness $-1$ and kurtosis $7$. It was the best of $N = 50$ trials with variance of trial Sharpe ratios $V = 0.0016$. With $SR_0 = \\sqrt{V}((1-\\gamma)\\Phi^{-1}(1-1/N) + \\gamma\\Phi^{-1}(1-1/(Ne)))$, $\\gamma = 0.5772$, $\\Phi^{-1}(0.98) = 2.0537$ and $\\Phi^{-1}(1-1/(50e)) = 2.4393$, compute $PSR(0)$, $SR_0$ and the deflated Sharpe ratio. State the conclusion. A calculator with the standard normal distribution function is allowed.",
+              "a": "Variance term: $1 + 0.08 + 1.5 \\cdot 0.0064 = 1.0896$. $PSR(0) = \\Phi(0.08\\sqrt{999}/\\sqrt{1.0896}) = \\Phi(2.422) = 0.992$. $SR_0 = 0.04(0.4228 \\cdot 2.0537 + 0.5772 \\cdot 2.4393) = 0.0911$. $DSR = \\Phi((0.08 - 0.0911)\\sqrt{999}/\\sqrt{1.0896}) = \\Phi(-0.335) = 0.369$. Looked at alone the strategy seems significant; after accounting for 50 trials it is not (far below 0.95).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Combinatorial purged cross-validation splits the history into $N = 8$ groups and tests on $k = 3$ of them at a time. How many train and test splits are there, in how many splits does a given group serve as a test group, and how many complete backtest paths result? Give the formulas.",
+              "a": "Splits: $\\binom{8}{3} = 56$. A given group is tested in $\\binom{7}{2} = 21$ splits. Paths: $\\frac{k}{N}\\binom{N}{k} = \\frac{3}{8} \\cdot 56 = 21$.",
+              "points": 5
+            },
+            {
+              "q": "A strategy has daily Sharpe ratio $0.12$ over $T = 750$ days, skewness $-0.8$ and kurtosis $6$. It was the best of $N = 20$ trials with variance of trial Sharpe ratios $V = 0.0036$. With $SR_0 = \\sqrt{V}((1-\\gamma)\\Phi^{-1}(1-1/N) + \\gamma\\Phi^{-1}(1-1/(Ne)))$, $\\gamma = 0.5772$, $\\Phi^{-1}(0.95) = 1.6449$ and $\\Phi^{-1}(1-1/(20e)) = 2.0881$, compute $PSR(0)$, $SR_0$ and the deflated Sharpe ratio. State the conclusion. A calculator with the standard normal distribution function is allowed.",
+              "a": "Variance term: $1 + 0.096 + 1.25 \\cdot 0.0144 = 1.114$. $PSR(0) = \\Phi(0.12\\sqrt{749}/\\sqrt{1.114}) = \\Phi(3.112) = 0.999$. $SR_0 = 0.06(0.4228 \\cdot 1.6449 + 0.5772 \\cdot 2.0881) = 0.1140$. $DSR = \\Phi((0.12 - 0.1140)\\sqrt{749}/\\sqrt{1.114}) = \\Phi(0.154) = 0.561$. Barely better than a coin flip against the best of 20 unskilled trials; not significant at 0.95.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain what the deflated Sharpe ratio corrects for and what you must record during research to be able to compute it.",
+            "key_points": [
+              "A Sharpe ratio is an estimate with sampling error that depends on the track length and on the skewness and kurtosis of returns; the probabilistic Sharpe ratio turns it into a probability of exceeding a benchmark.",
+              "Choosing the best of many trials biases the reported Sharpe ratio upwards (selection under multiple testing).",
+              "The expected maximum Sharpe ratio of $N$ unskilled trials grows with $N$ and with the variance of Sharpe ratios across trials.",
+              "The deflated Sharpe ratio is the probabilistic Sharpe ratio with that expected maximum as the benchmark.",
+              "So every trial must be logged: the number of (effectively independent) trials and the variance of their Sharpe ratios are inputs, and a backtest reported without them cannot be judged."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hull",
+      "title": "Options, Futures, and Other Derivatives",
+      "authors": "John C. Hull",
+      "kind": "book",
+      "tier": "core",
+      "why": "The stochastic calculus strand the course README names: Itô's lemma, the Black-Scholes-Merton model, risk-neutral valuation and Monte Carlo pricing.",
+      "edition": "Pearson, 2018, tenth edition",
+      "access": "To buy or borrow",
+      "checked": "memory",
+      "quarter": "Q7",
+      "feeds": [
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Itô's lemma, geometric Brownian motion and the Black-Scholes-Merton price",
+          "pointer": "Chapter 14 (Wiener processes and Itô's lemma) and Chapter 15 (the Black-Scholes-Merton model)",
+          "book_exercises": "End-of-chapter practice questions of Chapters 14 and 15",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Why does the chain rule of ordinary calculus fail for a function of Brownian motion, and what extra term does Itô's lemma add?",
+              "a": "Over a short time $dt$ the squared increment $(dW)^2$ is of order $dt$, not smaller, so the second-order term of the Taylor expansion survives. Itô's lemma adds $\\frac{1}{2} b^2 \\frac{\\partial^2 G}{\\partial x^2} dt$ for a process with diffusion coefficient $b$."
+            },
+            {
+              "q": "In the Black-Scholes-Merton formula for a call, what do $N(d_2)$ and $S_0 N(d_1)$ stand for?",
+              "a": "$N(d_2)$ is the risk-neutral probability that the option finishes in the money. $S_0 N(d_1)$ is the present value of receiving the stock if it finishes in the money; $N(d_1)$ is also the delta of the call."
+            }
+          ],
+          "worked": {
+            "q": "A stock follows $dS = \\mu S dt + \\sigma S dW$ with $\\mu = 0.08$ and $\\sigma = 0.30$. Apply Itô's lemma to $G = S^2$, state the process $G$ follows, and compute $E[S_T^2]/S_0^2$ for $T = 0.5$.",
+            "steps": [
+              "Itô: $dG = (G_S \\mu S + \\frac{1}{2} G_{SS} \\sigma^2 S^2) dt + G_S \\sigma S dW$ with $G_S = 2S$ and $G_{SS} = 2$.",
+              "Substitute: $dG = (2\\mu S^2 + \\sigma^2 S^2) dt + 2\\sigma S^2 dW = (2\\mu + \\sigma^2) G dt + 2\\sigma G dW$.",
+              "So $G$ is a geometric Brownian motion with drift $2\\mu + \\sigma^2 = 0.16 + 0.09 = 0.25$, and $E[G_T] = G_0 e^{0.25 T}$.",
+              "For $T = 0.5$: $e^{0.125} = 1.133$."
+            ],
+            "answer": "$dG = (2\\mu + \\sigma^2) G dt + 2\\sigma G dW$; $E[S_T^2]/S_0^2 = e^{0.125} = 1.133$."
+          },
+          "faded": {
+            "q": "Price a European call and the matching put on a stock that pays no dividend, with $S_0 = 40$, $K = 42$, $r = 0.02$, $\\sigma = 0.30$ and $T = 0.25$ years. A calculator with the standard normal distribution function is allowed.",
+            "given": [
+              "$d_1 = (\\ln(S_0/K) + (r + \\sigma^2/2)T)/(\\sigma\\sqrt{T}) = (-0.04879 + 0.01625)/0.15 = -0.2169$ and $d_2 = d_1 - 0.15 = -0.3669$."
+            ],
+            "todo": [
+              "Look up $N(d_1)$ and $N(d_2)$ and evaluate $c = S_0 N(d_1) - K e^{-rT} N(d_2)$.",
+              "Get the put from put-call parity, $p = c - S_0 + K e^{-rT}$."
+            ],
+            "answer": "$N(d_1) = 0.4141$, $N(d_2) = 0.3568$, $K e^{-rT} = 41.791$. Call $= 16.565 - 14.912 = 1.653$. Put $= 1.653 - 40 + 41.791 = 3.443$."
+          },
+          "form_a": [
+            {
+              "q": "A stock follows $dS = \\mu S dt + \\sigma S dW$ with $\\mu = 0.10$ and $\\sigma = 0.40$. Apply Itô's lemma to $G = \\sqrt{S}$, state the process $G$ follows, and compute $E[\\sqrt{S_T}]/\\sqrt{S_0}$ for $T = 2$.",
+              "a": "$G_S = \\frac{1}{2}S^{-1/2}$, $G_{SS} = -\\frac{1}{4}S^{-3/2}$. $dG = (\\frac{\\mu}{2} - \\frac{\\sigma^2}{8}) G dt + \\frac{\\sigma}{2} G dW$. Drift: $0.05 - 0.02 = 0.03$. $E[G_T]/G_0 = e^{0.03 \\cdot 2} = e^{0.06} = 1.062$.",
+              "points": 5
+            },
+            {
+              "q": "Price a European call and the matching put on a stock that pays no dividend, with $S_0 = 50$, $K = 52$, $r = 0.04$, $\\sigma = 0.25$ and $T = 0.5$ years. Show $d_1$, $d_2$ and both prices. A calculator with the standard normal distribution function is allowed.",
+              "a": "$d_1 = (\\ln(50/52) + (0.04 + 0.03125)0.5)/(0.25\\sqrt{0.5}) = -0.0203$, $d_2 = -0.1971$. $N(d_1) = 0.4919$, $N(d_2) = 0.4219$, $K e^{-rT} = 50.970$. Call $= 24.594 - 21.503 = 3.092$. Put $= 3.092 - 50 + 50.970 = 4.062$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A stock follows $dS = \\mu S dt + \\sigma S dW$ with $\\mu = 0.05$ and $\\sigma = 0.20$. Apply Itô's lemma to $G = S^3$, state the process $G$ follows, and compute $E[S_T^3]/S_0^3$ for $T = 1$.",
+              "a": "$G_S = 3S^2$, $G_{SS} = 6S$. $dG = (3\\mu + 3\\sigma^2) G dt + 3\\sigma G dW$. Drift: $0.15 + 0.12 = 0.27$. $E[G_T]/G_0 = e^{0.27} = 1.310$.",
+              "points": 5
+            },
+            {
+              "q": "Price a European put and the matching call on a stock that pays no dividend, with $S_0 = 80$, $K = 75$, $r = 0.03$, $\\sigma = 0.30$ and $T = 0.75$ years. Show $d_1$, $d_2$ and both prices. A calculator with the standard normal distribution function is allowed.",
+              "a": "$d_1 = (\\ln(80/75) + (0.03 + 0.045)0.75)/(0.30\\sqrt{0.75}) = 0.4649$, $d_2 = 0.2051$. $N(d_1) = 0.6790$, $N(d_2) = 0.5813$, $K e^{-rT} = 73.331$. Call $= 54.320 - 42.624 = 11.696$. Put $= 11.696 - 80 + 73.331 = 5.027$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Derive the Black-Scholes-Merton differential equation from Itô's lemma and a hedged portfolio, stating each assumption as you use it.",
+            "key_points": [
+              "The stock follows geometric Brownian motion; Itô's lemma gives $df = (f_t + \\mu S f_S + \\frac{1}{2}\\sigma^2 S^2 f_{SS}) dt + \\sigma S f_S dW$ for a derivative $f(S,t)$.",
+              "A portfolio short one derivative and long $f_S$ shares has no $dW$ term, so it is riskless over $dt$.",
+              "With no arbitrage a riskless portfolio earns the risk-free rate $r$ (continuous trading, no costs, constant $r$ and $\\sigma$).",
+              "Equating the two gives $f_t + r S f_S + \\frac{1}{2}\\sigma^2 S^2 f_{SS} = r f$.",
+              "The drift $\\mu$ has dropped out, so the price does not depend on risk preferences and can be computed as a discounted expectation with drift $r$."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Risk-neutral valuation, change of measure and Monte Carlo",
+          "pointer": "Chapter 28 (martingales and measures: market price of risk, change of numeraire) with the Monte Carlo sections of Chapter 21 (basic numerical procedures)",
+          "book_exercises": "End-of-chapter practice questions of Chapters 21 and 28",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Under the real-world measure a stock has drift $\\mu$; under the risk-neutral measure it has drift $r$. What changes about the Brownian motion, and what stays the same?",
+              "a": "The Brownian motion gains a drift: $W^Q_t = W_t + \\lambda t$ with $\\lambda = (\\mu - r)/\\sigma$ is a Brownian motion under the new measure (Girsanov). The volatility and the set of possible paths stay the same; only their probabilities change."
+            },
+            {
+              "q": "A Monte Carlo price uses $n$ independent paths. By what factor must $n$ grow to halve the standard error, and does fixing the random seed change the standard error?",
+              "a": "By a factor of 4, since the standard error is the sample standard deviation divided by $\\sqrt{n}$. Fixing the seed makes the run repeat exactly; it does not make the estimate more accurate."
+            }
+          ],
+          "worked": {
+            "q": "A stock has $S_0 = 100$, real-world drift $\\mu = 0.12$, volatility $\\sigma = 0.30$, and the risk-free rate is $r = 0.03$. Compute the market price of risk and the probability that $S_T > 110$ at $T = 1$ under the real-world measure and under the risk-neutral measure. A calculator with the standard normal distribution function is allowed.",
+            "steps": [
+              "Market price of risk: $\\lambda = (\\mu - r)/\\sigma = 0.09/0.30 = 0.30$.",
+              "Under a measure with drift $m$, $\\ln S_T$ is normal with mean $\\ln S_0 + (m - \\sigma^2/2)T$ and standard deviation $\\sigma\\sqrt{T}$, so $P(S_T > K) = \\Phi((\\ln(S_0/K) + (m - \\sigma^2/2)T)/(\\sigma\\sqrt{T}))$.",
+              "Real world: $(-0.09531 + 0.075)/0.30 = -0.0677$, $\\Phi = 0.473$.",
+              "Risk neutral: $(-0.09531 - 0.015)/0.30 = -0.3677$, $\\Phi = 0.357$. The two arguments differ by exactly $\\lambda\\sqrt{T} = 0.30$."
+            ],
+            "answer": "$\\lambda = 0.30$; probability $0.473$ under the real-world measure and $0.357$ under the risk-neutral measure."
+          },
+          "faded": {
+            "q": "For the stock of the worked example, price a cash-or-nothing digital call that pays 10 EUR at $T = 1$ if $S_T > 110$. Say which of the two probabilities enters and why.",
+            "given": [
+              "The price of any payoff is its expected value under the risk-neutral measure, discounted at $r$."
+            ],
+            "todo": [
+              "Pick the risk-neutral probability $0.3565$.",
+              "Multiply by the payoff and by $e^{-rT}$."
+            ],
+            "answer": "$10 \\cdot e^{-0.03} \\cdot 0.3565 = 3.46$ EUR. The real-world probability $0.473$ would overprice it, because discounting at $r$ is only correct together with the risk-neutral probabilities."
+          },
+          "form_a": [
+            {
+              "q": "A stock has $S_0 = 50$, real-world drift $\\mu = 0.10$, volatility $\\sigma = 0.20$, and $r = 0.02$. Compute the market price of risk, the probability that $S_T > 55$ at $T = 2$ under each of the two measures, and the price of a digital call paying 100 EUR in that event. A calculator with the standard normal distribution function is allowed.",
+              "a": "$\\lambda = 0.08/0.20 = 0.40$. Real world: $(\\ln(50/55) + (0.10 - 0.02)2)/(0.20\\sqrt{2}) = 0.2287$, probability $0.590$. Risk neutral: $(\\ln(50/55) + (0.02 - 0.02)2)/(0.20\\sqrt{2}) = -0.3370$, probability $0.368$. Price: $100 e^{-0.04} \\cdot 0.3681 = 35.36$ EUR.",
+              "points": 5
+            },
+            {
+              "q": "A Monte Carlo pricer with a fixed seed uses $n = 2500$ paths and reports a discounted payoff with sample standard deviation $15$. Give the standard error, the half-width of a 95 percent confidence interval, the number of paths needed for a half-width of $0.10$, and the standard deviation of the difference between two runs of 2500 paths with different seeds.",
+              "a": "Standard error $15/\\sqrt{2500} = 0.30$. Half-width $1.96 \\cdot 0.30 = 0.588$. Paths for $0.10$: $(1.96 \\cdot 15/0.10)^2 = 86436$. Two independent runs differ with standard deviation $\\sqrt{2} \\cdot 0.30 = 0.424$, which is the scale a tolerance across seeds must be set against; with the same seed the difference is zero.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A stock has $S_0 = 200$, real-world drift $\\mu = 0.09$, volatility $\\sigma = 0.25$, and $r = 0.04$. Compute the market price of risk, the probability that $S_T > 180$ at $T = 0.5$ under each of the two measures, and the price of a digital call paying 50 EUR in that event. A calculator with the standard normal distribution function is allowed.",
+              "a": "$\\lambda = 0.05/0.25 = 0.20$. Real world: $(\\ln(200/180) + (0.09 - 0.03125)0.5)/(0.25\\sqrt{0.5}) = 0.7622$, probability $0.777$. Risk neutral: $(\\ln(200/180) + (0.04 - 0.03125)0.5)/(0.25\\sqrt{0.5}) = 0.6208$, probability $0.733$. Price: $50 e^{-0.02} \\cdot 0.7326 = 35.91$ EUR.",
+              "points": 5
+            },
+            {
+              "q": "A Monte Carlo pricer with a fixed seed uses $n = 6400$ paths and reports a discounted payoff with sample standard deviation $20$. Give the standard error, the half-width of a 95 percent confidence interval, the number of paths needed for a half-width of $0.10$, and the standard deviation of the difference between two runs of 6400 paths with different seeds.",
+              "a": "Standard error $20/\\sqrt{6400} = 0.25$. Half-width $1.96 \\cdot 0.25 = 0.49$. Paths for $0.10$: $(1.96 \\cdot 20/0.10)^2 = 153664$. Two independent runs differ with standard deviation $\\sqrt{2} \\cdot 0.25 = 0.354$; with the same seed the difference is zero.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain Girsanov's change of measure for a stock under geometric Brownian motion and why it justifies pricing by a discounted risk-neutral expectation.",
+            "key_points": [
+              "Under the real-world measure $dS = \\mu S dt + \\sigma S dW$; define $\\lambda = (\\mu - r)/\\sigma$, the market price of risk.",
+              "Girsanov: under the measure $Q$ with density $dQ/dP = \\exp(-\\lambda W_T - \\frac{1}{2}\\lambda^2 T)$, the process $W^Q_t = W_t + \\lambda t$ is a Brownian motion.",
+              "Rewriting gives $dS = r S dt + \\sigma S dW^Q$: the drift becomes $r$, the volatility is unchanged.",
+              "Under $Q$ the discounted stock price $e^{-rt}S_t$ is a martingale, and so is the discounted value of any self-financing hedge.",
+              "Hence the price of a replicable payoff is $e^{-rT}E^Q[payoff]$; real-world probabilities and $\\mu$ do not enter."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sutton_barto",
+      "title": "Reinforcement Learning: An Introduction",
+      "authors": "Richard S. Sutton and Andrew G. Barto",
+      "kind": "book",
+      "tier": "core",
+      "why": "The foundation under the deep reinforcement learning replication: bandits, Bellman equations and temporal-difference updates, which the defence may ask about while the run is on screen.",
+      "edition": "MIT Press, 2018, second edition",
+      "access": "Free online: http://incompleteideas.net/book/the-book-2nd.html",
+      "checked": "memory",
+      "quarter": "Q7",
+      "feeds": [
+        "artifact",
+        "general",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Bandits: action values, exploration and upper confidence bounds",
+          "pointer": "Chapter 2 (multi-armed bandits): action-value methods, incremental updates, nonstationary problems, upper-confidence-bound action selection",
+          "book_exercises": "Exercises of Chapter 2, including the programming exercise on a nonstationary testbed",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Why does a purely greedy bandit agent with sample-average estimates often lock on to a worse arm, and what is the simplest repair?",
+              "a": "An unlucky early draw can make the best arm look bad, and a greedy agent never tries it again, so the estimate is never corrected. The simplest repair is to explore with a small probability $\\epsilon$ on every step (or to use optimistic initial values)."
+            },
+            {
+              "q": "An upper-confidence-bound rule adds a bonus to each estimated value. On which two quantities does the bonus depend, and in which direction?",
+              "a": "It grows with the logarithm of the total number of steps so far and shrinks with the number of times that arm has been pulled, typically as $c\\sqrt{\\ln t / N_t(a)}$."
+            }
+          ],
+          "worked": {
+            "q": "At step $t = 20$ a three-armed bandit agent has estimates $Q = (0.50, 0.60, 0.30)$ after $N = (10, 6, 3)$ pulls. With the rule $Q_t(a) + c\\sqrt{\\ln t / N_t(a)}$ and $c = 2$, which arm is chosen? If it then pays reward 1.5, what is its new sample-average estimate?",
+            "steps": [
+              "$\\ln 20 = 2.996$.",
+              "Bonuses: $2\\sqrt{2.996/10} = 1.095$, $2\\sqrt{2.996/6} = 1.413$, $2\\sqrt{2.996/3} = 1.999$.",
+              "Indices: $1.595$, $2.013$, $2.299$. Arm 3 is chosen although its estimate is the lowest, because it has been tried least.",
+              "Update: $Q \\leftarrow Q + (R - Q)/n$ with $n = 4$: $0.30 + (1.5 - 0.30)/4 = 0.60$."
+            ],
+            "answer": "Arm 3 (index 2.299); its estimate becomes 0.60."
+          },
+          "faded": {
+            "q": "An arm's value is tracked with a constant step size $\\alpha = 0.5$ from the initial estimate $Q_1 = 2$. The rewards 4, 0, 2 arrive in that order. Give the estimate after the three rewards and the weight the initial estimate still carries.",
+            "given": [
+              "Update rule: $Q \\leftarrow Q + \\alpha(R - Q)$. After the first reward: $2 + 0.5(4 - 2) = 3$."
+            ],
+            "todo": [
+              "Apply the rule to the rewards 0 and 2.",
+              "The initial estimate is multiplied by $(1 - \\alpha)$ at every update."
+            ],
+            "answer": "$3 \\to 1.5 \\to 1.75$. The initial estimate carries weight $(1 - 0.5)^3 = 0.125$."
+          },
+          "form_a": [
+            {
+              "q": "At step $t = 31$ a three-armed bandit agent has estimates $Q = (1.2, 1.0, 0.4)$ after $N = (20, 8, 2)$ pulls. With the rule $Q_t(a) + c\\sqrt{\\ln t / N_t(a)}$ and $c = 1$, give the three indices and the chosen arm. The chosen arm then pays reward 1.0: give its new sample-average estimate.",
+              "a": "$\\ln 31 = 3.434$. Indices: $1.2 + 0.414 = 1.614$, $1.0 + 0.655 = 1.655$, $0.4 + 1.310 = 1.710$. Arm 3 is chosen. New estimate: $0.4 + (1.0 - 0.4)/3 = 0.60$.",
+              "points": 5
+            },
+            {
+              "q": "An arm's value is tracked with a constant step size $\\alpha = 0.1$ from $Q_1 = 0$, and the rewards 1, 0, 1 arrive in that order. Give the estimate after the three rewards and the weight still carried by $Q_1$. Separately, an $\\epsilon$-greedy agent with $\\epsilon = 0.1$ and 4 arms picks the greedy arm with what probability?",
+              "a": "$0 \\to 0.1 \\to 0.09 \\to 0.181$. Weight of $Q_1$: $0.9^3 = 0.729$. Greedy arm: $1 - \\epsilon + \\epsilon/4 = 0.925$ (exploration picks uniformly among all arms, the greedy one included).",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "At step $t = 25$ a three-armed bandit agent has estimates $Q = (2.0, 1.5, 1.8)$ after $N = (12, 4, 8)$ pulls. With the rule $Q_t(a) + c\\sqrt{\\ln t / N_t(a)}$ and $c = 1.5$, give the three indices and the chosen arm. The chosen arm then pays reward 3.5: give its new sample-average estimate.",
+              "a": "$\\ln 25 = 3.219$. Indices: $2.0 + 0.777 = 2.777$, $1.5 + 1.346 = 2.846$, $1.8 + 0.951 = 2.751$. Arm 2 is chosen. New estimate: $1.5 + (3.5 - 1.5)/5 = 1.90$.",
+              "points": 5
+            },
+            {
+              "q": "An arm's value is tracked with a constant step size $\\alpha = 0.2$ from $Q_1 = 5$, and the rewards 1, 3, 2 arrive in that order. Give the estimate after the three rewards and the weight still carried by $Q_1$. Separately, an $\\epsilon$-greedy agent with $\\epsilon = 0.2$ and 5 arms picks the greedy arm with what probability?",
+              "a": "$5 \\to 4.2 \\to 3.96 \\to 3.568$. Weight of $Q_1$: $0.8^3 = 0.512$. Greedy arm: $1 - \\epsilon + \\epsilon/5 = 0.84$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain the trade-off between exploration and exploitation in a bandit problem and how the upper-confidence-bound rule resolves it.",
+            "key_points": [
+              "Exploiting the arm with the best current estimate maximises the next reward; exploring improves the estimates and so later rewards.",
+              "$\\epsilon$-greedy explores at random, without regard to how uncertain or how promising an arm is.",
+              "The UCB rule picks the arm with the largest estimate plus a bonus $c\\sqrt{\\ln t/N_t(a)}$: an optimistic upper bound on its value.",
+              "The bonus shrinks as an arm is pulled and grows slowly for arms left alone, so every arm keeps being tried but clearly worse arms are tried ever more rarely.",
+              "Sample averages suit stationary problems; a constant step size weights recent rewards more and is needed when the arm values drift."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Markov decision processes, Bellman equations and dynamic programming",
+          "pointer": "Chapter 3 (finite Markov decision processes) and Chapter 4 (dynamic programming: policy evaluation, policy improvement, value iteration)",
+          "book_exercises": "Exercises of Chapters 3 and 4",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "State the Bellman optimality equation for the state-value function of a finite MDP with known dynamics.",
+              "a": "$v_*(s) = \\max_a \\sum_{s',r} p(s',r|s,a)(r + \\gamma v_*(s'))$: the best action's expected immediate reward plus the discounted optimal value of the next state."
+            },
+            {
+              "q": "Policy evaluation for a fixed policy can be done by iteration or by solving a linear system. Why is the system linear, and why is there no such shortcut for the optimal value function?",
+              "a": "For a fixed policy the Bellman equation has no maximum, so it is linear in the values: $v = r_\\pi + \\gamma P_\\pi v$. The optimality equation contains a maximum over actions, which makes it nonlinear, so it is solved by iteration (value or policy iteration)."
+            }
+          ],
+          "worked": {
+            "q": "A two-state MDP has states X and Y and discount $\\gamma = 0.9$. In X: `stay` gives reward 1 and remains in X; `go` gives reward 0 and moves to Y with probability 0.8, otherwise remains in X. In Y: `stay` gives reward 2 and remains in Y with probability 0.9, otherwise moves to X; `go` gives reward 0 and moves to X. Starting from $V_0 = 0$, perform two sweeps of value iteration (each sweep uses the values of the previous sweep). Then compute exactly the values of the policy that plays `go` in X and `stay` in Y.",
+            "steps": [
+              "Sweep 1: $V_1(X) = \\max(1, 0) = 1$, $V_1(Y) = \\max(2, 0) = 2$.",
+              "Sweep 2 in X: stay $1 + 0.9 \\cdot 1 = 1.9$; go $0.9(0.8 \\cdot 2 + 0.2 \\cdot 1) = 1.62$. So $V_2(X) = 1.9$.",
+              "Sweep 2 in Y: stay $2 + 0.9(0.9 \\cdot 2 + 0.1 \\cdot 1) = 3.71$; go $0.9 \\cdot 1 = 0.9$. So $V_2(Y) = 3.71$.",
+              "Policy (go, stay): $v_X = 0.9(0.8 v_Y + 0.2 v_X)$ gives $0.82 v_X = 0.72 v_Y$; $v_Y = 2 + 0.9(0.9 v_Y + 0.1 v_X)$ gives $0.19 v_Y = 2 + 0.09 v_X$.",
+              "Solve: $v_Y = 1640/91 = 18.02$ and $v_X = 1440/91 = 15.82$."
+            ],
+            "answer": "$V_1 = (1, 2)$, $V_2 = (1.9, 3.71)$; the policy (go, stay) has $v_X = 15.82$ and $v_Y = 18.02$."
+          },
+          "faded": {
+            "q": "A two-state MDP has states X and Y and discount $\\gamma = 0.9$. In X: `stay` gives reward 1 and remains in X; `go` gives reward 0 and moves to Y with probability 0.8, otherwise remains in X. In Y: `stay` gives reward 2 and remains in Y with probability 0.9, otherwise moves to X; `go` gives reward 0 and moves to X. From $V_2 = (1.9, 3.71)$ perform the third sweep of value iteration, and say which action is now greedy in X. Then check whether the policy (go, stay), with values $v_X = 15.82$ and $v_Y = 18.02$, is optimal.",
+            "given": [
+              "In X: stay gives $1 + 0.9 \\cdot 1.9 = 2.71$."
+            ],
+            "todo": [
+              "Compute the value of `go` in X and both action values in Y from $V_2$.",
+              "For the optimality check compute the value of the deviating action in each state using $v_X$ and $v_Y$ and compare."
+            ],
+            "answer": "Go in X: $0.9(0.8 \\cdot 3.71 + 0.2 \\cdot 1.9) = 3.013$, so $V_3(X) = 3.013$ and `go` is now greedy. In Y: stay $2 + 0.9(0.9 \\cdot 3.71 + 0.1 \\cdot 1.9) = 5.176$, go $1.71$, so $V_3(Y) = 5.176$. Optimality: stay in X is worth $1 + 0.9 \\cdot 15.82 = 15.24 < 15.82$ and go in Y is worth $0.9 \\cdot 15.82 = 14.24 < 18.02$, so (go, stay) is optimal."
+          },
+          "form_a": [
+            {
+              "q": "A two-state MDP has states X and Y and discount $\\gamma = 0.8$. In X: `stay` gives reward 1 and remains in X; `go` gives reward 0 and moves to Y with probability 0.5, otherwise remains in X. In Y: `stay` gives reward 4 and remains in Y with probability 0.5, otherwise moves to X; `go` gives reward 1 and moves to X. Starting from $V_0 = 0$, perform three sweeps of value iteration (each sweep uses the values of the previous sweep). Give $V_1$, $V_2$, $V_3$ and the greedy action in X in sweeps 2 and 3.",
+              "a": "$V_1 = (1, 4)$. Sweep 2: X stay $1.8$, go $0.8(0.5 \\cdot 4 + 0.5 \\cdot 1) = 2.0$; Y stay $4 + 0.8 \\cdot 2.5 = 6.0$, go $1.8$. $V_2 = (2.0, 6.0)$, greedy in X is `go`. Sweep 3: X stay $2.6$, go $0.8 \\cdot 4 = 3.2$; Y stay $4 + 3.2 = 7.2$, go $2.6$. $V_3 = (3.2, 7.2)$, greedy in X is `go`.",
+              "points": 5
+            },
+            {
+              "q": "A two-state MDP has states X and Y and discount $\\gamma = 0.8$. In X: `stay` gives reward 1 and remains in X; `go` gives reward 0 and moves to Y with probability 0.5, otherwise remains in X. In Y: `stay` gives reward 4 and remains in Y with probability 0.5, otherwise moves to X; `go` gives reward 1 and moves to X. Compute exactly the values of the policy that plays `go` in X and `stay` in Y by solving the Bellman equations, and prove from those values that the policy is optimal.",
+              "a": "$v_X = 0.8(0.5 v_Y + 0.5 v_X)$ gives $0.6 v_X = 0.4 v_Y$. $v_Y = 4 + 0.8(0.5 v_Y + 0.5 v_X)$ gives $v_Y = 4 + v_X$. So $v_X = 8$, $v_Y = 12$. Deviations: stay in X is worth $1 + 0.8 \\cdot 8 = 7.4 < 8$; go in Y is worth $1 + 0.8 \\cdot 8 = 7.4 < 12$. The values satisfy the Bellman optimality equation, so the policy is optimal.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A two-state MDP has states X and Y and discount $\\gamma = 0.8$. In X: `stay` gives reward 2 and remains in X; `go` gives reward -1 and moves to Y with probability 0.75, otherwise remains in X. In Y: `stay` gives reward 6 and remains in Y with probability 0.75, otherwise moves to X; `go` gives reward 0 and moves to X. Starting from $V_0 = 0$, perform three sweeps of value iteration (each sweep uses the values of the previous sweep). Give $V_1$, $V_2$, $V_3$ and the greedy action in X in sweeps 2 and 3.",
+              "a": "$V_1 = (2, 6)$. Sweep 2: X stay $2 + 1.6 = 3.6$, go $-1 + 0.8(0.75 \\cdot 6 + 0.25 \\cdot 2) = 3.0$; Y stay $6 + 0.8 \\cdot 5 = 10.0$, go $1.6$. $V_2 = (3.6, 10.0)$, greedy in X is `stay`. Sweep 3: X stay $2 + 2.88 = 4.88$, go $-1 + 0.8(7.5 + 0.9) = 5.72$; Y stay $6 + 0.8 \\cdot 8.4 = 12.72$, go $2.88$. $V_3 = (5.72, 12.72)$, greedy in X is `go`.",
+              "points": 5
+            },
+            {
+              "q": "A two-state MDP has states X and Y and discount $\\gamma = 0.8$. In X: `stay` gives reward 2 and remains in X; `go` gives reward -1 and moves to Y with probability 0.75, otherwise remains in X. In Y: `stay` gives reward 6 and remains in Y with probability 0.75, otherwise moves to X; `go` gives reward 0 and moves to X. Compute exactly the values of the policy that plays `go` in X and `stay` in Y by solving the Bellman equations, and prove from those values that the policy is optimal.",
+              "a": "Let $m = 0.75 v_Y + 0.25 v_X$. Then $v_X = -1 + 0.8m$ and $v_Y = 6 + 0.8m$, so $v_Y = v_X + 7$ and $v_X = -1 + 0.8(v_X + 5.25)$, giving $v_X = 16$, $v_Y = 23$. Deviations: stay in X is worth $2 + 0.8 \\cdot 16 = 14.8 < 16$; go in Y is worth $0.8 \\cdot 16 = 12.8 < 23$. The values satisfy the Bellman optimality equation, so the policy is optimal.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain value iteration: what one sweep computes, why it converges, and how a policy is read off at the end.",
+            "key_points": [
+              "One sweep replaces each state's value by the best action's expected reward plus the discounted value of the next state, using the previous values (a Bellman optimality backup).",
+              "The backup is a contraction with factor $\\gamma$ in the maximum norm, so the error shrinks by at least $\\gamma$ per sweep and the iterates converge to the unique fixed point $v_*$.",
+              "It needs the model: transition probabilities and rewards.",
+              "The greedy action can change between sweeps; early greedy policies need not be optimal.",
+              "At the end the policy that is greedy with respect to the final values is optimal; a policy is verified optimal when no single-action deviation improves on its values."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Temporal-difference learning: TD(0), Sarsa and Q-learning",
+          "pointer": "Chapter 6 (temporal-difference learning): TD prediction, Sarsa, Q-learning, Expected Sarsa",
+          "book_exercises": "Exercises of Chapter 6",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "What is the TD error of a transition from $s$ to $s'$ with reward $r$, and what does a TD(0) update do with it?",
+              "a": "$\\delta = r + \\gamma V(s') - V(s)$. TD(0) moves $V(s)$ a fraction $\\alpha$ of the way towards the target: $V(s) \\leftarrow V(s) + \\alpha\\delta$."
+            },
+            {
+              "q": "Sarsa and Q-learning differ only in the target they use for the next state. What is the difference, and which one is called off-policy?",
+              "a": "Sarsa uses the value of the action actually taken next, $Q(s',a')$; Q-learning uses $\\max_{a} Q(s',a)$ whatever is taken next. Q-learning is off-policy: it learns about the greedy policy while behaving differently."
+            }
+          ],
+          "worked": {
+            "q": "An episodic chain runs A to B to C to the terminal state, with reward 0 on the first two transitions and 1 on the last. All values start at 0, $\\alpha = 0.5$, $\\gamma = 1$. Apply TD(0) online over two episodes and give the values afterwards.",
+            "steps": [
+              "Episode 1: A: $\\delta = 0 + V(B) - V(A) = 0$. B: $\\delta = 0$. C: $\\delta = 1 + 0 - 0 = 1$, so $V(C) = 0.5$.",
+              "Episode 2: A: $\\delta = V(B) - V(A) = 0$, no change.",
+              "B: $\\delta = V(C) - V(B) = 0.5$, so $V(B) = 0.25$.",
+              "C: $\\delta = 1 - 0.5 = 0.5$, so $V(C) = 0.75$."
+            ],
+            "answer": "$V(A) = 0$, $V(B) = 0.25$, $V(C) = 0.75$. Information moves back one state per episode."
+          },
+          "faded": {
+            "q": "Continue the worked chain for a third episode from $V = (0, 0.25, 0.75)$ with the same $\\alpha = 0.5$ and $\\gamma = 1$. Give the values afterwards and the true values the method is converging to.",
+            "given": [
+              "A: $\\delta = V(B) - V(A) = 0.25$, so $V(A) = 0.125$."
+            ],
+            "todo": [
+              "Update B using the current $V(C)$, then C using the terminal reward.",
+              "The true value of each state is the expected undiscounted return from it."
+            ],
+            "answer": "$V(B) = 0.25 + 0.5(0.75 - 0.25) = 0.5$ and $V(C) = 0.75 + 0.5(1 - 0.75) = 0.875$, so $V = (0.125, 0.5, 0.875)$. The true values are all 1."
+          },
+          "form_a": [
+            {
+              "q": "In state $s$ the agent takes action $a$ with $Q(s,a) = 4$, receives $r = -1$ and lands in $s'$ where $Q(s',\\cdot) = (6, 2)$; its next action is the second one. With $\\alpha = 0.2$ and $\\gamma = 0.9$ give the updated $Q(s,a)$ under Q-learning, under Sarsa, and under Expected Sarsa for an $\\epsilon$-greedy policy with $\\epsilon = 0.3$.",
+              "a": "Q-learning: target $-1 + 0.9 \\cdot 6 = 4.4$, new value $4 + 0.2 \\cdot 0.4 = 4.08$. Sarsa: target $-1 + 0.9 \\cdot 2 = 0.8$, new value $4 + 0.2(-3.2) = 3.36$. Expected Sarsa: the policy picks the greedy action with probability $0.85$ and the other with $0.15$, expected next value $5.4$, target $3.86$, new value $4 + 0.2(-0.14) = 3.972$.",
+              "points": 5
+            },
+            {
+              "q": "Values are $V(A) = 2$, $V(B) = 4$, $V(C) = 1$ and the terminal value is 0. One episode goes A to B with reward 1, B to C with reward -2, C to terminal with reward 3. Apply TD(0) online with $\\alpha = 0.5$ and $\\gamma = 0.9$; give each TD error and the three values afterwards.",
+              "a": "A: $\\delta = 1 + 0.9 \\cdot 4 - 2 = 2.6$, $V(A) = 3.3$. B: $\\delta = -2 + 0.9 \\cdot 1 - 4 = -5.1$, $V(B) = 1.45$. C: $\\delta = 3 + 0 - 1 = 2$, $V(C) = 2.0$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "In state $s$ the agent takes action $a$ with $Q(s,a) = 1$, receives $r = 2$ and lands in $s'$ where $Q(s',\\cdot) = (5, 0)$; its next action is the second one. With $\\alpha = 0.25$ and $\\gamma = 0.8$ give the updated $Q(s,a)$ under Q-learning, under Sarsa, and under Expected Sarsa for an $\\epsilon$-greedy policy with $\\epsilon = 0.4$.",
+              "a": "Q-learning: target $2 + 0.8 \\cdot 5 = 6$, new value $1 + 0.25 \\cdot 5 = 2.25$. Sarsa: target $2 + 0 = 2$, new value $1 + 0.25 \\cdot 1 = 1.25$. Expected Sarsa: the policy picks the greedy action with probability $0.8$ and the other with $0.2$, expected next value $4.0$, target $5.2$, new value $1 + 0.25 \\cdot 4.2 = 2.05$.",
+              "points": 5
+            },
+            {
+              "q": "Values are $V(A) = 1$, $V(B) = 3$, $V(C) = 2$ and the terminal value is 0. One episode goes A to C with reward 2, C to B with reward 0, B to terminal with reward 4. Apply TD(0) online with $\\alpha = 0.25$ and $\\gamma = 0.8$; give each TD error and the three values afterwards.",
+              "a": "A: $\\delta = 2 + 0.8 \\cdot 2 - 1 = 2.6$, $V(A) = 1.65$. C: $\\delta = 0 + 0.8 \\cdot 3 - 2 = 0.4$, $V(C) = 2.1$. B: $\\delta = 4 + 0 - 3 = 1$, $V(B) = 3.25$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how temporal-difference learning differs from Monte Carlo estimation and from dynamic programming, and what distinguishes Sarsa from Q-learning.",
+            "key_points": [
+              "TD updates a value from one sampled transition towards the target $r + \\gamma V(s')$; it needs no model, unlike dynamic programming.",
+              "It bootstraps: the target uses the current estimate of the next state, so it can learn before an episode ends, unlike Monte Carlo which waits for the full return.",
+              "Bootstrapping lowers variance and introduces bias while the estimates are wrong.",
+              "Sarsa is on-policy: its target uses the action actually taken next, so it learns the value of the exploring policy.",
+              "Q-learning is off-policy: its target uses the maximum over next actions, so it learns the greedy policy's values while behaving with exploration; the maximum over noisy estimates biases it upwards."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shreve2",
+      "title": "Stochastic Calculus for Finance II: Continuous-Time Models",
+      "authors": "Steven E. Shreve",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Stands in for the unnamed Itô and Girsanov notes of the README; consulted for the rigorous statement and proof of Girsanov's theorem."
+    },
+    {
+      "id": "vershynin",
+      "title": "High-Dimensional Probability: An Introduction with Applications in Data Science",
+      "authors": "Roman Vershynin",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for the concentration inequalities (Hoeffding, Bernstein, McDiarmid) in assignments A04 and A05."
+    },
+    {
+      "id": "van_handel",
+      "title": "Probability in High Dimension (lecture notes)",
+      "authors": "Ramon van Handel",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for proofs of concentration and suprema of random processes beyond what the core text gives."
+    },
+    {
+      "id": "cesa_bianchi_lugosi",
+      "title": "Prediction, Learning, and Games",
+      "authors": "Nicolo Cesa-Bianchi and Gabor Lugosi",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for expert-advice and bandit regret proofs (EXP3) in assignments A01 to A03."
+    },
+    {
+      "id": "neely",
+      "title": "Stochastic Network Optimization with Application to Communication and Queueing Systems",
+      "authors": "Michael J. Neely",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for the Lyapunov drift-plus-penalty derivation in assignments A08 and A09; it is part of the ten derivations but has no unit here."
+    },
+    {
+      "id": "bertsekas_gallager",
+      "title": "Data Networks",
+      "authors": "Dimitri Bertsekas and Robert Gallager",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for queueing background behind the max-weight simulation."
+    },
+    {
+      "id": "ddpm",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "authors": "Jonathan Ho, Ajay Jain and Pieter Abbeel",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Primary paper for the diffusion branch of the replication; read only if that branch is chosen."
+    },
+    {
+      "id": "smld",
+      "title": "Generative Modeling by Estimating Gradients of the Data Distribution",
+      "authors": "Yang Song and Stefano Ermon",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Primary paper on score matching with Langevin dynamics, named in the README next to DDPM."
+    },
+    {
+      "id": "rectified_flow",
+      "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+      "authors": "Xingchao Liu, Chengyue Gong and Qiang Liu",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Candidate result to reproduce for assignment A10."
+    },
+    {
+      "id": "drm",
+      "title": "DrM: Mastering Visual Reinforcement Learning through Dormant Ratio Minimization",
+      "authors": "Guowei Xu, Ruijie Zheng, Yongyuan Liang and others",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Candidate result to reproduce for assignment A10 and the plasticity problem in the advanced set (ICLR 2024)."
+    },
+    {
+      "id": "ace",
+      "title": "ACE: Off-Policy Actor-Critic with Causality-Aware Entropy Regularization",
+      "authors": "Tianying Ji, Yongyuan Liang, Yan Zeng and others",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Candidate result to reproduce for assignment A10 (ICML 2024)."
+    },
+    {
+      "id": "uni_o4",
+      "title": "Uni-O4: Unifying Online and Offline Deep Reinforcement Learning with Multi-Step On-Policy Optimization",
+      "authors": "Kun Lei, Zhengmao He, Chenhao Lu, Kaizhe Hu, Yang Gao and Huazhe Xu",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Background for the offline-to-online benchmark the README names (ICLR 2024)."
+    },
+    {
+      "id": "mentor",
+      "title": "MENTOR: Mixture-of-Experts Network with Task-Oriented Perturbation for Visual Reinforcement Learning",
+      "authors": "Suning Huang, Zheyu Zhang, Tianhai Liang and others",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Named in the README as a current paper from the same group (ICML 2025); background only."
+    },
+    {
+      "id": "katyusha",
+      "title": "Katyusha: The First Direct Acceleration of Stochastic Gradient Methods",
+      "authors": "Zeyuan Allen-Zhu",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Consulted for the accelerated variance-reduction derivation in assignments A01 to A03."
+    },
+    {
+      "id": "deflated_sharpe",
+      "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality",
+      "authors": "David H. Bailey and Marcos López de Prado",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "The original statement of the formula used in the second unit on the López de Prado book; consulted to confirm the definitions."
+    },
+    {
+      "id": "heston",
+      "title": "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options",
+      "authors": "Steven L. Heston",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Consulted for the model behind the Heston Monte Carlo pricer the README lists as an implementation."
+    },
+    {
+      "id": "multicalibration",
+      "title": "Multicalibration: Calibration for the (Computationally-Identifiable) Masses",
+      "authors": "Ursula Hebert-Johnson, Michael P. Kim, Omer Reingold and Guy N. Rothblum",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Consulted for the multicalibration plots the README lists; the README names the topic, not this paper."
+    },
+    {
+      "id": "dziugaite_roy",
+      "title": "Computing Nonvacuous Generalization Bounds for Deep (Stochastic) Neural Networks with Many More Parameters than Training Data",
+      "authors": "Gintare Karolina Dziugaite and Daniel M. Roy",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Consulted for the method behind the non-vacuous PAC-Bayes computation in assignments A04 and A05."
+    },
+    {
+      "id": "hardt_recht_singer",
+      "title": "Train Faster, Generalize Better: Stability of Stochastic Gradient Descent",
+      "authors": "Moritz Hardt, Benjamin Recht and Yoram Singer",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "The assignments name Hardt only by surname; this is the most likely paper meant, consulted for stability-based generalisation."
+    },
+    {
+      "id": "neyshabur",
+      "title": "Exploring Generalization in Deep Learning",
+      "authors": "Behnam Neyshabur, Srinadh Bhojanapalli, David McAllester and Nathan Srebro",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "The assignments name Neyshabur only by surname; this is the most likely paper meant, consulted for norm-based and PAC-Bayes generalisation measures."
+    },
+    {
+      "id": "liwei_wang_ml",
+      "title": "Machine Learning course notes (repository ZizouHe/Machine-Learning)",
+      "authors": "Liwei Wang (lecturer); notes kept by the repository owner",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Public notes for the statistical learning module; consulted next to the core text."
+    },
+    {
+      "id": "atcs2018",
+      "title": "Advanced Theoretical Computer Science, spring 2018 (course page)",
+      "authors": "Jian Li",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Course page for online learning and stochastic optimisation; consulted for lecture notes."
+    },
+    {
+      "id": "atcs2022",
+      "title": "Advanced Theoretical Computer Science, spring 2022 (course page)",
+      "authors": "Jian Li",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Later run of the same course; consulted for bandit and optimisation notes."
+    },
+    {
+      "id": "atcs2023",
+      "title": "Advanced Theoretical Computer Science, spring 2023 (course page)",
+      "authors": "Jian Li",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Run covering stochastic calculus and diffusion models; consulted for the link between stochastic differential equations and generative models."
+    },
+    {
+      "id": "sno_huang",
+      "title": "Stochastic Network Optimization (course 80470084, course page)",
+      "authors": "Longbo Huang",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Course page for the Lyapunov module; consulted with the Neely book."
+    },
+    {
+      "id": "coai_rl_slides",
+      "title": "Reinforcement learning slides, part 1 (CoAI group)",
+      "authors": "CoAI group, Tsinghua University",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Slide deck linked in the README; consulted as a summary next to Sutton and Barto."
+    },
+    {
+      "id": "cs285",
+      "title": "CS 285: Deep Reinforcement Learning",
+      "authors": "Sergey Levine (UC Berkeley)",
+      "kind": "course",
+      "tier": "reference",
+      "why": "Lectures for the deep methods (actor-critic, offline learning) that the replication uses and the core text does not cover."
+    },
+    {
+      "id": "dcst_grad_ml",
+      "title": "Graduate machine learning course, Department of Computer Science and Technology, Tsinghua University",
+      "authors": "Tsinghua University",
+      "kind": "course",
+      "tier": "out",
+      "why": "Named in the README without a public page; it duplicates the statistical learning module covered by the core text."
+    },
+    {
+      "id": "quant_opt_80470273",
+      "title": "Quantitative optimisation course 80470273, Tsinghua University",
+      "authors": "Tsinghua University",
+      "kind": "course",
+      "tier": "out",
+      "why": "Named in the README by course number only, with no public materials; the stochastic calculus strand is covered by Hull."
+    },
+    {
+      "id": "embodied_ai_80470253",
+      "title": "Deep reinforcement learning and embodied intelligence course 80470253, Tsinghua University",
+      "authors": "Huazhe Xu",
+      "kind": "course",
+      "tier": "out",
+      "why": "Named in the README by course number only, with no public materials; its papers are listed one by one above."
+    }
+  ]
+}

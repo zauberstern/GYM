@@ -44,5 +44,6 @@
 - **Readiness check before the outside assessment:** 180 daily 15-minute sessions and 12 weekly recordings.
 - **Recorded defences needed:** 1 on beacon-picked course material. Each is registered before it starts and published whether it passes or fails.
 - **Pass mark for a defence:** The whole recital programme is played in one take with no restart.
+- **Reading units and tests:** [`reading/MUS-101/`](../reading/MUS-101/README.md). Each core source is split into units with a closed-book test; `make reading` shows which are open.
 - **Where the result is recorded:** [`ledger/external_proofs.json`](../ledger/external_proofs.json), with a link anyone can open. Units count as earned only once that link exists. See [`00_REQUIREMENTS.md`](../00_REQUIREMENTS.md).
 - **Harder problems:** [`00_ADVANCED_PROBLEMS.md`](../00_ADVANCED_PROBLEMS.md#mus-101).

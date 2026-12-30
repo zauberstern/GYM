@@ -71,6 +71,8 @@ Rank and XP are the game layer. They are computed by `scripts/gym_telemetry.py`;
 
 **XP** rewards logged work, weighted by how it was recorded: an hour bracketed by outside clocks is worth more than an hour typed in afterwards, and a unit earned from an outside result is worth most of all. Hours beyond the weekly cap earn nothing, so the game never rewards overwork. The exact rates are in `program.json` under `standing.xp` and are printed in the README.
 
+Reading earns XP only through tests: 15 for a unit passed closed-book, 25 more when it is passed again on the other form a week or more later, and 10 for a mixed set passed. The sitting must be timed by the tool, bracketed by outside clocks, and sat on a problem set whose hash was on the commitment register beforehand. Pages read, minutes spent and sittings typed in afterwards earn nothing, and a unit pays once however often it is sat.
+
 **Rank** needs both XP and linked outside results. Logging alone stops at Scholar.
 
 | Rank | XP needed | Outside results needed |
@@ -82,7 +84,7 @@ Rank and XP are the game layer. They are computed by `scripts/gym_telemetry.py`;
 | Master | 25,000 | 8 |
 | Laureate | 40,000 | 13 |
 
-**Honours** mark habits and milestones: the first logged session, a kept week, four kept weeks in a row, the first timed mock, well-calibrated recall, the first outside result, and so on. Each is awarded by the same script on the date the ledger first satisfies it, and shown as a ribbon bar. The full list is in `program.json` under `standing.honours`.
+**Honours** mark habits and milestones: the first logged session, a kept week, four kept weeks in a row, the first timed mock, well-calibrated recall, the first outside result, and so on. Six belong to reading: Closed Book (first unit passed), Came Back (first unit retained), Mixed Bag (first mixed set passed), Well Judged (20 predictions within 10 points of the mark on average), Cover to Cover (every unit of one source retained) and Full Shelf (every core source of one course retained). Each is awarded by the same script on the date the ledger first satisfies it, and shown as a ribbon bar. The full list is in `program.json` under `standing.honours`.
 
 ## How it is built
 

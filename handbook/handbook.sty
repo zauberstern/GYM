@@ -118,3 +118,15 @@
 
 \setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=3pt, label={\color{hbSoft}\textbullet}}
 \setlist[enumerate]{leftmargin=1.6em, itemsep=3pt, topsep=3pt}
+
+% Problem sets and answer keys (volumes 6 and 7). The bodies are generated into reading_sets.tex
+% and reading_keys.tex by scripts/build_reading.py; these are the only macros they use.
+\titleformat{\subsubsection}{\sffamily\fontsize{10.5}{14}\selectfont\color{hbInk}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{12pt plus 2pt}{2pt}
+\newcommand{\hbunit}[4]{\needspace{9\baselineskip}\subsubsection*{#2}%
+  {\footnotesize\code{#1}\quad\color{hbSoft}Read: #3.\quad #4 h\par}}
+\newcommand{\hbtest}[2]{\needspace{7\baselineskip}\subsubsection*{#2}{\footnotesize\code{#1}\par}}
+\newcommand{\hbtests}[1]{\needspace{10\baselineskip}\subsection*{Test forms: #1}%
+  {\small\color{hbSoft}Closed book, timed. The beacon picks form A or B for a first sitting; the second sitting is the other form.\par}}
+\newcommand{\hbpart}[1]{\par\vspace{3pt}{\hblabel{#1}}\par\nopagebreak}
+\newcommand{\hbform}[1]{\hblabel{#1}}

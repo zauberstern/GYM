@@ -1,0 +1,1683 @@
+{
+ "course": "MTH-501",
+ "note": "The reading supplies the probability that SOA Exam P tests and the linear algebra that a closed-book MIT 18.06 final tests, with discrete mathematics for the stretch paper. Every unit ends in problems of the kind those two exams set.",
+ "sources": [
+  {
+   "id": "blitzstein_hwang",
+   "title": "Introduction to Probability",
+   "authors": "Joseph K. Blitzstein and Jessica Hwang",
+   "kind": "book",
+   "tier": "core",
+   "why": "The primary probability text: it covers the whole Exam P syllabus from counting to the central limit theorem and derives each result before using it.",
+   "edition": "CRC Press, 2019, second edition",
+   "access": "Free online: probabilitybook.net",
+   "checked": "memory",
+   "quarter": "Q4",
+   "feeds": [
+    "outside",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Counting and the naive definition of probability",
+     "pointer": "Chapter 1 (Probability and counting): the naive definition, the multiplication rule, binomial coefficients, story proofs, the axioms and inclusion-exclusion",
+     "book_exercises": "Chapter 1: the counting, story proof and inclusion-exclusion exercises; work the ones the authors mark as having online solutions first",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "From 8 people, how many ways are there to choose a committee of 3, and how many ways to fill the three distinct posts of chair, secretary and treasurer?",
+       "a": "$\\binom{8}{3} = 56$ committees; $8 \\cdot 7 \\cdot 6 = 336$ ways to fill the posts. The second is $3! = 6$ times the first because order matters."
+      },
+      {
+       "q": "Write the inclusion-exclusion formula for $P(A \\cup B \\cup C)$ and say what each group of terms corrects.",
+       "a": "$P(A)+P(B)+P(C) - P(A \\cap B) - P(A \\cap C) - P(B \\cap C) + P(A \\cap B \\cap C)$. The pair terms remove what the singles counted twice; the triple term restores what was then removed once too often."
+      }
+     ],
+     "worked": {
+      "q": "A hand of 5 cards is dealt from a shuffled 52-card deck. Find the probability that it holds exactly two pairs (two cards of one rank, two of another rank, and a fifth card of a third rank).",
+      "steps": [
+       "All $\\binom{52}{5} = 2598960$ hands are equally likely, so count the favourable ones.",
+       "Choose the two ranks that are paired, unordered: $\\binom{13}{2} = 78$.",
+       "Choose 2 of the 4 suits for each pair: $\\binom{4}{2}^2 = 36$.",
+       "Choose the fifth card from the 11 other ranks in any suit: $11 \\cdot 4 = 44$.",
+       "Favourable hands: $78 \\cdot 36 \\cdot 44 = 123552$. Divide: $123552/2598960 = \\frac{198}{4165}$."
+      ],
+      "answer": "$\\frac{198}{4165} \\approx 0.0475$"
+     },
+     "faded": {
+      "q": "Same deck. Find the probability that a 5-card hand is a full house (three cards of one rank and two of another).",
+      "given": [
+       "The sample space has $\\binom{52}{5} = 2598960$ equally likely hands.",
+       "The rank of the triple and the rank of the pair play different roles, so the two ranks are chosen in order: 13 choices, then 12."
+      ],
+      "todo": [
+       "Count the suit choices for the triple and for the pair.",
+       "Multiply the four factors and divide by the number of hands; reduce the fraction."
+      ],
+      "answer": "$13 \\cdot 4 \\cdot 12 \\cdot 6 = 3744$ hands, so the probability is $\\frac{6}{4165} \\approx 0.00144$."
+     },
+     "form_a": [
+      {
+       "q": "A club of 10 members includes two named officers. A committee of 4 is chosen at random. Find the probability that at least one of the two officers is on it.",
+       "a": "Complement: no officer means all 4 come from the other 8, $\\binom{8}{4}/\\binom{10}{4} = 70/210$. Answer $1 - \\frac{1}{3} = \\frac{2}{3}$.",
+       "points": 5
+      },
+      {
+       "q": "An integer is chosen uniformly from 1 to 600 inclusive. Find the probability that it is divisible by at least one of 4, 5 and 6.",
+       "a": "Singles: $150+120+100$. Pairs use least common multiples 20, 12 and 30: $30+50+20$. Triple uses 60: 10. Count $370-100+10 = 280$, probability $\\frac{280}{600} = \\frac{7}{15}$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A club of 12 members includes three named officers. A committee of 5 is chosen at random. Find the probability that at least one of the three officers is on it.",
+       "a": "Complement: $\\binom{9}{5}/\\binom{12}{5} = 126/792 = \\frac{7}{44}$. Answer $\\frac{37}{44}$.",
+       "points": 5
+      },
+      {
+       "q": "An integer is chosen uniformly from 1 to 900 inclusive. Find the probability that it is divisible by at least one of 6, 10 and 15.",
+       "a": "Singles: $150+90+60$. Each pair has least common multiple 30, giving $30+30+30$; the triple also gives 30. Count $300-90+30 = 240$, probability $\\frac{240}{900} = \\frac{4}{15}$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain when the naive definition of probability may be used, and how you decide whether a counting problem needs ordered or unordered counting.",
+      "key_points": [
+       "The naive definition needs a finite sample space whose outcomes are equally likely.",
+       "Probability is then favourable outcomes over all outcomes, so both must be counted in the same way.",
+       "Ordered counting uses the multiplication rule; dividing by the number of orderings gives the unordered count.",
+       "Overcounting is found by asking whether two different sequences of choices produce the same outcome.",
+       "At least one is usually easiest through the complement or, for overlapping events, inclusion-exclusion."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Conditional probability, Bayes' rule and independence",
+     "pointer": "Chapter 2 (Conditional probability): the definition, Bayes' rule, the law of total probability, independence and conditional independence",
+     "book_exercises": "Chapter 2: the Bayes' rule and conditioning exercises, including those on conditioning on additional evidence",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "A test detects a condition 95% of the time when it is present and wrongly flags it 5% of the time when it is absent. The condition affects 1% of people. Guess whether a positive result makes the condition more likely than not, then compute the probability.",
+       "a": "It does not. $P = \\frac{0.01 \\cdot 0.95}{0.01 \\cdot 0.95 + 0.99 \\cdot 0.05} = \\frac{19}{118} \\approx 0.1610$. Most positives come from the large healthy group."
+      },
+      {
+       "q": "Events $A$ and $B$ have $P(A) = 0.5$, $P(B) = 0.4$ and $P(A \\cup B) = 0.7$. Are they independent?",
+       "a": "$P(A \\cap B) = 0.5 + 0.4 - 0.7 = 0.2 = P(A)P(B)$, so yes."
+      }
+     ],
+     "worked": {
+      "q": "An insurer sorts drivers into low, medium and high risk: 50%, 30% and 20% of the book. The probability of at least one claim in a year is 0.02, 0.05 and 0.15 for the three classes. A driver chosen at random made a claim this year. Find the probability that the driver is high risk.",
+      "steps": [
+       "Write the prior and the likelihood for each class.",
+       "Law of total probability: $P(\\mathrm{claim}) = 0.5 \\cdot 0.02 + 0.3 \\cdot 0.05 + 0.2 \\cdot 0.15 = 0.010 + 0.015 + 0.030 = 0.055$.",
+       "Bayes: $P(\\mathrm{high} \\mid \\mathrm{claim}) = 0.030/0.055$."
+      ],
+      "answer": "$\\frac{6}{11} \\approx 0.5455$"
+     },
+     "faded": {
+      "q": "Same insurer and classes. A driver chosen at random made no claim this year. Find the probability that the driver is low risk.",
+      "given": [
+       "$P(\\mathrm{no\\ claim}) = 1 - 0.055 = 0.945$ from the worked example."
+      ],
+      "todo": [
+       "Find the probability that a driver is low risk and makes no claim.",
+       "Divide by 0.945 and reduce the fraction."
+      ],
+      "answer": "$\\frac{0.5 \\cdot 0.98}{0.945} = \\frac{14}{27} \\approx 0.5185$"
+     },
+     "form_a": [
+      {
+       "q": "Three plants A, B and C make 20%, 30% and 50% of a firm's output, with defect rates 5%, 3% and 1%. An item picked at random from the output is defective. Find the probability that plant A made it.",
+       "a": "$\\frac{0.20 \\cdot 0.05}{0.20 \\cdot 0.05 + 0.30 \\cdot 0.03 + 0.50 \\cdot 0.01} = \\frac{0.010}{0.024} = \\frac{5}{12}$.",
+       "points": 5
+      },
+      {
+       "q": "An urn holds 4 red and 6 blue balls. Two are drawn without replacement. Given that at least one of them is red, find the probability that both are red.",
+       "a": "$P(\\mathrm{both\\ red}) = \\frac{4}{10} \\cdot \\frac{3}{9} = \\frac{2}{15}$ and $P(\\mathrm{at\\ least\\ one\\ red}) = 1 - \\frac{6}{10} \\cdot \\frac{5}{9} = \\frac{2}{3}$. The ratio is $\\frac{1}{5}$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A motor book is 25% young, 45% middle-aged and 30% senior drivers, with yearly accident probabilities 0.12, 0.04 and 0.06. A policyholder picked at random had an accident this year. Find the probability that the policyholder is young.",
+       "a": "$\\frac{0.25 \\cdot 0.12}{0.25 \\cdot 0.12 + 0.45 \\cdot 0.04 + 0.30 \\cdot 0.06} = \\frac{0.030}{0.066} = \\frac{5}{11}$.",
+       "points": 5
+      },
+      {
+       "q": "An urn holds 5 red and 7 blue balls. Two are drawn without replacement. Given that at least one of them is red, find the probability that both are red.",
+       "a": "$P(\\mathrm{both\\ red}) = \\frac{5}{12} \\cdot \\frac{4}{11} = \\frac{5}{33}$ and $P(\\mathrm{at\\ least\\ one\\ red}) = 1 - \\frac{7}{12} \\cdot \\frac{6}{11} = \\frac{15}{22}$. The ratio is $\\frac{2}{9}$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why $P(A \\mid B)$ and $P(B \\mid A)$ can be very different, using a screening test for a rare condition.",
+      "key_points": [
+       "The two probabilities condition on different events and so have different denominators.",
+       "Bayes' rule links them through the prior probability of the condition.",
+       "When the condition is rare, false positives from the large unaffected group outnumber true positives.",
+       "The law of total probability gives the overall chance of a positive result, which is the denominator.",
+       "Each new piece of evidence updates the prior to a posterior, which becomes the prior for the next update."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Discrete random variables and the named discrete distributions",
+     "pointer": "Chapter 3 (Random variables and their distributions) and Chapter 4 (Expectation) up to the Poisson distribution: Bernoulli, binomial, hypergeometric, geometric, negative binomial, Poisson, linearity of expectation and indicator variables",
+     "book_exercises": "Chapter 3 and Chapter 4: the exercises on named distributions and on indicator variables",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "$X$ is binomial with $n = 10$ and $p = 0.3$. Give its mean and variance, and say which of the two would change if the 10 trials were draws without replacement from a small population.",
+       "a": "Mean 3, variance 2.1. Without replacement the mean stays at 3 and the variance shrinks (the hypergeometric finite population correction)."
+      },
+      {
+       "q": "A book has 1000 pages and each page independently has a misprint with probability 0.002. Which distribution approximates the number of pages with a misprint, and what is its mean?",
+       "a": "Poisson with mean $1000 \\cdot 0.002 = 2$, because there are many trials and each has a small success probability."
+      }
+     ],
+     "worked": {
+      "q": "Claims reach a small office as a Poisson count with mean 2 per month. Find the probability of at least 3 claims in a month, to four decimal places.",
+      "steps": [
+       "Use the complement: $P(N \\ge 3) = 1 - P(N=0) - P(N=1) - P(N=2)$.",
+       "$P(N=k) = e^{-2} 2^k/k!$, so the three terms are $e^{-2}$, $2e^{-2}$ and $2e^{-2}$.",
+       "$P(N \\ge 3) = 1 - 5e^{-2}$."
+      ],
+      "answer": "$1 - 5e^{-2} \\approx 0.3233$"
+     },
+     "faded": {
+      "q": "The number of claims in a month is Poisson with mean 3. Given that there was at least one claim, find the probability that there were exactly 2, to four decimal places.",
+      "given": [
+       "$P(N = 2) = e^{-3} 3^2/2! = 4.5e^{-3}$."
+      ],
+      "todo": [
+       "Find $P(N \\ge 1)$ from the complement.",
+       "Divide, because the event $N = 2$ lies inside the event $N \\ge 1$."
+      ],
+      "answer": "$\\frac{4.5e^{-3}}{1 - e^{-3}} \\approx 0.2358$"
+     },
+     "form_a": [
+      {
+       "q": "Independent trials each succeed with probability 0.2. Find the probability that the third success comes on the eighth trial (four decimal places) and the expected number of trials needed for three successes.",
+       "a": "The first 7 trials hold exactly 2 successes and trial 8 succeeds: $\\binom{7}{2}(0.2)^3(0.8)^5 \\approx 0.0551$. Expected trials: $3/0.2 = 15$.",
+       "points": 5
+      },
+      {
+       "q": "A batch of 20 items contains 5 defective ones. Four items are drawn without replacement and $X$ is the number of defective items drawn. Find $P(X = 1)$, $E(X)$ and $\\mathrm{Var}(X)$.",
+       "a": "$P(X=1) = \\binom{5}{1}\\binom{15}{3}/\\binom{20}{4} = \\frac{455}{969} \\approx 0.4696$. $E(X) = 4 \\cdot \\frac{5}{20} = 1$. $\\mathrm{Var}(X) = 4 \\cdot \\frac{1}{4} \\cdot \\frac{3}{4} \\cdot \\frac{16}{19} = \\frac{12}{19}$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Independent trials each succeed with probability 0.25. Find the probability that the fourth success comes on the tenth trial (four decimal places) and the expected number of trials needed for four successes.",
+       "a": "$\\binom{9}{3}(0.25)^4(0.75)^6 \\approx 0.0584$. Expected trials: $4/0.25 = 16$.",
+       "points": 5
+      },
+      {
+       "q": "A batch of 25 items contains 10 defective ones. Five items are drawn without replacement and $X$ is the number of defective items drawn. Find $P(X = 2)$, $E(X)$ and $\\mathrm{Var}(X)$.",
+       "a": "$P(X=2) = \\binom{10}{2}\\binom{15}{3}/\\binom{25}{5} = \\frac{195}{506} \\approx 0.3854$. $E(X) = 5 \\cdot \\frac{10}{25} = 2$. $\\mathrm{Var}(X) = 5 \\cdot \\frac{2}{5} \\cdot \\frac{3}{5} \\cdot \\frac{20}{24} = 1$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how the binomial, hypergeometric, geometric, negative binomial and Poisson distributions are related, naming the story behind each.",
+      "key_points": [
+       "Binomial counts successes in a fixed number of independent trials with the same success probability.",
+       "Hypergeometric counts successes when sampling without replacement; it has the binomial mean and a smaller variance.",
+       "Geometric and negative binomial fix the number of successes and count the trials or failures needed.",
+       "Poisson is the limit of the binomial when the number of trials grows and the success probability shrinks with the mean held fixed.",
+       "Linearity of expectation with indicator variables gives the means of all of them without summing the probability function."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "Continuous random variables: densities, the uniform, normal and exponential",
+     "pointer": "Chapter 5 (Continuous random variables): probability density functions, the uniform, universality of the uniform, the normal, the exponential and its memoryless property",
+     "book_exercises": "Chapter 5: the exercises on densities, the normal and the exponential",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "A lifetime $X$ is exponential with mean 4 years. Find $P(X > 6)$ to four decimal places.",
+       "a": "$e^{-6/4} = e^{-1.5} \\approx 0.2231$."
+      },
+      {
+       "q": "$X$ is normal with mean 100 and standard deviation 15. Standardise and find $P(X > 130)$ to four decimal places.",
+       "a": "$P(Z > 2) = 1 - \\Phi(2) \\approx 0.0228$."
+      }
+     ],
+     "worked": {
+      "q": "$X$ has density $f(x) = c\\,x(2-x)$ for $0 < x < 2$ and zero elsewhere. Find $c$, $P(X > 1.5)$ and $E(X)$.",
+      "steps": [
+       "$\\int_0^2 x(2-x)\\,dx = 4 - \\frac{8}{3} = \\frac{4}{3}$, so $c = \\frac{3}{4}$.",
+       "$P(X > 1.5) = \\frac{3}{4}\\int_{1.5}^{2}(2x - x^2)\\,dx = \\frac{3}{4}\\left[x^2 - \\frac{x^3}{3}\\right]_{1.5}^{2} = \\frac{3}{4}\\left(\\frac{4}{3} - \\frac{9}{8}\\right) = \\frac{5}{32}$.",
+       "The density is symmetric about $x = 1$, so $E(X) = 1$."
+      ],
+      "answer": "$c = \\frac{3}{4}$, $P(X > 1.5) = \\frac{5}{32}$, $E(X) = 1$."
+     },
+     "faded": {
+      "q": "$X$ has density $f(x) = c\\,x^2(1-x)$ for $0 < x < 1$ and zero elsewhere. Find $c$, $P(X < \\frac{1}{2})$ and $E(X)$.",
+      "given": [
+       "$\\int_0^1 x^2(1-x)\\,dx = \\frac{1}{3} - \\frac{1}{4} = \\frac{1}{12}$, so $c = 12$."
+      ],
+      "todo": [
+       "Integrate $12(x^2 - x^3)$ from 0 to $\\frac{1}{2}$.",
+       "Integrate $12(x^3 - x^4)$ from 0 to 1 for the mean."
+      ],
+      "answer": "$c = 12$, $P(X < \\frac{1}{2}) = \\frac{5}{16}$, $E(X) = \\frac{3}{5}$."
+     },
+     "form_a": [
+      {
+       "q": "A component's lifetime is exponential with mean 5 years. It has already run for 3 years. Find the probability that it fails within the next 2 years, and the median lifetime of a new component, each to four decimal places.",
+       "a": "Memoryless: $1 - e^{-2/5} \\approx 0.3297$. Median: $5\\ln 2 \\approx 3.4657$ years.",
+       "points": 5
+      },
+      {
+       "q": "Claim sizes are normal with mean 2000 EUR and standard deviation 400 EUR. Find the probability that a claim lies between 1500 and 2600 EUR (four decimal places) and the 90th percentile of claim size (nearest EUR, using $z_{0.90} = 1.2816$).",
+       "a": "$\\Phi(1.5) - \\Phi(-1.25) \\approx 0.8275$. Percentile: $2000 + 1.2816 \\cdot 400 \\approx 2513$ EUR.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A component's lifetime is exponential with mean 8 years. It has already run for 4 years. Find the probability that it fails within the next 6 years, and the median lifetime of a new component, each to four decimal places.",
+       "a": "Memoryless: $1 - e^{-6/8} \\approx 0.5276$. Median: $8\\ln 2 \\approx 5.5452$ years.",
+       "points": 5
+      },
+      {
+       "q": "Test scores are normal with mean 50 and standard deviation 8. Find the probability that a score lies between 42 and 66 (four decimal places) and the 95th percentile of the scores (two decimal places, using $z_{0.95} = 1.6449$).",
+       "a": "$\\Phi(2) - \\Phi(-1) \\approx 0.8186$. Percentile: $50 + 1.6449 \\cdot 8 \\approx 63.16$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the memoryless property of the exponential distribution: state it, derive it from the survival function, and say what it implies about ageing.",
+      "key_points": [
+       "The survival function is $P(X > x) = e^{-\\lambda x}$.",
+       "Memoryless means $P(X > s + t \\mid X > s) = P(X > t)$ for all $s, t \\ge 0$.",
+       "It follows because $e^{-\\lambda(s+t)}/e^{-\\lambda s} = e^{-\\lambda t}$.",
+       "The failure rate is constant, so a used component is as good as a new one.",
+       "The exponential is the only continuous distribution on the positive half-line with this property; the geometric is its discrete counterpart."
+      ]
+     }
+    },
+    {
+     "id": "u05",
+     "title": "Moments, variance and moment generating functions",
+     "pointer": "Chapter 4 (Expectation), the sections on variance and the law of the unconscious statistician, and Chapter 6 (Moments): summaries of a distribution, skewness, moment generating functions and sums of independent variables",
+     "book_exercises": "Chapter 6: the exercises on moments and on moment generating functions",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "$E(X) = 3$ and $\\mathrm{Var}(X) = 4$. Find $E(X^2)$ and $\\mathrm{Var}(2X - 5)$.",
+       "a": "$E(X^2) = 4 + 3^2 = 13$. $\\mathrm{Var}(2X - 5) = 4 \\cdot 4 = 16$; the shift does not matter."
+      },
+      {
+       "q": "A moment generating function $M(t)$ exists near $t = 0$. What do $M'(0)$ and $M''(0)$ equal, and how do you get the variance from them?",
+       "a": "$M'(0) = E(X)$ and $M''(0) = E(X^2)$, so $\\mathrm{Var}(X) = M''(0) - M'(0)^2$."
+      }
+     ],
+     "worked": {
+      "q": "$X$ has moment generating function $M(t) = (1 - 2t)^{-3}$ for $t < \\frac{1}{2}$. Find $E(X)$ and $\\mathrm{Var}(X)$ by differentiation.",
+      "steps": [
+       "$M'(t) = 6(1-2t)^{-4}$, so $E(X) = M'(0) = 6$.",
+       "$M''(t) = 48(1-2t)^{-5}$, so $E(X^2) = 48$.",
+       "$\\mathrm{Var}(X) = 48 - 36 = 12$.",
+       "Check: this is the gamma distribution with shape 3 and scale 2, with mean $3 \\cdot 2$ and variance $3 \\cdot 2^2$."
+      ],
+      "answer": "$E(X) = 6$, $\\mathrm{Var}(X) = 12$."
+     },
+     "faded": {
+      "q": "$X$ has moment generating function $M(t) = 0.2 + 0.5e^{t} + 0.3e^{4t}$. Find the distribution of $X$, its mean and its variance.",
+      "given": [
+       "A term $p\\,e^{kt}$ in a moment generating function means $P(X = k) = p$, so $X$ takes the values 0, 1 and 4 with probabilities 0.2, 0.5 and 0.3."
+      ],
+      "todo": [
+       "Compute $E(X)$ and $E(X^2)$ from the three values.",
+       "Subtract the squared mean."
+      ],
+      "answer": "$E(X) = 1.7$, $E(X^2) = 5.3$, $\\mathrm{Var}(X) = 5.3 - 2.89 = 2.41$."
+     },
+     "form_a": [
+      {
+       "q": "A loss $X$ is uniform on $(0, 1000)$ EUR. A policy pays the loss in excess of a deductible of 200 EUR. Find the mean and the variance of the payment.",
+       "a": "Payment $Y = \\max(X - 200, 0)$. $E(Y) = \\int_{200}^{1000} \\frac{x - 200}{1000}\\,dx = \\frac{800^2}{2000} = 320$. $E(Y^2) = \\frac{800^3}{3000} = \\frac{512000}{3}$. $\\mathrm{Var}(Y) = \\frac{512000}{3} - 320^2 = \\frac{204800}{3} \\approx 68266.67$.",
+       "points": 5
+      },
+      {
+       "q": "$X$ has density $f(x) = 2x$ on $(0, 1)$. Find its variance, its third central moment and its skewness (four decimal places).",
+       "a": "$E(X) = \\frac{2}{3}$, $E(X^2) = \\frac{1}{2}$, $E(X^3) = \\frac{2}{5}$. Variance $\\frac{1}{18}$. Third central moment $\\frac{2}{5} - 3 \\cdot \\frac{2}{3} \\cdot \\frac{1}{2} + 2 \\cdot \\frac{8}{27} = -\\frac{1}{135}$. Skewness $-\\frac{1}{135} \\cdot 18^{3/2} \\approx -0.5657$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A loss $X$ is uniform on $(0, 500)$ EUR. A policy pays the loss in excess of a deductible of 100 EUR. Find the mean and the variance of the payment.",
+       "a": "Payment $Y = \\max(X - 100, 0)$. $E(Y) = \\frac{400^2}{1000} = 160$. $E(Y^2) = \\frac{400^3}{1500} = \\frac{128000}{3}$. $\\mathrm{Var}(Y) = \\frac{128000}{3} - 160^2 = \\frac{51200}{3} \\approx 17066.67$.",
+       "points": 5
+      },
+      {
+       "q": "$X$ has density $f(x) = 3x^2$ on $(0, 1)$. Find its variance, its third central moment and its skewness (four decimal places).",
+       "a": "$E(X) = \\frac{3}{4}$, $E(X^2) = \\frac{3}{5}$, $E(X^3) = \\frac{1}{2}$. Variance $\\frac{3}{80}$. Third central moment $\\frac{1}{2} - 3 \\cdot \\frac{3}{4} \\cdot \\frac{3}{5} + 2 \\cdot \\frac{27}{64} = -\\frac{1}{160}$. Skewness $-\\frac{1}{160} \\cdot \\left(\\frac{80}{3}\\right)^{3/2} \\approx -0.8607$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain what a moment generating function is, why its derivatives at zero give the moments, and why it turns sums of independent variables into products.",
+      "key_points": [
+       "$M(t) = E(e^{tX})$, defined when this is finite on an interval around zero.",
+       "Expanding $e^{tX}$ as a power series shows that the coefficient of $t^n/n!$ is $E(X^n)$.",
+       "So the $n$-th derivative at zero is the $n$-th moment.",
+       "For independent $X$ and $Y$, $E(e^{t(X+Y)}) = E(e^{tX})E(e^{tY})$.",
+       "A moment generating function that exists near zero determines the distribution, which is how sums are identified."
+      ]
+     }
+    },
+    {
+     "id": "u06",
+     "title": "Transformations: change of variables and convolution",
+     "pointer": "Chapter 8 (Transformations), the sections on change of variables and on convolutions",
+     "book_exercises": "Chapter 8: the exercises on change of variables and on convolutions",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "$X$ is uniform on $(0, 1)$ and $Y = X^2$. Find the density of $Y$.",
+       "a": "$P(Y \\le y) = P(X \\le \\sqrt{y}) = \\sqrt{y}$, so $f_Y(y) = \\frac{1}{2\\sqrt{y}}$ for $0 < y < 1$."
+      },
+      {
+       "q": "$Y = g(X)$ with $g$ strictly increasing and differentiable. Write the density of $Y$ in terms of the density of $X$.",
+       "a": "$f_Y(y) = f_X(x)\\left|\\frac{dx}{dy}\\right|$ with $x = g^{-1}(y)$, on the range of $g$."
+      }
+     ],
+     "worked": {
+      "q": "$X$ is exponential with mean 1 and $Y = \\sqrt{X}$. Find the density of $Y$, $P(Y > 1)$ and $E(Y)$ to four decimal places.",
+      "steps": [
+       "$y = \\sqrt{x}$ is increasing on $x > 0$ with inverse $x = y^2$ and $\\frac{dx}{dy} = 2y$.",
+       "$f_Y(y) = f_X(y^2) \\cdot 2y = 2y\\,e^{-y^2}$ for $y > 0$.",
+       "$P(Y > 1) = P(X > 1) = e^{-1}$.",
+       "$E(Y) = \\int_0^\\infty 2y^2 e^{-y^2}\\,dy = \\frac{\\sqrt{\\pi}}{2}$."
+      ],
+      "answer": "$f_Y(y) = 2y\\,e^{-y^2}$ for $y > 0$; $P(Y > 1) = e^{-1} \\approx 0.3679$; $E(Y) = \\frac{\\sqrt{\\pi}}{2} \\approx 0.8862$."
+     },
+     "faded": {
+      "q": "$U$ is uniform on $(0, 1)$ and $Y = -2\\ln U$. Find the density of $Y$, name its distribution, and find $P(Y > 3)$ to four decimal places.",
+      "given": [
+       "$y = -2\\ln u$ is decreasing, with inverse $u = e^{-y/2}$ and $\\left|\\frac{du}{dy}\\right| = \\frac{1}{2}e^{-y/2}$."
+      ],
+      "todo": [
+       "Multiply the density of $U$ at the inverse point by the absolute derivative and state the range of $y$.",
+       "Recognise the distribution and use its survival function."
+      ],
+      "answer": "$f_Y(y) = \\frac{1}{2}e^{-y/2}$ for $y > 0$: exponential with mean 2. $P(Y > 3) = e^{-1.5} \\approx 0.2231$."
+     },
+     "form_a": [
+      {
+       "q": "$X$ has density $f(x) = 2x$ on $(0, 1)$ and $Y = 1/X$. Find the density of $Y$ with its range, $P(Y > 2)$ and $E(Y)$.",
+       "a": "$x = 1/y$, $\\left|\\frac{dx}{dy}\\right| = y^{-2}$, so $f_Y(y) = \\frac{2}{y} \\cdot \\frac{1}{y^2} = 2y^{-3}$ for $y > 1$. $P(Y > 2) = \\frac{1}{4}$. $E(Y) = \\int_1^\\infty 2y^{-2}\\,dy = 2$.",
+       "points": 5
+      },
+      {
+       "q": "$X$ and $Y$ are independent exponential variables with means 2 and 1. Find the density of $S = X + Y$ by convolution and $P(S > 3)$ to four decimal places.",
+       "a": "$f_S(s) = \\int_0^s \\frac{1}{2}e^{-x/2}e^{-(s-x)}\\,dx = e^{-s/2} - e^{-s}$ for $s > 0$. $P(S > 3) = 2e^{-1.5} - e^{-3} \\approx 0.3965$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "$X$ has density $f(x) = 3x^2$ on $(0, 1)$ and $Y = 1/X$. Find the density of $Y$ with its range, $P(Y > 2)$ and $E(Y)$.",
+       "a": "$f_Y(y) = \\frac{3}{y^2} \\cdot \\frac{1}{y^2} = 3y^{-4}$ for $y > 1$. $P(Y > 2) = \\frac{1}{8}$. $E(Y) = \\int_1^\\infty 3y^{-3}\\,dy = \\frac{3}{2}$.",
+       "points": 5
+      },
+      {
+       "q": "$X$ and $Y$ are independent exponential variables with means 3 and 1. Find the density of $S = X + Y$ by convolution and $P(S > 3)$ to four decimal places.",
+       "a": "$f_S(s) = \\int_0^s \\frac{1}{3}e^{-x/3}e^{-(s-x)}\\,dx = \\frac{1}{2}\\left(e^{-s/3} - e^{-s}\\right)$ for $s > 0$. $P(S > 3) = \\frac{3}{2}e^{-1} - \\frac{1}{2}e^{-3} \\approx 0.5269$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the change of variables formula for a one-to-one transformation $Y = g(X)$ and where the derivative factor comes from.",
+      "key_points": [
+       "Probability is conserved: the chance that $X$ lies in a small interval equals the chance that $Y$ lies in its image.",
+       "The image interval is stretched or squeezed by the derivative of $g$, so the density is divided by that stretch.",
+       "Hence $f_Y(y) = f_X(g^{-1}(y))\\left|\\frac{d}{dy}g^{-1}(y)\\right|$.",
+       "The range of $Y$ must be stated, since the formula holds only on the image of the support of $X$.",
+       "If $g$ is not one-to-one, work through the distribution function or add the contributions of each branch."
+      ]
+     }
+    },
+    {
+     "id": "u07",
+     "title": "Joint, marginal and conditional distributions",
+     "pointer": "Chapter 7 (Joint distributions), the sections on joint, marginal and conditional distributions and on functions of two variables",
+     "book_exercises": "Chapter 7: the exercises on joint, marginal and conditional distributions",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "Is $f(x, y) = x + y$ on the unit square $0 < x < 1$, $0 < y < 1$ a joint density? If so, find the marginal density of $X$.",
+       "a": "Yes: it is non-negative and integrates to $\\frac{1}{2} + \\frac{1}{2} = 1$. $f_X(x) = \\int_0^1 (x + y)\\,dy = x + \\frac{1}{2}$ on $(0, 1)$."
+      },
+      {
+       "q": "A joint density is $f(x, y) = 8xy$ on the triangle $0 < x < y < 1$. The formula factors into a function of $x$ times a function of $y$. Are $X$ and $Y$ independent?",
+       "a": "No. The region is not a rectangle: knowing $Y = y$ restricts $X$ to $(0, y)$. Independence needs both a factorising formula and a product region."
+      }
+     ],
+     "worked": {
+      "q": "$X$ and $Y$ have joint density $f(x, y) = c\\,xy$ on the region $0 < x < y < 1$ and zero elsewhere. Find $c$, the marginal density of $X$ and $P(X + Y < 1)$.",
+      "steps": [
+       "$\\int_0^1\\int_0^y xy\\,dx\\,dy = \\int_0^1 \\frac{y^3}{2}\\,dy = \\frac{1}{8}$, so $c = 8$.",
+       "For fixed $x$, $y$ runs from $x$ to 1: $f_X(x) = \\int_x^1 8xy\\,dy = 4x(1 - x^2)$ on $(0, 1)$.",
+       "The event $X + Y < 1$ inside the region means $0 < x < \\frac{1}{2}$ and $x < y < 1 - x$.",
+       "$P = \\int_0^{1/2} 4x\\left((1-x)^2 - x^2\\right)dx = \\int_0^{1/2} (4x - 8x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$."
+      ],
+      "answer": "$c = 8$; $f_X(x) = 4x(1 - x^2)$ on $(0,1)$; $P(X + Y < 1) = \\frac{1}{6}$."
+     },
+     "faded": {
+      "q": "$X$ and $Y$ have joint density $f(x, y) = c(x + y)$ on the region $0 < x < y < 1$ and zero elsewhere. Find $c$, the marginal density of $Y$, and $E(X \\mid Y = y)$.",
+      "given": [
+       "$\\int_0^1\\int_0^y (x + y)\\,dx\\,dy = \\int_0^1 \\frac{3y^2}{2}\\,dy = \\frac{1}{2}$, so $c = 2$.",
+       "$f_Y(y) = \\int_0^y 2(x + y)\\,dx = 3y^2$ on $(0, 1)$."
+      ],
+      "todo": [
+       "Write the conditional density of $X$ given $Y = y$ as the joint density over the marginal, with its range.",
+       "Integrate $x$ against it from 0 to $y$."
+      ],
+      "answer": "$c = 2$; $f_Y(y) = 3y^2$; $f(x \\mid y) = \\frac{2(x+y)}{3y^2}$ for $0 < x < y$; $E(X \\mid Y = y) = \\frac{5y}{9}$."
+     },
+     "form_a": [
+      {
+       "q": "$X$ and $Y$ have joint density $f(x, y) = 6x$ on the region $0 < x < y < 1$. Find $P(Y > 2X)$ and $E(Y \\mid X = \\frac{1}{3})$.",
+       "a": "$P(Y > 2X) = \\int_0^{1/2}\\int_{2x}^{1} 6x\\,dy\\,dx = \\int_0^{1/2} 6x(1 - 2x)\\,dx = \\frac{3}{4} - \\frac{1}{2} = \\frac{1}{4}$. Given $X = x$ the density is constant in $y$, so $Y$ is uniform on $(x, 1)$ and $E(Y \\mid X = \\frac{1}{3}) = \\frac{2}{3}$.",
+       "points": 5
+      },
+      {
+       "q": "$X$ and $Y$ have joint density $f(x, y) = 2e^{-x-y}$ on the region $0 < x < y$. Find $P(Y > X + 1)$ to four decimal places, the marginal density of $Y$, and $E(Y)$.",
+       "a": "$P(Y > X + 1) = \\int_0^\\infty 2e^{-x}e^{-(x+1)}\\,dx = e^{-1} \\approx 0.3679$. $f_Y(y) = \\int_0^y 2e^{-x-y}\\,dx = 2e^{-y}(1 - e^{-y})$ for $y > 0$. $E(Y) = 2\\left(1 - \\frac{1}{4}\\right) = \\frac{3}{2}$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "$X$ and $Y$ have joint density $f(x, y) = 12x^2$ on the region $0 < x < y < 1$. Find $P(Y > 2X)$ and $E(Y \\mid X = \\frac{1}{5})$.",
+       "a": "$P(Y > 2X) = \\int_0^{1/2} 12x^2(1 - 2x)\\,dx = \\frac{1}{2} - \\frac{3}{8} = \\frac{1}{8}$. Given $X = x$, $Y$ is uniform on $(x, 1)$, so $E(Y \\mid X = \\frac{1}{5}) = \\frac{3}{5}$.",
+       "points": 5
+      },
+      {
+       "q": "$X$ and $Y$ have joint density $f(x, y) = 6e^{-x-2y}$ on the region $0 < x < y$. Find $P(Y > X + 1)$ to four decimal places, the marginal density of $Y$, and $E(Y)$.",
+       "a": "$P(Y > X + 1) = \\int_0^\\infty 6e^{-x} \\cdot \\frac{1}{2}e^{-2(x+1)}\\,dx = e^{-2} \\approx 0.1353$. $f_Y(y) = \\int_0^y 6e^{-x-2y}\\,dx = 6e^{-2y}(1 - e^{-y})$ for $y > 0$. $E(Y) = 6\\left(\\frac{1}{4} - \\frac{1}{9}\\right) = \\frac{5}{6}$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how you set up the limits of a double integral for a probability when the joint density lives on a triangle such as $0 < x < y < 1$.",
+      "key_points": [
+       "Sketch the support first and shade the part of it where the event holds.",
+       "Choose the order of integration that describes the shaded region with one pair of limits if possible.",
+       "The inner limits may depend on the outer variable; the outer limits are constants.",
+       "A marginal density integrates the other variable over the slice of the support at that value, not over a fixed interval.",
+       "Check the set-up by integrating the density over the whole support and getting 1."
+      ]
+     }
+    },
+    {
+     "id": "u08",
+     "title": "Covariance, correlation and conditional expectation",
+     "pointer": "Chapter 7 (Joint distributions), the section on covariance and correlation, and Chapter 9 (Conditional expectation): Adam's law and Eve's law",
+     "book_exercises": "Chapter 7, the covariance exercises, and Chapter 9: the exercises on conditional expectation and conditional variance",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "$\\mathrm{Var}(X) = 4$, $\\mathrm{Var}(Y) = 9$ and $\\mathrm{Cov}(X, Y) = -2$. Find $\\mathrm{Var}(X + Y)$ and $\\mathrm{Var}(X - Y)$.",
+       "a": "$\\mathrm{Var}(X + Y) = 4 + 9 - 4 = 9$ and $\\mathrm{Var}(X - Y) = 4 + 9 + 4 = 17$."
+      },
+      {
+       "q": "State the law of total expectation and the law of total variance for $Y$ given $X$.",
+       "a": "$E(Y) = E(E(Y \\mid X))$ and $\\mathrm{Var}(Y) = E(\\mathrm{Var}(Y \\mid X)) + \\mathrm{Var}(E(Y \\mid X))$."
+      }
+     ],
+     "worked": {
+      "q": "$X$ and $Y$ have joint density $f(x, y) = 2$ on the triangle $0 < x < y < 1$. Find $\\mathrm{Cov}(X, Y)$ and the correlation.",
+      "steps": [
+       "Marginals: $f_X(x) = 2(1 - x)$ and $f_Y(y) = 2y$ on $(0,1)$, so $E(X) = \\frac{1}{3}$ and $E(Y) = \\frac{2}{3}$.",
+       "$E(XY) = \\int_0^1\\int_0^y 2xy\\,dx\\,dy = \\int_0^1 y^3\\,dy = \\frac{1}{4}$.",
+       "$\\mathrm{Cov}(X, Y) = \\frac{1}{4} - \\frac{2}{9} = \\frac{1}{36}$.",
+       "$E(X^2) = \\frac{1}{6}$, so $\\mathrm{Var}(X) = \\frac{1}{6} - \\frac{1}{9} = \\frac{1}{18}$; by symmetry $\\mathrm{Var}(Y) = \\frac{1}{18}$.",
+       "Correlation: $\\frac{1/36}{1/18} = \\frac{1}{2}$."
+      ],
+      "answer": "$\\mathrm{Cov}(X, Y) = \\frac{1}{36}$, correlation $\\frac{1}{2}$."
+     },
+     "faded": {
+      "q": "The number of claims $N$ in a year is Poisson with mean 3. Claim sizes are independent of $N$ and of each other, each with mean 200 EUR and standard deviation 50 EUR. Find the mean and the standard deviation of the total $S$ of all claims (two decimal places).",
+      "given": [
+       "$E(S) = E(N)E(X) = 600$.",
+       "Law of total variance: $\\mathrm{Var}(S) = E(N)\\mathrm{Var}(X) + \\mathrm{Var}(N)E(X)^2$."
+      ],
+      "todo": [
+       "Put in $E(N) = \\mathrm{Var}(N) = 3$, $\\mathrm{Var}(X) = 2500$ and $E(X)^2 = 40000$.",
+       "Take the square root."
+      ],
+      "answer": "$E(S) = 600$ EUR; $\\mathrm{Var}(S) = 7500 + 120000 = 127500$; standard deviation $\\approx 357.07$ EUR."
+     },
+     "form_a": [
+      {
+       "q": "$X$ and $Y$ each take the values 0 and 1 with joint probabilities $P(0,0) = 0.3$, $P(0,1) = 0.2$, $P(1,0) = 0.1$, $P(1,1) = 0.4$ (first coordinate $X$). Find the covariance, the correlation (four decimal places) and $\\mathrm{Var}(3X - 2Y)$.",
+       "a": "$E(X) = 0.5$, $E(Y) = 0.6$, $E(XY) = 0.4$, so the covariance is $0.1$. Variances $0.25$ and $0.24$; correlation $0.1/\\sqrt{0.06} \\approx 0.4082$. $\\mathrm{Var}(3X - 2Y) = 9(0.25) + 4(0.24) - 12(0.1) = 2.01$.",
+       "points": 5
+      },
+      {
+       "q": "Given $\\Lambda = \\lambda$, the number of claims $N$ is Poisson with mean $\\lambda$. Across policyholders $\\Lambda$ is uniform on $(1, 5)$. Find $E(N)$ and $\\mathrm{Var}(N)$.",
+       "a": "$E(N) = E(\\Lambda) = 3$. $\\mathrm{Var}(N) = E(\\Lambda) + \\mathrm{Var}(\\Lambda) = 3 + \\frac{16}{12} = \\frac{13}{3}$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "$X$ and $Y$ each take the values 0 and 1 with joint probabilities $P(0,0) = 0.5$, $P(0,1) = 0.1$, $P(1,0) = 0.1$, $P(1,1) = 0.3$ (first coordinate $X$). Find the covariance, the correlation (four decimal places) and $\\mathrm{Var}(2X - 3Y)$.",
+       "a": "$E(X) = E(Y) = 0.4$, $E(XY) = 0.3$, so the covariance is $0.14$. Both variances are $0.24$; correlation $\\frac{0.14}{0.24} = \\frac{7}{12} \\approx 0.5833$. $\\mathrm{Var}(2X - 3Y) = 4(0.24) + 9(0.24) - 12(0.14) = 1.44$.",
+       "points": 5
+      },
+      {
+       "q": "Given $Q = q$, the number $N$ of faulty items in a box of 10 is binomial with parameters 10 and $q$. Across boxes $Q$ is uniform on $(0, 1)$. Find $E(N)$ and $\\mathrm{Var}(N)$.",
+       "a": "$E(N) = 10E(Q) = 5$. $\\mathrm{Var}(N) = E(10Q(1-Q)) + \\mathrm{Var}(10Q) = 10\\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\frac{100}{12} = \\frac{5}{3} + \\frac{25}{3} = 10$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the law of total variance: state it and say what each of its two terms measures, using a compound claims total as the example.",
+      "key_points": [
+       "$\\mathrm{Var}(Y) = E(\\mathrm{Var}(Y \\mid X)) + \\mathrm{Var}(E(Y \\mid X))$.",
+       "The first term is the average variation left inside each group once $X$ is known.",
+       "The second term is the variation between the group means as $X$ changes.",
+       "For a random sum the first term comes from the spread of claim sizes and the second from the spread of the claim count.",
+       "Leaving out the second term is the usual error and always understates the variance."
+      ]
+     }
+    },
+    {
+     "id": "u09",
+     "title": "Order statistics, the law of large numbers and the central limit theorem",
+     "pointer": "Chapter 8 (Transformations), the section on order statistics, and Chapter 10 (Inequalities and limit theorems)",
+     "book_exercises": "Chapter 8, the order statistics exercises, and Chapter 10: the exercises on the central limit theorem",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "$X_1, \\ldots, X_n$ are independent with the same distribution function $F$. Write the distribution functions of the largest and of the smallest.",
+       "a": "Largest: $F(x)^n$. Smallest: $1 - (1 - F(x))^n$."
+      },
+      {
+       "q": "What does the central limit theorem say about the sum of $n$ independent variables that each have mean $\\mu$ and variance $\\sigma^2$?",
+       "a": "For large $n$ the sum is approximately normal with mean $n\\mu$ and variance $n\\sigma^2$, whatever the shape of the common distribution."
+      }
+     ],
+     "worked": {
+      "q": "Three components have independent exponential lifetimes with mean 6 years each. Find the expected time to the first failure, the expected time to the last failure, and the probability that all three have failed by year 6 (four decimal places).",
+      "steps": [
+       "The minimum of three independent exponentials with rate $\\frac{1}{6}$ is exponential with rate $\\frac{3}{6}$, so its mean is 2 years.",
+       "After each failure the survivors start afresh (memoryless): the gaps have means $\\frac{6}{3}$, $\\frac{6}{2}$ and $\\frac{6}{1}$.",
+       "Expected time to the last failure: $2 + 3 + 6 = 11$ years.",
+       "$P(\\max \\le 6) = (1 - e^{-1})^3$."
+      ],
+      "answer": "2 years; 11 years; $(1 - e^{-1})^3 \\approx 0.2526$."
+     },
+     "faded": {
+      "q": "Five independent values are drawn from the uniform distribution on $(0, 1)$ and $X_{(2)}$ is the second smallest. Find its density, its mean and $P(X_{(2)} > \\frac{1}{2})$.",
+      "given": [
+       "The density of the $j$-th smallest of $n$ is $\\frac{n!}{(j-1)!(n-j)!}F(x)^{j-1}(1-F(x))^{n-j}f(x)$, here $20x(1-x)^3$ on $(0,1)$."
+      ],
+      "todo": [
+       "Recognise the beta distribution with parameters 2 and 4 and read off its mean.",
+       "Note that $X_{(2)} > \\frac{1}{2}$ means at most one of the five values is below $\\frac{1}{2}$, and use the binomial."
+      ],
+      "answer": "Density $20x(1-x)^3$; mean $\\frac{2}{6} = \\frac{1}{3}$; $P(X_{(2)} > \\frac{1}{2}) = \\frac{1 + 5}{32} = \\frac{3}{16}$."
+     },
+     "form_a": [
+      {
+       "q": "An insurer holds 2500 independent policies, each of which produces a claim in a year with probability 0.02. Use the normal approximation with a continuity correction to find the probability of at least 61 claims (four decimal places).",
+       "a": "Mean $50$, variance $2500 \\cdot 0.02 \\cdot 0.98 = 49$, standard deviation 7. $P(N \\ge 61) \\approx P\\left(Z > \\frac{60.5 - 50}{7}\\right) = 1 - \\Phi(1.5) \\approx 0.0668$. (The exact binomial value is 0.0701, so a marker accepts the approximation only.)",
+       "points": 5
+      },
+      {
+       "q": "Four independent losses are uniform on $(0, 100)$ EUR. Find the probability that the largest exceeds 80 EUR and the expected value of the second largest.",
+       "a": "$P(\\max > 80) = 1 - 0.8^4 = 0.5904$. The second largest of four is the third smallest, with mean $100 \\cdot \\frac{3}{5} = 60$ EUR.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "An insurer holds 225 independent policies, each of which produces a claim in a year with probability 0.1. Use the normal approximation with a continuity correction to find the probability of at least 32 claims (four decimal places).",
+       "a": "Mean $22.5$, variance $225 \\cdot 0.1 \\cdot 0.9 = 20.25$, standard deviation 4.5. $P(N \\ge 32) \\approx P\\left(Z > \\frac{31.5 - 22.5}{4.5}\\right) = 1 - \\Phi(2) \\approx 0.0228$. (The exact binomial value is 0.0271, so a marker accepts the approximation only.)",
+       "points": 5
+      },
+      {
+       "q": "Five independent losses are uniform on $(0, 60)$ EUR. Find the probability that the smallest is below 12 EUR and the expected value of the second smallest.",
+       "a": "$P(\\min < 12) = 1 - 0.8^5 = 0.67232$. The second smallest of five has mean $60 \\cdot \\frac{2}{6} = 20$ EUR.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how the normal approximation to a binomial count is carried out and why a continuity correction is used.",
+      "key_points": [
+       "A binomial count is a sum of independent indicator variables, so the central limit theorem applies.",
+       "Match the mean $np$ and the variance $np(1-p)$.",
+       "The count is an integer, so each value $k$ is represented by the interval from $k - 0.5$ to $k + 0.5$ under the normal curve.",
+       "At least $k$ therefore becomes greater than $k - 0.5$, and at most $k$ becomes less than $k + 0.5$.",
+       "The approximation is poor when $np$ or $n(1-p)$ is small, and worst in the far tails."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "strang_ila",
+   "title": "Introduction to Linear Algebra",
+   "authors": "Gilbert Strang",
+   "kind": "book",
+   "tier": "core",
+   "why": "The text the MIT 18.06 course and its past finals follow, so its chapters map one to one onto the closed-book exam paper.",
+   "edition": "Wellesley-Cambridge Press, 2016, fifth edition",
+   "access": "To buy or borrow",
+   "checked": "memory",
+   "quarter": "Q5",
+   "feeds": [
+    "exam"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Elimination, the factorisation A = LU and rank",
+     "pointer": "Chapter 2 (Solving linear equations): the idea of elimination, elimination using matrices, rules for matrix operations, inverses, and the factorisation A = LU",
+     "book_exercises": "Problem sets for the sections on elimination, on inverses and on A = LU",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "During elimination a zero appears in a pivot position, with a non-zero entry somewhere below it in the same column. What do you do, and what does it mean if every entry below is zero as well?",
+       "a": "Exchange the row with a lower row that has a non-zero entry there. If none exists, that column has no pivot; for a square matrix this means the matrix is singular."
+      },
+      {
+       "q": "Elimination on a 3 by 3 system produces the row $0 = 0$. What are the possibilities for the number of solutions of the original system, and what if the row had been $0 = 5$?",
+       "a": "With $0 = 0$ there are infinitely many solutions (one free variable at least). With $0 = 5$ there is no solution."
+      }
+     ],
+     "worked": {
+      "q": "Let $A$ be the matrix with rows (1, 2, 1), (2, 5, 4) and (3, 8, 10) and let $b = (4, 11, 21)$. Factor $A = LU$ and solve $Ax = b$.",
+      "steps": [
+       "Subtract 2 times row 1 from row 2 and 3 times row 1 from row 3: the rows become (1, 2, 1), (0, 1, 2), (0, 2, 7). The multipliers are $l_{21} = 2$ and $l_{31} = 3$.",
+       "Subtract 2 times row 2 from row 3: the last row becomes (0, 0, 3). The multiplier is $l_{32} = 2$.",
+       "$U$ has rows (1, 2, 1), (0, 1, 2), (0, 0, 3) and $L$ has rows (1, 0, 0), (2, 1, 0), (3, 2, 1).",
+       "Forward substitution $Lc = b$: $c_1 = 4$, $c_2 = 11 - 8 = 3$, $c_3 = 21 - 12 - 6 = 3$.",
+       "Back substitution $Ux = c$: $x_3 = 1$, $x_2 = 3 - 2 = 1$, $x_1 = 4 - 2 - 1 = 1$."
+      ],
+      "answer": "$L$ has rows (1, 0, 0), (2, 1, 0), (3, 2, 1); $U$ has rows (1, 2, 1), (0, 1, 2), (0, 0, 3); $x = (1, 1, 1)$."
+     },
+     "faded": {
+      "q": "Let $A$ be the matrix with rows (2, 1, 0), (4, 5, 3) and (6, 9, 10) and let $b = (3, 12, 25)$. Find the three pivots, the three multipliers, and the solution of $Ax = b$.",
+      "given": [
+       "The first step uses multipliers $l_{21} = 2$ and $l_{31} = 3$ and leaves rows (2, 1, 0), (0, 3, 3), (0, 6, 10)."
+      ],
+      "todo": [
+       "Carry out the second elimination step and read off the last multiplier and pivot.",
+       "Apply the same steps to $b$, then back substitute."
+      ],
+      "answer": "Pivots 2, 3, 4; multipliers $l_{21} = 2$, $l_{31} = 3$, $l_{32} = 2$; $c = (3, 6, 4)$ and $x = (1, 1, 1)$."
+     },
+     "form_a": [
+      {
+       "q": "Let $A$ be the matrix with rows (2, 1, 3), (6, 4, 8) and (-4, 2, -8). Factor $A = LU$, then solve $Ax = b$ for $b = (7, 18, -22)$.",
+       "a": "$L$ has rows (1, 0, 0), (3, 1, 0), (-2, 4, 1); $U$ has rows (2, 1, 3), (0, 1, -1), (0, 0, 2). Forward substitution gives $c = (7, -3, 4)$ and back substitution gives $x = (1, -1, 2)$.",
+       "points": 5
+      },
+      {
+       "q": "For each real number $c$ find the rank of the matrix with rows (1, 2, 3), (2, c, 6) and (1, 2, c).",
+       "a": "Elimination leaves rows (1, 2, 3), (0, c - 4, 0) and (0, 0, c - 3). The rank is 2 when $c = 4$ or $c = 3$ and 3 for every other $c$. It is never 1.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Let $A$ be the matrix with rows (3, 1, 2), (6, 4, 5) and (-3, 5, 0). Factor $A = LU$, then solve $Ax = b$ for $b = (5, 11, -1)$.",
+       "a": "$L$ has rows (1, 0, 0), (2, 1, 0), (-1, 3, 1); $U$ has rows (3, 1, 2), (0, 2, 1), (0, 0, -1). Forward substitution gives $c = (5, 1, 1)$ and back substitution gives $x = (2, 1, -1)$.",
+       "points": 5
+      },
+      {
+       "q": "For each real number $c$ find the rank of the matrix with rows (1, 2, 1), (2, c, 2) and (3, 6, c + 1).",
+       "a": "Elimination leaves rows (1, 2, 1), (0, c - 4, 0) and (0, 0, c - 2). The rank is 2 when $c = 4$ or $c = 2$ and 3 for every other $c$. It is never 1.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why elimination without row exchanges is the same as factoring $A = LU$, and what the factorisation is used for.",
+      "key_points": [
+       "Each elimination step subtracts a multiple of a pivot row from a lower row, which is multiplication by a lower triangular elimination matrix.",
+       "Undoing the steps in reverse order puts the multipliers, unchanged, into the entries of $L$ below a unit diagonal.",
+       "$U$ is the upper triangular matrix left at the end, with the pivots on its diagonal.",
+       "Solving $Ax = b$ becomes two triangular solves: $Lc = b$ forward, then $Ux = c$ backward.",
+       "If a zero appears in a pivot position a row exchange is needed, and the factorisation becomes $PA = LU$."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Vector spaces, the nullspace and the complete solution of Ax = b",
+     "pointer": "Chapter 3 (Vector spaces and subspaces), the sections on spaces of vectors, the nullspace of A, and the complete solution to Ax = b",
+     "book_exercises": "Problem sets for the sections on the nullspace and on the complete solution",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "$A$ is a 3 by 5 matrix of rank 3. What is the dimension of its nullspace, and is $Ax = b$ solvable for every $b$?",
+       "a": "The nullspace has dimension $5 - 3 = 2$. Yes: with three pivots there is one in every row, so the column space is all of three-dimensional space."
+      },
+      {
+       "q": "After reducing $A$ to its reduced row echelon form $R$, how do you write down one special solution of $Ax = 0$ for each free column?",
+       "a": "Set that free variable to 1 and the other free variables to 0, then read the pivot variables from $R$: they are minus the entries of the free column."
+      }
+     ],
+     "worked": {
+      "q": "Let $A$ be the matrix with rows (1, 3, 1, 2), (2, 6, 4, 8) and (0, 0, 2, 4). Find the reduced row echelon form, the rank, the special solutions, and the complete solution of $Ax = b$ for $b = (1, 4, 2)$.",
+      "steps": [
+       "Subtract 2 times row 1 from row 2: (0, 0, 2, 4). Row 3 is now equal to row 2, so it becomes a zero row.",
+       "Divide row 2 by 2 to get (0, 0, 1, 2) and subtract it from row 1: $R$ has rows (1, 3, 0, 0), (0, 0, 1, 2), (0, 0, 0, 0). The rank is 2 with pivots in columns 1 and 3.",
+       "Free columns 2 and 4 give the special solutions (-3, 1, 0, 0) and (0, 0, -2, 1).",
+       "The same steps on $b$ give (0, 1, 0), so the system is consistent. With the free variables set to zero the particular solution is (0, 0, 1, 0)."
+      ],
+      "answer": "Rank 2; $x = (0, 0, 1, 0) + s(-3, 1, 0, 0) + t(0, 0, -2, 1)$ for any numbers $s$ and $t$."
+     },
+     "faded": {
+      "q": "Let $A$ be the matrix with rows (1, 2, 0, 3), (2, 4, 1, 8) and (3, 6, 1, 11). Find the special solutions and the complete solution of $Ax = b$ for $b = (2, 5, 7)$.",
+      "given": [
+       "The reduced row echelon form has rows (1, 2, 0, 3), (0, 0, 1, 2), (0, 0, 0, 0), with pivots in columns 1 and 3."
+      ],
+      "todo": [
+       "Write one special solution for each of the free columns 2 and 4.",
+       "Reduce $b$ with the same row operations, check the zero row, and read off a particular solution with the free variables set to zero."
+      ],
+      "answer": "$x = (2, 0, 1, 0) + s(-2, 1, 0, 0) + t(-3, 0, -2, 1)$."
+     },
+     "form_a": [
+      {
+       "q": "Let $A$ be the matrix with rows (1, 2, 1, 0), (2, 4, 3, 1) and (1, 2, 2, 1). Find its reduced row echelon form, its rank, and the complete solution of $Ax = b$ for $b = (1, 3, 2)$.",
+       "a": "$R$ has rows (1, 2, 0, -1), (0, 0, 1, 1), (0, 0, 0, 0); rank 2. $x = (0, 0, 1, 0) + s(-2, 1, 0, 0) + t(1, 0, -1, 1)$.",
+       "points": 5
+      },
+      {
+       "q": "Let $A$ be the matrix with rows (1, 2, 3), (2, 4, 7) and (3, 6, 10). Find the condition on $b = (b_1, b_2, b_3)$ for $Ax = b$ to be solvable, and the complete solution when $b = (1, 3, 4)$.",
+       "a": "Row 3 is row 1 plus row 2, so the condition is $b_3 = b_1 + b_2$. For $b = (1, 3, 4)$: $x = (-2, 0, 1) + s(-2, 1, 0)$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Let $A$ be the matrix with rows (1, -1, 2, 1), (2, -2, 5, 4) and (1, -1, 3, 3). Find its reduced row echelon form, its rank, and the complete solution of $Ax = b$ for $b = (1, 3, 2)$.",
+       "a": "$R$ has rows (1, -1, 0, -3), (0, 0, 1, 2), (0, 0, 0, 0); rank 2. $x = (-1, 0, 1, 0) + s(1, 1, 0, 0) + t(3, 0, -2, 1)$.",
+       "points": 5
+      },
+      {
+       "q": "Let $A$ be the matrix with rows (1, 3, 2), (2, 6, 5) and (1, 3, 3). Find the condition on $b = (b_1, b_2, b_3)$ for $Ax = b$ to be solvable, and the complete solution when $b = (2, 5, 3)$.",
+       "a": "Row 3 is row 2 minus row 1, so the condition is $b_3 = b_2 - b_1$. For $b = (2, 5, 3)$: $x = (0, 0, 1) + s(-3, 1, 0)$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the complete solution of $Ax = b$ is one particular solution plus the whole nullspace.",
+      "key_points": [
+       "If $Ax_p = b$ and $Ax_n = 0$ then $A(x_p + x_n) = b$ by linearity.",
+       "Conversely the difference of any two solutions is sent to zero, so it lies in the nullspace.",
+       "The nullspace is spanned by the special solutions, one for each free column, so its dimension is the number of columns minus the rank.",
+       "A particular solution is found by setting the free variables to zero and reading the pivot variables from the reduced right-hand side.",
+       "A solution exists only when every zero row of the reduced matrix meets a zero on the right-hand side."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Independence, basis, dimension and the four fundamental subspaces",
+     "pointer": "Chapter 3 (Vector spaces and subspaces), the sections on independence, basis and dimension, and on the dimensions of the four subspaces",
+     "book_exercises": "Problem sets for the sections on independence, basis and dimension and on the four subspaces",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "$A$ is an $m$ by $n$ matrix of rank $r$. Give the dimensions of its column space, row space, nullspace and left nullspace.",
+       "a": "$r$, $r$, $n - r$ and $m - r$."
+      },
+      {
+       "q": "Which of the four subspaces are changed by row operations on $A$, and which are not?",
+       "a": "Row operations keep the row space and the nullspace. They change the column space and the left nullspace, although the dimensions stay the same."
+      }
+     ],
+     "worked": {
+      "q": "Let $A$ be the matrix with rows (1, 0, 2, 1), (0, 1, 1, -1) and (1, 1, 3, 0). Find a basis for each of the four fundamental subspaces.",
+      "steps": [
+       "Row 3 minus row 1 minus row 2 is zero, so the reduced form has rows (1, 0, 2, 1), (0, 1, 1, -1), (0, 0, 0, 0). The rank is 2 with pivots in columns 1 and 2.",
+       "Row space: the two non-zero rows (1, 0, 2, 1) and (0, 1, 1, -1).",
+       "Column space: the pivot columns of the original $A$, which are (1, 0, 1) and (0, 1, 1).",
+       "Nullspace: the special solutions for free columns 3 and 4, (-2, -1, 1, 0) and (-1, 1, 0, 1).",
+       "Left nullspace: the combination of rows that gave zero, (1, 1, -1). Its dimension is $3 - 2 = 1$."
+      ],
+      "answer": "Row space: (1, 0, 2, 1), (0, 1, 1, -1). Column space: (1, 0, 1), (0, 1, 1). Nullspace: (-2, -1, 1, 0), (-1, 1, 0, 1). Left nullspace: (1, 1, -1)."
+     },
+     "faded": {
+      "q": "Let $A$ be the 3 by 2 matrix with rows (1, 2), (2, 4) and (3, 7). Find the rank, the dimensions of the four subspaces, and a basis for the left nullspace.",
+      "given": [
+       "The two columns (1, 2, 3) and (2, 4, 7) are not multiples of each other, so the rank is 2 and the nullspace contains only the zero vector."
+      ],
+      "todo": [
+       "Use the rank to write the four dimensions.",
+       "Find a vector $y$ with $y^T A = 0$ by looking for a combination of the rows that gives the zero row."
+      ],
+      "answer": "Rank 2; dimensions: column space 2, row space 2, nullspace 0, left nullspace 1. Row 2 is twice row 1, so $y = (-2, 1, 0)$ spans the left nullspace."
+     },
+     "form_a": [
+      {
+       "q": "Let $A$ be the matrix with rows (1, 2, 1, 1), (2, 4, 3, 4) and (3, 6, 4, 5). Give the rank and a basis for each of the four fundamental subspaces.",
+       "a": "Rank 2, pivots in columns 1 and 3. Row space: (1, 2, 0, -1), (0, 0, 1, 2). Column space: (1, 2, 3), (1, 3, 4). Nullspace: (-2, 1, 0, 0), (1, 0, -2, 1). Left nullspace: (1, 1, -1). Any other bases of the same subspaces score in full.",
+       "points": 5
+      },
+      {
+       "q": "A matrix has 6 rows and 9 columns and its nullspace has dimension 5. Find its rank, the dimension of its left nullspace, and the number of independent conditions that $b$ must satisfy for $Ax = b$ to be solvable.",
+       "a": "Rank $9 - 5 = 4$. The left nullspace has dimension $6 - 4 = 2$. $b$ must be orthogonal to the left nullspace, which is 2 independent conditions.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Let $A$ be the matrix with rows (1, 1, 2, 0), (2, 3, 5, 1) and (1, 2, 3, 1). Give the rank and a basis for each of the four fundamental subspaces.",
+       "a": "Rank 2, pivots in columns 1 and 2. Row space: (1, 0, 1, -1), (0, 1, 1, 1). Column space: (1, 2, 1), (1, 3, 2). Nullspace: (-1, -1, 1, 0), (1, -1, 0, 1). Left nullspace: (1, -1, 1). Any other bases of the same subspaces score in full.",
+       "points": 5
+      },
+      {
+       "q": "A matrix has 8 rows and 5 columns and its left nullspace has dimension 5. Find its rank and the dimension of its nullspace, and say how many free parameters the solution of $Ax = b$ has when a solution exists.",
+       "a": "Rank $8 - 5 = 3$. The nullspace has dimension $5 - 3 = 2$, so a solvable system has a two-parameter family of solutions.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the fundamental theorem of linear algebra as it concerns the dimensions and the orthogonality of the four subspaces.",
+      "key_points": [
+       "The row space and the column space both have dimension equal to the rank $r$.",
+       "The nullspace has dimension $n - r$ and the left nullspace has dimension $m - r$.",
+       "The nullspace is orthogonal to the row space, because $Ax = 0$ says that $x$ is orthogonal to every row.",
+       "The left nullspace is orthogonal to the column space for the same reason applied to the transpose.",
+       "Each pair fills its whole space: every vector in $n$ dimensions splits into a row space part plus a nullspace part."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "Orthogonality, projections, least squares and Gram-Schmidt",
+     "pointer": "Chapter 4 (Orthogonality): orthogonality of the four subspaces, projections, least squares approximations, orthonormal bases and Gram-Schmidt",
+     "book_exercises": "Problem sets for the sections on projections, least squares and Gram-Schmidt",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "What is the projection of $b$ onto the line through a non-zero vector $a$, and what is true of the error $e = b - p$?",
+       "a": "$p = \\frac{a^T b}{a^T a}\\,a$. The error is perpendicular to $a$."
+      },
+      {
+       "q": "$Ax = b$ has no solution. Which equation does the least squares solution $\\hat{x}$ satisfy, and when is it unique?",
+       "a": "The normal equations $A^T A\\hat{x} = A^T b$. The solution is unique exactly when the columns of $A$ are independent."
+      }
+     ],
+     "worked": {
+      "q": "Fit the line $b = C + Dt$ by least squares to the four points $(t, b) = (0, 1), (1, 3), (2, 4), (3, 4)$. Give $C$, $D$, the error vector and its squared length.",
+      "steps": [
+       "$A$ has columns (1, 1, 1, 1) and (0, 1, 2, 3), and $b = (1, 3, 4, 4)$.",
+       "$A^T A$ has rows (4, 6) and (6, 14), and $A^T b = (12, 23)$.",
+       "Solve $4C + 6D = 12$ and $6C + 14D = 23$: the determinant is 20, $C = \\frac{168 - 138}{20} = \\frac{3}{2}$ and $D = \\frac{92 - 72}{20} = 1$.",
+       "The fitted values are $(1.5, 2.5, 3.5, 4.5)$, so $e = b - p = (-\\frac{1}{2}, \\frac{1}{2}, \\frac{1}{2}, -\\frac{1}{2})$ and $\\|e\\|^2 = 1$.",
+       "Check: $e$ is orthogonal to both columns of $A$."
+      ],
+      "answer": "$C = \\frac{3}{2}$, $D = 1$, $e = (-\\frac{1}{2}, \\frac{1}{2}, \\frac{1}{2}, -\\frac{1}{2})$, $\\|e\\|^2 = 1$."
+     },
+     "faded": {
+      "q": "Project $b = (3, 0, 3)$ onto the line through $a = (1, 2, 2)$. Give the projection $p$, the error $e$ and the projection matrix $P$.",
+      "given": [
+       "$a^T b = 9$ and $a^T a = 9$."
+      ],
+      "todo": [
+       "Compute $p$ and $e = b - p$, and check that $e$ is perpendicular to $a$.",
+       "Write $P = \\frac{a a^T}{a^T a}$ as rows."
+      ],
+      "answer": "$p = (1, 2, 2)$, $e = (2, -2, 1)$, and $P$ is $\\frac{1}{9}$ times the matrix with rows (1, 2, 2), (2, 4, 4), (2, 4, 4)."
+     },
+     "form_a": [
+      {
+       "q": "Fit the line $b = C + Dt$ by least squares to the points $(t, b) = (-1, 0), (0, 1), (1, 3), (2, 3)$. Give the normal equations, $C$, $D$ and the squared length of the error.",
+       "a": "$4C + 2D = 7$ and $2C + 6D = 9$. $C = \\frac{6}{5}$, $D = \\frac{11}{10}$. $e = (-\\frac{1}{10}, -\\frac{1}{5}, \\frac{7}{10}, -\\frac{2}{5})$ and $\\|e\\|^2 = \\frac{7}{10}$.",
+       "points": 5
+      },
+      {
+       "q": "Apply Gram-Schmidt to $a = (1, -1, 0)$, $b = (2, 0, 1)$, $c = (1, 1, 3)$ in that order. Give the three orthogonal vectors before normalising and the orthonormal vectors $q_1, q_2, q_3$.",
+       "a": "$A = (1, -1, 0)$; $B = b - A = (1, 1, 1)$; $C = c - 0 \\cdot A - \\frac{5}{3}B = (-\\frac{2}{3}, -\\frac{2}{3}, \\frac{4}{3})$. $q_1 = \\frac{1}{\\sqrt{2}}(1, -1, 0)$, $q_2 = \\frac{1}{\\sqrt{3}}(1, 1, 1)$, $q_3 = \\frac{1}{\\sqrt{6}}(-1, -1, 2)$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Fit the line $b = C + Dt$ by least squares to the points $(t, b) = (-2, 4), (-1, 2), (0, 1), (1, -1)$. Give the normal equations, $C$, $D$ and the squared length of the error.",
+       "a": "$4C - 2D = 6$ and $-2C + 6D = -11$. $C = \\frac{7}{10}$, $D = -\\frac{8}{5}$. $e = (\\frac{1}{10}, -\\frac{3}{10}, \\frac{3}{10}, -\\frac{1}{10})$ and $\\|e\\|^2 = \\frac{1}{5}$.",
+       "points": 5
+      },
+      {
+       "q": "Apply Gram-Schmidt to $a = (1, 0, 1)$, $b = (2, 1, 0)$, $c = (0, 1, 3)$ in that order. Give the three orthogonal vectors before normalising and the orthonormal vectors $q_1, q_2, q_3$.",
+       "a": "$A = (1, 0, 1)$; $B = b - A = (1, 1, -1)$; $C = c - \\frac{3}{2}A + \\frac{2}{3}B = (-\\frac{5}{6}, \\frac{5}{3}, \\frac{5}{6})$. $q_1 = \\frac{1}{\\sqrt{2}}(1, 0, 1)$, $q_2 = \\frac{1}{\\sqrt{3}}(1, 1, -1)$, $q_3 = \\frac{1}{\\sqrt{6}}(-1, 2, 1)$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the least squares solution satisfies the normal equations, in terms of the column space of $A$.",
+      "key_points": [
+       "When $b$ is not in the column space, the closest reachable vector is the projection $p$ of $b$ onto the column space.",
+       "Closest means that the error $e = b - p$ is perpendicular to the column space.",
+       "Perpendicular to every column means $A^T(b - A\\hat{x}) = 0$.",
+       "Rearranged this is $A^T A\\hat{x} = A^T b$.",
+       "$A^T A$ is invertible exactly when the columns of $A$ are independent, and then $\\hat{x}$ is unique."
+      ]
+     }
+    },
+    {
+     "id": "u05",
+     "title": "Determinants: properties, cofactors and Cramer's rule",
+     "pointer": "Chapter 5 (Determinants): the properties of determinants, permutations and cofactors, Cramer's rule, inverses and volumes",
+     "book_exercises": "Problem sets for the three sections of the chapter",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "$A$ is 3 by 3 with $\\det A = 5$. Find $\\det(2A)$, $\\det(A^{-1})$ and $\\det(A^T A)$.",
+       "a": "$\\det(2A) = 2^3 \\cdot 5 = 40$, $\\det(A^{-1}) = \\frac{1}{5}$, $\\det(A^T A) = 25$."
+      },
+      {
+       "q": "How does each of the three row operations (exchange two rows, multiply a row by $t$, subtract a multiple of one row from another) change the determinant?",
+       "a": "An exchange reverses the sign, multiplying a row by $t$ multiplies the determinant by $t$, and subtracting a multiple of another row leaves it unchanged."
+      }
+     ],
+     "worked": {
+      "q": "Find the determinant of the matrix with rows (1, 2, 0, 1), (2, 5, 1, 0), (0, 1, 3, 2) and (1, 0, 2, 4) by elimination.",
+      "steps": [
+       "Subtract 2 times row 1 from row 2 and row 1 from row 4: rows (1, 2, 0, 1), (0, 1, 1, -2), (0, 1, 3, 2), (0, -2, 2, 3).",
+       "Subtract row 2 from row 3 and add 2 times row 2 to row 4: rows 3 and 4 become (0, 0, 2, 4) and (0, 0, 4, -1).",
+       "Subtract 2 times row 3 from row 4: (0, 0, 0, -9).",
+       "No rows were exchanged, so the determinant is the product of the pivots $1 \\cdot 1 \\cdot 2 \\cdot (-9)$."
+      ],
+      "answer": "$-18$"
+     },
+     "faded": {
+      "q": "For which values of $c$ is the matrix with rows (c, 2, 0), (2, c, 0) and (1, 1, c - 1) singular?",
+      "given": [
+       "Expanding along the third column leaves only one term: $(c - 1)$ times the determinant of the 2 by 2 matrix with rows (c, 2) and (2, c)."
+      ],
+      "todo": [
+       "Compute the 2 by 2 determinant and factor the product.",
+       "Set the product to zero."
+      ],
+      "answer": "$\\det = (c - 1)(c^2 - 4) = (c - 1)(c - 2)(c + 2)$, so the matrix is singular for $c = 1$, $c = 2$ and $c = -2$."
+     },
+     "form_a": [
+      {
+       "q": "Find the determinant of the matrix with rows (1, 1, 2, 0), (2, 3, 4, 1), (0, 2, 1, 3) and (1, 0, 3, 2), and state the pivots.",
+       "a": "Elimination without row exchanges gives pivots 1, 1, 1, 2, so the determinant is 2.",
+       "points": 5
+      },
+      {
+       "q": "Let $A$ be the matrix with rows (2, 1, 1), (1, 3, 2), (1, 0, 1) and let $b = (5, 10, 3)$. Use Cramer's rule to find $x_2$ in $Ax = b$.",
+       "a": "$\\det A = 4$. Replacing column 2 by $b$ gives the matrix with rows (2, 5, 1), (1, 10, 2), (1, 3, 1), whose determinant is 6. $x_2 = \\frac{6}{4} = \\frac{3}{2}$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Find the determinant of the matrix with rows (1, 0, 2, 1), (2, 1, 5, 0), (1, 1, 4, 2) and (0, 2, 1, 3), and state the pivots.",
+       "a": "Elimination without row exchanges gives pivots 1, 1, 1, 10, so the determinant is 10.",
+       "points": 5
+      },
+      {
+       "q": "Let $A$ be the matrix with rows (3, 1, 0), (1, 2, 1), (2, 0, 1) and let $b = (5, 6, 4)$. Use Cramer's rule to find $x_2$ in $Ax = b$.",
+       "a": "$\\det A = 7$. Replacing column 2 by $b$ gives the matrix with rows (3, 5, 0), (1, 6, 1), (2, 4, 1), whose determinant is 11. $x_2 = \\frac{11}{7}$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why the determinant of a square matrix is the product of its pivots, up to sign, and why it is zero exactly when the matrix is singular.",
+      "key_points": [
+       "Subtracting a multiple of one row from another does not change the determinant.",
+       "Each row exchange reverses the sign.",
+       "Elimination therefore leaves a triangular matrix whose determinant is plus or minus that of the original.",
+       "The determinant of a triangular matrix is the product of its diagonal entries, which are the pivots.",
+       "A singular matrix has fewer pivots than rows, so elimination produces a zero row and the determinant is zero."
+      ]
+     }
+    },
+    {
+     "id": "u06",
+     "title": "Eigenvalues, diagonalisation and symmetric positive definite matrices",
+     "pointer": "Chapter 6 (Eigenvalues and eigenvectors): introduction to eigenvalues, diagonalising a matrix, symmetric matrices and positive definite matrices",
+     "book_exercises": "Problem sets for the sections on eigenvalues, diagonalisation, symmetric matrices and positive definite matrices",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "A 2 by 2 matrix has trace 7 and determinant 10. What are its eigenvalues?",
+       "a": "They solve $\\lambda^2 - 7\\lambda + 10 = 0$, so they are 2 and 5."
+      },
+      {
+       "q": "Give a 2 by 2 matrix that cannot be diagonalised and say what it lacks.",
+       "a": "The matrix with rows (2, 1) and (0, 2). Its eigenvalue 2 is repeated and it has only one independent eigenvector, (1, 0)."
+      }
+     ],
+     "worked": {
+      "q": "Let $A$ be the matrix with rows (4, 1) and (2, 3). Find its eigenvalues and eigenvectors, write $A = X\\Lambda X^{-1}$, and compute $A^4$.",
+      "steps": [
+       "Trace 7 and determinant 10 give $\\lambda^2 - 7\\lambda + 10 = 0$, so $\\lambda = 5$ and $\\lambda = 2$.",
+       "$A - 5I$ has rows (-1, 1), (2, -2): eigenvector (1, 1). $A - 2I$ has rows (2, 1), (2, 1): eigenvector (1, -2).",
+       "$X$ has columns (1, 1) and (1, -2); $X^{-1}$ has rows $(\\frac{2}{3}, \\frac{1}{3})$ and $(\\frac{1}{3}, -\\frac{1}{3})$.",
+       "$A^4 = X\\Lambda^4 X^{-1}$ with $\\Lambda^4$ having diagonal entries 625 and 16.",
+       "Multiply out: first row $\\left(\\frac{1250 + 16}{3}, \\frac{625 - 16}{3}\\right)$, second row $\\left(\\frac{1250 - 32}{3}, \\frac{625 + 32}{3}\\right)$."
+      ],
+      "answer": "Eigenvalues 5 and 2 with eigenvectors (1, 1) and (1, -2); $A^4$ has rows (422, 203) and (406, 219)."
+     },
+     "faded": {
+      "q": "Let $A$ be the Markov matrix with rows (0.8, 0.3) and (0.2, 0.7). Find its eigenvalues, its steady state, and $A^k u_0$ for $u_0 = (1, 0)$.",
+      "given": [
+       "The columns add to 1, so one eigenvalue is 1; the trace 1.5 gives the other as 0.5.",
+       "The eigenvector for 0.5 is (1, -1)."
+      ],
+      "todo": [
+       "Solve $(A - I)x = 0$ and scale the solution so that its entries add to 1.",
+       "Write $u_0$ as the steady state plus a multiple of (1, -1), then multiply each part by its eigenvalue to the power $k$."
+      ],
+      "answer": "Eigenvalues 1 and 0.5; steady state (0.6, 0.4); $A^k u_0 = (0.6, 0.4) + (0.5)^k(0.4, -0.4)$."
+     },
+     "form_a": [
+      {
+       "q": "Let $A$ be the matrix with rows (1, 4) and (2, 3). Find its eigenvalues and eigenvectors and use them to compute $A^6 u$ for $u = (1, 0)$ exactly.",
+       "a": "Eigenvalues 5 and $-1$ with eigenvectors (1, 1) and (2, -1). $u = \\frac{1}{3}(1, 1) + \\frac{1}{3}(2, -1)$, so $A^6 u = \\frac{15625}{3}(1, 1) + \\frac{1}{3}(2, -1) = (5209, 5208)$.",
+       "points": 5
+      },
+      {
+       "q": "For which values of $c$ is the symmetric matrix with rows (2, -1, 0), (-1, 2, -1) and (0, -1, c) positive definite? Give its three pivots when $c = 1$.",
+       "a": "The leading determinants are 2, 3 and $3c - 2$, so it is positive definite exactly when $c > \\frac{2}{3}$. At $c = 1$ the pivots are $2$, $\\frac{3}{2}$ and $\\frac{1}{3}$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Let $A$ be the matrix with rows (2, 3) and (4, 1). Find its eigenvalues and eigenvectors and use them to compute $A^5 u$ for $u = (1, 0)$ exactly.",
+       "a": "Eigenvalues 5 and $-2$ with eigenvectors (1, 1) and (3, -4). $u = \\frac{4}{7}(1, 1) + \\frac{1}{7}(3, -4)$, so $A^5 u = \\frac{4 \\cdot 3125}{7}(1, 1) - \\frac{32}{7}(3, -4) = (1772, 1804)$.",
+       "points": 5
+      },
+      {
+       "q": "For which values of $c$ is the symmetric matrix with rows (3, -1, 0), (-1, 2, -1) and (0, -1, c) positive definite? Give its three pivots when $c = 1$.",
+       "a": "The leading determinants are 3, 5 and $5c - 3$, so it is positive definite exactly when $c > \\frac{3}{5}$. At $c = 1$ the pivots are $3$, $\\frac{5}{3}$ and $\\frac{2}{5}$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain when a square matrix can be diagonalised and why diagonalisation makes powers of the matrix easy.",
+      "key_points": [
+       "An $n$ by $n$ matrix can be diagonalised exactly when it has $n$ independent eigenvectors.",
+       "Distinct eigenvalues guarantee independent eigenvectors; a repeated eigenvalue may or may not supply enough.",
+       "With the eigenvectors as the columns of $X$, $AX = X\\Lambda$, so $A = X\\Lambda X^{-1}$.",
+       "Then $A^k = X\\Lambda^k X^{-1}$, because the inner factors $X^{-1}X$ cancel.",
+       "A real symmetric matrix can always be diagonalised, with real eigenvalues and orthonormal eigenvectors."
+      ]
+     }
+    },
+    {
+     "id": "u07",
+     "title": "The singular value decomposition",
+     "pointer": "Chapter 7 (The singular value decomposition): bases and matrices in the SVD, principal component analysis, and the geometry of the SVD including the pseudoinverse",
+     "book_exercises": "Problem sets for the sections on the bases and matrices in the SVD and on its geometry",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "How are the singular values of $A$ related to the eigenvalues of $A^T A$, and how many of them are non-zero?",
+       "a": "They are the square roots of the eigenvalues of $A^T A$. The number of non-zero singular values is the rank of $A$."
+      },
+      {
+       "q": "$A$ is symmetric with eigenvalues 3 and $-5$. What are its singular values?",
+       "a": "5 and 3: for a symmetric matrix the singular values are the absolute values of the eigenvalues, listed in decreasing order."
+      }
+     ],
+     "worked": {
+      "q": "Find the singular value decomposition of the matrix $A$ with rows (4, 0) and (3, -5): the singular values and the unit vectors $v_1, v_2, u_1, u_2$.",
+      "steps": [
+       "$A^T A$ has rows (25, -15) and (-15, 25). Its eigenvalues are 40 and 10, so $\\sigma_1 = 2\\sqrt{10}$ and $\\sigma_2 = \\sqrt{10}$.",
+       "The eigenvectors are $v_1 = \\frac{1}{\\sqrt{2}}(1, -1)$ for 40 and $v_2 = \\frac{1}{\\sqrt{2}}(1, 1)$ for 10.",
+       "$u_1 = \\frac{Av_1}{\\sigma_1} = \\frac{(4, 8)}{\\sqrt{2} \\cdot 2\\sqrt{10}} = \\frac{1}{\\sqrt{5}}(1, 2)$.",
+       "$u_2 = \\frac{Av_2}{\\sigma_2} = \\frac{(4, -2)}{\\sqrt{2} \\cdot \\sqrt{10}} = \\frac{1}{\\sqrt{5}}(2, -1)$.",
+       "Check: $\\sigma_1\\sigma_2 = 20 = |\\det A|$, and $u_1$ is perpendicular to $u_2$."
+      ],
+      "answer": "$\\sigma_1 = 2\\sqrt{10}$, $\\sigma_2 = \\sqrt{10}$; $v_1 = \\frac{1}{\\sqrt{2}}(1, -1)$, $v_2 = \\frac{1}{\\sqrt{2}}(1, 1)$; $u_1 = \\frac{1}{\\sqrt{5}}(1, 2)$, $u_2 = \\frac{1}{\\sqrt{5}}(2, -1)$. Reversing the sign of a pair $u_i, v_i$ together is also correct."
+     },
+     "faded": {
+      "q": "Find the non-zero singular values of the matrix $A$ with rows (1, 2, 2) and (2, 4, 4), with the matching unit vectors $u_1$ and $v_1$.",
+      "given": [
+       "Row 2 is twice row 1, so the rank is 1 and $A$ is the column (1, 2) times the row (1, 2, 2)."
+      ],
+      "todo": [
+       "Normalise the column and the row to get $u_1$ and $v_1$.",
+       "The single singular value is the product of the two lengths."
+      ],
+      "answer": "$\\sigma_1 = \\sqrt{5} \\cdot 3 = 3\\sqrt{5}$, $u_1 = \\frac{1}{\\sqrt{5}}(1, 2)$, $v_1 = \\frac{1}{3}(1, 2, 2)$. Check: $\\sigma_1^2 = 45$ is the sum of the squares of all entries."
+     },
+     "form_a": [
+      {
+       "q": "Let $A$ be the 3 by 2 matrix with rows (1, 0), (1, 1) and (0, 1). Find its singular values, the vectors $v_1, v_2, u_1, u_2$, and the closest matrix of rank 1.",
+       "a": "$A^T A$ has rows (2, 1), (1, 2) with eigenvalues 3 and 1: $\\sigma_1 = \\sqrt{3}$, $\\sigma_2 = 1$. $v_1 = \\frac{1}{\\sqrt{2}}(1, 1)$, $v_2 = \\frac{1}{\\sqrt{2}}(1, -1)$, $u_1 = \\frac{1}{\\sqrt{6}}(1, 2, 1)$, $u_2 = \\frac{1}{\\sqrt{2}}(1, 0, -1)$. Closest rank 1 matrix $\\sigma_1 u_1 v_1^T$: rows $(\\frac{1}{2}, \\frac{1}{2})$, $(1, 1)$, $(\\frac{1}{2}, \\frac{1}{2})$.",
+       "points": 5
+      },
+      {
+       "q": "Let $A$ be the matrix with rows (1, 2) and (3, 6). Find its singular values, its pseudoinverse $A^+$, and the shortest least squares solution of $Ax = b$ for $b = (1, 1)$.",
+       "a": "Rank 1: $A$ is the column (1, 3) times the row (1, 2), so $\\sigma_1 = \\sqrt{10}\\sqrt{5} = 5\\sqrt{2}$ and $\\sigma_2 = 0$. $A^+ = \\frac{v_1 u_1^T}{\\sigma_1}$ is $\\frac{1}{50}$ times the matrix with rows (1, 3), (2, 6). $x^+ = A^+ b = (\\frac{2}{25}, \\frac{4}{25})$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Let $A$ be the 3 by 2 matrix with rows (2, 0), (1, 1) and (0, 2). Find its singular values, the vectors $v_1, v_2, u_1, u_2$, and the closest matrix of rank 1.",
+       "a": "$A^T A$ has rows (5, 1), (1, 5) with eigenvalues 6 and 4: $\\sigma_1 = \\sqrt{6}$, $\\sigma_2 = 2$. $v_1 = \\frac{1}{\\sqrt{2}}(1, 1)$, $v_2 = \\frac{1}{\\sqrt{2}}(1, -1)$, $u_1 = \\frac{1}{\\sqrt{3}}(1, 1, 1)$, $u_2 = \\frac{1}{\\sqrt{2}}(1, 0, -1)$. Closest rank 1 matrix $\\sigma_1 u_1 v_1^T$: all six entries equal to 1.",
+       "points": 5
+      },
+      {
+       "q": "Let $A$ be the matrix with rows (2, 1) and (4, 2). Find its singular values, its pseudoinverse $A^+$, and the shortest least squares solution of $Ax = b$ for $b = (1, 1)$.",
+       "a": "Rank 1: $A$ is the column (1, 2) times the row (2, 1), so $\\sigma_1 = \\sqrt{5}\\sqrt{5} = 5$ and $\\sigma_2 = 0$. $A^+ = \\frac{v_1 u_1^T}{\\sigma_1}$ is $\\frac{1}{25}$ times the matrix with rows (2, 4), (1, 2). $x^+ = A^+ b = (\\frac{6}{25}, \\frac{3}{25})$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain what the singular value decomposition says about any matrix $A$ and how it connects to the four fundamental subspaces.",
+      "key_points": [
+       "Every matrix factors as $A = U\\Sigma V^T$ with orthonormal columns in $U$ and $V$ and non-negative singular values on the diagonal of $\\Sigma$.",
+       "The defining relation is $Av_i = \\sigma_i u_i$: an orthonormal basis of inputs is sent to an orthogonal set of outputs.",
+       "The $v_i$ are eigenvectors of $A^T A$ and the $u_i$ are eigenvectors of $AA^T$, with eigenvalues $\\sigma_i^2$.",
+       "The first $r$ vectors $v_i$ span the row space and the rest span the nullspace; the first $r$ vectors $u_i$ span the column space and the rest span the left nullspace.",
+       "Keeping the largest $k$ singular values gives the closest matrix of rank $k$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcs",
+   "title": "Mathematics for Computer Science",
+   "authors": "Eric Lehman, F. Thomson Leighton and Albert R. Meyer",
+   "kind": "book",
+   "tier": "core",
+   "why": "The MIT 6.042J text: proof technique, number theory, graphs and recurrences, which the later theory courses assume and the stretch discrete mathematics paper tests.",
+   "edition": "MIT OpenCourseWare 6.042J text, revision of 2018",
+   "access": "Free online: ocw.mit.edu, course 6.042J Mathematics for Computer Science, readings",
+   "checked": "memory",
+   "quarter": "Q5",
+   "feeds": [
+    "exam"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Proof methods: contradiction, the well ordering principle and induction",
+     "pointer": "Chapter 1 (What is a proof?), Chapter 2 (The well ordering principle) and Chapter 5 (Induction), including strong induction",
+     "book_exercises": "Chapters 1, 2 and 5: the class problems and homework problems on induction and on the well ordering principle",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Name the two parts of a proof by ordinary induction and say exactly what the induction hypothesis lets you assume.",
+       "a": "The base case proves the statement for the first value. The inductive step proves that the statement for $n$ implies the statement for $n + 1$; the hypothesis is the statement for that one arbitrary $n$, not for all $n$."
+      },
+      {
+       "q": "In the standard proof that $\\sqrt{2}$ is irrational, what is assumed and what contradiction is reached?",
+       "a": "Assume $\\sqrt{2} = \\frac{a}{b}$ in lowest terms. Then $a^2 = 2b^2$ makes $a$ even, and then $b$ is even too, which contradicts lowest terms."
+      }
+     ],
+     "worked": {
+      "q": "Prove by induction that $\\sum_{k=1}^{n} k \\cdot k! = (n+1)! - 1$ for every integer $n \\ge 1$.",
+      "steps": [
+       "Statement $P(n)$: the sum up to $n$ equals $(n+1)! - 1$.",
+       "Base case $n = 1$: the left side is $1 \\cdot 1! = 1$ and the right side is $2! - 1 = 1$.",
+       "Inductive step: assume $P(n)$ for some $n \\ge 1$. Add the next term $(n+1)(n+1)!$ to both sides.",
+       "The right side becomes $(n+1)! - 1 + (n+1)(n+1)! = (n+2)(n+1)! - 1 = (n+2)! - 1$.",
+       "This is $P(n+1)$, so by induction $P(n)$ holds for all $n \\ge 1$."
+      ],
+      "answer": "Proved: base case $n = 1$, and the step uses $(n+1)! + (n+1)(n+1)! = (n+2)!$."
+     },
+     "faded": {
+      "q": "Prove by induction that $\\sum_{k=1}^{n} \\frac{1}{k(k+1)} = \\frac{n}{n+1}$ for every integer $n \\ge 1$.",
+      "given": [
+       "Base case $n = 1$: both sides equal $\\frac{1}{2}$.",
+       "Inductive step: assume the formula for $n$ and add the term $\\frac{1}{(n+1)(n+2)}$ to both sides."
+      ],
+      "todo": [
+       "Put $\\frac{n}{n+1} + \\frac{1}{(n+1)(n+2)}$ over the common denominator and factor the numerator.",
+       "State the conclusion for $n + 1$ and invoke induction."
+      ],
+      "answer": "$\\frac{n(n+2) + 1}{(n+1)(n+2)} = \\frac{(n+1)^2}{(n+1)(n+2)} = \\frac{n+1}{n+2}$, which is the formula for $n + 1$."
+     },
+     "form_a": [
+      {
+       "q": "Prove by induction that $\\sum_{k=1}^{n} (2k-1)^2 = \\frac{n(2n-1)(2n+1)}{3}$ for every integer $n \\ge 1$. List the key steps.",
+       "a": "(1) Base case $n = 1$: $1 = \\frac{1 \\cdot 1 \\cdot 3}{3}$. (2) Assume the formula for $n$. (3) Add $(2n+1)^2$: the sum is $\\frac{(2n+1)\\left(n(2n-1) + 3(2n+1)\\right)}{3}$. (4) $2n^2 + 5n + 3 = (n+1)(2n+3)$, giving $\\frac{(n+1)(2n+1)(2n+3)}{3}$. (5) This is the formula with $n + 1$ in place of $n$, so induction completes the proof. One mark per step.",
+       "points": 5
+      },
+      {
+       "q": "Prove by strong induction that every integer amount of postage of 18 cents or more can be made from 4-cent and 7-cent stamps. List the key steps, and state the largest amount that cannot be made.",
+       "a": "(1) Base cases: $18 = 4 + 7 + 7$, $19 = 4 + 4 + 4 + 7$, $20 = 5 \\cdot 4$, $21 = 3 \\cdot 7$. (2) Hypothesis: every amount from 18 up to $n$ can be made, for some $n \\ge 21$. (3) Then $n + 1 - 4 \\ge 18$ can be made by the hypothesis. (4) Adding one 4-cent stamp makes $n + 1$. (5) The largest amount that cannot be made is 17. One mark per step.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Prove by induction that $\\sum_{k=1}^{n} k(k+1) = \\frac{n(n+1)(n+2)}{3}$ for every integer $n \\ge 1$. List the key steps.",
+       "a": "(1) Base case $n = 1$: $2 = \\frac{1 \\cdot 2 \\cdot 3}{3}$. (2) Assume the formula for $n$. (3) Add $(n+1)(n+2)$: the sum is $\\frac{n(n+1)(n+2) + 3(n+1)(n+2)}{3}$. (4) Factor out $(n+1)(n+2)$ to get $\\frac{(n+1)(n+2)(n+3)}{3}$. (5) This is the formula with $n + 1$ in place of $n$, so induction completes the proof. One mark per step.",
+       "points": 5
+      },
+      {
+       "q": "Prove by strong induction that every integer amount of postage of 14 cents or more can be made from 3-cent and 8-cent stamps. List the key steps, and state the largest amount that cannot be made.",
+       "a": "(1) Base cases: $14 = 3 + 3 + 8$, $15 = 5 \\cdot 3$, $16 = 2 \\cdot 8$. (2) Hypothesis: every amount from 14 up to $n$ can be made, for some $n \\ge 16$. (3) Then $n + 1 - 3 \\ge 14$ can be made by the hypothesis. (4) Adding one 3-cent stamp makes $n + 1$. (5) The largest amount that cannot be made is 13. One mark per step.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why strong induction is a valid proof method, using the well ordering principle.",
+      "key_points": [
+       "The well ordering principle says that every non-empty set of non-negative integers has a smallest element.",
+       "Suppose the statement fails for some value; then the set of counterexamples is non-empty and has a smallest element $m$.",
+       "$m$ is not a base case, because the base cases were proved.",
+       "The statement holds for every value below $m$, so the inductive step proves it for $m$.",
+       "That contradicts the choice of $m$, so there are no counterexamples."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Number theory: greatest common divisors, modular arithmetic and RSA",
+     "pointer": "Chapter 9 (Number theory): divisibility, the greatest common divisor and the extended Euclidean algorithm, modular arithmetic, multiplicative inverses, Euler's theorem and RSA",
+     "book_exercises": "Chapter 9: the problems on the extended Euclidean algorithm, modular inverses, Euler's theorem and RSA",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "Use Euclid's algorithm to find the greatest common divisor of 84 and 30, writing each division step.",
+       "a": "$84 = 2 \\cdot 30 + 24$, $30 = 1 \\cdot 24 + 6$, $24 = 4 \\cdot 6 + 0$. The greatest common divisor is 6."
+      },
+      {
+       "q": "When does an integer $a$ have a multiplicative inverse modulo $n$, and how is the inverse found?",
+       "a": "Exactly when $\\gcd(a, n) = 1$. The extended Euclidean algorithm writes $1 = sa + tn$, and then $s$ is the inverse of $a$ modulo $n$."
+      }
+     ],
+     "worked": {
+      "q": "Find the multiplicative inverse of 17 modulo 60 with the extended Euclidean algorithm, and use it to solve $17x \\equiv 5 \\pmod{60}$.",
+      "steps": [
+       "$60 = 3 \\cdot 17 + 9$, $17 = 1 \\cdot 9 + 8$, $9 = 1 \\cdot 8 + 1$.",
+       "Back substitute: $1 = 9 - 8 = 9 - (17 - 9) = 2 \\cdot 9 - 17 = 2(60 - 3 \\cdot 17) - 17 = 2 \\cdot 60 - 7 \\cdot 17$.",
+       "So $17 \\cdot (-7) \\equiv 1$, and the inverse is $-7 \\equiv 53 \\pmod{60}$.",
+       "$x \\equiv 53 \\cdot 5 = 265 \\equiv 25 \\pmod{60}$.",
+       "Check: $17 \\cdot 25 = 425 = 7 \\cdot 60 + 5$."
+      ],
+      "answer": "The inverse is 53 and $x \\equiv 25 \\pmod{60}$."
+     },
+     "faded": {
+      "q": "Find the remainder when $3^{100}$ is divided by 7.",
+      "given": [
+       "7 is prime and does not divide 3, so Fermat's little theorem gives $3^6 \\equiv 1 \\pmod{7}$."
+      ],
+      "todo": [
+       "Write 100 as a multiple of 6 plus a remainder.",
+       "Reduce the remaining small power of 3 modulo 7."
+      ],
+      "answer": "$100 = 6 \\cdot 16 + 4$, so $3^{100} \\equiv 3^4 = 81 \\equiv 4 \\pmod{7}$."
+     },
+     "form_a": [
+      {
+       "q": "An RSA key uses the primes 11 and 13 and the public exponent $e = 7$. Find the modulus, the private exponent $d$, and the encryption of the message $m = 5$.",
+       "a": "$n = 143$ and $\\phi(n) = 10 \\cdot 12 = 120$. $d = 103$, since $7 \\cdot 103 = 721 = 6 \\cdot 120 + 1$. $5^2 = 25$, $5^4 = 625 \\equiv 53$, $5^6 \\equiv 53 \\cdot 25 \\equiv 38$, $5^7 \\equiv 38 \\cdot 5 = 190 \\equiv 47 \\pmod{143}$. The ciphertext is 47.",
+       "points": 5
+      },
+      {
+       "q": "Find the smallest non-negative $x$ with $x \\equiv 4 \\pmod{9}$ and $x \\equiv 5 \\pmod{11}$. Then find the last two digits of $3^{2027}$.",
+       "a": "$x = 49$ (the solution is unique modulo 99). For the power: $3^{20} \\equiv 1 \\pmod{100}$ and $2027 = 20 \\cdot 101 + 7$, so $3^{2027} \\equiv 3^7 = 2187$, and the last two digits are 87.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "An RSA key uses the primes 7 and 17 and the public exponent $e = 5$. Find the modulus, the private exponent $d$, and the encryption of the message $m = 10$.",
+       "a": "$n = 119$ and $\\phi(n) = 6 \\cdot 16 = 96$. $d = 77$, since $5 \\cdot 77 = 385 = 4 \\cdot 96 + 1$. $10^2 = 100$, $10^4 = 10000 \\equiv 4$, $10^5 \\equiv 40 \\pmod{119}$. The ciphertext is 40.",
+       "points": 5
+      },
+      {
+       "q": "Find the smallest non-negative $x$ with $x \\equiv 3 \\pmod{8}$ and $x \\equiv 7 \\pmod{11}$. Then find the last two digits of $7^{1003}$.",
+       "a": "$x = 51$ (the solution is unique modulo 88). For the power: $7^4 = 2401 \\equiv 1 \\pmod{100}$ and $1003 = 4 \\cdot 250 + 3$, so $7^{1003} \\equiv 7^3 = 343$, and the last two digits are 43.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why RSA decryption recovers the message: what the keys are and which theorem makes $m^{ed} \\equiv m$ hold.",
+      "key_points": [
+       "The modulus $n = pq$ is a product of two secret primes, and $\\phi(n) = (p-1)(q-1)$.",
+       "The public exponent $e$ is chosen coprime to $\\phi(n)$, and the private exponent $d$ is its inverse modulo $\\phi(n)$.",
+       "Encryption is $c = m^e \\bmod n$ and decryption is $c^d \\bmod n$.",
+       "$ed = 1 + k\\phi(n)$, so $m^{ed} = m \\cdot (m^{\\phi(n)})^k \\equiv m$ by Euler's theorem when $m$ is coprime to $n$.",
+       "Security rests on the difficulty of factoring $n$, since knowing $p$ and $q$ gives $\\phi(n)$ and hence $d$."
+      ]
+     }
+    },
+    {
+     "id": "u03",
+     "title": "Graphs: degrees, trees and counting arguments",
+     "pointer": "Chapter 12 (Simple graphs): vertex degrees and the handshaking lemma, bipartite graphs, connectivity, trees and colouring; with the counting rules of Chapter 15 (Cardinality rules) as needed",
+     "book_exercises": "Chapter 12: the problems on degrees, bipartite graphs and trees",
+     "hours": 7,
+     "pre": [
+      {
+       "q": "A simple graph has five vertices with degrees 3, 3, 2, 2 and 2. How many edges does it have, and which fact gives the answer?",
+       "a": "6 edges. The handshaking lemma: the degrees add up to twice the number of edges, and $12/2 = 6$."
+      },
+      {
+       "q": "How many edges does a tree with $n$ vertices have, and what happens if one more edge is added between two of its vertices?",
+       "a": "$n - 1$ edges. Adding any edge creates exactly one cycle."
+      }
+     ],
+     "worked": {
+      "q": "Is there a simple graph on six vertices with degrees 5, 5, 4, 3, 2, 1? Prove your answer.",
+      "steps": [
+       "The degree sum is 20, which is even, so the handshaking lemma does not rule it out.",
+       "A vertex of degree 5 in a six-vertex simple graph is joined to every other vertex.",
+       "There are two such vertices, so each of the other four vertices is joined to both of them and has degree at least 2.",
+       "But one of those four vertices is required to have degree 1, a contradiction."
+      ],
+      "answer": "No such graph exists."
+     },
+     "faded": {
+      "q": "How many simple graphs on the labelled vertices 1 to 5 have exactly 4 edges, and how many of those contain a triangle?",
+      "given": [
+       "There are $\\binom{5}{2} = 10$ possible edges, so there are $\\binom{10}{4} = 210$ graphs with 4 edges.",
+       "Two different triangles share at most one edge and so need at least 5 edges; a graph with 4 edges therefore contains at most one triangle."
+      ],
+      "todo": [
+       "Count the choices of the triangle.",
+       "Count the choices of the fourth edge among the edges not in the triangle, and multiply."
+      ],
+      "answer": "210 graphs; $\\binom{5}{3} \\cdot 7 = 70$ of them contain a triangle."
+     },
+     "form_a": [
+      {
+       "q": "A tree has exactly 4 vertices of degree 3 and 2 vertices of degree 4, and every other vertex is a leaf. How many leaves does it have? Show the counting argument.",
+       "a": "Let there be $L$ leaves, so $6 + L$ vertices and $5 + L$ edges. Degree sum: $4 \\cdot 3 + 2 \\cdot 4 + L = 2(5 + L)$, so $20 + L = 10 + 2L$ and $L = 10$.",
+       "points": 5
+      },
+      {
+       "q": "How many cycles of length 4 does the complete graph $K_6$ contain as subgraphs, and how many does the complete bipartite graph $K_{3,4}$ contain?",
+       "a": "$K_6$: choose 4 vertices in $\\binom{6}{4} = 15$ ways; each set of 4 carries 3 different 4-cycles, giving 45. $K_{3,4}$: a 4-cycle uses 2 vertices from each side and each such choice gives exactly one cycle, so $\\binom{3}{2}\\binom{4}{2} = 18$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "A tree has exactly 3 vertices of degree 4 and 5 vertices of degree 3, and every other vertex is a leaf. How many leaves does it have? Show the counting argument.",
+       "a": "Let there be $L$ leaves, so $8 + L$ vertices and $7 + L$ edges. Degree sum: $3 \\cdot 4 + 5 \\cdot 3 + L = 2(7 + L)$, so $27 + L = 14 + 2L$ and $L = 13$.",
+       "points": 5
+      },
+      {
+       "q": "How many cycles of length 5 does the complete graph $K_7$ contain as subgraphs, and how many cycles of length 4 does the complete bipartite graph $K_{4,4}$ contain?",
+       "a": "$K_7$: choose 5 vertices in $\\binom{7}{5} = 21$ ways; each set of 5 carries $\\frac{4!}{2} = 12$ different 5-cycles, giving 252. $K_{4,4}$: 2 vertices from each side, one cycle per choice, so $\\binom{4}{2}\\binom{4}{2} = 36$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the handshaking lemma and two consequences of it that you use in counting problems on graphs.",
+      "key_points": [
+       "The sum of all vertex degrees equals twice the number of edges.",
+       "The proof counts the ends of edges in two ways: each edge has two ends and each vertex is an end as many times as its degree.",
+       "Consequence: the number of vertices of odd degree is even.",
+       "Consequence: in a tree with $n$ vertices the degrees add up to $2(n - 1)$, which fixes the number of leaves once the other degrees are known.",
+       "An even degree sum is necessary for a degree sequence to exist but not sufficient, so a structural argument may still be needed."
+      ]
+     }
+    },
+    {
+     "id": "u04",
+     "title": "Sums, asymptotics and recurrences",
+     "pointer": "Chapter 14 (Sums and asymptotics) and Chapter 22 (Recurrences): geometric sums, asymptotic notation, linear recurrences and divide-and-conquer recurrences",
+     "book_exercises": "Chapter 14, the problems on sums and asymptotic notation, and Chapter 22, the problems on linear and divide-and-conquer recurrences",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Give a closed form for $1 + 2 + 4 + \\cdots + 2^n$ and say which general formula it comes from.",
+       "a": "$2^{n+1} - 1$, from the geometric sum $\\sum_{k=0}^{n} x^k = \\frac{x^{n+1} - 1}{x - 1}$ with $x = 2$."
+      },
+      {
+       "q": "Merge sort satisfies $T(n) = 2T(n/2) + n$. What is its order of growth, and why?",
+       "a": "$\\Theta(n\\log n)$: the recursion tree has about $\\log_2 n$ levels and each level costs $n$ in total."
+      }
+     ],
+     "worked": {
+      "q": "Solve the recurrence $a_n = 5a_{n-1} - 6a_{n-2}$ with $a_0 = 1$ and $a_1 = 4$, and give $a_5$.",
+      "steps": [
+       "Try $a_n = x^n$: the characteristic equation is $x^2 - 5x + 6 = 0$, with roots 2 and 3.",
+       "The general solution is $a_n = A \\cdot 2^n + B \\cdot 3^n$.",
+       "Initial conditions: $A + B = 1$ and $2A + 3B = 4$, so $B = 2$ and $A = -1$.",
+       "$a_n = 2 \\cdot 3^n - 2^n$, and $a_5 = 486 - 32 = 454$.",
+       "Check with the recurrence: 1, 4, 14, 46, 146, 454."
+      ],
+      "answer": "$a_n = 2 \\cdot 3^n - 2^n$; $a_5 = 454$."
+     },
+     "faded": {
+      "q": "Solve the recurrence $a_n = 3a_{n-1} + 2$ with $a_0 = 1$.",
+      "given": [
+       "A constant sequence $a_n = c$ satisfies the recurrence when $c = 3c + 2$, that is $c = -1$.",
+       "The homogeneous part $a_n = 3a_{n-1}$ has solutions $A \\cdot 3^n$."
+      ],
+      "todo": [
+       "Add the two parts and use $a_0 = 1$ to find $A$.",
+       "Check the formula against $a_1$ and $a_2$ computed from the recurrence."
+      ],
+      "answer": "$a_n = 2 \\cdot 3^n - 1$. Check: $a_1 = 5$ and $a_2 = 17$."
+     },
+     "form_a": [
+      {
+       "q": "Solve the recurrence $a_n = a_{n-1} + 6a_{n-2}$ with $a_0 = 2$ and $a_1 = 1$, and give $a_6$.",
+       "a": "Characteristic equation $x^2 - x - 6 = 0$ with roots 3 and $-2$. $A + B = 2$ and $3A - 2B = 1$ give $A = B = 1$. $a_n = 3^n + (-2)^n$ and $a_6 = 729 + 64 = 793$.",
+       "points": 5
+      },
+      {
+       "q": "$T(1) = 1$ and $T(n) = 4T(n/2) + n$ for $n$ a power of 2. Find an exact closed form for $T(n)$, give $T(64)$, and state the order of growth.",
+       "a": "Try $T(n) = an^2 + bn$: the recurrence forces $b = 2b + 1$, so $b = -1$, and $T(1) = 1$ gives $a = 2$. $T(n) = 2n^2 - n$, $T(64) = 8128$, and $T(n) = \\Theta(n^2)$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Solve the recurrence $a_n = 2a_{n-1} + 8a_{n-2}$ with $a_0 = 3$ and $a_1 = 0$, and give $a_5$.",
+       "a": "Characteristic equation $x^2 - 2x - 8 = 0$ with roots 4 and $-2$. $A + B = 3$ and $4A - 2B = 0$ give $A = 1$, $B = 2$. $a_n = 4^n + 2(-2)^n$ and $a_5 = 1024 - 64 = 960$.",
+       "points": 5
+      },
+      {
+       "q": "$T(1) = 1$ and $T(n) = 9T(n/3) + n$ for $n$ a power of 3. Find an exact closed form for $T(n)$, give $T(81)$, and state the order of growth.",
+       "a": "Try $T(n) = an^2 + bn$: the recurrence forces $b = 3b + 1$, so $b = -\\frac{1}{2}$, and $T(1) = 1$ gives $a = \\frac{3}{2}$. $T(n) = \\frac{3n^2 - n}{2}$, $T(81) = 9801$, and $T(n) = \\Theta(n^2)$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the characteristic equation method for a linear recurrence with constant coefficients and why it produces every solution.",
+      "key_points": [
+       "Substituting $a_n = x^n$ turns the recurrence into a polynomial equation in $x$, the characteristic equation.",
+       "Each root $r$ gives a solution $r^n$, and any linear combination of solutions is again a solution because the recurrence is linear.",
+       "A recurrence of order $k$ is fixed by its first $k$ values, and with $k$ distinct roots the $k$ coefficients can be chosen to match them.",
+       "A root repeated twice contributes $r^n$ and $n r^n$.",
+       "A non-homogeneous term is handled by adding one particular solution to the general homogeneous solution."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "soa_exam_p",
+   "title": "Exam P (Probability) syllabus and published sample questions",
+   "authors": "Society of Actuaries",
+   "kind": "standard",
+   "tier": "core",
+   "why": "It defines what the outside exam tests and supplies the timed practice that the readiness check is built from.",
+   "edition": "The syllabus and sample questions current on the Society of Actuaries Exam P page when the sitting is booked",
+   "access": "Free online: soa.org, Exam P page",
+   "checked": "memory",
+   "quarter": "Q5",
+   "feeds": [
+    "outside",
+    "readiness"
+   ],
+   "units": [
+    {
+     "id": "u01",
+     "title": "Timed mixed practice: general probability and univariate random variables",
+     "pointer": "Exam P syllabus, topics 1 (General Probability) and 2 (Univariate Random Variables), with the learning outcomes on deductibles, policy limits and mixed distributions",
+     "book_exercises": "The published Exam P sample questions: a timed block of 10 in 60 minutes drawn from the general probability and univariate questions; every miss becomes a review card",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "Exam P is 30 multiple-choice questions in three hours. How many minutes is that per question, and what should you do with a question that has not yielded by then?",
+       "a": "Six minutes. Mark a best guess, flag it and move on; there is no penalty for a wrong answer, and the flagged questions get whatever time is left."
+      },
+      {
+       "q": "A loss $X \\ge 0$ is insured with a deductible $d$. Write the payment per loss, and write its expected value as an integral of the survival function $S(x)$.",
+       "a": "Payment $\\max(X - d, 0)$. Its expected value is $\\int_d^\\infty S(x)\\,dx$."
+      }
+     ],
+     "worked": {
+      "q": "A loss is exponential with mean 1000 EUR. A policy has a deductible of 500 EUR and pays at most 2000 EUR per loss. Find the expected payment per loss to two decimal places.",
+      "steps": [
+       "The payment grows with the loss from 500 EUR up to 2500 EUR and is capped after that.",
+       "The expected payment is the integral of the survival function over that layer: $\\int_{500}^{2500} e^{-x/1000}\\,dx$.",
+       "This equals $1000\\left(e^{-0.5} - e^{-2.5}\\right)$."
+      ],
+      "answer": "$1000(e^{-0.5} - e^{-2.5}) \\approx 524.45$ EUR"
+     },
+     "faded": {
+      "q": "A loss is uniform on $(0, 2000)$ EUR and the policy has a deductible of 400 EUR. Find the expected payment per loss, and the expected payment given that a payment is made.",
+      "given": [
+       "A payment is made when the loss exceeds 400 EUR, which has probability 0.8.",
+       "Given that, the loss is uniform on $(400, 2000)$, so the payment is uniform on $(0, 1600)$."
+      ],
+      "todo": [
+       "Read off the mean payment given that a payment is made.",
+       "Multiply by the probability of a payment to get the mean per loss."
+      ],
+      "answer": "800 EUR per payment; $0.8 \\cdot 800 = 640$ EUR per loss."
+     },
+     "form_a": [
+      {
+       "q": "In a year 60% of a health plan's members make no claim. For the rest, the total claimed is exponential with mean 800 EUR. For a member picked at random find the probability that the total claimed exceeds 1000 EUR (four decimal places), and the mean and standard deviation of the total claimed.",
+       "a": "$P = 0.4e^{-1.25} \\approx 0.1146$. Mean $0.4 \\cdot 800 = 320$ EUR. Second moment $0.4 \\cdot 2 \\cdot 800^2 = 512000$, variance $512000 - 320^2 = 409600$, standard deviation 640 EUR.",
+       "points": 5
+      },
+      {
+       "q": "Of an agency's clients 70% hold motor cover, 45% home cover and 20% life cover; 30% hold motor and home, 10% motor and life, 8% home and life, and 5% hold all three. Find the percentage holding exactly one of the three covers and the percentage holding none.",
+       "a": "Exactly one: $(70 - 30 - 10 + 5) + (45 - 30 - 8 + 5) + (20 - 10 - 8 + 5) = 35 + 12 + 7 = 54$ percent. At least one: $135 - 48 + 5 = 92$ percent, so none: 8 percent.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "In a year 70% of a dental plan's members make no claim. For the rest, the total claimed is exponential with mean 500 EUR. For a member picked at random find the probability that the total claimed exceeds 1000 EUR (four decimal places), and the mean and standard deviation of the total claimed (two decimal places).",
+       "a": "$P = 0.3e^{-2} \\approx 0.0406$. Mean $0.3 \\cdot 500 = 150$ EUR. Second moment $0.3 \\cdot 2 \\cdot 500^2 = 150000$, variance $150000 - 150^2 = 127500$, standard deviation $\\approx 357.07$ EUR.",
+       "points": 5
+      },
+      {
+       "q": "Of a broker's clients 60% hold motor cover, 50% home cover and 25% life cover; 35% hold motor and home, 12% motor and life, 10% home and life, and 6% hold all three. Find the percentage holding exactly one of the three covers and the percentage holding none.",
+       "a": "Exactly one: $(60 - 35 - 12 + 6) + (50 - 35 - 10 + 6) + (25 - 12 - 10 + 6) = 19 + 11 + 9 = 39$ percent. At least one: $135 - 57 + 6 = 84$ percent, so none: 16 percent.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how you decide in the first half minute of an Exam P question which tool it calls for, and what you do when the first tool stalls.",
+      "key_points": [
+       "Read the last sentence first to see what quantity is asked for.",
+       "At least one or none points to the complement; given that points to conditioning or Bayes' rule.",
+       "A named distribution in the stem means its mean, variance and tail formulas can be used directly without integrating.",
+       "A deductible or a limit means integrating the survival function over the insured layer.",
+       "If the method stalls after about six minutes, eliminate impossible options, mark a guess, flag the question and move on."
+      ]
+     }
+    },
+    {
+     "id": "u02",
+     "title": "Timed mixed practice: multivariate random variables and full-paper pacing",
+     "pointer": "Exam P syllabus, topic 3 (Multivariate Random Variables): joint, marginal and conditional distributions, covariance, sums of independent variables and the normal approximation",
+     "book_exercises": "The published Exam P sample questions: a timed block of 10 in 60 minutes from the multivariate questions, then a full 30-question paper in three hours",
+     "hours": 6,
+     "pre": [
+      {
+       "q": "$X$ and $Y$ are independent exponential lifetimes with rates $a$ and $b$. Find $P(X < Y)$ and the distribution of the smaller of the two.",
+       "a": "$P(X < Y) = \\frac{a}{a+b}$. The minimum is exponential with rate $a + b$."
+      },
+      {
+       "q": "When a question asks for a probability about a sum of many independent claims, which two numbers do you compute first, and when do you add a continuity correction?",
+       "a": "The mean and the variance of the sum, to standardise. A continuity correction is used only when the sum is an integer count, not when the claims are continuous amounts."
+      }
+     ],
+     "worked": {
+      "q": "Two losses $X$ and $Y$ (in thousands of EUR) have joint density $f(x, y) = \\frac{x + y}{8}$ on the square $0 < x < 2$, $0 < y < 2$. Find $P(X + Y \\le 2)$ and $\\mathrm{Cov}(X, Y)$.",
+      "steps": [
+       "$P(X + Y \\le 2) = \\frac{1}{8}\\int_0^2\\int_0^{2-x}(x + y)\\,dy\\,dx = \\frac{1}{8}\\int_0^2 \\frac{(2-x)(2+x)}{2}\\,dx = \\frac{1}{16}\\left(8 - \\frac{8}{3}\\right) = \\frac{1}{3}$.",
+       "$E(X) = \\frac{1}{8}\\int_0^2\\int_0^2 (x^2 + xy)\\,dy\\,dx = \\frac{1}{8}\\left(\\frac{16}{3} + 4\\right) = \\frac{7}{6}$, and $E(Y) = \\frac{7}{6}$ by symmetry.",
+       "$E(XY) = \\frac{1}{8}\\int_0^2\\int_0^2 (x^2y + xy^2)\\,dy\\,dx = \\frac{1}{8}\\cdot\\frac{32}{3} = \\frac{4}{3}$.",
+       "$\\mathrm{Cov}(X, Y) = \\frac{4}{3} - \\frac{49}{36} = -\\frac{1}{36}$."
+      ],
+      "answer": "$P(X + Y \\le 2) = \\frac{1}{3}$; $\\mathrm{Cov}(X, Y) = -\\frac{1}{36}$."
+     },
+     "faded": {
+      "q": "A portfolio has 100 independent claims, each with mean 300 EUR and standard deviation 200 EUR. Use the normal approximation to find the probability that the total exceeds 33000 EUR (four decimal places), and the total that is exceeded with probability 0.05 (nearest EUR, using $z_{0.95} = 1.645$).",
+      "given": [
+       "The total has mean $100 \\cdot 300 = 30000$ and standard deviation $\\sqrt{100} \\cdot 200 = 2000$.",
+       "The amounts are continuous, so no continuity correction is used."
+      ],
+      "todo": [
+       "Standardise 33000 and read the upper tail.",
+       "Add 1.645 standard deviations to the mean."
+      ],
+      "answer": "$1 - \\Phi(1.5) \\approx 0.0668$; $30000 + 1.645 \\cdot 2000 = 33290$ EUR."
+     },
+     "form_a": [
+      {
+       "q": "Two machines have independent exponential lifetimes with means 2 years and 3 years. Find the probability that the first machine fails before the second, and the expected time until the first failure of either.",
+       "a": "Rates $\\frac{1}{2}$ and $\\frac{1}{3}$. $P = \\frac{1/2}{1/2 + 1/3} = \\frac{3}{5}$. The minimum has rate $\\frac{5}{6}$, so its mean is $\\frac{6}{5}$ years.",
+       "points": 5
+      },
+      {
+       "q": "Losses $X$ and $Y$ are jointly normal with means 100 and 150, standard deviations 30 and 40, and correlation 0.25 (thousands of EUR). Find the variance of $T = X + Y$ and $P(T > 320)$ to four decimal places.",
+       "a": "$\\mathrm{Var}(T) = 900 + 1600 + 2(0.25)(30)(40) = 3100$. $z = \\frac{320 - 250}{\\sqrt{3100}} \\approx 1.2572$, so $P(T > 320) = 1 - \\Phi(z) \\approx 0.1043$.",
+       "points": 5
+      }
+     ],
+     "form_b": [
+      {
+       "q": "Two machines have independent exponential lifetimes with means 4 years and 1 year. Find the probability that the first machine fails before the second, and the expected time until the first failure of either.",
+       "a": "Rates $\\frac{1}{4}$ and $1$. $P = \\frac{1/4}{1/4 + 1} = \\frac{1}{5}$. The minimum has rate $\\frac{5}{4}$, so its mean is $\\frac{4}{5}$ years.",
+       "points": 5
+      },
+      {
+       "q": "Losses $X$ and $Y$ are jointly normal with means 80 and 120, standard deviations 20 and 50, and correlation $-0.4$ (thousands of EUR). Find the variance of $T = X + Y$ and $P(T > 260)$ to four decimal places.",
+       "a": "$\\mathrm{Var}(T) = 400 + 2500 - 2(0.4)(20)(50) = 2100$. $z = \\frac{260 - 200}{\\sqrt{2100}} \\approx 1.3093$, so $P(T > 260) = 1 - \\Phi(z) \\approx 0.0952$.",
+       "points": 5
+      }
+     ],
+     "explain": {
+      "prompt": "Explain your plan for sitting a full timed practice paper and for turning the result into the next week's work.",
+      "key_points": [
+       "Sit all 30 questions in one three-hour block, closed book, with only the permitted calculator and the normal table.",
+       "Make a first pass at about six minutes per question, flagging and guessing where a question stalls.",
+       "Use the remaining time on the flagged questions in order of how close they are to done.",
+       "Mark the paper against the published solutions and record the score against the 75% readiness bar.",
+       "Every miss becomes a review card that names the topic and the error, and the weakest topic sets the next week's reading."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mit_1806",
+   "title": "MIT 18.06 Linear Algebra: lectures, problem sets and past exams",
+   "authors": "Gilbert Strang and the MIT Department of Mathematics",
+   "kind": "course",
+   "tier": "reference",
+   "why": "The public course whose past finals are the registered exam papers; its lectures and old exams are consulted alongside the Strang units, and no separate mastery is claimed."
+  }
+ ]
+}

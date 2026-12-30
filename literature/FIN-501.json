@@ -1,0 +1,582 @@
+{
+  "course": "FIN-501",
+  "note": "The reading supplies the mechanics the four timed builds need: linked statements and free cash flow, cost of capital and reconciling valuation methods, portfolio mathematics, and option pricing. Every problem is a small build or calculation with exact check values, so that the practice builds start from formulas already known by hand.",
+  "sources": [
+    {
+      "id": "proctor",
+      "title": "Building Financial Models with Microsoft Excel: A Guide for Business Professionals",
+      "authors": "K. Scott Proctor",
+      "kind": "book",
+      "tier": "core",
+      "why": "The structural template for the three-statement engine and the free cash flow bridge that the first and fourth build tiers start from.",
+      "guide": "excel-portfolio/docs/resources/proctor-financial-models.md",
+      "edition": "John Wiley and Sons, 2010, second edition",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q2",
+      "feeds": [
+        "artifact",
+        "general",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "From the operating budget to three linked statements",
+          "pointer": "Chapters 2 to 8: sales and collections, cost of goods sold and purchases, operating expenses, income statement, capital and cash budget, balance sheet, consolidated statements",
+          "book_exercises": "",
+          "hours": 3,
+          "pre": [
+            {
+              "q": "Accounts receivable rise by 30 during a year. Why does the cash flow statement subtract 30 from net income, and which balance sheet line moves with it?",
+              "a": "Revenue of 30 was booked in net income but not collected, so cash from operations is 30 lower than net income. The receivables line on the balance sheet rises by the same 30, which keeps assets equal to liabilities plus equity."
+            },
+            {
+              "q": "Name the three links between the statements that must exist before a balance sheet check can read zero.",
+              "a": "Net income less dividends flows into retained earnings; the closing cash of the cash flow statement is the cash line of the balance sheet; every non-cash balance sheet line rolls forward from its opening value by flows that also appear in the cash flow statement or the income statement (depreciation and capex for fixed assets, borrowing and repayment for debt, working capital changes)."
+            }
+          ],
+          "worked": {
+            "q": "Build a two-year debt schedule. Opening debt is 500. Interest is 8% of the opening balance of each year. The scheduled repayment is 100 per year. A cash sweep then repays a further 50% of the cash left after interest and the scheduled repayment. Cash flow before debt service is 220 in year 1 and 180 in year 2. Give interest, sweep and closing debt for both years.",
+            "steps": [
+              "Year 1 interest is $0.08 \\times 500 = 40$.",
+              "Cash left after interest and scheduled repayment is $220 - 40 - 100 = 80$, so the sweep is $0.5 \\times 80 = 40$.",
+              "Closing debt of year 1 is $500 - 100 - 40 = 360$.",
+              "Year 2 interest is $0.08 \\times 360 = 28.8$.",
+              "Cash left is $180 - 28.8 - 100 = 51.2$, so the sweep is 25.6.",
+              "Closing debt of year 2 is $360 - 100 - 25.6 = 234.4$. Interest on the opening balance keeps the schedule free of a circular reference."
+            ],
+            "answer": "Year 1: interest 40, sweep 40, closing debt 360. Year 2: interest 28.8, sweep 25.6, closing debt 234.4."
+          },
+          "faded": {
+            "q": "Sales are 200, 240 and 300 in months 1 to 3. 60% of each month's sales is collected in the month of sale and 40% in the following month. Opening receivables of 50 are collected in month 1. Build the collections row and the closing receivables of month 3, and state the control that proves the row.",
+            "given": [
+              "Month 1 collections are $0.6 \\times 200 + 50 = 170$."
+            ],
+            "todo": [
+              "Compute month 2 collections from 60% of month 2 sales and 40% of month 1 sales.",
+              "Compute month 3 collections the same way.",
+              "Closing receivables are 40% of month 3 sales.",
+              "Control: opening receivables plus total sales less total collections must equal closing receivables."
+            ],
+            "answer": "Collections 170, 224, 276. Closing receivables 120. Control: $50 + 740 - 670 = 120$, difference zero."
+          },
+          "form_a": [
+            {
+              "q": "Opening balance sheet: cash 100, receivables 0, fixed assets 400, debt 200, equity 300. During the year: revenue 500, cash operating costs 350, depreciation 40, interest at 8% of opening debt, tax at 25% of pre-tax profit paid in cash, receivables rise by 30, capex 60, debt repayment 50, no dividends. Give net income, closing cash, closing total assets and the balance check. Then say what the check reads if the receivables increase is left out of the cash flow statement while the balance sheet still shows receivables of 30.",
+              "a": "Pre-tax profit $500 - 350 - 40 - 16 = 94$, tax 23.5, net income 70.5. Cash from operations $70.5 + 40 - 30 = 80.5$; change in cash $80.5 - 60 - 50 = -29.5$; closing cash 70.5. Assets $70.5 + 30 + 420 = 520.5$; debt 150 plus equity 370.5 is 520.5; check 0. With the receivables change left out, cash is 100.5, assets are 550.5 and the check (assets less liabilities and equity) reads 30.",
+              "points": 5
+            },
+            {
+              "q": "Sales are 300, 360, 400 and 450 in months 1 to 4. Cost of goods sold is 60% of sales. Closing inventory each month is 50% of the next month's cost of goods sold, and opening inventory of month 1 is 90. Purchases are paid 70% in the month of purchase and 30% in the following month; opening payables of 50 are paid in month 1. Give purchases and cash paid to suppliers for months 1 to 3 and the closing payables of month 3.",
+              "a": "Cost of goods sold 180, 216, 240, 270; closing inventory 108, 120, 135. Purchases are cost of goods sold plus closing inventory less opening inventory: 198, 228, 255. Cash paid: 188.6, 219.0, 246.9. Closing payables $0.3 \\times 255 = 76.5$. Control: $50 + 681 - 654.5 = 76.5$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Opening balance sheet: cash 80, inventory 60, fixed assets 300, payables 40, debt 150, equity 250. During the year: revenue 420, cost of goods sold 250, other cash costs 60, depreciation 30, interest at 10% of opening debt, tax at 20% of pre-tax profit paid in cash, inventory rises by 20, payables rise by 10, capex 45, debt repayment 30, dividends paid 12. Give net income, closing cash, closing total assets and the balance check. Then say what the check reads if the dividend is paid out of cash but not deducted from retained earnings.",
+              "a": "Pre-tax profit $420 - 250 - 60 - 30 - 15 = 65$, tax 13, net income 52. Cash from operations $52 + 30 - 20 + 10 = 72$; investing $-45$; financing $-30 - 12 = -42$; change in cash $-15$; closing cash 65. Assets $65 + 80 + 315 = 460$; payables 50, debt 120, equity $250 + 52 - 12 = 290$, total 460; check 0. With the dividend missing from retained earnings, equity is 302 and the check (assets less liabilities and equity) reads $-12$.",
+              "points": 5
+            },
+            {
+              "q": "Sales are 200, 260, 300 and 340 in months 1 to 4. Cost of goods sold is 55% of sales. Closing inventory each month is 40% of the next month's cost of goods sold, and opening inventory of month 1 is 44. Purchases are paid 60% in the month of purchase and 40% in the following month; opening payables of 30 are paid in month 1. Give purchases and cash paid to suppliers for months 1 to 3 and the closing payables of month 3.",
+              "a": "Cost of goods sold 110, 143, 165, 187; closing inventory 57.2, 66.0, 74.8. Purchases: 123.2, 151.8, 173.8. Cash paid: 103.92, 140.36, 165.00. Closing payables $0.4 \\times 173.8 = 69.52$. Control: $30 + 448.8 - 409.28 = 69.52$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain aloud, as you would while typing in a recorded build, how the cash flow statement ties the income statement to the balance sheet and what the two audit checks at the end prove and do not prove.",
+            "key_points": [
+              "The cash flow statement starts from net income and adds back non-cash charges such as depreciation.",
+              "It subtracts increases in operating assets and adds increases in operating liabilities, because these are the gaps between booked profit and cash.",
+              "Investing and financing flows (capex, borrowing, repayment, dividends) are the same numbers that roll the fixed asset, debt and equity lines forward.",
+              "Check one: assets less liabilities and equity is zero in every period. Check two: closing cash on the cash flow statement less cash on the balance sheet is zero.",
+              "Zero checks prove the links are complete and consistent; they do not prove that the inputs or the driver formulas are right, and two offsetting errors can still pass."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Free cash flow, discounting and sensitivity",
+          "pointer": "Chapter 9 (free cash flows and dashboard), Chapter 10 (sensitivity analysis), Chapter 13 (valuation)",
+          "book_exercises": "",
+          "hours": 3,
+          "pre": [
+            {
+              "q": "Free cash flow to the firm starts from operating profit after tax, not from net income. What is left out on purpose, and why?",
+              "a": "Interest and its tax saving are left out. The flow belongs to all providers of capital, and the cost and tax benefit of debt are captured in the discount rate (or valued separately), so including interest in the flow would count financing twice."
+            },
+            {
+              "q": "A two-input data table is to show enterprise value for five discount rates and five growth rates. What must sit in the top-left corner of the table, and where must the two input cells be?",
+              "a": "The corner cell holds a formula that points to the enterprise value output. The row input cell and the column input cell are the single model cells for the discount rate and the growth rate, and they must be on the same sheet as the table. The values along the top and down the side are typed numbers, not links to those input cells."
+            }
+          ],
+          "worked": {
+            "q": "Operating profit (EBIT) is 200, the tax rate is 25%, depreciation is 50, capex is 70 and net working capital rises by 20. Compute free cash flow to the firm.",
+            "steps": [
+              "Operating profit after tax is $200 \\times (1 - 0.25) = 150$.",
+              "Add back depreciation, a non-cash cost: $150 + 50 = 200$.",
+              "Subtract capex: $200 - 70 = 130$.",
+              "Subtract the increase in net working capital: $130 - 20 = 110$."
+            ],
+            "answer": "Free cash flow to the firm is 110."
+          },
+          "faded": {
+            "q": "Free cash flows are 110, 120 and 130 at the ends of years 1 to 3. After year 3 the flow grows 2% a year for ever. The discount rate is 10%. Net debt is 300 and there are 100 shares. Compute the terminal value at year 3, enterprise value, equity value and value per share, each to two decimals.",
+            "given": [
+              "Terminal value at year 3 is $130 \\times 1.02 / (0.10 - 0.02) = 1657.50$.",
+              "Present value of the three flows is $110/1.1 + 120/1.1^2 + 130/1.1^3 = 296.84$."
+            ],
+            "todo": [
+              "Discount the terminal value three years, not four.",
+              "Add the two present values to get enterprise value.",
+              "Subtract net debt and divide by the share count."
+            ],
+            "answer": "Terminal value 1657.50, present value of it 1245.30, enterprise value 1542.15, equity value 1242.15, value per share 12.42."
+          },
+          "form_a": [
+            {
+              "q": "Revenue was 900 last year, is 1000 in year 1 and grows 10% in year 2. Each year the EBIT margin is 20%, the tax rate 25%, depreciation 5% of revenue, capex 8% of revenue and net working capital 10% of revenue. After year 2 free cash flow grows 3% a year for ever; the discount rate is 9%. Give free cash flow to the firm for years 1 and 2, the terminal value at year 2 and enterprise value, to two decimals.",
+              "a": "Year 1: $150 + 50 - 80 - 10 = 110.00$. Year 2: revenue 1100, $165 + 55 - 88 - 10 = 122.00$. Terminal value $122 \\times 1.03 / 0.06 = 2094.33$. Enterprise value $110/1.09 + (122 + 2094.33)/1.09^2 = 1966.36$.",
+              "points": 5
+            },
+            {
+              "q": "A project costs 1000 today and returns 300, 400, 500 and 200 at the ends of years 1 to 4. The discount rate is 9%. Give the net present value to two decimals and the internal rate of return to two decimals of a percent. A student types `=NPV(9%, range)` over all five cells including today's outlay: what does that formula return, and what is the correct formula in words?",
+              "a": "Net present value 139.68. Internal rate of return 15.32%. The mistaken formula treats the outlay as arriving in one year and returns $139.68 / 1.09 = 128.15$. Correct: `NPV` over the four later flows only, plus the outlay cell. `IRR` takes all five cells.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Revenue was 800 last year and grows 15% in year 1 and 10% in year 2. Each year the EBIT margin is 18%, the tax rate 30%, depreciation 4% of revenue, capex 6% of revenue and net working capital 12% of revenue. After year 2 free cash flow grows 2% a year for ever; the discount rate is 10%. Give free cash flow to the firm for years 1 and 2, the terminal value at year 2 and enterprise value, to two decimals.",
+              "a": "Year 1: revenue 920, $115.92 + 36.80 - 55.20 - 14.40 = 83.12$. Year 2: revenue 1012, $127.51 + 40.48 - 60.72 - 11.04 = 96.23$. Terminal value $96.232 \\times 1.02 / 0.08 = 1226.96$. Enterprise value $83.12/1.1 + (96.232 + 1226.958)/1.1^2 = 1169.11$.",
+              "points": 5
+            },
+            {
+              "q": "A project costs 1500 today and returns 500, 600, 700 and 300 at the ends of years 1 to 4. The discount rate is 11%. Give the net present value to two decimals and the internal rate of return to two decimals of a percent. A reviewer finds the cell reads 132.32: which formula error produces exactly that number, and how is it repaired?",
+              "a": "Net present value 146.88. Internal rate of return 15.69%. The value 132.32 is $146.88 / 1.11$: the outlay was included inside `NPV`, which discounts its first argument by one period. Repair: `NPV` over the four later flows only, plus the outlay cell.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how you get from operating profit to a value per share in a discounted cash flow build, and where a timed build most often goes wrong on the way.",
+            "key_points": [
+              "Tax the operating profit, add back depreciation, subtract capex and the increase in net working capital: that is free cash flow to the firm.",
+              "Discount each year's flow at the weighted average cost of capital; the terminal value is next year's flow divided by the discount rate less the growth rate.",
+              "The terminal value sits at the last forecast year and is discounted by that year's factor, not one year more.",
+              "Enterprise value less net debt is equity value; divide by the share count.",
+              "Common faults: the outlay placed inside the `NPV` function, the sign of the working capital change reversed, a growth rate at or above the discount rate, a hard-coded number inside a formula row."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "holden",
+      "title": "Excel Modeling in Corporate Finance",
+      "authors": "Craig W. Holden",
+      "kind": "book",
+      "tier": "core",
+      "why": "Cost of capital and the five valuation methods that must reconcile on the audit sheet of the integrated valuation build.",
+      "guide": "excel-portfolio/docs/resources/holden-corporate-finance.md",
+      "edition": "Pearson, 2015, fifth edition, global edition",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q2",
+      "feeds": [
+        "artifact",
+        "general",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Cost of capital and equivalent valuation methods",
+          "pointer": "Chapter 8 (estimating the cost of capital), Chapter 10 (firm and project valuation, five equivalent methods), Chapter 13 (capital structure, Modigliani-Miller with corporate taxes)",
+          "book_exercises": "",
+          "hours": 3,
+          "pre": [
+            {
+              "q": "In the weighted average cost of capital the cost of debt is multiplied by one minus the tax rate, but the cost of equity is not. Why?",
+              "a": "Interest is deductible, so each unit of interest costs the firm only one minus the tax rate after tax. Payments to shareholders are not deductible. Free cash flow to the firm is computed as if there were no debt, so the tax saving has to enter through the discount rate."
+            },
+            {
+              "q": "Adjusted present value and discounting free cash flow to the firm at the weighted average cost of capital should give the same firm value. Where does each method put the interest tax shield?",
+              "a": "Adjusted present value discounts the unlevered flows at the unlevered cost of capital and adds the present value of the tax shield as a separate term. The weighted average cost method leaves the flows unlevered and lowers the discount rate by using the after-tax cost of debt."
+            }
+          ],
+          "worked": {
+            "q": "A firm produces free cash flow to the firm of 100 a year for ever. The unlevered cost of capital is 10%. It carries permanent debt of 400 at 5% and pays tax at 30%. Value the firm by adjusted present value, then show that free cash flow to equity and the weighted average cost of capital give the same answers.",
+            "steps": [
+              "Unlevered value is $100 / 0.10 = 1000$.",
+              "The tax shield on permanent debt is worth $0.30 \\times 400 = 120$, so firm value is 1120 and equity is $1120 - 400 = 720$.",
+              "Levered cost of equity: $r_E = r_U + (r_U - r_D)(1 - T) D/E = 0.10 + 0.05 \\times 0.7 \\times 400/720 = 11.944$ percent.",
+              "Free cash flow to equity is $100 - 400 \\times 0.05 \\times 0.7 = 86$, and $86 / 0.119444 = 720$.",
+              "Weighted average cost of capital is $(720/1120) \\times 11.944 + (400/1120) \\times 5 \\times 0.7 = 8.929$ percent, and $100 / 0.089286 = 1120$.",
+              "Both reconciliation checks (firm value by two methods, equity value by two methods) read zero."
+            ],
+            "answer": "Firm value 1120, equity 720, cost of equity 11.94%, weighted average cost of capital 8.93%. All three methods agree."
+          },
+          "faded": {
+            "q": "Book equity today is 500. Earnings are 80 in year 1 and 90 in year 2. The firm pays a dividend of 30 in year 1 and at the end of year 2 pays out year 2 earnings plus all remaining book equity. The cost of equity is 10%. Value the equity by the dividend discount model and by residual income, to two decimals, and show the difference is zero.",
+            "given": [
+              "Book equity at the end of year 1 is $500 + 80 - 30 = 550$, so the year 2 dividend is $90 + 550 = 640$.",
+              "Dividend discount value is $30/1.1 + 640/1.1^2$."
+            ],
+            "todo": [
+              "Residual income of a year is earnings less 10% of opening book equity: compute it for both years.",
+              "Residual income value is book equity today plus the present value of the two residual incomes.",
+              "Take the difference of the two values."
+            ],
+            "answer": "Dividend discount value 556.20. Residual incomes 30 and 35; value $500 + 30/1.1 + 35/1.21 = 556.20$. Difference 0."
+          },
+          "form_a": [
+            {
+              "q": "A firm has 40 million shares at 25 each and debt with a market value of 500 million. The risk-free rate is 3.5%, the equity beta 1.1 and the equity risk premium 5.5%. The pre-tax cost of debt is 6% and the tax rate 25%. Free cash flow to the firm is 90 million next year and grows 2.5% a year for ever. Give the cost of equity, the weighted average cost of capital (four decimals of a percent), enterprise value and value per share (two decimals).",
+              "a": "Equity 1000, so weights are 2/3 and 1/3. Cost of equity $3.5 + 1.1 \\times 5.5 = 9.55$ percent. Weighted average cost $9.55 \\times 2/3 + 6 \\times 0.75 \\times 1/3 = 7.8667$ percent. Enterprise value $90 / (0.078667 - 0.025) = 1677.02$ million. Equity 1177.02 million, 29.43 per share.",
+              "points": 5
+            },
+            {
+              "q": "A firm produces free cash flow to the firm of 150 a year for ever. The unlevered cost of capital is 12%, permanent debt is 500 at 6% and the tax rate is 25%. Give firm value by adjusted present value, equity value, free cash flow to equity, the levered cost of equity and the weighted average cost of capital (percent to two decimals), and state the two reconciliation checks.",
+              "a": "Unlevered value 1250, tax shield 125, firm value 1375, equity 875. Free cash flow to equity $150 - 30 \\times 0.75 = 127.5$. Cost of equity $12 + 6 \\times 0.75 \\times 500/875 = 14.57$ percent. Weighted average cost $150 / 1375 = 10.91$ percent. Checks: $127.5 / 0.145714 - 875 = 0$ and $150 / 0.109091 - 1375 = 0$.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A firm has 150 million shares at 12 each and debt with a market value of 1200 million. The risk-free rate is 2.5%, the equity beta 1.4 and the equity risk premium 6%. The pre-tax cost of debt is 5.5% and the tax rate 30%. Free cash flow to the firm is 200 million next year and grows 3% a year for ever. Give the cost of equity, the weighted average cost of capital (two decimals of a percent), enterprise value and value per share (two decimals).",
+              "a": "Equity 1800, so weights are 0.6 and 0.4. Cost of equity $2.5 + 1.4 \\times 6 = 10.90$ percent. Weighted average cost $10.9 \\times 0.6 + 5.5 \\times 0.7 \\times 0.4 = 8.08$ percent. Enterprise value $200 / (0.0808 - 0.03) = 3937.01$ million. Equity 2737.01 million, 18.25 per share.",
+              "points": 5
+            },
+            {
+              "q": "A firm produces free cash flow to the firm of 240 a year for ever. The unlevered cost of capital is 9%, permanent debt is 800 at 5% and the tax rate is 20%. Give firm value by adjusted present value, equity value, free cash flow to equity, the levered cost of equity and the weighted average cost of capital (values and percents to two decimals), and state the two reconciliation checks.",
+              "a": "Unlevered value 2666.67, tax shield 160, firm value 2826.67, equity 2026.67. Free cash flow to equity $240 - 40 \\times 0.8 = 208$. Cost of equity $9 + 4 \\times 0.8 \\times 800/2026.67 = 10.26$ percent. Weighted average cost $240 / 2826.67 = 8.49$ percent. Checks: $208 / 0.102632 - 2026.67 = 0$ and $240 / 0.084906 - 2826.67 = 0$.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why several valuation methods applied to one forecast must agree, and how you use that fact as an audit check in the full integrated valuation build.",
+            "key_points": [
+              "All methods value the same cash flows; they differ only in which flow is discounted and at which rate.",
+              "Adjusted present value adds the tax shield as a separate term; the weighted average cost method puts it into the discount rate through the after-tax cost of debt.",
+              "Free cash flow to equity, dividends and residual income value the equity directly at the levered cost of equity; adding debt gives firm value.",
+              "The levered cost of equity and the weights must be consistent with the values the model itself produces, otherwise the methods drift apart.",
+              "In the workbook each pair of methods gets a difference cell on the audit sheet, and the build is finished only when every difference is zero within the stated tolerance."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jackson_staunton",
+      "title": "Advanced Modelling in Finance using Excel and VBA",
+      "authors": "Mary Jackson and Mike Staunton",
+      "kind": "book",
+      "tier": "core",
+      "why": "Portfolio mean and variance on a worksheet, binomial trees and Black-Scholes with Greeks: the numerical content of the options build.",
+      "guide": "excel-portfolio/docs/resources/jackson-staunton.md",
+      "edition": "John Wiley and Sons, 2001, first edition",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q2",
+      "feeds": [
+        "artifact",
+        "general",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Portfolio mean and variance, beta and value at risk",
+          "pointer": "Section 2.13 (matrix algebra and related functions), Chapter 6 (portfolio optimisation, sections 6.1 to 6.3 and 6.6 to 6.9), Chapter 7 (asset pricing, sections 7.1 to 7.5)",
+          "book_exercises": "",
+          "hours": 3,
+          "pre": [
+            {
+              "q": "Two assets have the same volatility of 20%. For which correlations is a 50/50 portfolio of the two less volatile than 20%, and why?",
+              "a": "For every correlation below 1. Portfolio variance is $0.25 \\sigma^2 + 0.25 \\sigma^2 + 0.5 \\rho \\sigma^2 = 0.5 \\sigma^2 (1 + \\rho)$, which is below $\\sigma^2$ whenever $\\rho < 1$."
+            },
+            {
+              "q": "Weights are in a column of three cells and the covariance matrix is a three by three block. Which worksheet functions give the portfolio variance in one cell, and in what order are they applied?",
+              "a": "`MMULT` and `TRANSPOSE`: the transposed weight vector times the matrix times the weight vector, written as `MMULT(TRANSPOSE(w), MMULT(V, w))`. `SUMPRODUCT` of the weights with `MMULT(V, w)` gives the same number."
+            }
+          ],
+          "worked": {
+            "q": "A portfolio holds 60% in asset 1 (volatility 20%) and 40% in asset 2 (volatility 30%). The correlation is 0.25. Compute the portfolio variance and volatility.",
+            "steps": [
+              "Covariance is $0.25 \\times 0.20 \\times 0.30 = 0.015$.",
+              "Variance is $w_1^2 \\sigma_1^2 + w_2^2 \\sigma_2^2 + 2 w_1 w_2 \\sigma_{12}$.",
+              "That is $0.36 \\times 0.04 + 0.16 \\times 0.09 + 2 \\times 0.6 \\times 0.4 \\times 0.015 = 0.0144 + 0.0144 + 0.0072 = 0.036$.",
+              "Volatility is $\\sqrt{0.036} = 0.1897$."
+            ],
+            "answer": "Variance 0.036, volatility 18.97%."
+          },
+          "faded": {
+            "q": "For the same two assets (volatilities 20% and 30%, correlation 0.25) find the weights of the minimum variance portfolio and its volatility.",
+            "given": [
+              "The weight of asset 1 is $w_1 = (\\sigma_2^2 - \\sigma_{12}) / (\\sigma_1^2 + \\sigma_2^2 - 2 \\sigma_{12})$ with $\\sigma_{12} = 0.015$."
+            ],
+            "todo": [
+              "Evaluate the weight of asset 1 and take the rest in asset 2.",
+              "Put the weights into the two-asset variance formula.",
+              "Take the square root."
+            ],
+            "answer": "Weights 75% and 25%. Variance 0.03375, volatility 18.37%."
+          },
+          "form_a": [
+            {
+              "q": "Three assets have weights 0.5, 0.3, 0.2 and expected returns 8%, 6%, 4%. The covariance matrix has variances 0.04, 0.0225, 0.01 on the diagonal and covariances 0.006 (assets 1 and 2), 0.004 (1 and 3), 0.003 (2 and 3). Give the portfolio expected return, the vector of the matrix times the weights, the variance and the volatility (percent to two decimals).",
+              "a": "Expected return 6.60%. Matrix times weights: 0.0226, 0.01035, 0.0049. Variance $0.5 \\times 0.0226 + 0.3 \\times 0.01035 + 0.2 \\times 0.0049 = 0.015385$. Volatility 12.40%.",
+              "points": 5
+            },
+            {
+              "q": "A share has covariance 0.027 with the market; the market variance is 0.0225. The risk-free rate is 3% and the market risk premium 5%. Give the beta and the expected return under the capital asset pricing model. Then, for a position of 2000000 EUR with annual volatility 24%, 250 trading days and zero mean, give the 10-day value at risk at 99% using `NORM.S.INV(0.99)`, to the nearest EUR.",
+              "a": "Beta $0.027 / 0.0225 = 1.2$. Expected return $3 + 1.2 \\times 5 = 9$ percent. Ten-day volatility $0.24 \\times \\sqrt{10/250} = 0.048$, or 96000 EUR. The quantile is 2.3263, so value at risk is 223329 EUR.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Three assets have weights 0.2, 0.5, 0.3 and expected returns 10%, 7%, 5%. The covariance matrix has variances 0.0625, 0.0324, 0.0144 on the diagonal and covariances 0.01 (assets 1 and 2), 0.005 (1 and 3), 0.0036 (2 and 3). Give the portfolio expected return, the vector of the matrix times the weights, the variance and the volatility (percent to two decimals).",
+              "a": "Expected return 7.00%. Matrix times weights: 0.019, 0.01928, 0.00712. Variance $0.2 \\times 0.019 + 0.5 \\times 0.01928 + 0.3 \\times 0.00712 = 0.015576$. Volatility 12.48%.",
+              "points": 5
+            },
+            {
+              "q": "A share has covariance 0.018 with the market; the market variance is 0.03. The risk-free rate is 2% and the market risk premium 6%. Give the beta and the expected return under the capital asset pricing model. Then, for a position of 5000000 EUR with annual volatility 18%, 250 trading days and zero mean, give the one-day value at risk at 95% using `NORM.S.INV(0.95)`, to the nearest EUR.",
+              "a": "Beta $0.018 / 0.03 = 0.6$. Expected return $2 + 0.6 \\times 6 = 5.6$ percent. One-day volatility $0.18 / \\sqrt{250} = 0.011384$, or 56921 EUR. The quantile is 1.6449, so value at risk is 93627 EUR.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how portfolio risk is computed from weights and a covariance matrix on a worksheet, and how beta and a normal value at risk follow from the same inputs.",
+            "key_points": [
+              "Portfolio expected return is the weighted sum of asset returns; variance is the weights times the covariance matrix times the weights.",
+              "Off-diagonal covariances count twice, which is why diversification depends on correlation and not only on the single volatilities.",
+              "On the sheet this is `MMULT` with `TRANSPOSE` over a weights column and a matrix block, with weights checked to sum to one.",
+              "Beta is the covariance of the asset with the market divided by the market variance; the capital asset pricing model prices only that part of the risk.",
+              "Normal value at risk is position value times volatility scaled by the square root of time times the normal quantile for the confidence level."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Binomial trees, Black-Scholes and put-call parity",
+          "pointer": "Chapter 9 (sections 9.4 to 9.6 and 9.8), Chapter 10 (binomial trees, sections 10.4 and 10.9), Chapter 11 (Black-Scholes formula, sections 11.1, 11.2 and 11.4)",
+          "book_exercises": "",
+          "hours": 3,
+          "pre": [
+            {
+              "q": "The probability that the share actually goes up does not appear in a binomial option price. What takes its place, and what argument justifies it?",
+              "a": "The risk-neutral probability $p = (e^{r \\Delta t} - d)/(u - d)$. The option can be replicated by a position in the share and cash, so its price is the cost of that hedge whatever the true probability is; pricing with $p$ and discounting at the risk-free rate gives the same number."
+            },
+            {
+              "q": "State put-call parity for European options on a share that pays no dividend, with continuous compounding, and say how it becomes an audit check.",
+              "a": "$C - P = S - K e^{-rT}$. The audit cell is call less put less share price plus the discounted strike, and it must read zero."
+            }
+          ],
+          "worked": {
+            "q": "A share costs 100 and moves in one year to 120 or 80. The continuously compounded risk-free rate is 5%. Price a one-year European call with strike 100 by risk-neutral valuation and confirm it with the hedge portfolio.",
+            "steps": [
+              "The risk-neutral probability is $p = (e^{0.05} - 0.8)/(1.2 - 0.8) = 0.6282$.",
+              "Payoffs are 20 in the up state and 0 in the down state.",
+              "The call is $e^{-0.05} \\times 0.6282 \\times 20 = 11.95$.",
+              "Hedge check: delta is $(20 - 0)/(120 - 80) = 0.5$. Half a share is worth 60 or 40; borrowing $40 e^{-0.05} = 38.05$ leaves 20 or 0.",
+              "The hedge costs $50 - 38.05 = 11.95$, the same price."
+            ],
+            "answer": "Call price 11.95, with risk-neutral probability 0.6282 and delta 0.5."
+          },
+          "faded": {
+            "q": "Price a European put by a two-step Cox, Ross and Rubinstein tree: share price 50, strike 52, volatility 30%, continuously compounded rate 4%, maturity 0.5 years. Give $u$, $d$, $p$ and the price to four decimals.",
+            "given": [
+              "With $\\Delta t = 0.25$: $u = e^{0.3 \\sqrt{0.25}} = 1.1618$, $d = 1/u = 0.8607$, $p = (e^{0.01} - d)/(u - d) = 0.4959$.",
+              "Terminal share prices are 67.4929, 50 and 37.0409, so the put pays 0, 2 and 14.9591."
+            ],
+            "todo": [
+              "Discount the expected payoff at each of the two middle nodes with the factor $e^{-0.01}$.",
+              "Discount the expectation of those two values once more to today.",
+              "No early exercise test is needed for a European option."
+            ],
+            "answer": "Middle nodes 0.9981 (up) and 8.4472 (down). Put price 4.7055."
+          },
+          "form_a": [
+            {
+              "q": "Price a European call and put with the Black-Scholes formula: share price 100, strike 105, continuously compounded rate 4%, volatility 25%, maturity 0.5 years, no dividend. Give $d_1$ and $d_2$ to four decimals, both prices to two decimals, the call delta, and the value of the parity check cell. Name the worksheet function used for the normal probabilities.",
+              "a": "$d_1 = -0.0745$, $d_2 = -0.2513$. With `NORM.S.DIST(x, TRUE)`: $N(d_1) = 0.4703$, $N(d_2) = 0.4008$. Call 5.78, put 8.70. Call delta 0.4703. Parity: $5.7799 - 8.7008 - 100 + 105 e^{-0.02} = 0$.",
+              "points": 5
+            },
+            {
+              "q": "Price an American put and the matching European put by a two-step Cox, Ross and Rubinstein tree: share price 50, strike 55, volatility 30%, continuously compounded rate 5%, maturity 1 year. Give $u$, $d$, $p$ and both prices to four decimals, and say at which node early exercise happens.",
+              "a": "$u = 1.2363$, $d = 0.8089$, $p = 0.5064$, discount factor per step 0.9753. Terminal payoffs 0, 5, 22.2874. Up node 2.4071. Down node (share at 40.4429): continuation 13.1992, exercise 14.5571. European put 7.5432. American put 8.1970, with early exercise at the down node after one step.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Price a European call and put with the Black-Scholes formula: share price 60, strike 55, continuously compounded rate 3%, volatility 35%, maturity 0.75 years, no dividend. Give $d_1$ and $d_2$ to four decimals, both prices to two decimals, the put delta, and the value of the parity check cell. Name the worksheet function used for the normal probabilities.",
+              "a": "$d_1 = 0.5128$, $d_2 = 0.2097$. With `NORM.S.DIST(x, TRUE)`: $N(d_1) = 0.6960$, $N(d_2) = 0.5831$. Call 10.40, put 4.18. Put delta $N(d_1) - 1 = -0.3040$. Parity: $10.4032 - 4.1795 - 60 + 55 e^{-0.0225} = 0$.",
+              "points": 5
+            },
+            {
+              "q": "Price an American put and the matching European put by a two-step Cox, Ross and Rubinstein tree: share price 80, strike 85, volatility 25%, continuously compounded rate 6%, maturity 0.5 years. Give $u$, $d$, $p$ and both prices to four decimals, and say at which node early exercise happens.",
+              "a": "$u = 1.1331$, $d = 0.8825$, $p = 0.5291$, discount factor per step 0.9851. Terminal payoffs 0, 5, 22.6959. Up node 2.3195. Down node (share at 70.5998): continuation 13.1348, exercise 14.4002. European put 7.3022. American put 7.8893, with early exercise at the down node after one step.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how a binomial tree prices an option and how it relates to the Black-Scholes formula, including the checks you would show at the end of the options build.",
+            "key_points": [
+              "Each step the share moves up by $u = e^{\\sigma \\sqrt{\\Delta t}}$ or down by $d = 1/u$; the risk-neutral probability makes the share earn the risk-free rate.",
+              "The option is valued backwards from the payoffs: discounted risk-neutral expectation at each node.",
+              "An American option takes the larger of continuation value and immediate exercise at every node; a European option does not test.",
+              "As the number of steps grows the European tree price converges to the Black-Scholes price, which uses the normal distribution function at $d_1$ and $d_2$.",
+              "Audit checks: put-call parity residual is zero, the tree price is within tolerance of the closed form, and the American price is not below the European price."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rouah_vainberg",
+      "title": "Option Pricing Models and Volatility Using Excel-VBA",
+      "authors": "Fabrice Douglas Rouah and Gregory Vainberg",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for implied volatility and model-free volatility in the options workbook; none of it is needed for a timed tier.",
+      "guide": "excel-portfolio/docs/resources/rouah-vainberg-options-vol.md"
+    },
+    {
+      "id": "taleb",
+      "title": "Dynamic Hedging: Managing Vanilla and Exotic Options",
+      "authors": "Nassim Nicholas Taleb",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Background on discrete hedging for the hedging sheet of the options workbook; not part of any timed tier.",
+      "guide": "excel-portfolio/docs/resources/taleb-dynamic-hedging.md"
+    },
+    {
+      "id": "allman",
+      "title": "Reverse Engineering Deals on Wall Street with Microsoft Excel",
+      "authors": "Keith A. Allman",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for liability waterfalls when the debt waterfall of the leveraged buyout tier needs a second treatment.",
+      "guide": "excel-portfolio/docs/resources/allman-reverse-engineering.md"
+    },
+    {
+      "id": "griffiths",
+      "title": "Excel Cookbook: Recipes for Mastering Microsoft Excel",
+      "authors": "Dawn Griffiths",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Looked up for current Excel functions (dynamic arrays, LET, LAMBDA, XLOOKUP) while practising keyboard-only builds.",
+      "guide": "excel-portfolio/docs/resources/griffiths-excel-cookbook.md"
+    },
+    {
+      "id": "mount",
+      "title": "Modern Data Analytics in Excel",
+      "authors": "George Mount",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for Power Query and the data model in the analytics workbook, which is not one of the four timed tiers.",
+      "guide": "excel-portfolio/docs/resources/mount-modern-data-analytics.md"
+    },
+    {
+      "id": "bacon",
+      "title": "Practical Portfolio Performance Measurement and Attribution",
+      "authors": "Carl R. Bacon",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Serves only the stretch goal, the attribution workbook built in a fifth session; consulted then.",
+      "guide": "excel-portfolio/docs/resources/09-bacon-portfolio-performance-attribution.md"
+    },
+    {
+      "id": "fast_standard",
+      "title": "The FAST Standard, version 02c (July 2019)",
+      "authors": "FAST Standard Organisation",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "The structural rules the course's modelling standard follows; checked when a layout decision is in doubt."
+    },
+    {
+      "id": "wsp_colour",
+      "title": "Financial Modeling Guide: Color Coding",
+      "authors": "Wall Street Prep",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "Source of the font colour convention for inputs, formulas and links in the modelling standard."
+    },
+    {
+      "id": "black_scholes_1973",
+      "title": "The Pricing of Options and Corporate Liabilities (Journal of Political Economy 81, 1973)",
+      "authors": "Fischer Black and Myron Scholes",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Original source of the closed-form price used in the options tier; cited in the workbook, read through Jackson and Staunton."
+    },
+    {
+      "id": "crr_1979",
+      "title": "Option Pricing: A Simplified Approach (Journal of Financial Economics 7, 1979)",
+      "authors": "John C. Cox, Stephen A. Ross and Mark Rubinstein",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Original source of the binomial tree used in the options tier; cited in the workbook, read through Jackson and Staunton."
+    },
+    {
+      "id": "liu_nissim_thomas_2002",
+      "title": "Equity Valuation Using Multiples (Journal of Accounting Research 40, 2002)",
+      "authors": "Jing Liu, Doron Nissim and Jacob Thomas",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Evidence behind the forward earnings multiples on the comparables sheet of the integrated valuation."
+    },
+    {
+      "id": "kaplan_ruback_1995",
+      "title": "The Valuation of Cash Flow Forecasts: An Empirical Analysis (Journal of Finance 50, 1995)",
+      "authors": "Steven N. Kaplan and Richard S. Ruback",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Evidence that discounted cash flow values track transaction prices; cited in the valuation case notes."
+    },
+    {
+      "id": "damodaran_erp_2026",
+      "title": "Equity Risk Premiums (ERP): Determinants, Estimation, and Implications: The 2026 Edition",
+      "authors": "Aswath Damodaran",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "Source of the equity risk premium input and its method; consulted when the cost of capital inputs are refreshed."
+    },
+    {
+      "id": "fama_french_2015",
+      "title": "A Five-Factor Asset Pricing Model (Journal of Financial Economics 116, 2015)",
+      "authors": "Eugene F. Fama and Kenneth R. French",
+      "kind": "paper",
+      "tier": "out",
+      "why": "Belongs to the portfolio and risk workbook, which is not one of the four timed tiers."
+    },
+    {
+      "id": "heston_1993",
+      "title": "A Closed-Form Solution for Options with Stochastic Volatility (Review of Financial Studies 6, 1993)",
+      "authors": "Steven L. Heston",
+      "kind": "paper",
+      "tier": "out",
+      "why": "The course folder lists this pricing model as deferred; nothing in the pass bar uses it."
+    },
+    {
+      "id": "boyle_emanuel_1980",
+      "title": "Discretely Adjusted Option Hedges (Journal of Financial Economics 8, 1980)",
+      "authors": "Phelim P. Boyle and David Emanuel",
+      "kind": "paper",
+      "tier": "out",
+      "why": "Supports the discrete hedging sheet only, which no timed tier rebuilds."
+    },
+    {
+      "id": "leland_1985",
+      "title": "Option Pricing and Replication with Transaction Costs (Journal of Finance 40, 1985)",
+      "authors": "Hayne E. Leland",
+      "kind": "paper",
+      "tier": "out",
+      "why": "Supports the discrete hedging sheet only, which no timed tier rebuilds."
+    }
+  ]
+}

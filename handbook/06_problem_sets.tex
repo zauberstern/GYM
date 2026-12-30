@@ -1,0 +1,27 @@
+\documentclass[10.5pt, a4paper]{article}
+\usepackage{handbook}
+\input{courses.tex}
+\setcounter{tocdepth}{2}
+\sloppy\hbadness=10000 % long unit keys and formulas: accept loose lines, never overfull ones
+
+\begin{document}
+
+\doctitle{Handbook 6 of 7}{Problem Sets}{Reading assignments and closed-book test forms for every unit of every core source, in all \CourseCount{} courses. \ReadingUnits{} units from \ReadingCore{} sources.}
+
+\begin{notebox}{How to use this volume}
+Each unit names what to read in a stated edition, then gives two questions to attempt before reading, one worked example and one problem with steps left out. The test forms follow each source. A sitting is one form, picked by the public beacon, and the written explanation: \SittingMax{} points, \SittingPass{} to pass, closed book and timed. The other form is sat \RetestGap{} days or more later. The keys are in volume 7. Every problem here was written for this program; the editions' own exercises are pointed to and never copied. The marks are the student's own and earn no units.
+\end{notebox}
+
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} Y R{1.1cm} R{1.3cm} R{1.1cm} R{1.1cm} R{2.1cm} @{}}
+\toprule
+\hd{Code} & \hd{Course} & \hd{Core} & \hd{Reference} & \hd{Not used} & \hd{Units} & \hd{Reading hours} \\
+\midrule
+\ReadingRows
+\bottomrule
+\end{tabularx}
+
+{\small\tableofcontents}
+
+\input{reading_sets.tex}
+
+\end{document}

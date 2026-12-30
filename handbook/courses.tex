@@ -976,7 +976,7 @@ B & 2,355 & 69\% \\
 \newcommand{\CrestGrid}{\hbcrest{ALG-601}{1.55cm}\newline\code{ALG-601}\newline{\footnotesize Algorithms \& Problem Solving} & \hbcrest{SYS-601}{1.55cm}\newline\code{SYS-601}\newline{\footnotesize Distributed Systems \& System Design} & \hbcrest{CLD-502}{1.55cm}\newline\code{CLD-502}\newline{\footnotesize AWS Solutions Architecture} & \hbcrest{GER-402}{1.55cm}\newline\code{GER-402}\newline{\footnotesize German to Full Fluency (A2 to C2)} & \hbcrest{DBS-701}{1.55cm}\newline\code{DBS-701}\newline{\footnotesize Database Systems} & \hbcrest{FIN-501}{1.55cm}\newline\code{FIN-501}\newline{\footnotesize Financial Modeling in Excel} & \hbcrest{MUS-101}{1.55cm}\newline\code{MUS-101}\newline{\footnotesize Piano for Beginners} \\[10pt]
 \hbcrest{FIN-502}{1.55cm}\newline\code{FIN-502}\newline{\footnotesize CFA Level I} & \hbcrest{MTH-501}{1.55cm}\newline\code{MTH-501}\newline{\footnotesize Probability, Linear Algebra \& Discrete Mathematics} & \hbcrest{SIL-701}{1.55cm}\newline\code{SIL-701}\newline{\footnotesize Operating Systems \& Compilers} & \hbcrest{THY-801}{1.55cm}\newline\code{THY-801}\newline{\footnotesize Theory of Computation \& Cryptography} & \hbcrest{QNT-801}{1.55cm}\newline\code{QNT-801}\newline{\footnotesize Probability, Machine Learning \& Quantitative Methods} & \hbcrest{RES-901}{1.55cm}\newline\code{RES-901}\newline{\footnotesize Independent Research Project} \\[10pt]
 }
-\newcommand{\StandingRule}{XP and rank are computed from the ledger by scripts/gym\_telemetry.py; nothing is typed in. XP rewards logged work, weighted by how it was recorded. Rank needs XP and linked outside results, so no amount of logging alone can raise rank past Scholar. Neither XP nor rank is evidence of anything: the evidence is the outside results.}
+\newcommand{\StandingRule}{XP and rank are computed from the ledger by scripts/gym\_telemetry.py; nothing is typed in. XP rewards logged work, weighted by how it was recorded, and reading only when a unit is passed closed-book in a sitting the tool timed; pages and chapters read earn nothing. Rank needs XP and linked outside results, so no amount of logging alone can raise rank past Scholar. Neither XP nor rank is evidence of anything: the evidence is the outside results.}
 \newcommand{\RankRows}{none & Candidate & 0 & 0 \\
 {\color{hbGold}$\bigstar$} & Scholar & 1,000 & 0 \\
 {\color{hbGold}$\bigstar$$\bigstar$} & Fellow & 5,000 & 1 \\
@@ -996,6 +996,12 @@ Thousand Hours & 1,000 logged hours \\
 Examined & The first outside result with a public link \\
 Core Complete & Outside results for all eight core courses \\
 Every Star & Outside results for every course \\
+Closed Book & The first reading unit passed in a timed, closed-book sitting \\
+Came Back & The first unit passed again on the other form a week or more later \\
+Mixed Bag & The first interleaved set across passed units at 80\% or higher \\
+Well Judged & 20 or more sittings with predicted scores within 10 points of the marks on average \\
+Cover to Cover & Every unit of one core source retained \\
+Full Shelf & Every unit of every core source of one course retained \\
 }
 \newcommand{\XpRows}{One hour recorded by the session tracer & 10 \\
 One hour recorded by the timer & 6 \\
@@ -1004,4 +1010,27 @@ One card review & 1 \\
 One timed, closed-book mock & 20 \\
 One published note & 5 \\
 One unit earned from an outside result & 300 \\
+}
+\newcommand{\ReadingUnits}{178}
+\newcommand{\ReadingCore}{60}
+\newcommand{\ReadingSources}{300}
+\newcommand{\ReadingHours}{1144}
+\newcommand{\SittingMax}{15}
+\newcommand{\SittingPass}{12}
+\newcommand{\RetestGap}{7}
+\newcommand{\PassPct}{80}
+\newcommand{\PointsPerProblem}{5}
+\newcommand{\ReadingRows}{\code{ALG-601} & Algorithms \& Problem Solving & 4 & 7 & 2 & 13 & 70 of 300 \\
+\code{SYS-601} & Distributed Systems \& System Design & 5 & 23 & 28 & 13 & 70 of 210 \\
+\code{CLD-502} & AWS Solutions Architecture & 4 & 11 & 5 & 13 & 60 of 180 \\
+\code{GER-402} & German to Full Fluency (A2 to C2) & 9 & 26 & 30 & 26 & 300 of 900 \\
+\code{DBS-701} & Database Systems & 7 & 16 & 4 & 14 & 80 of 300 \\
+\code{FIN-501} & Financial Modeling in Excel & 3 & 13 & 4 & 5 & 15 of 60 \\
+\code{MUS-101} & Piano for Beginners & 4 & 4 & 1 & 5 & 9 of 45 \\
+\code{FIN-502} & CFA Level I & 1 & 3 & 0 & 21 & 150 of 300 \\
+\code{MTH-501} & Probability, Linear Algebra \& Discrete Mathematics & 4 & 1 & 0 & 22 & 150 of 300 \\
+\code{SIL-701} & Operating Systems \& Compilers & 5 & 10 & 6 & 13 & 60 of 240 \\
+\code{THY-801} & Theory of Computation \& Cryptography & 3 & 10 & 5 & 13 & 70 of 180 \\
+\code{QNT-801} & Probability, Machine Learning \& Quantitative Methods & 5 & 27 & 3 & 12 & 60 of 180 \\
+\code{RES-901} & Independent Research Project & 6 & 1 & 0 & 8 & 50 of 240 \\
 }

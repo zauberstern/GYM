@@ -1,0 +1,1507 @@
+{
+  "course": "SYS-601",
+  "note": "The reading prepares the three design defences and the closed-book MIT 6.824 paper, and supplies the failure analysis used in the labs and the 90-day service. Five sources are worked through; the other books of the folder are consulted or left out.",
+  "sources": [
+    {
+      "id": "xu_vol1",
+      "title": "System Design Interview: An Insider's Guide (volume 1)",
+      "authors": "Alex Xu",
+      "kind": "book",
+      "tier": "core",
+      "why": "Sets the format of a 45-minute design answer and the capacity arithmetic that checklist items 1, 2 and 11 ask for.",
+      "guide": "05_system_design_and_eng/01_readings/digests/41_system_design_alex_xu_vol_1.md",
+      "edition": "Second edition, 2020, independently published; 16 chapters",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q1",
+      "feeds": [
+        "general",
+        "readiness"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Estimates, rate limits, consistent hashing and the first building blocks",
+          "pointer": "Chapters 1 to 7: scaling a single server, back-of-the-envelope estimation, the interview framework, rate limiter, consistent hashing, key-value store, unique ID generator",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "A service receives 100 million requests a day. What is the average rate in requests per second, to the nearest hundred?",
+              "a": "About 1,200 per second ($10^8 / 86400 \\approx 1157$)."
+            },
+            {
+              "q": "Why does placing keys with `hash(key) mod N` move most keys when a server is added, and what does consistent hashing change?",
+              "a": "Going from N to N+1 changes the remainder of nearly every hash, so about N/(N+1) of the keys change server. On a hash ring only the keys between the new server and its predecessor move, about 1/(N+1) of them."
+            }
+          ],
+          "worked": {
+            "q": "A photo service has 50 million daily active users. Each uploads 2 photos a day of 1.5 MB on average and views 60 photos a day. Peak traffic is 3 times the average. Find the average upload rate, the peak view rate, and the raw storage added per year with 3 copies of each photo (decimal units, 365 days).",
+            "steps": [
+              "Uploads per day: $50 \\times 10^6 \\times 2 = 10^8$. Per second: $10^8 / 86400 \\approx 1157$.",
+              "Views per day: $50 \\times 10^6 \\times 60 = 3 \\times 10^9$. Per second: about 34,700 on average, so about 104,000 at peak.",
+              "Storage per day: $10^8 \\times 1.5$ MB = 150 TB. Per year: $150 \\times 365 = 54750$ TB = 54.75 PB.",
+              "With 3 copies: $3 \\times 54.75 = 164.25$ PB a year."
+            ],
+            "answer": "About 1,160 uploads per second on average, about 104,000 views per second at peak, and about 164 PB of raw storage a year."
+          },
+          "faded": {
+            "q": "A token bucket holds at most 20 tokens and is refilled at 5 tokens per second. It is full at t = 0. A burst of 30 requests arrives at t = 0 and a burst of 12 requests arrives at t = 2 s. How many requests of each burst are accepted?",
+            "given": [
+              "Each accepted request removes one token; a request that finds no token is rejected.",
+              "At t = 0 the bucket has 20 tokens, so 20 of the 30 are accepted and the bucket is empty."
+            ],
+            "todo": [
+              "Work out how many tokens are added between t = 0 and t = 2 s.",
+              "Compare that number with the size of the second burst."
+            ],
+            "answer": "First burst: 20 accepted, 10 rejected. Second burst: 10 tokens have been added, so 10 accepted and 2 rejected."
+          },
+          "form_a": [
+            {
+              "q": "A URL shortener stores 200 million new links a month (30 days), serves 50 redirects for every new link, keeps links for 5 years and needs 500 bytes per link. Give the average write rate, the average read rate, the total storage after 5 years, and the shortest code length over the 62 characters a to z, A to Z, 0 to 9 that can name every link.",
+              "a": "Writes: $2 \\times 10^8 / (30 \\times 86400) \\approx 77$ per second. Reads: 50 times that, about 3,860 per second. Links after 5 years: $2 \\times 10^8 \\times 60 = 1.2 \\times 10^{10}$; storage $1.2 \\times 10^{10} \\times 500$ bytes = 6 TB. $62^5 \\approx 9.2 \\times 10^8$ is too small and $62^6 \\approx 5.7 \\times 10^{10}$ is enough, so 6 characters.",
+              "points": 5
+            },
+            {
+              "q": "A hash ring has positions 0 to 99. Servers sit at A = 15, B = 45, C = 80, and a key belongs to the first server at or after its position, going clockwise and wrapping round. Place the keys at positions 5, 20, 44, 50, 85 and 95. Then server B is removed: which keys move, and where to?",
+              "a": "5 to A, 20 to B, 44 to B, 50 to C, 85 to A (wraps), 95 to A (wraps). After B is removed only 20 and 44 move, both to C. The other four keys stay where they were.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A chat service has 20 million daily active users who each send 40 messages a day of 200 bytes. Peak traffic is 4 times the average and messages are kept for 3 years (1,095 days). Give the average message rate, the peak rate, the storage added per day and the total storage after 3 years, before replication.",
+              "a": "Messages per day: $8 \\times 10^8$. Average: $8 \\times 10^8 / 86400 \\approx 9260$ per second. Peak: about 37,000 per second. Per day: $8 \\times 10^8 \\times 200$ bytes = 160 GB. After 3 years: $160 \\times 1095 = 175200$ GB, about 175 TB.",
+              "points": 5
+            },
+            {
+              "q": "A hash ring has positions 0 to 359. Servers sit at A = 40, B = 130, C = 250, and a key belongs to the first server at or after its position, going clockwise and wrapping round. Place the keys at positions 10, 100, 135, 200, 300 and 355. Then a server D is added at 180: which keys move, and where from?",
+              "a": "10 to A, 100 to B, 135 to C, 200 to C, 300 to A (wraps), 355 to A (wraps). After D joins at 180 only the key at 135 moves, from C to D. The key at 200 stays on C.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a capacity estimate comes before the first box of a design, and what each number decides.",
+            "key_points": [
+              "Requests per second decide whether one machine is enough and how many servers a tier needs.",
+              "The read to write ratio decides whether to add caches and read replicas or to spend the effort on the write path.",
+              "Storage per year decides whether the data fits one node or must be partitioned, and feeds the cost estimate.",
+              "Peak rather than average load sizes the system, so the peak factor must be stated.",
+              "The estimate is rough on purpose: rounded inputs, stated assumptions and the arithmetic shown, so a listener can check it."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ddia",
+      "title": "Designing Data-Intensive Applications",
+      "authors": "Martin Kleppmann and Chris Riccomini",
+      "kind": "book",
+      "tier": "core",
+      "why": "The main text for replication, sharding, transactions, faults and consensus, which both the exam and the design defences test.",
+      "guide": "05_system_design_and_eng/01_readings/digests/09_designing_data_intensive_applications_the_big_ideas_behind_reliable_.md",
+      "edition": "O'Reilly, second edition (the local copy). Its chapters 6 to 10 cover the ground of chapters 5 to 9 of the first edition (2017)",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q1",
+      "feeds": [
+        "exam",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Single-leader replication, failover and replication lag",
+          "pointer": "Chapter 6, first part: single-leader replication, synchronous and asynchronous followers, node outages, replication logs, problems with replication lag",
+          "book_exercises": "Rebuild the lag arithmetic for the service you plan to run for 90 days.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "What does a client gain and lose when the leader waits for one follower to confirm a write before acknowledging it?",
+              "a": "Gain: the acknowledged write is on two nodes, so losing the leader does not lose it. Loss: the write is slower and blocks if that follower is slow or down."
+            },
+            {
+              "q": "What does the guarantee called reading your own writes promise, and to whom?",
+              "a": "A user who has written a value sees that value (or a newer one) in every later read. It promises nothing about other users' writes."
+            }
+          ],
+          "worked": {
+            "q": "A leader has two asynchronous followers: F1 lags by 0.2 s and F2 by 3 s. A user sets a field from 4 to 5 at t = 0 and the leader acknowledges at once. The user then reads from F2 at t = 1 s, from F1 at t = 1.5 s and from F2 at t = 2 s. What does each read return, and which guarantees are broken?",
+            "steps": [
+              "F2 applies the write at t = 3 s, F1 at t = 0.2 s.",
+              "Read 1 (F2, t = 1 s) returns 4: the user does not see their own write, so reading your own writes is broken.",
+              "Read 2 (F1, t = 1.5 s) returns 5.",
+              "Read 3 (F2, t = 2 s) returns 4 after the user has already seen 5: time appears to run backwards, so monotonic reads is broken as well."
+            ],
+            "answer": "4, 5, 4. Read 1 breaks reading your own writes; read 3 breaks both that and monotonic reads."
+          },
+          "faded": {
+            "q": "A leader has one asynchronous follower. The leader has acknowledged writes up to log position 1000 when it crashes; the follower has applied up to 990 and is promoted. It accepts 25 new writes and then the old leader comes back. How many acknowledged writes are lost, and what must the old leader do?",
+            "given": [
+              "The promoted follower knows nothing of positions 991 to 1000.",
+              "The new leader numbers its own new writes from 991."
+            ],
+            "todo": [
+              "Count the acknowledged writes that exist only on the old leader.",
+              "State which positions now hold different data on the two nodes and which node must give way.",
+              "Say what goes wrong if another system stored row numbers taken from the old leader's lost writes."
+            ],
+            "answer": "10 acknowledged writes (991 to 1000) are lost. Positions 991 to 1015 on the new leader hold different data, so the old leader must become a follower and discard its 991 to 1000. If those rows carried auto-incremented keys that another system has stored, the keys now point at other users' rows."
+          },
+          "form_a": [
+            {
+              "q": "A follower can apply at most 4,000 writes per second. The leader takes 5,000 writes per second for a 10-minute peak and 2,500 per second afterwards. The follower is caught up when the peak starts. At the end of the peak, how many writes is the follower behind and how old (in seconds) is the newest write it has applied? How long after the peak does it catch up?",
+              "a": "Backlog: $(5000 - 4000) \\times 600 = 600000$ writes. The follower has applied 2,400,000 writes, which the leader had produced by second 480, so it is 120 s behind. After the peak the backlog shrinks by $4000 - 2500 = 1500$ per second: $600000 / 1500 = 400$ s.",
+              "points": 5
+            },
+            {
+              "q": "A user posts a comment at 10:00:00 and the leader acknowledges it. Follower F1 lags by 2 s and F2 by 30 s. The user reads at 10:00:05 from F1, at 10:00:10 from F2 and at 10:00:40 from F2. State what each read shows and which guarantee each bad read breaks. Does pinning this user to F2 for all reads fix everything?",
+              "a": "Read 1 shows the comment. Read 2 does not: it breaks reading your own writes and, because read 1 already showed it, monotonic reads. Read 3 shows it. Pinning the user to F2 restores monotonic reads only; the comment would still be missing until 10:00:30. The fix for the user's own writes is to read from the leader for a while after writing, or to send the write's log position and have the replica wait until it has reached it.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A follower can apply at most 6,000 writes per second. The leader takes 9,000 writes per second for a 5-minute peak and 4,000 per second afterwards. The follower is caught up when the peak starts. At the end of the peak, how many writes is the follower behind and how old (in seconds) is the newest write it has applied? How long after the peak does it catch up?",
+              "a": "Backlog: $(9000 - 6000) \\times 300 = 900000$ writes. The follower has applied 1,800,000 writes, which the leader had produced by second 200, so it is 100 s behind. After the peak the backlog shrinks by $6000 - 4000 = 2000$ per second: $900000 / 2000 = 450$ s.",
+              "points": 5
+            },
+            {
+              "q": "A question is written to shard 1 at t = 0 and its answer to shard 2 at t = 3 s. The follower of shard 1 lags by 8 s and the follower of shard 2 by 1 s. An observer reads both followers at t = 5 s. What does the observer see, which guarantee is broken, from what time on is the view correct, and what is one way to prevent it?",
+              "a": "At t = 5 s the answer (visible from t = 4 s) is there and the question (visible from t = 8 s) is not: an effect without its cause. Consistent prefix reads is broken. From t = 8 s both are visible. Prevention: write causally related records to the same shard so they are applied in order, or track the dependency and hold back the answer until the question has been applied.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why automatic failover with asynchronous replication is risky.",
+            "key_points": [
+              "Writes the old leader acknowledged but had not yet sent are lost when a follower is promoted.",
+              "If the old leader returns and still believes it leads, two nodes accept writes (split brain) and data diverges.",
+              "The old leader must be fenced off or shut down and must discard its unreplicated writes.",
+              "The timeout is a trade: too short causes needless failovers under load, too long lengthens the outage.",
+              "Discarded writes can disagree with other systems that already acted on them, such as a cache or a store that kept their keys."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Leaderless replication, quorums and concurrent writes",
+          "pointer": "Chapter 6, second part: multi-leader replication and write conflicts, leaderless replication, quorum reads and writes, detecting concurrent writes",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "With n replicas, w write acknowledgements and r read responses, why is $w + r > n$ the condition usually asked for?",
+              "a": "Any set of w nodes and any set of r nodes then share at least one node, so a read contacts at least one replica that has the latest acknowledged write."
+            },
+            {
+              "q": "What can a version vector tell you about two versions of a value that a wall-clock timestamp cannot?",
+              "a": "Whether one version was written with knowledge of the other (and so replaces it) or whether the two were written concurrently and both must be kept or merged."
+            }
+          ],
+          "worked": {
+            "q": "A store has n = 5 replicas A to E. A write of version 2 is acknowledged by A, B and C; D and E still hold version 1. Show what a read with r = 3 that reaches C, D and E returns. Then show a stale read under w = 2, r = 2, and say how many unavailable nodes the setting w = 3, r = 3 tolerates.",
+            "steps": [
+              "With r = 3 the read gets version 2 from C and version 1 from D and E. It returns the highest version, 2, and can write it back to D and E (read repair).",
+              "Any 3 nodes out of 5 must include one of A, B, C, because only two nodes lack the write.",
+              "With w = 2 the write may be on A and B only. A read with r = 2 that reaches C and D sees only version 1: stale, because $2 + 2 = 4$ is not greater than 5.",
+              "With w = 3 and r = 3, reads and writes both still succeed with $5 - 3 = 2$ nodes down."
+            ],
+            "answer": "The r = 3 read returns version 2. Under w = 2, r = 2 a read of C and D is stale. The setting w = 3, r = 3 tolerates 2 unavailable nodes."
+          },
+          "faded": {
+            "q": "A key has home replicas A, B and C with w = 2 and r = 2. The writer can reach only A; B and C are cut off from it. With a sloppy quorum the write is accepted by A and by a stand-in node X. A reader that can reach B and C then reads the key. What does it see, and why does $w + r > n$ not help?",
+            "given": [
+              "A sloppy quorum counts acknowledgements from nodes outside the key's home set.",
+              "The reader asks home nodes only."
+            ],
+            "todo": [
+              "List which home nodes hold the new value.",
+              "Check whether the reader's two nodes overlap with them.",
+              "Say what must happen before the new value is visible on B and C."
+            ],
+            "answer": "Only A among the home nodes has the new value, so the reader's quorum of B and C returns the old value. The overlap argument holds only when the w nodes are among the n home nodes. The value reaches B and C when X hands it off after the partition heals (hinted handoff) or through repair."
+          },
+          "form_a": [
+            {
+              "q": "A leaderless store has n = 7. Reads and writes must both keep working with 2 nodes down, and every read quorum must overlap every write quorum. List every pair (w, r) that meets this. Which pair gives the fastest reads, and how many nodes may be down for a read under it?",
+              "a": "Each of w and r can be at most 5, and $w + r \\geq 8$: (3,5), (4,4), (4,5), (5,3), (5,4), (5,5). Fastest reads: (5,3), which waits for only 3 responses; a read then succeeds with 4 nodes down.",
+              "points": 5
+            },
+            {
+              "q": "Four versions of a key carry these version vectors over replicas A and B: v1 = (A:1), v2 = (A:2), v3 = (A:1, B:1), v4 = (A:2, B:1). Which pairs are concurrent? What does a replica hold after it has received v2 and v3, and after it then receives v4? What is lost if the store instead keeps the version with the latest timestamp and v3's is later than v2's?",
+              "a": "Only v2 and v3 are concurrent: v2 is ahead on A and v3 is ahead on B. After v2 and v3 the replica holds both as siblings. v4 is at least as large as each in every entry, so after v4 it holds v4 alone. With last write wins, v2 is silently discarded although nothing replaced it.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A leaderless store has n = 9. Reads and writes must both keep working with 3 nodes down, and every read quorum must overlap every write quorum. List every pair (w, r) that meets this. Which pair gives the fastest writes, and how many nodes may be down for a write under it?",
+              "a": "Each of w and r can be at most 6, and $w + r \\geq 10$: (4,6), (5,5), (5,6), (6,4), (6,5), (6,6). Fastest writes: (4,6), which waits for only 4 acknowledgements; a write then succeeds with 5 nodes down.",
+              "points": 5
+            },
+            {
+              "q": "Five versions of a key carry these version vectors over replicas A, B and C: x1 = (A:1), x2 = (A:1, C:1), x3 = (A:1, B:1), x4 = (A:1, B:2, C:1), x5 = (A:2). Which pairs are concurrent? Which versions does a replica hold once it has received all five?",
+              "a": "Concurrent pairs: x2 and x3, x2 and x5, x3 and x5, x4 and x5. x1 is replaced by every other version, and x4 replaces x2 and x3. The replica holds x4 and x5 as siblings.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a quorum with $w + r > n$ still does not make a leaderless store linearizable.",
+            "key_points": [
+              "With a sloppy quorum the w acknowledgements may come from nodes outside the home set, so the overlap is not guaranteed.",
+              "Two concurrent writes can be applied in different orders on different replicas; last write wins then drops one, and clock skew decides which.",
+              "A write that reached fewer than w nodes is reported as failed and is not rolled back, so later reads may or may not return it.",
+              "A read that runs while a write is in progress can see the new value and a later read can see the old one.",
+              "A replica restored from an older copy can bring the number of nodes holding a value below w."
+            ]
+          }
+        },
+        {
+          "id": "u03",
+          "title": "Sharding, hot keys, rebalancing and secondary indexes",
+          "pointer": "Chapter 7: sharding by key range and by hash, skewed workloads and hot spots, rebalancing, request routing, local and global secondary indexes",
+          "book_exercises": "",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "What does sharding by hash of the key give up compared with sharding by key range?",
+              "a": "Efficient range scans: neighbouring keys land on different shards, so a range query must ask every shard. In return the load is spread evenly unless single keys are hot."
+            },
+            {
+              "q": "A hash function spreads keys perfectly evenly. Why can one shard still be overloaded?",
+              "a": "All requests for one key go to one shard. If a single key is very popular, hashing cannot spread it."
+            }
+          ],
+          "worked": {
+            "q": "A store has 12 hash shards, each able to take 8,000 writes per second. Total load is 60,000 writes per second and one key receives 15% of it; the rest is spread evenly. Find the load on the hot shard. Then the hot key is split into 10 sub-keys by adding a suffix from 0 to 9: find the load on a shard that receives one sub-key, and state the cost.",
+            "steps": [
+              "Hot key: $0.15 \\times 60000 = 9000$ per second. Remaining $51000 / 12 = 4250$ per shard.",
+              "Hot shard: $4250 + 9000 = 13250$ per second, far above 8,000.",
+              "Each sub-key takes $9000 / 10 = 900$ per second, so a shard with one sub-key carries $4250 + 900 = 5150$.",
+              "Cost: a read of that key must fetch all 10 sub-keys and merge them, and the application must record which keys are split."
+            ],
+            "answer": "13,250 per second before, 5,150 per second after. Reads of the split key now fan out to 10 sub-keys."
+          },
+          "faded": {
+            "q": "A cluster of 8 nodes holds 1,024 fixed shards, 128 per node. Two nodes are added. About how many shards move, and what share of the data is that? What share of keys would change node if keys were instead placed by `hash(key) mod N` and N went from 8 to 10?",
+            "given": [
+              "With fixed shards only whole shards move, and only to the new nodes.",
+              "After rebalancing each of 10 nodes holds about $1024 / 10 \\approx 102$ shards."
+            ],
+            "todo": [
+              "Count the shards the two new nodes receive.",
+              "For the modulus scheme, a key stays only if its hash has the same remainder mod 8 and mod 10; count such values among 0 to 39."
+            ],
+            "answer": "About 205 shards move, 20% of the data. Under `hash(key) mod N` a key stays only when its hash mod 40 is between 0 and 7, which is 8 values in 40, so 80% of keys move."
+          },
+          "form_a": [
+            {
+              "q": "A store has 16 hash shards, each able to take 10,000 writes per second. Total load is 96,000 writes per second and one key receives 10% of it; the rest is spread evenly. Find the load on the hot shard. What is the smallest number of sub-keys, each landing on a different shard, that brings every shard within capacity, and what is the load on such a shard?",
+              "a": "Hot key: 9,600 per second. Others: $86400 / 16 = 5400$ per shard. Hot shard: 15,000 per second. Each shard has 4,600 to spare, and $9600 / 4600 \\approx 2.09$, so 3 sub-keys are needed. A shard with one sub-key carries $5400 + 3200 = 8600$ per second.",
+              "points": 5
+            },
+            {
+              "q": "A table is split over 20 shards and each shard keeps its own (local) secondary index. A query by the indexed attribute asks all 20 shards, and each shard answers slower than 50 ms 1% of the time, independently. What is the probability that the query is slower than 50 ms? The workload is mostly such queries, writes are few, and results may be a few seconds old: which index design fits better, and what does it cost?",
+              "a": "$1 - 0.99^{20} \\approx 0.182$, about 18%. A global index sharded by the indexed term fits: a query reads one index shard instead of 20. The cost falls on writes: one row change must update an index entry on another shard, which is usually done asynchronously, so the index can lag.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A store has 24 hash shards, each able to take 9,000 writes per second. Total load is 120,000 writes per second and one key receives 20% of it; the rest is spread evenly. Find the load on the hot shard. What is the smallest number of sub-keys, each landing on a different shard, that brings every shard within capacity, and what is the load on such a shard?",
+              "a": "Hot key: 24,000 per second. Others: $96000 / 24 = 4000$ per shard. Hot shard: 28,000 per second. Each shard has 5,000 to spare, and $24000 / 5000 = 4.8$, so 5 sub-keys are needed. A shard with one sub-key carries $4000 + 4800 = 8800$ per second.",
+              "points": 5
+            },
+            {
+              "q": "A table is split over 40 shards and each shard keeps its own (local) secondary index. A query by the indexed attribute asks all 40 shards, and each shard answers slower than 100 ms 0.5% of the time, independently. What is the probability that the query is slower than 100 ms? The workload is write-heavy, such queries run a few times an hour and must see every committed row: which index design fits better, and why?",
+              "a": "$1 - 0.995^{40} \\approx 0.182$, about 18%. Local indexes fit: each write updates the row and its index entry on the same shard in one local transaction, so the index is never behind. The slow fan-out read is acceptable because it is rare; a global index would add a cross-shard update to every write.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a store with a fixed number of shards rebalances more cheaply than one that places keys by hash modulo the number of nodes.",
+            "key_points": [
+              "With a modulus, changing the node count changes the remainder of most hashes, so most keys move.",
+              "With many more shards than nodes, a key's shard never changes; only the assignment of shards to nodes does.",
+              "A new node takes a few whole shards from each existing node, so the data moved is about its fair share and no more.",
+              "The old assignment keeps serving reads and writes while a shard is copied.",
+              "The price is that the shard count is chosen up front: too few and shards grow too large, too many and the bookkeeping costs."
+            ]
+          }
+        },
+        {
+          "id": "u04",
+          "title": "Weak isolation: read committed, snapshot isolation, lost updates, write skew",
+          "pointer": "Chapter 8, first part: what a transaction is, read committed, snapshot isolation, lost updates, write skew and phantoms",
+          "book_exercises": "Reproduce one schedule from each form in a real database with two sessions; this is the first failure lab.",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "What is the difference between a dirty read and read skew?",
+              "a": "A dirty read sees data another transaction has not committed. Read skew sees only committed data, but from different points in time within one transaction, so the values do not fit together."
+            },
+            {
+              "q": "Two transactions each read a counter, add 1 and write it back. What can go wrong, and what is the anomaly called?",
+              "a": "Both read the same old value and both write old value plus 1, so one increment disappears: a lost update."
+            }
+          ],
+          "worked": {
+            "q": "A counter row holds 10. T1 and T2 each run: read the counter, add 1 in the application, write the result, commit. The order is: T1 reads, T2 reads, T1 writes and commits, T2 writes and commits. Give the final value under read committed and under snapshot isolation with lost-update detection, and one fix that works under read committed.",
+            "steps": [
+              "Both read 10.",
+              "T1 writes 11 and commits. Under read committed T2's write of 11 is allowed once T1's row lock is released: the final value is 11 and one increment is lost.",
+              "Under snapshot isolation with lost-update detection, T2's write hits a row changed since T2's snapshot, so T2 is aborted; on retry it reads 11 and writes 12.",
+              "Fix under read committed: let the database do the read-modify-write atomically with `UPDATE counters SET value = value + 1 WHERE id = 7`, or read with `SELECT ... FOR UPDATE`."
+            ],
+            "answer": "Read committed: 11 (lost update). Snapshot isolation with detection: T2 aborts and the retry gives 12. An atomic update or an explicit row lock fixes it."
+          },
+          "faded": {
+            "q": "Accounts A and B hold 500 each. T1 moves 100 from A to B and commits. T2 reads A before T1 commits and reads B after T1 has committed. What total does T2 compute under read committed and under snapshot isolation?",
+            "given": [
+              "Under read committed each statement sees the data committed at the moment the statement runs.",
+              "T2's read of A happens before T1 commits, so it returns 500."
+            ],
+            "todo": [
+              "Work out what T2's read of B returns under read committed and add the two values.",
+              "Under snapshot isolation both reads come from the snapshot taken when T2 began: give the two values and the total."
+            ],
+            "answer": "Read committed: A = 500, B = 600, total 1,100 (read skew). Snapshot isolation: A = 500, B = 500, total 1,000."
+          },
+          "form_a": [
+            {
+              "q": "Rows X and Y hold 60 each and the application rule is $X + Y \\geq 100$. T1 reads both rows, sees 120 and subtracts 20 from X. T2 reads both rows at the same time, sees 120 and subtracts 20 from Y. Both run under snapshot isolation. What is the final state, what is the anomaly called, why does lost-update detection not catch it, and what is one fix that keeps snapshot isolation?",
+              "a": "Both commit: X = 40, Y = 40, sum 80, and the rule is broken. This is write skew. Lost-update detection compares writes to the same row, and the two transactions wrote different rows. Fix: lock the rows the decision was based on, with `SELECT ... FOR UPDATE` on X and Y, so the second transaction waits and then decides on the new values (or is aborted and retried); or run the transactions as serializable.",
+              "points": 5
+            },
+            {
+              "q": "Row x holds 1. Events in order: T1 begins; T2 begins; T2 writes x = 2; T1 reads x (read a); T2 commits; T1 reads x (read b); T3 begins, writes x = 3 and commits; T1 reads x (read c). Give a, b and c under read committed and under snapshot isolation.",
+              "a": "Read committed: a = 1 (T2's write is not committed yet), b = 2, c = 3. Snapshot isolation: a = 1, b = 1, c = 1, because T1 sees only what was committed when it began.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A coupon may be redeemed at most 3 times; redemptions are rows in a table and 2 exist. T1 and T2 each count the rows for the coupon, see 2, and insert one more. Both run under snapshot isolation. What is the final state, what is the anomaly called, why does locking the rows that were counted not prevent it, and what is one fix that keeps snapshot isolation?",
+              "a": "Both commit and 4 redemptions exist: write skew caused by a phantom. The conflict is with a row that does not exist yet, so locking the 2 counted rows blocks nothing. Fix: give the conflict something to lock, for example lock the coupon's own row with `SELECT ... FOR UPDATE` before counting, or keep a redemption counter on the coupon row and update it atomically; or run the transactions as serializable.",
+              "points": 5
+            },
+            {
+              "q": "Row y holds 10. Events in order: T1 begins and reads y (read a); T2 begins and writes y = 20; T3 begins and reads y (read b); T2 commits; T3 reads y (read c); T1 reads y (read d). Give a, b, c and d under read committed and under snapshot isolation. Which read would differ under read uncommitted?",
+              "a": "Read committed: a = 10, b = 10, c = 20, d = 20. Snapshot isolation: all four are 10, because T1 and T3 both began before T2 committed. Under read uncommitted b would be 20, a dirty read.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how multi-version concurrency control gives each transaction a consistent snapshot.",
+            "key_points": [
+              "Every write creates a new version of the row tagged with the writing transaction's ID; old versions are kept.",
+              "A deletion only marks a version as deleted by a transaction ID; it is removed later by garbage collection.",
+              "A transaction ignores versions written by transactions that were still in progress or had not started when it began, and by aborted ones.",
+              "So it sees exactly the data committed before its start, however long it runs.",
+              "Readers take no locks, so readers never block writers and writers never block readers."
+            ]
+          }
+        },
+        {
+          "id": "u05",
+          "title": "Serializability and atomic commit",
+          "pointer": "Chapter 8, second part: actual serial execution, two-phase locking, serializable snapshot isolation, two-phase commit and distributed transactions",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "Under two-phase locking, what happens to a transaction that wants to write a row another transaction has read?",
+              "a": "It must wait until the reader commits or aborts, because the reader holds a shared lock until the end of its transaction."
+            },
+            {
+              "q": "In two-phase commit, at what moment does the outcome of the transaction become fixed?",
+              "a": "When the coordinator writes its commit or abort decision to its own log on disk. Everything after that is delivery of a decision already made."
+            }
+          ],
+          "worked": {
+            "q": "A coordinator runs two-phase commit with participants P1 and P2. Both vote yes. The coordinator writes the commit decision to its log, sends commit to P1 and crashes before sending it to P2. Describe the state of P1 and P2, and what happens when the coordinator restarts. How would the answer differ had the crash come just before the decision was logged?",
+            "steps": [
+              "P1 has received commit and commits.",
+              "P2 has voted yes and heard nothing: it is in doubt. It may neither commit nor abort on its own, and it keeps its row locks.",
+              "On restart the coordinator finds the commit record in its log and sends commit to P2, which commits.",
+              "Had the crash come before the decision was logged, both participants would be in doubt; on restart the coordinator finds no decision and aborts the transaction."
+            ],
+            "answer": "P1 commits; P2 stays in doubt holding locks until the coordinator restarts and resends commit. With no decision in the log, the coordinator aborts on restart and both participants wait until then."
+          },
+          "faded": {
+            "q": "Under two-phase locking, T1 takes an exclusive lock on row A and T2 takes one on row B. T1 then asks for B and T2 asks for A. What happens? What would happen to the same two transactions under serializable snapshot isolation?",
+            "given": [
+              "Each transaction waits for a lock the other holds, and neither releases anything before it ends."
+            ],
+            "todo": [
+              "Name the situation and say how the database gets out of it.",
+              "Under serializable snapshot isolation say whether anyone waits, and when a conflict is acted on."
+            ],
+            "answer": "Under two-phase locking this is a deadlock; the database finds the cycle and aborts one transaction, which the application retries. Under serializable snapshot isolation neither blocks: both proceed on their snapshots and the database checks at commit, aborting one only if its reads were made out of date by the other's writes."
+          },
+          "form_a": [
+            {
+              "q": "A database runs every transaction on one thread, one after another. A transaction needs 50 microseconds of CPU. What is the highest throughput? If 1 transaction in 100 also waits 10 ms for a disk read inside the transaction, what is the throughput then, and by what factor did it fall?",
+              "a": "$1 / (50 \\times 10^{-6}) = 20000$ transactions per second. With the disk read the mean time is $50 + 0.01 \\times 10000 = 150$ microseconds, so about 6,670 per second: a fall by a factor of 3. This is why serial execution needs the data in memory.",
+              "points": 5
+            },
+            {
+              "q": "Participants P1, P2 and P3 have all voted yes. The coordinator writes commit to its log and crashes before sending anything. The participants can talk to each other. Can they finish the transaction on their own? State what each must do, what it holds meanwhile, and the final outcome.",
+              "a": "No. Each knows only that all voted yes; none can tell whether the coordinator decided commit or gave up and aborted, so none may commit or abort alone. All three stay in doubt and keep their locks, blocking other transactions on those rows. When the coordinator restarts it reads the commit record and sends commit; all three commit.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A database runs every transaction on one thread, one after another. A transaction needs 25 microseconds of CPU. What is the highest throughput? If 1 transaction in 200 also waits 8 ms for a disk read inside the transaction, what is the throughput then, and by what factor did it fall?",
+              "a": "$1 / (25 \\times 10^{-6}) = 40000$ transactions per second. With the disk read the mean time is $25 + 8000 / 200 = 65$ microseconds, so about 15,400 per second: a fall by a factor of 2.6.",
+              "points": 5
+            },
+            {
+              "q": "Participant P1 votes yes and P2 votes no. The coordinator writes abort to its log, sends abort to P2 and crashes before telling P1. State what P1 may do, what it holds meanwhile, the final outcome, and what happens if the coordinator's log is lost for good.",
+              "a": "P1 has promised to commit if told to and has not been told the decision, so it may not abort on its own although abort is the outcome. It stays in doubt and keeps its locks. When the coordinator restarts it reads the abort record and tells P1, which aborts. If the log is lost, P1 stays in doubt until an administrator decides by hand.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how serializable snapshot isolation gives serializability without the blocking of two-phase locking.",
+            "key_points": [
+              "It is optimistic: transactions run on a snapshot without waiting for each other, and conflicts are checked at commit.",
+              "The database tracks when a transaction read a version that another, uncommitted transaction had already overwritten.",
+              "It also tracks writes that change data another open transaction has read, by recording reads on rows and index ranges.",
+              "A transaction whose reads may have been made out of date is aborted at commit and retried.",
+              "Readers and writers do not block each other, so it does well when contention is low; with long transactions or high contention the abort rate rises."
+            ]
+          }
+        },
+        {
+          "id": "u06",
+          "title": "Unreliable networks, clocks and process pauses",
+          "pointer": "Chapter 9: partial failures, unreliable networks and timeouts, unreliable clocks, process pauses, majorities, leases and fencing",
+          "book_exercises": "",
+          "hours": 6,
+          "pre": [
+            {
+              "q": "A request gets no reply within the timeout. List what may have happened.",
+              "a": "The request was lost; the remote node crashed before or after doing the work; the node is slow or paused; the reply was lost or delayed. The sender cannot tell these apart."
+            },
+            {
+              "q": "Which clock should measure a timeout, and why not the other one?",
+              "a": "The monotonic clock, because it only moves forward. The time-of-day clock can be stepped backwards or forwards by synchronisation and would give a wrong or negative duration."
+            }
+          ],
+          "worked": {
+            "q": "A lock service grants leases of 10 s and a rising token with each grant. Client 1 gets the lease with token 33 and then pauses for 15 s in garbage collection. Client 2 gets the lease with token 34 and writes to the storage service. Client 1 wakes and sends its write. What happens with and without a token check at the storage service?",
+            "steps": [
+              "After 10 s the lease of client 1 has expired, so granting it to client 2 with token 34 is correct.",
+              "Client 1 was paused and does not know that 15 s passed; it still believes it holds the lease and sends its write with token 33.",
+              "With the check, the storage service has already seen token 34 and rejects a write carrying 33.",
+              "Without the check both writes are applied and client 1 overwrites client 2 while both believe they hold the lock."
+            ],
+            "answer": "With fencing tokens the late write with token 33 is rejected. Without them the paused client corrupts the data."
+          },
+          "faded": {
+            "q": "Node A's clock runs 5 ms ahead of true time; node B's clock is exact. A client writes x = 1 through A at true time 100.000 s. A second client reads that value and then writes x = 2 through B at true time 100.003 s. Both replicas resolve conflicts by keeping the write with the later timestamp. Which value survives?",
+            "given": [
+              "A stamps its write with its own clock: 100.005 s."
+            ],
+            "todo": [
+              "Work out the timestamp B gives the second write.",
+              "Compare the two timestamps and say which write is kept.",
+              "Say whether any error is reported to either client."
+            ],
+            "answer": "B stamps x = 2 with 100.003 s, which is earlier than 100.005 s, so x = 1 is kept and the causally later write x = 2 is dropped without any error."
+          },
+          "form_a": [
+            {
+              "q": "Each node's clock may drift by up to 200 parts per million and is synchronised every 30 s to within 2 ms of true time. What is the largest error of one clock just before its next synchronisation? By how much must two timestamps from different nodes differ before their order can be trusted?",
+              "a": "Drift: $200 \\times 10^{-6} \\times 30$ s = 6 ms. Largest error: $2 + 6 = 8$ ms. Each timestamp may be off by 8 ms in either direction, so the two must differ by more than 16 ms.",
+              "points": 5
+            },
+            {
+              "q": "A storage service accepts a write only if its fencing token is at least as large as the largest token it has seen. Writes arrive with tokens 7, 8, 7, 9, 8, 9 in that order. Which are accepted? The client behind the third write had checked that its lease was still valid just before sending: explain why that check did not protect it.",
+              "a": "Accepted: 7, 8, 9 and the final 9. Rejected: the third write (7 after 8) and the fifth (8 after 9). A check on the client is no protection because the client can be paused or delayed between the check and the arrival of the write, and its clock can be wrong; only the resource being written can refuse an old token.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Each node's clock may drift by up to 100 parts per million and is synchronised every 90 s to within 1 ms of true time. What is the largest error of one clock just before its next synchronisation? By how much must two timestamps from different nodes differ before their order can be trusted?",
+              "a": "Drift: $100 \\times 10^{-6} \\times 90$ s = 9 ms. Largest error: $1 + 9 = 10$ ms. Each timestamp may be off by 10 ms in either direction, so the two must differ by more than 20 ms.",
+              "points": 5
+            },
+            {
+              "q": "A storage service accepts a write only if its fencing token is at least as large as the largest token it has seen. Writes arrive with tokens 12, 11, 13, 13, 12, 14 in that order. Which are accepted, and which arrivals show a client acting on an expired lease? Why would making the lease longer not remove the need for tokens?",
+              "a": "Accepted: 12, 13, 13 and 14. Rejected: 11 (after 12) and the second 12 (after 13); these two come from clients whose lease had already passed to someone else. A longer lease only makes it less likely that a pause outlasts it; pauses and network delays have no upper bound, so some write can always arrive late.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a node in a distributed system cannot rely on its own judgement of who is leader or who holds a lock.",
+            "key_points": [
+              "A node can be paused for many seconds at any point and does not notice that time has passed.",
+              "A node may still send while others cannot hear it or it cannot hear them, so its picture of the cluster is out of date.",
+              "Decisions such as who leads or who is dead are therefore made by a majority, and only one majority can exist at a time.",
+              "A node that was declared dead must step down even if it feels healthy.",
+              "Because the node may not have learned of the decision, the resource it writes to must check a fencing token."
+            ]
+          }
+        },
+        {
+          "id": "u07",
+          "title": "Linearizability, logical clocks and consensus",
+          "pointer": "Chapter 10: linearizability and its cost, ID generators and logical clocks, consensus and its equivalent forms, coordination services",
+          "book_exercises": "",
+          "hours": 7,
+          "pre": [
+            {
+              "q": "State in one sentence what linearizability requires of a replicated register.",
+              "a": "It must behave as if there were one copy and every operation took effect at one instant between its start and its end, so once any read has returned a new value no later read returns an older one."
+            },
+            {
+              "q": "Why are reads from an asynchronous follower not linearizable even with a single leader?",
+              "a": "The follower may not yet have applied a write that the leader has acknowledged, so a read that starts after the write completed can return the old value."
+            }
+          ],
+          "worked": {
+            "q": "A register x holds 0. Client A writes 1; the call runs from t = 0 to t = 4. Client B reads from t = 1 to t = 2 and gets 1. Client C reads from t = 3 to t = 5 and gets 0. Is this history linearizable?",
+            "steps": [
+              "Each operation must take effect at one point inside its interval.",
+              "B returned 1, so the write took effect before B's point, which is no later than t = 2.",
+              "C starts at t = 3, after B has finished, so C's point comes after the write's point and C must return 1.",
+              "C returned 0."
+            ],
+            "answer": "Not linearizable: C's read began after B's read had returned the new value, yet it returned the old one."
+          },
+          "faded": {
+            "q": "A register x holds 0. A writes 1 during [0, 3] and B writes 2 during [1, 4]. C reads during [5, 6] and gets 1. D reads during [7, 8] and gets 2. Is the history linearizable? Would it be if D had returned 1?",
+            "given": [
+              "Both writes have finished by t = 4, so from then on the register holds whichever write took effect last.",
+              "The two writes overlap, so either order of the writes is allowed."
+            ],
+            "todo": [
+              "C and D both run after t = 4 with no write in between: say what that forces about their results.",
+              "For the variant, give an order of the four operations that explains the results."
+            ],
+            "answer": "Not linearizable: two reads after the last write returned different values. With D = 1 it is linearizable, in the order B's write, A's write, C, D."
+          },
+          "form_a": [
+            {
+              "q": "A register x holds 0. A writes 5 during [0, 10]. Reads: B during [2, 4] returns 0; C during [5, 7] returns 5; D during [8, 9] returns 0; E during [11, 12] returns 5. Is the history linearizable? If not, name the one result that must change, give its new value and an order of operations that explains the corrected history.",
+              "a": "Not linearizable. C returned 5 and finished at t = 7; D started at t = 8 and returned the older value 0. D must return 5. Order: B, the write, C, D, E.",
+              "points": 5
+            },
+            {
+              "q": "Three nodes keep Lamport clocks starting at 0: add 1 for a local event or a send; on receipt set the clock to the larger of own and received value, plus 1. N1 does local event a, then sends m1 to N2 (event b). N2 does local event c, receives m1 (d), then sends m2 to N3 (e). N3 does local events f, g, h, then receives m2 (i). Give all nine timestamps. Events b and h have timestamps in a definite order: did one happen before the other?",
+              "a": "a = 1, b = 2; c = 1, d = 3, e = 4; f = 1, g = 2, h = 3, i = 5. b has 2 and h has 3, but no message path leads from b to h (m2 arrives only at i), so they are concurrent. A smaller Lamport timestamp does not show that an event happened first; only the converse holds.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A register x holds 0. A writes 3 during [0, 6] and B writes 4 during [2, 5]. Reads: C during [1, 3] returns 4; D during [4, 7] returns 3; E during [8, 9] returns 4. Is the history linearizable? If not, name the one result that must change, give its new value and an order of operations that explains the corrected history.",
+              "a": "Not linearizable. C read 4, so B's write took effect before C; D read 3, so A's write took effect after B's. Both writes are finished by t = 6 and the last one is A's, so E must return 3, not 4. Order: B's write, C, A's write, D, E.",
+              "points": 5
+            },
+            {
+              "q": "Three nodes keep Lamport clocks starting at 0: add 1 for a local event or a send; on receipt set the clock to the larger of own and received value, plus 1. N1 does local event a, then sends m1 to N3 (event b). N2 does local events c and d, then sends m2 to N3 (e). N3 receives m2 (f), then receives m1 (g), then sends m3 to N1 (h). N1 receives m3 (i). Give all nine timestamps. Events b and f have timestamps in a definite order: did one happen before the other?",
+              "a": "a = 1, b = 2; c = 1, d = 2, e = 3; f = 4, g = 5, h = 6; i = 7. b has 2 and f has 4, but m1 is received only at g, after f, so no message path leads from b to f: they are concurrent. A smaller Lamport timestamp does not show that an event happened first.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a consensus algorithm with a leader needs both a majority vote and a numbered term or epoch.",
+            "key_points": [
+              "A node cannot know by itself that it still leads; another leader may have been elected while it was cut off or paused.",
+              "Each election starts a new, higher term, and a node rejects messages from a lower term.",
+              "A leader is elected by a majority, and each decision must also be accepted by a majority.",
+              "Any two majorities share a node, so a leader from an old term cannot get a decision through without meeting a node that has seen the newer term.",
+              "The cost is that the side of a partition without a majority can make no progress."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "raft",
+      "title": "In Search of an Understandable Consensus Algorithm (Extended Version)",
+      "authors": "Diego Ongaro and John Ousterhout",
+      "kind": "paper",
+      "tier": "core",
+      "why": "Raft is examined in every MIT 6.824 paper on the registered list and is what the replicated log challenge builds on.",
+      "edition": "Extended version of the USENIX ATC 2014 paper, as posted on raft.github.io",
+      "access": "Free online: https://raft.github.io/raft.pdf",
+      "checked": "memory",
+      "quarter": "Q2",
+      "feeds": [
+        "exam",
+        "artifact"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Leader election, log replication and the safety rules",
+          "pointer": "Extended version, section 5: Raft basics, leader election, log replication, the election restriction and committing entries from earlier terms",
+          "book_exercises": "Trace Figures 7 and 8 of the paper by hand before the sitting.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Under what conditions does a Raft server grant its vote to a candidate?",
+              "a": "The candidate's term is at least the server's own, the server has not already voted for someone else in that term, and the candidate's log is at least as up to date as its own: a higher last term, or the same last term and a log at least as long."
+            },
+            {
+              "q": "When may a Raft leader mark a log entry as committed?",
+              "a": "When an entry from the leader's own current term is stored on a majority of servers. That entry and every entry before it are then committed."
+            }
+          ],
+          "worked": {
+            "q": "Five Raft servers hold these logs, written as the term of each entry from index 1: S1: 1 1 2 2; S2: 1 1; S3: 1 1 3; S4: 1 1 2 2; S5: 1 1. All five are up and an election for term 4 starts. Which servers can win, and can the entry at index 3 with term 2 be lost?",
+            "steps": [
+              "A voter grants its vote only to a candidate whose last term is higher than its own, or equal with a log at least as long.",
+              "S3 (last term 3) is more up to date than everyone: 5 votes. It can win.",
+              "S1 and S4 (last term 2, length 4) get the votes of S1, S4, S2 and S5 but not S3: 4 votes each. Either can win.",
+              "S2 and S5 (last term 1) get only each other's votes: 2 votes. Neither can win.",
+              "The term-2 entry at index 3 is on S1 and S4 only, 2 of 5, so it was never committed. If S3 wins it overwrites indexes 3 and 4 on S1 and S4."
+            ],
+            "answer": "S1, S3 or S4 can win. The term-2 entries are uncommitted and are lost if S3 wins."
+          },
+          "faded": {
+            "q": "S1 is leader in term 4. Logs by term from index 1: S1: 1 2 4; S2: 1 2; S3: 1 2; S4: 1; S5: 1 3. The term-2 entry at index 2 is on three of five servers. Is it committed? What changes once S1 has copied its term-4 entry at index 3 to S2 and S3?",
+            "given": [
+              "A leader counts replicas only for entries of its own term.",
+              "S5's last term is 3, which beats the last term 2 of S2 and S3 and the last term 1 of S4."
+            ],
+            "todo": [
+              "Count the votes S5 could collect in an election for term 5 now, and say what S5 would do to index 2 as leader.",
+              "Repeat the count after S2 and S3 hold the term-4 entry.",
+              "State which indexes are committed at that point."
+            ],
+            "answer": "Not committed: S5 could win term 5 with the votes of S2, S3, S4 and itself and would replace index 2 with its term-3 entry. Once the term-4 entry is on S1, S2 and S3, S5 can get only 2 votes (S4 and itself), so indexes 1 to 3 are committed."
+          },
+          "form_a": [
+            {
+              "q": "Five Raft servers hold these logs, written as the term of each entry from index 1: S1: 1 1 2 3 3; S2: 1 1 2 3; S3: 1 1 2; S4: 1 1 2 2; S5: 1 1 2 3 3. All five are up and can talk to each other. Which servers can win an election for term 4, and with how many votes at most? What is the highest index that may already be committed?",
+              "a": "S1 and S5 (last term 3, length 5): 5 votes each. S2 (last term 3, length 4): votes of S2, S3 and S4, which is 3. S4 (last term 2, length 4): S3 and itself, 2. S3: itself only. So S1, S2 or S5 can win. Index 4 (term 3) is on S1, S2 and S5, a majority, and was written in its leader's own term, so it may be committed; index 5 is on only 2 servers. Highest: index 4.",
+              "points": 5
+            },
+            {
+              "q": "A leader in term 5 has the log 1 1 2 4 4 5 (terms from index 1). A follower has 1 1 2 3 3 3 3. The leader starts with nextIndex = 7 for this follower and lowers it by one after each rejection. How many AppendEntries calls are rejected, which call succeeds, which follower entries are deleted, and could any of them have been committed?",
+              "a": "The calls with previous index 6, 5 and 4 are rejected (the follower has term 3 at each, the leader 5, 4 and 4): 3 rejections. The call with previous index 3, term 2 matches. The follower deletes indexes 4 to 7 and stores 4 4 5, ending with 1 1 2 4 4 5. None of the deleted entries was committed: a committed entry is in the log of every later leader.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "Five Raft servers hold these logs, written as the term of each entry from index 1: S1: 1 2; S2: 1 2 2 4; S3: 1 2 3; S4: 1 2; S5: 1 2 2 4 4. All five are up and can talk to each other. Which servers can win an election for term 5, and with how many votes at most? What is the highest index that may already be committed?",
+              "a": "S5 (last term 4, length 5): 5 votes. S2 (last term 4, length 4): every vote except S5's, 4. S3 (last term 3): S1, S4 and itself, 3. S1 and S4 (last term 2, length 2): each other's votes only, 2. So S2, S3 or S5 can win. Index 2 is on all five. Index 3 with term 2 and index 4 with term 4 are each on only 2 servers, so they are not committed. Highest: index 2.",
+              "points": 5
+            },
+            {
+              "q": "A leader in term 6 has the log 1 2 2 5 5 6 6 6 (terms from index 1). A follower has 1 2 2 3 3 3. The leader starts with nextIndex = 9 for this follower and lowers it by one after each rejection. How many AppendEntries calls are rejected, which call succeeds, which follower entries are deleted, and could any of them have been committed?",
+              "a": "Previous index 8 and 7: the follower has no such entry. Previous index 6, 5 and 4: the follower has term 3, the leader 6, 5 and 5. That is 5 rejections. The call with previous index 3, term 2 matches. The follower deletes indexes 4 to 6 and stores 5 5 6 6 6, ending with the leader's log. None of the deleted entries was committed: a committed entry is in the log of every later leader.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a Raft leader never commits an entry from an earlier term by counting its replicas.",
+            "key_points": [
+              "An old-term entry on a majority can still be overwritten: a server with a later last term may win an election without holding it.",
+              "The voting rule compares last term first, so the servers holding the old entry would vote for that candidate.",
+              "An entry of the leader's current term on a majority is safe: any later winner needs a vote from one of those servers and so must hold that entry.",
+              "By the log matching property, committing the current-term entry commits everything before it in the same log.",
+              "So a new leader commits older entries only indirectly, which is why it appends a no-op entry at the start of its term."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Membership changes, log compaction and client interaction",
+          "pointer": "Extended version, sections 6 to 8: joint consensus, snapshots and InstallSnapshot, client interaction and linearizable semantics",
+          "book_exercises": "",
+          "hours": 3,
+          "pre": [
+            {
+              "q": "Why can a cluster not switch all servers directly from the old configuration to the new one?",
+              "a": "Servers switch at different moments, so for a while some count majorities in the old configuration and some in the new one. Two disjoint majorities can then elect two leaders in the same term."
+            },
+            {
+              "q": "A leader applies a client's command and crashes before replying; the client retries with the new leader. What stops the command from running twice?",
+              "a": "The client attaches a unique serial number to each command. The state machine records the latest serial number and response per client, so the retry is recognised and the stored response is returned."
+            }
+          ],
+          "worked": {
+            "q": "A cluster grows from S1, S2, S3 to S1, S2, S3, S4, S5. Suppose servers switched directly to the new configuration and at one moment S1 and S2 still use the old one while S3, S4 and S5 use the new one. Show that two leaders can be elected in one term, and state what joint consensus requires instead.",
+            "steps": [
+              "Under the old configuration a majority is 2 of 3: S1 and S2 can elect S1.",
+              "Under the new configuration a majority is 3 of 5: S3, S4 and S5 can elect S5 in the same term.",
+              "The two groups share no server, so nothing stops both elections.",
+              "In the joint configuration an election or a commit needs a majority of the old set and, separately, a majority of the new set: at least 2 of S1 to S3 and at least 3 of S1 to S5."
+            ],
+            "answer": "S1 (old majority) and S5 (new majority) can both win the same term. Joint consensus prevents this by requiring both majorities for every decision during the change."
+          },
+          "faded": {
+            "q": "A cluster moves from the old configuration A, B, C to the new configuration C, D, E and is in the joint phase. Which of these groups of servers can commit an entry: A B C; B C D; A B D E; C D E? What is the smallest group that can?",
+            "given": [
+              "A decision needs 2 of A, B, C and 2 of C, D, E.",
+              "A B C has 3 of the old set but only 1 of the new set, so it cannot."
+            ],
+            "todo": [
+              "Check the other three groups against both conditions.",
+              "Look for a group of 3 that meets both conditions and say which server it must contain."
+            ],
+            "answer": "B C D can (2 and 2). A B D E can (2 and 2). C D E cannot (only 1 of the old set). The smallest group has 3 servers and must contain C, for example A C D."
+          },
+          "form_a": [
+            {
+              "q": "A cluster moves from the old configuration S1, S2, S3, S4, S5 to the new configuration S4, S5, S6 and is in the joint phase. Which of these groups can commit an entry: S1 S2 S3; S4 S5 S6; S3 S4 S5; S1 S2 S4 S6? What is the size of the smallest group that can, and which servers must it contain?",
+              "a": "Needed: 3 of the old five and 2 of the new three. S1 S2 S3: none of the new set, no. S4 S5 S6: only 2 of the old set, no. S3 S4 S5: 3 old, 2 new, yes. S1 S2 S4 S6: 3 old, 2 new, yes. Smallest: 3 servers, which must be S4, S5 and one of S1, S2, S3.",
+              "points": 5
+            },
+            {
+              "q": "A leader has a snapshot whose last included index is 100 (term 4) and log entries 101 to 130. Follower X's log ends at index 60 and follower Y's ends at 115; both agree with the leader as far as they go. What does the leader send to each, and what does X do with its own entries 1 to 60?",
+              "a": "X needs entries 61 to 100, which the leader has discarded, so the leader sends InstallSnapshot and then AppendEntries for 101 to 130 with previous index 100 and previous term 4. X discards its whole log and replaces its state with the snapshot. Y gets ordinary AppendEntries with previous index 115 carrying 116 to 130.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A cluster moves from the old configuration A, B, C, D to the new configuration C, D, E, F, G and is in the joint phase. Which of these groups can commit an entry: A B C; C D E; A C D E; E F G; A B C D E? What is the size of the smallest group that can?",
+              "a": "Needed: 3 of the old four and 3 of the new five. A B C: 1 of the new set, no. C D E: 2 of the old set, no. A C D E: 3 old, 3 new, yes. E F G: none of the old set, no. A B C D E: 4 old, 3 new, yes. Smallest: 4 servers, namely C, D, one of A or B, and one of E, F, G.",
+              "points": 5
+            },
+            {
+              "q": "A leader has a snapshot whose last included index is 500 (term 7) and log entries 501 to 520. Follower Q's log ends at index 480. Follower R's log ends at 510, agrees with the leader throughout, and receives a delayed InstallSnapshot for index 500 all the same. What does the leader send to Q, and what does R do with its entries?",
+              "a": "Q needs entries 481 to 500, which are gone, so it gets InstallSnapshot and then AppendEntries for 501 to 520 with previous index 500 and previous term 7; Q discards its whole log. R already holds an entry at index 500 with term 7, so the snapshot describes a prefix of its log: R may drop entries up to 500 but must keep 501 to 510.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how Raft gives clients linearizable results despite retries and deposed leaders.",
+            "key_points": [
+              "Each client command carries a client ID and serial number; the state machine keeps the last serial number and response per client and does not execute a duplicate.",
+              "That table is part of the replicated state and of every snapshot, so every server answers a retry the same way.",
+              "A new leader commits a no-op entry at the start of its term so that it knows which entries are committed.",
+              "Before answering a read-only request the leader exchanges heartbeats with a majority to confirm it has not been replaced.",
+              "A leader cut off from the majority therefore cannot answer reads from stale state; the client times out and finds the new leader."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spanner",
+      "title": "Spanner: Google's Globally-Distributed Database",
+      "authors": "James C. Corbett, Jeffrey Dean and others",
+      "kind": "paper",
+      "tier": "core",
+      "why": "A 6.824 reading that the exams ask about, and the reference design for the global ledger defence prompt.",
+      "guide": "05_system_design_and_eng/01_readings/digests/37_spanner_google_s_globally_distributed_database.md",
+      "edition": "OSDI 2012 conference version, 14 pages",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q2",
+      "feeds": [
+        "exam",
+        "general"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "TrueTime, commit wait and timestamped reads",
+          "pointer": "Sections 2 to 4: implementation (spanservers, Paxos groups, directories), the TrueTime API, concurrency control (timestamps, commit wait, safe time, read-only transactions)",
+          "book_exercises": "",
+          "hours": 4,
+          "pre": [
+            {
+              "q": "What does a call to TT.now() return, and what does it promise?",
+              "a": "An interval from earliest to latest. The promise is that the true time at the moment of the call lies inside the interval."
+            },
+            {
+              "q": "Why does a Spanner leader wait before making a read-write transaction's commit visible?",
+              "a": "It waits until its commit timestamp is certainly in the past everywhere. A transaction that starts after the first one has finished then always gets a larger timestamp, which gives external consistency."
+            }
+          ],
+          "worked": {
+            "q": "The TrueTime error bound is 4 ms, so intervals are 8 ms wide. A leader whose local clock is 2 ms ahead of true time picks a commit timestamp at true time 1000 ms. Find the timestamp and the true time at which commit wait ends, and show that a transaction starting after that gets a larger timestamp.",
+            "steps": [
+              "Local clock reads 1002, so TT.now() returns [998, 1006]. The commit timestamp is the latest value, s = 1006.",
+              "Commit wait lasts until TT.now().earliest is greater than 1006, that is local clock minus 4 greater than 1006: local clock past 1010, true time past 1008.",
+              "The wait is 8 ms, twice the error bound.",
+              "A later transaction starts at true time t greater than 1008. Its timestamp is at least the latest value of its own interval, which is at least t, so it is greater than 1006."
+            ],
+            "answer": "s = 1006 ms; commit wait ends at true time 1008 ms, 8 ms later; any transaction that starts afterwards gets a timestamp above 1006."
+          },
+          "faded": {
+            "q": "The claimed error bound is 4 ms, but one node's clock is in fact 10 ms behind true time. T1 commits on a healthy node with an exact clock, starting commit at true time 1000 ms. T2 starts on the faulty node at true time 1009 ms, after T1 has finished. Find both timestamps and say what a snapshot read between them sees.",
+            "given": [
+              "Healthy node: interval [996, 1004], so T1 gets s1 = 1004 and commit wait ends at true time 1008."
+            ],
+            "todo": [
+              "Work out what the faulty node's clock reads at true time 1009 and the interval it reports.",
+              "Take the latest value as s2 and compare it with s1.",
+              "Describe the result of a snapshot read at a timestamp between s2 and s1."
+            ],
+            "answer": "The faulty clock reads 999, the interval is [995, 1003] and s2 = 1003, which is below s1 = 1004 although T2 started after T1 finished. A snapshot read between the two timestamps sees T2's writes without T1's: external consistency is broken, which is why a clock outside its bound must be removed."
+          },
+          "form_a": [
+            {
+              "q": "The TrueTime error bound is 7 ms. A leader whose local clock is 3 ms behind true time picks a commit timestamp at true time 5000 ms. Give the interval TT.now() returns, the commit timestamp, and the true time at which commit wait ends. If replicating the write through Paxos takes 10 ms and runs during the wait, how much extra delay does commit wait add?",
+              "a": "Local clock 4997, interval [4990, 5004], s = 5004. Wait until local clock minus 7 exceeds 5004: local clock past 5011, true time past 5014. The wait is 14 ms, twice the bound. Replication covers 10 ms of it, so commit wait adds 4 ms.",
+              "points": 5
+            },
+            {
+              "q": "A replica has applied Paxos writes up to timestamp 120. Its group has one prepared but undecided two-phase-commit transaction with prepare timestamp 105. What is the replica's safe time? Can it serve a snapshot read at timestamp 100, and one at 110?",
+              "a": "Safe time is the smaller of the Paxos safe time, 120, and the transaction-manager safe time, which is one below the lowest prepare timestamp: 104. So safe time is 104. The read at 100 is served at once. The read at 110 must wait until the prepared transaction commits or aborts, because that transaction's commit timestamp is at least 105 and could be below 110.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "The TrueTime error bound is 3 ms. A leader whose local clock is 2 ms ahead of true time picks a commit timestamp at true time 800 ms. Give the interval TT.now() returns, the commit timestamp, and the true time at which commit wait ends. If replicating the write through Paxos takes 9 ms and runs during the wait, how much extra delay does commit wait add?",
+              "a": "Local clock 802, interval [799, 805], s = 805. Wait until local clock minus 3 exceeds 805: local clock past 808, true time past 806. The wait is 6 ms, twice the bound. Replication takes 9 ms, longer than the wait, so commit wait adds nothing.",
+              "points": 5
+            },
+            {
+              "q": "A replica has applied Paxos writes up to timestamp 340. Its group has two prepared but undecided two-phase-commit transactions with prepare timestamps 300 and 325. What is the replica's safe time? Up to which timestamp can it serve snapshot reads now, and what is the safe time once the first transaction has committed and been applied while nothing else changes?",
+              "a": "Transaction-manager safe time is one below the lowest prepare timestamp: 299. Safe time is the smaller of 340 and 299, so 299: reads at 299 or below are served, a read at 300 waits. After the first transaction is resolved the lowest prepare timestamp is 325, so safe time becomes the smaller of 340 and 324, which is 324.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how TrueTime lets Spanner order transactions across datacentres without a central timestamp server.",
+            "key_points": [
+              "TrueTime returns an interval that is guaranteed to contain true time, built from GPS and atomic clock references.",
+              "A leader assigns a commit timestamp no smaller than the latest value of the interval at commit time.",
+              "It then waits until the earliest value of a fresh interval has passed that timestamp before releasing locks and replying.",
+              "So if one transaction finishes before another starts, the first has the smaller timestamp: external consistency.",
+              "Snapshot and read-only transactions read at a timestamp on any sufficiently up-to-date replica without locks; the price is a commit delay of about twice the error bound."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "release_it",
+      "title": "Release It! Design and Deploy Production-Ready Software",
+      "authors": "Michael T. Nygard",
+      "kind": "book",
+      "tier": "core",
+      "why": "Names the failure modes and the countermeasures used in the failure labs, the 90-day service and checklist items 7 to 10.",
+      "guide": "05_system_design_and_eng/01_readings/digests/31_release_it_design_and_deploy_production_ready_software_michael_t_nyg.md",
+      "edition": "Pragmatic Bookshelf, second edition, 2018",
+      "access": "Local file, not tracked",
+      "checked": "toc_local",
+      "quarter": "Q4",
+      "feeds": [
+        "general",
+        "artifact"
+      ],
+      "units": [
+        {
+          "id": "u01",
+          "title": "Stability antipatterns",
+          "pointer": "Chapter 4: integration points, chain reactions, cascading failures, users, blocked threads, self-denial attacks, scaling effects, unbalanced capacities, dogpile, force multiplier, slow responses, unbounded result sets",
+          "book_exercises": "Use the numbers of one form as the load profile of the second failure lab.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Why is a dependency that answers slowly more dangerous to its caller than one that refuses connections?",
+              "a": "A refusal returns at once and frees the calling thread. A slow answer holds the caller's thread, connection and memory for the whole wait, so the caller runs out of them and stops serving everything."
+            },
+            {
+              "q": "What is a cascading failure?",
+              "a": "A failure in one layer that causes the layer calling it to fail as well, usually because the callers exhaust threads or connections while waiting on the broken layer."
+            }
+          ],
+          "worked": {
+            "q": "A service has a pool of 200 request threads and receives 400 requests per second; each normally takes 50 ms. A quarter of the requests call a downstream system. That system stops answering and the calls have no timeout. How long until the pool is exhausted, what happens to the requests that never use the downstream system, and which antipatterns are at work?",
+            "steps": [
+              "Requests that do not call downstream: 300 per second at 50 ms each occupy $300 \\times 0.05 = 15$ threads.",
+              "That leaves 185 threads. Calls to the hung system arrive at 100 per second and never return.",
+              "The pool is full after $185 / 100 = 1.85$ s.",
+              "From then on every request waits for a thread, including the three quarters that have nothing to do with the broken system.",
+              "An integration point failed slowly, the caller's threads blocked, and the failure cascaded to the caller."
+            ],
+            "answer": "The pool is exhausted after about 1.85 s and then all requests fail. Integration point, blocked threads, cascading failure."
+          },
+          "faded": {
+            "q": "Eight identical instances behind a load balancer each fail above 1,200 requests per second. Total load is a steady 7,200 requests per second. Instances die one at a time and the load is shared evenly among the rest. After which failure do the survivors exceed their limit, and what is the antipattern called?",
+            "given": [
+              "With 8 instances each carries 900 per second, 75% of its limit.",
+              "With 7 instances each carries about 1,029."
+            ],
+            "todo": [
+              "Work out the load per instance with 6 and with 5 survivors.",
+              "State how many failures the cluster survives and why the next one takes down all the others."
+            ],
+            "answer": "With 6 survivors each carries exactly 1,200; with 5 each carries 1,440. The cluster survives 2 failures; the third pushes every survivor over its limit, so they fail one after another: a chain reaction."
+          },
+          "form_a": [
+            {
+              "q": "A service has a pool of 150 request threads and receives 600 requests per second; each normally takes 40 ms. One fifth of the requests call a downstream system that stops answering. With no timeout, how long until the pool is exhausted? With a 250 ms timeout on the downstream call, how many threads are in use in steady state? What is the longest timeout that still fits the pool?",
+              "a": "Other requests: $480 \\times 0.04 = 19.2$ threads, leaving 130.8. Hung calls arrive at 120 per second: exhausted after $130.8 / 120 \\approx 1.09$ s. With a 250 ms timeout the hung calls hold $120 \\times 0.25 = 30$ threads, 49.2 in total. Longest timeout: $130.8 / 120 \\approx 1.09$ s; anything longer fills the pool.",
+              "points": 5
+            },
+            {
+              "q": "Twelve identical instances behind a load balancer each fail above 500 requests per second. Total load is a steady 4,200 requests per second, shared evenly. How many instance failures can the cluster survive, what is the load per instance after one more, and what is the antipattern called?",
+              "a": "The survivors must number at least $4200 / 500 = 8.4$, so 9: the cluster survives 3 failures (467 per second each). After a fourth, 8 instances carry 525 each, above the limit, and the rest fail in turn: a chain reaction.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A service has a pool of 300 request threads and receives 1,000 requests per second; each normally takes 30 ms. One tenth of the requests call a downstream system that stops answering. With no timeout, how long until the pool is exhausted? With a 500 ms timeout on the downstream call, how many threads are in use in steady state? What is the longest timeout that still fits the pool?",
+              "a": "Other requests: $900 \\times 0.03 = 27$ threads, leaving 273. Hung calls arrive at 100 per second: exhausted after 2.73 s. With a 500 ms timeout the hung calls hold $100 \\times 0.5 = 50$ threads, 77 in total. Longest timeout: 2.73 s; anything longer fills the pool.",
+              "points": 5
+            },
+            {
+              "q": "Twenty identical instances behind a load balancer each fail above 800 requests per second. Total load is a steady 12,000 requests per second, shared evenly. How many instance failures can the cluster survive, what is the load per instance after one more, and what is the antipattern called?",
+              "a": "The survivors must number at least $12000 / 800 = 15$: the cluster survives 5 failures (exactly 800 each). After a sixth, 14 instances carry about 857 each, above the limit, and the rest fail in turn: a chain reaction.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain why a slow response in a lower layer spreads upward while a fast failure does not.",
+            "key_points": [
+              "Each waiting call holds a thread, a connection and memory in the caller for as long as it waits.",
+              "Threads in use equal arrival rate times time held, so a longer wait at the same rate needs more threads.",
+              "When the pool is empty the caller cannot serve any request, including ones that do not need the slow dependency.",
+              "The caller now looks slow to its own callers, and the same thing repeats one layer up.",
+              "A fast failure returns the thread at once, so the caller keeps capacity and can degrade or use a fallback."
+            ]
+          }
+        },
+        {
+          "id": "u02",
+          "title": "Stability patterns",
+          "pointer": "Chapter 5: timeouts, circuit breaker, bulkheads, steady state, fail fast, let it crash, handshaking, test harnesses, decoupling middleware, shed load, create back pressure, governor",
+          "book_exercises": "Implement the breaker of the faded example and replay its trace as a test.",
+          "hours": 5,
+          "pre": [
+            {
+              "q": "Name the three states of a circuit breaker and what moves it from one to the next.",
+              "a": "Closed: calls pass and failures are counted; reaching the threshold opens it. Open: calls fail at once without reaching the dependency; after a set time it becomes half-open. Half-open: a trial call passes; success closes the breaker, failure opens it again."
+            },
+            {
+              "q": "What does a bulkhead protect, and how?",
+              "a": "It protects the rest of a system from one failing part by giving each part its own limited pool of threads, connections or servers, so a failure can use up only its own share."
+            }
+          ],
+          "worked": {
+            "q": "A user request has a deadline of 2,000 ms. Service A spends 200 ms on its own work and calls B. B spends 300 ms and calls C with a 400 ms timeout, one retry and a 100 ms pause before the retry. What is B's worst-case time, what timeout should A set on B, and may A also retry B once?",
+            "steps": [
+              "C in the worst case: $400 + 100 + 400 = 900$ ms.",
+              "B in the worst case: $300 + 900 = 1200$ ms.",
+              "A has $2000 - 200 = 1800$ ms for B, so its timeout on B must be at least 1,200 and at most 1,800 ms; 1,500 ms leaves a margin.",
+              "Two attempts at up to 1,200 ms each could take 2,400 ms, more than the 1,800 ms available, so A must not retry B. Retries belong at one layer only."
+            ],
+            "answer": "B needs up to 1,200 ms; A's timeout on B lies between 1,200 and 1,800 ms; A cannot retry B within the deadline."
+          },
+          "faded": {
+            "q": "A circuit breaker opens after 5 consecutive failures, stays open for 10 s and then lets one trial call through. The dependency is down from t = 0 to t = 20 s. Calls are attempted at t = 0, 1, 2, 3, 4, 6, 9, 14 and 24 s. Which calls reach the dependency, which fail fast, and when does the breaker close?",
+            "given": [
+              "The calls at t = 0 to 4 reach the dependency and fail; the fifth failure opens the breaker at t = 4 s.",
+              "The breaker is open until t = 14 s, so the calls at 6 and 9 s fail fast."
+            ],
+            "todo": [
+              "Decide what happens to the call at t = 14 s and what state follows.",
+              "Decide what happens to the call at t = 24 s.",
+              "Count the calls that reached the dependency and those that failed fast."
+            ],
+            "answer": "The call at 14 s is the trial; it fails and the breaker opens again until 24 s. The call at 24 s is the next trial; it succeeds and the breaker closes. Seven calls reached the dependency (0, 1, 2, 3, 4, 14, 24) and two failed fast (6, 9)."
+          },
+          "form_a": [
+            {
+              "q": "A gateway must answer within 1,500 ms and spends 100 ms on its own work. It calls service S, which spends 150 ms and queries a database with a timeout of t, at most 2 attempts and a 50 ms pause between them. What is the largest t for which S always finishes within the time the gateway can give it? What is it with 3 attempts and pauses of 50 and 100 ms?",
+              "a": "The gateway can give S 1,400 ms. Two attempts: $150 + 2t + 50 \\leq 1400$, so t is at most 600 ms. Three attempts: $150 + 3t + 150 \\leq 1400$, so t is at most about 366 ms.",
+              "points": 5
+            },
+            {
+              "q": "A request passes through 3 layers and each layer makes up to 3 attempts on failure. The bottom layer normally receives 400 requests per second and now fails every call. What load does it receive? What is the most it receives if each layer may add at most 10% retries on top of its incoming calls?",
+              "a": "Each layer multiplies attempts by 3: $3^3 = 27$ times, so 10,800 requests per second. With a 10% retry budget per layer the factor is $1.1^3 = 1.331$, so about 532 per second.",
+              "points": 5
+            }
+          ],
+          "form_b": [
+            {
+              "q": "A gateway must answer within 3,000 ms and spends 200 ms on its own work. It calls service S, which spends 400 ms and queries a database with a timeout of t, at most 2 attempts and a 100 ms pause between them. What is the largest t for which S always finishes within the time the gateway can give it? What is it with 3 attempts and pauses of 100 and 200 ms?",
+              "a": "The gateway can give S 2,800 ms. Two attempts: $400 + 2t + 100 \\leq 2800$, so t is at most 1,150 ms. Three attempts: $400 + 3t + 300 \\leq 2800$, so t is at most 700 ms.",
+              "points": 5
+            },
+            {
+              "q": "A request passes through 4 layers and each layer makes up to 2 attempts on failure. The bottom layer normally receives 250 requests per second and now fails every call. What load does it receive? What is the most it receives if each layer may add at most 20% retries on top of its incoming calls?",
+              "a": "Each layer multiplies attempts by 2: $2^4 = 16$ times, so 4,000 requests per second. With a 20% retry budget per layer the factor is $1.2^4 \\approx 2.07$, so about 518 per second.",
+              "points": 5
+            }
+          ],
+          "explain": {
+            "prompt": "Explain how a timeout, a circuit breaker and a bulkhead each limit the damage from one failing dependency, and why all three are used together.",
+            "key_points": [
+              "A timeout bounds how long one call can hold a thread, so the threads held are at most call rate times timeout.",
+              "A circuit breaker stops making calls that are almost certain to fail, so callers fail fast and the dependency gets room to recover.",
+              "A bulkhead caps the threads or connections one dependency may use, so the others keep their share.",
+              "A timeout alone still costs the full wait on every call during an outage; the breaker removes that cost.",
+              "Each needs a stated fallback and a metric: what the user gets when the call is refused, and a count of timeouts, open breakers and rejected calls."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mit_6824",
+      "title": "MIT 6.824 (now 6.5840) Distributed Systems: lecture notes, labs and past exams",
+      "authors": "Robert Morris, Frans Kaashoek and course staff",
+      "kind": "course",
+      "tier": "reference",
+      "why": "The closed-book exam is one of its past papers; the notes and the other past papers are consulted, and the exam itself is not practised in advance."
+    },
+    {
+      "id": "gossip_glomers",
+      "title": "Gossip Glomers: a series of distributed systems challenges",
+      "authors": "Fly.io with Kyle Kingsbury",
+      "kind": "course",
+      "tier": "reference",
+      "why": "The six challenges of the pass bar; worked as labs, not as reading."
+    },
+    {
+      "id": "maelstrom",
+      "title": "Maelstrom: a workbench for learning distributed systems (documentation)",
+      "authors": "Kyle Kingsbury",
+      "kind": "standard",
+      "tier": "reference",
+      "why": "Documentation of the checker that judges the challenges; consulted while building."
+    },
+    {
+      "id": "xu_vol2",
+      "title": "System Design Interview: An Insider's Guide, Volume 2",
+      "authors": "Alex Xu and Sahn Lam",
+      "kind": "book",
+      "tier": "reference",
+      "why": "More worked designs (proximity service, payment system, metrics); a design is read when a drill prompt matches it.",
+      "guide": "05_system_design_and_eng/01_readings/digests/42_system_design_alex_xu_vol_2.md"
+    },
+    {
+      "id": "think_ds",
+      "title": "Think Distributed Systems",
+      "authors": "Dominik Tornow",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A second explanation of system models, ordering and consensus when a chapter of the main text does not land.",
+      "guide": "05_system_design_and_eng/01_readings/digests/46_think_distributed_systems_dominik_tornow.md"
+    },
+    {
+      "id": "streaming_systems",
+      "title": "Streaming Systems",
+      "authors": "Tyler Akidau, Slava Chernyak and Reuven Lax",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Watermarks and windowing for the event-time lab; consulted for that lab only.",
+      "guide": "05_system_design_and_eng/01_readings/digests/38_streaming_systems.md"
+    },
+    {
+      "id": "hp_mysql",
+      "title": "High Performance MySQL",
+      "authors": "Baron Schwartz, Peter Zaitsev and Vadim Tkachenko",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Replication and locking details of one real database for the isolation lab.",
+      "guide": "05_system_design_and_eng/01_readings/digests/18_high_performance_mysql_optimization_backups_and_replication_baron_sc.md"
+    },
+    {
+      "id": "mysql_concurrency",
+      "title": "MySQL Concurrency: Locking and Transactions for MySQL Developers and DBAs",
+      "authors": "Jesper Wisborg Krogh",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Gap locks and deadlock traces for the write skew lab.",
+      "guide": "05_system_design_and_eng/01_readings/digests/23_mysql_concurrency_locking_and_transactions_for_mysql_developers_and_.md"
+    },
+    {
+      "id": "hpbn",
+      "title": "High Performance Browser Networking",
+      "authors": "Ilya Grigorik",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Latency numbers for TCP, TLS and HTTP when a design needs them.",
+      "guide": "05_system_design_and_eng/01_readings/digests/17_high_performance_browser_networking_what_every_web_developer_should_.md"
+    },
+    {
+      "id": "elasticsearch_action",
+      "title": "Elasticsearch in Action",
+      "authors": "Radu Gheorghe, Matthew Lee Hinman and Roy Russo",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted if a defence prompt involves search.",
+      "guide": "05_system_design_and_eng/01_readings/digests/12_elasticsearch_in_action_radu_gheorghe_matthew_lee_hinman_etc.md"
+    },
+    {
+      "id": "sre_book",
+      "title": "Site Reliability Engineering: How Google Runs Production Systems",
+      "authors": "Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (editors)",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Service level objectives, error budgets and postmortem format for the 90-day service. Named in the course description; no local copy."
+    },
+    {
+      "id": "systems_performance",
+      "title": "Systems Performance: Enterprise and the Cloud",
+      "authors": "Brendan Gregg",
+      "kind": "book",
+      "tier": "reference",
+      "why": "The USE method and flame graphs for the performance postmortem. Named in the exam guide; no local copy."
+    },
+    {
+      "id": "metastable",
+      "title": "Metastable Failures in Distributed Systems",
+      "authors": "Nathan Bronson, Abutalib Aghayev, Aleksey Charapko and Timothy Zhu",
+      "kind": "paper",
+      "tier": "reference",
+      "why": "The paper behind the harder retry-storm problem; read when that problem is attempted."
+    },
+    {
+      "id": "bsrs",
+      "title": "Building Secure and Reliable Systems",
+      "authors": "Heather Adkins, Betsy Beyer, Paul Blankinship and others",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for recovery and incident handling during the 90-day service.",
+      "guide": "05_system_design_and_eng/01_readings/digests/04_building_secure_and_reliable_systems_best_practices_for_designing_im.md"
+    },
+    {
+      "id": "sa_in_practice",
+      "title": "Software Architecture in Practice",
+      "authors": "Len Bass, Paul Clements and Rick Kazman",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Quality attribute scenarios and tactics, as vocabulary for the trade-off item of the checklist.",
+      "guide": "05_system_design_and_eng/01_readings/digests/35_software_architecture_in_practice_sei_series_in_software_engineering.md"
+    },
+    {
+      "id": "multi_tenant_saas",
+      "title": "Building Multi-Tenant SaaS Architectures",
+      "authors": "Tod Golding",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Tenant isolation models, consulted if a prompt is multi-tenant.",
+      "guide": "05_system_design_and_eng/01_readings/digests/03_building_multi_tenant_saas_architectures_tod_golding.md"
+    },
+    {
+      "id": "cloud_app_patterns",
+      "title": "Cloud Application Architecture Patterns",
+      "authors": "Kyle Brown, Bobby Woolf and Joseph Yoder",
+      "kind": "book",
+      "tier": "reference",
+      "why": "A pattern catalogue to look names up in.",
+      "guide": "05_system_design_and_eng/01_readings/digests/05_cloud_application_architecture_patterns_designing_building_and_moder.md"
+    },
+    {
+      "id": "designing_ds_burns",
+      "title": "Designing Distributed Systems",
+      "authors": "Brendan Burns",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Container-level patterns (sidecar, sharded service, work queue), consulted when deploying the service.",
+      "guide": "05_system_design_and_eng/01_readings/digests/10_designing_distributed_systems_2nd_edition_patterns_and_paradigms_for.md"
+    },
+    {
+      "id": "interview_workbook",
+      "title": "System Design and Software Architecture Intensive Interview Workbook",
+      "authors": "No author named on the local file",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Extra drill prompts for the 24 timed drills.",
+      "guide": "05_system_design_and_eng/01_readings/digests/40_system_design_software_architecture_intensive_interview_workbook.md"
+    },
+    {
+      "id": "posd",
+      "title": "A Philosophy of Software Design",
+      "authors": "John Ousterhout",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Module design for the lab code; no part of the pass bar tests it.",
+      "guide": "05_system_design_and_eng/01_readings/digests/01_a_philosophy_of_software_design_2nd_edition_ousterhout_john.md"
+    },
+    {
+      "id": "unit_testing",
+      "title": "Unit Testing Principles, Practices, and Patterns",
+      "authors": "Vladimir Khorikov",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Consulted for the test suites of the labs.",
+      "guide": "05_system_design_and_eng/01_readings/digests/47_unit_testing_principles_practices_and_patterns_vladimir_khorikov.md"
+    },
+    {
+      "id": "legacy_code",
+      "title": "Working Effectively with Legacy Code",
+      "authors": "Michael C. Feathers",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Seams and characterisation tests, consulted for the labs.",
+      "guide": "05_system_design_and_eng/01_readings/digests/49_working_effectively_with_legacy_code_feathers_michael_c.md"
+    },
+    {
+      "id": "swe_at_google",
+      "title": "Software Engineering at Google",
+      "authors": "Titus Winters, Tom Manshreck and Hyrum Wright",
+      "kind": "book",
+      "tier": "reference",
+      "why": "Background on testing and change management at scale; consulted, not studied.",
+      "guide": "05_system_design_and_eng/01_readings/digests/36_software_engineering_at_google_lessons_learned_from_programming_over.md"
+    },
+    {
+      "id": "adv_algorithms",
+      "title": "Advanced Algorithms and Data Structures",
+      "authors": "Marcello La Rocca",
+      "kind": "book",
+      "tier": "out",
+      "why": "Belongs to ALG-601; filed in this folder only.",
+      "guide": "05_system_design_and_eng/01_readings/digests/02_advanced_algorithms_and_data_structures_marcello_la_rocca.md"
+    },
+    {
+      "id": "epi_python",
+      "title": "Elements of Programming Interviews in Python",
+      "authors": "Adnan Aziz, Tsung-Hsien Lee and Amit Prakash",
+      "kind": "book",
+      "tier": "out",
+      "why": "Belongs to ALG-601; filed in this folder only.",
+      "guide": "05_system_design_and_eng/01_readings/digests/13_elements_of_programming_interviews_in_python.md"
+    },
+    {
+      "id": "data_contracts",
+      "title": "Data Contracts: Developing Production-Grade Pipelines at Scale",
+      "authors": "Chad Sanderson, Mark Freeman and B. E. Schmidt",
+      "kind": "book",
+      "tier": "out",
+      "why": "Data pipeline governance; nothing in the pass bar tests it.",
+      "guide": "05_system_design_and_eng/01_readings/digests/06_data_contracts_developing_production_grade_pipelines_at_scale_chad_s.md"
+    },
+    {
+      "id": "data_mesh",
+      "title": "Data Mesh: Delivering Data-Driven Value at Scale",
+      "authors": "Zhamak Dehghani",
+      "kind": "book",
+      "tier": "out",
+      "why": "Organisation of analytical data; nothing in the pass bar tests it.",
+      "guide": "05_system_design_and_eng/01_readings/digests/07_data_mesh_delivering_data_driven_value_at_scale_zhamak_dehghani.md"
+    },
+    {
+      "id": "dependency_injection",
+      "title": "Dependency Injection Principles, Practices, and Patterns",
+      "authors": "Mark Seemann and Steven van Deursen",
+      "kind": "book",
+      "tier": "out",
+      "why": "Object-oriented code structure, not distributed systems.",
+      "guide": "05_system_design_and_eng/01_readings/digests/08_dependency_injection_principles_practices_and_patterns_mark_seemann_.md"
+    },
+    {
+      "id": "effective_typescript",
+      "title": "Effective TypeScript",
+      "authors": "Dan Vanderkam",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/11_effective_typescript_83_specific_ways_to_improve_your_typescript_2nd.md"
+    },
+    {
+      "id": "fluent_python",
+      "title": "Fluent Python",
+      "authors": "Luciano Ramalho",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/14_fluent_python_clear_concise_and_effective_programming_2nd_edition_lu.md"
+    },
+    {
+      "id": "fp_php",
+      "title": "Functional Programming in PHP",
+      "authors": "Michael Bruno Lochemem",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/15_functional_programming_in_php_a_primer_for_composing_software_in_php.md"
+    },
+    {
+      "id": "fundamentals_de",
+      "title": "Fundamentals of Data Engineering",
+      "authors": "Joe Reis and Matt Housley",
+      "kind": "book",
+      "tier": "out",
+      "why": "Data engineering survey; belongs with DBS-701 if anywhere.",
+      "guide": "05_system_design_and_eng/01_readings/digests/16_fundamentals_of_data_engineering_third_early_release_joe_reis_matt_h.md"
+    },
+    {
+      "id": "svelte_large_scale",
+      "title": "Large Scale Apps with Svelte and TypeScript",
+      "authors": "Damiano Fusco",
+      "kind": "book",
+      "tier": "out",
+      "why": "A front-end framework book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/19_large_scale_apps_with_svelte_and_typescript_damiano_fusco.md"
+    },
+    {
+      "id": "learn_react_ts",
+      "title": "Learn React with TypeScript",
+      "authors": "Carl Rippon",
+      "kind": "book",
+      "tier": "out",
+      "why": "A front-end framework book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/20_learn_react_with_typescript_third_edition_a_beginner_s_guide_to_buil.md"
+    },
+    {
+      "id": "collab_projects",
+      "title": "Lecture Notes on Collaborative Software Projects",
+      "authors": "Alejandra J. Magana",
+      "kind": "book",
+      "tier": "out",
+      "why": "Team project practice; the course is worked alone.",
+      "guide": "05_system_design_and_eng/01_readings/digests/21_lecture_notes_on_collaborative_software_projects_practices_concepts_.md"
+    },
+    {
+      "id": "modern_testing_php",
+      "title": "Modern Testing with PHP",
+      "authors": "Mauro Chojrin",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/22_modern_testing_with_php_mauro_chojrin.md"
+    },
+    {
+      "id": "php8_objects",
+      "title": "PHP 8 Objects, Patterns, and Practice",
+      "authors": "Matt Zandstra",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/24_php_8_objects_patterns_and_practice_mastering_oo_enhancements_design.md"
+    },
+    {
+      "id": "php8_objects_v1",
+      "title": "PHP 8 Objects, Patterns, and Practice, Volume 1",
+      "authors": "Matt Zandstra",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language book, and the same material as the one-volume edition.",
+      "guide": "05_system_design_and_eng/01_readings/digests/25_php_8_objects_patterns_and_practice_volume_1_mastering_oo_enhancemen.md"
+    },
+    {
+      "id": "php8_objects_v2",
+      "title": "PHP 8 Objects, Patterns, and Practice, Volume 2",
+      "authors": "Matt Zandstra",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language book, and the same material as the one-volume edition.",
+      "guide": "05_system_design_and_eng/01_readings/digests/26_php_8_objects_patterns_and_practice_volume_2_mastering_essential_dev.md"
+    },
+    {
+      "id": "php_notes",
+      "title": "PHP Notes for Professionals",
+      "authors": "GoalKicker.com (compiled from Stack Overflow Documentation)",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language reference; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/27_php_notes_for_professionals_php_notes_for_professionals.md"
+    },
+    {
+      "id": "php_ai_era",
+      "title": "PHP Programming in the AI Era",
+      "authors": "Doug Bierer and Rainier Sarabia",
+      "kind": "book",
+      "tier": "out",
+      "why": "A language book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/28_php_programming_in_the_ai_era_doug_bierer_rainier_sarabia.md"
+    },
+    {
+      "id": "php_symfony",
+      "title": "Prompting PHP and Symfony for Web Development",
+      "authors": "Alexander Yarovoy",
+      "kind": "book",
+      "tier": "out",
+      "why": "A framework book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/29_prompting_php_and_symfony_for_web_development_build_production_ready.md"
+    },
+    {
+      "id": "python_microservices",
+      "title": "Python Microservices Development",
+      "authors": "Tarek Ziadé",
+      "kind": "book",
+      "tier": "out",
+      "why": "Framework-level service code in one language; the failure analysis this course tests is covered by the core list.",
+      "guide": "05_system_design_and_eng/01_readings/digests/30_python_microservices_development_build_test_deploy_and_scale_microse.md"
+    },
+    {
+      "id": "sa_handbook",
+      "title": "Solutions Architect's Handbook",
+      "authors": "Saurabh Shrivastava and Neelanjali Srivastav",
+      "kind": "book",
+      "tier": "out",
+      "why": "Cloud architecture survey; overlaps CLD-502 and adds nothing the pass bar tests.",
+      "guide": "05_system_design_and_eng/01_readings/digests/32_saurabh_shrivastava_neelanjali_srivastav_solutions_architect_s_handb.md"
+    },
+    {
+      "id": "seriously_good",
+      "title": "Seriously Good Software: Code That Works, Survives, and Wins",
+      "authors": "Marco Faella",
+      "kind": "book",
+      "tier": "out",
+      "why": "Code quality in Java; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/33_seriously_good_software_code_that_works_survives_and_wins_java_marco.md"
+    },
+    {
+      "id": "arch_metrics",
+      "title": "Software Architecture Metrics",
+      "authors": "Christian Ciceri, Dave Farley, Neal Ford and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "Case studies on measuring architecture in teams; nothing in the pass bar tests it.",
+      "guide": "05_system_design_and_eng/01_readings/digests/34_software_architecture_metrics_case_studies_to_improve_the_quality_of.md"
+    },
+    {
+      "id": "sveltekit",
+      "title": "SvelteKit Up and Running",
+      "authors": "Dylan Hildenbrand",
+      "kind": "book",
+      "tier": "out",
+      "why": "A front-end framework book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/39_sveltekit_up_and_running_leverage_the_power_of_a_next_generation_web.md"
+    },
+    {
+      "id": "art_of_code",
+      "title": "The Art of Code",
+      "authors": "Sandrine Banas",
+      "kind": "book",
+      "tier": "out",
+      "why": "An essay on code aesthetics; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/43_the_art_of_code_the_surprising_power_of_beauty_in_software_developme.md"
+    },
+    {
+      "id": "dw_lifecycle",
+      "title": "The Data Warehouse Lifecycle Toolkit",
+      "authors": "Ralph Kimball, Margy Ross, Warren Thornthwaite and others",
+      "kind": "book",
+      "tier": "out",
+      "why": "Data warehousing; belongs with DBS-701 if anywhere.",
+      "guide": "05_system_design_and_eng/01_readings/digests/44_the_data_warehouse_lifecycle_toolkit_2nd_ed_ralph_kimball_margy_ross.md"
+    },
+    {
+      "id": "product_minded",
+      "title": "The Product-Minded Engineer",
+      "authors": "Drew Hoskins",
+      "kind": "book",
+      "tier": "out",
+      "why": "Product thinking; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/45_the_product_minded_engineer_drew_hoskins.md"
+    },
+    {
+      "id": "web_php_mysql",
+      "title": "Web Programming with PHP and MySQL",
+      "authors": "Max Bramer",
+      "kind": "book",
+      "tier": "out",
+      "why": "An introductory language book; does not serve the pass bar.",
+      "guide": "05_system_design_and_eng/01_readings/digests/48_web_programming_with_php_and_mysql_a_practical_guide_max_bramer.md"
+    }
+  ]
+}

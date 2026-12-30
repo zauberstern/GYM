@@ -79,6 +79,12 @@ A byte count every 30 seconds shows that a file grew. It does not show how. A se
 
 `make audit` fails if a replay does not rebuild the states it records, if it does not end in the hash its log line states, if a checkpoint signs anything but the event directly before it, if a named token is missing or does not match that event, or if a replay contains a beacon value newer than the time it claims. It prints how many replays are pinned and why each of the others is not.
 
+### Reading sittings
+
+A sitting is a line of kind `mastery` in the session log. It names the unit, the form, the mark out of 15, the parts that lost marks, the score predicted beforehand and the hash of the problem set that was sat. What it shows: that the tool ran a timer between two outside clock values, that the form was the one the beacon picked, and that the problems and the key had been registered before the sitting (`make syllabus` puts the hash of the whole problem bank on the commitment register and keeps each version). What it does not show: that the book was closed, or that the marking was strict. Both the sitting and its marking are done by the student. For that reason a sitting is tier C evidence, earns no units, and is never an outside result; its use is to tell the student which units are not yet known.
+
+Two rules keep the game layer from paying for a claim. A sitting typed in afterwards (`make sat`) moves the unit's state and earns no XP. A sitting on a problem set that was not on the register beforehand earns none either, so writing an easy key after the fact gains nothing. The keys are public in `reading/` and in handbook volume 7; the student is on their honour not to open them before a sitting, as with any published past paper.
+
 ## Known ways to fake this, and the answer to each
 
 | Attack | Answer |
