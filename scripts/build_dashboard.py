@@ -289,7 +289,7 @@ def render_readme(stats: dict) -> str:
 
     def crest_wall() -> str:
         cells = [
-            f'<td align="center" width="16%"><a href="{c["dir"]}/README.md"><img src="assets/identity/crests/{c["code"]}.svg" width="84" alt="Crest of {e(c["title"])}" /></a><br /><sub><code>{c["code"]}</code><br />{e(c["title"])}</sub></td>'
+            f'<td align="center" valign="top" width="16%"><a href="{c["dir"]}/README.md"><img src="assets/identity/crests/{c["code"]}.svg" width="84" alt="Crest of {e(c["title"])}" /></a><br /><sub><code>{c["code"]}</code><br />{e(c["title"])}</sub></td>'
             for c in stats["courses"]
         ]
         rows = ["<tr>" + "".join(cells[i:i + 6]) + "</tr>" for i in range(0, len(cells), 6)]

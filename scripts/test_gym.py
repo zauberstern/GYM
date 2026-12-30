@@ -495,6 +495,14 @@ Example inside code block (MUST be ignored):
         online["CLD-502"]["sitting"] = "test_centre"
         self.assertEqual(gym_audit.check_results(program, online), [])
 
+    def test_totals_count_every_course(self) -> None:
+        program = json.loads((SCRIPTS_DIR.parent / "program.json").read_text(encoding="utf-8"))
+        stats = gym_telemetry.compute_stats()
+        self.assertEqual(stats["units_total"], sum(c["units"] for c in program["courses"]))
+        groups = {c["group"] for c in program["courses"]}
+        self.assertEqual(stats["units_total"], sum(stats[g]["units"] for g in groups), "every course group has its own total")
+        self.assertEqual(stats["results_passed"], sum(stats[g]["passed"] for g in groups))
+
     def test_every_image_is_valid_xml(self) -> None:
         # Browsers forgive a bad SVG placed inline in a page; as an image file it shows as broken.
         ET.fromstring(heraldry.crest_svg("ALG-601", 'A & B < "C"', "#000000", False))

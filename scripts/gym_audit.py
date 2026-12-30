@@ -139,7 +139,7 @@ def main() -> None:
     h = s["hours"]
     print()
     print(f"{s['program']['name']}: {s['program']['kind'].lower()}, not accredited")
-    print(f"Units earned       {s['units_earned']:g} of {s['units_total']:g} (core {s['core']['units_earned']:g} of {s['core']['units']:g}, foundation {s['foundation']['units_earned']:g} of {s['foundation']['units']:g}, advanced {s['advanced']['units_earned']:g} of {s['advanced']['units']:g})")
+    print(f"Units earned       {s['units_earned']:g} of {s['units_total']:g} (core {s['core']['units_earned']:g} of {s['core']['units']:g}, platform {s['platform']['units_earned']:g} of {s['platform']['units']:g}, foundation {s['foundation']['units_earned']:g} of {s['foundation']['units']:g}, advanced {s['advanced']['units_earned']:g} of {s['advanced']['units']:g})")
     sc = s["scale"]
     print(f"Scale              {sc['planned_hours']:,} planned hours, {sc['degree_pct']}% of {sc['reference']}; by evidence tier: " + ", ".join(f"{t} {v}%" for t, v in sc["tier_pct"].items()))
     print(f"Failures on record {sc['sittings']['failed']} of {sc['sittings']['booked']} registered sitting(s); {sc['defences']['failed']} failed and {sc['defences']['abandoned']} abandoned of {sc['defences']['opened']} defence(s)")

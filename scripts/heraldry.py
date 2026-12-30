@@ -218,7 +218,8 @@ def crest(code: str, colour: str, passed: bool = False):
     """A course crest: faculty-colour field with one charge, midnight chief with the star.
 
     The star in the chief is an outline until the course has an outside result; then it is
-    gold and the rim turns gold with it.
+    gold and the whole rim turns gold with it. Before that the rim is midnight with a gold
+    hairline, so the shield keeps its shape on a dark page.
     """
     s = [poly(shield_pts(), fill=colour)]
     s.append(rect(10, 8, 100, CHIEF_Y - 8, fill=MIDNIGHT))
@@ -226,6 +227,8 @@ def crest(code: str, colour: str, passed: bool = False):
     s += star(60, 24, 13, lit=[passed] * 8, facets=True, stroke_w=0.9)
     s += _charge(code, colour)
     s.append(poly(shield_pts(), stroke=GOLD if passed else MIDNIGHT, sw=3.5))
+    if not passed:
+        s.append(poly(shield_pts(), stroke=GOLD, sw=1.4, op=0.8))
     return s
 
 

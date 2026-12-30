@@ -416,9 +416,9 @@ def compute_stats() -> dict:
         "foundation": found,
         "platform": plat,
         "scale": scale(program, per),
-        "units_total": core["units"] + adv["units"] + found["units"],
-        "units_earned": core["units_earned"] + adv["units_earned"] + found["units_earned"],
-        "results_passed": core["passed"] + adv["passed"] + found["passed"],
+        "units_total": sum(p["units"] for p in per.values()),
+        "units_earned": sum(p["units"] for p in per.values() if p["passed"]),
+        "results_passed": sum(1 for p in per.values() if p["passed"]),
         "hours": {
             "total": round(total_h, 1),
             "by_evidence": {k: round(v, 1) for k, v in by_evidence.items()},
