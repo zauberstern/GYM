@@ -4,7 +4,7 @@
 
 <p align="center"><em>Stern für Stern</em><br /><sub>Star by star</sub></p>
 
-Independent study program in computer science, cloud architecture, finance, German and music, run from Frankfurt am Main. A personal, self-directed study program run by one person with AI tools. It is not an accredited institution and awards no degree. Units measure planned workload; they are counted as earned only when an outside body or a public, timestamped artifact confirms the result.
+Independent study program in computing, platform engineering, mathematics, finance, German and music, run from Frankfurt am Main. A personal, self-directed study program run by one person with AI tools. It is not an accredited institution and awards no degree. Units measure planned workload; they are counted as earned only when an outside body or a public, timestamped artifact confirms the result.
 
 **Status on 2026-12-29:** Not started. No sessions are logged and no results exist yet.
 
