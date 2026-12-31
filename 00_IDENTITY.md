@@ -31,12 +31,12 @@ Motto: *Stern für Stern*, star by star. On the site and the README it appears i
 
 One idea carries everything: **the lecture had nine hundred years. Time's up.** This is the university someone would invent tonight, and it teaches by dares.
 
-- **The front page makes the reader feel something. The record proves it.** `docs/index.html` holds the belief, the star and the dares. Every table, rule, percentage and hash belongs on `docs/record.html`.
+- **The front page makes the reader feel something. The record proves it.** `docs/index.html` holds the belief, the star and the dares. Every table, rule and hash belongs on `docs/record.html`.
 - **A course is introduced by its dare**, in the imperative and short enough to remember: *Build a database. Pull the plug. Lose nothing.* The title comes second. A dare must never contradict the course's pass bar.
 - **Name the craft, never the certificate.** Exams, levels and vendor names are milestones. They belong in the pass bars on the record, and no course title or dare may carry one.
 - **Never open with an apology, an inventory or an explanation.** Leave something for the reader to find.
 - **An empty record is the opening scene.** The star is dark because the story is early.
-- **Big claims need a big source.** The case against the lecture rests on Freeman and colleagues (2014), linked where it is made.
+- **Big claims need a big source.** A study earns its place on the front page by standing beside the idea it supports, in one or two plain sentences with a link. No statistics jargon there. Its limits are given in [`00_METHODS.md`](00_METHODS.md#the-case-for-learning-this-way), and a test checks that every study on the page is listed there.
 - **The disclaimer is always there, in the footer, in full.** Confidence never becomes a claim to be accredited or to award a degree.
 
 

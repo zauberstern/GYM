@@ -4,6 +4,23 @@ Each method below is tied to a published source, to the place it is applied in t
 
 Every reference in this file was checked against OpenAlex on 2026-12-29; the DOIs are in the reference list.
 
+## The case for learning this way
+
+Eight findings carry the argument on the front page. Each is given with the number it rests on and the reason to be careful with it. None of them tested one adult working alone with an AI model for several years, so together they justify the design and do not prove it. The outside results have to do that.
+
+| Claim | Study | What was measured | Reason for care |
+| :--- | :--- | :--- | :--- |
+| **Doing beats listening** | Freeman et al., 2014 | Across 225 studies of undergraduate science, engineering and mathematics, students in traditional lectures were 1.5 times as likely to fail as students in active classes | The active classes had teachers and classmates. This program has neither |
+| **A smooth lecture flatters** | Deslauriers et al., 2019 | 149 Harvard physics students, each taught both ways. Test scores were 0.46 standard deviations higher after active classes; the feeling of having learned was 0.56 lower | Two class meetings in one subject at one university |
+| **A well-built AI tutor can beat a good class** | Kestin et al., 2025 | 194 Harvard physics students, each taught both ways. The median gain with the tutor was more than double that of an active class, in a median of 49 minutes against 60 | Two lessons on material new to the students, tested straight away. The tutor was given worked solutions and prompts written by the instructors; a general chatbot is not that |
+| **A plain chatbot can do harm** | Bastani et al., 2025 | Nearly a thousand pupils at one Turkish high school. Practice grades rose 48% with an ordinary chatbot, then exam grades fell 17% below classmates who never had it | A tutor that gave hints removed most of the harm, but it did not raise exam grades either |
+| **A problem before the lesson** | Sinha & Kapur, 2021 | Across 53 studies, trying a problem before being taught beat the reverse order for learning a new concept, by a moderate margin (g = 0.36) | The order reversed for children in grades 2 to 5 and for general skills. Instruction still has to follow |
+| **Mixed practice** | Rohrer et al., 2020 | In a preregistered trial with 54 seventh-grade classes, mixed practice gave 61% on an unannounced test a month later, against 38% for practice in blocks | School mathematics; the authors list caveats of their own |
+| **Recall beats re-reading** | Roediger & Karpicke, 2006 | After a week, students who read a passage 3.4 times on average and recalled it three times remembered 61%. Those who read it 14.2 times remembered 40% | Short prose passages. After five minutes, re-reading was ahead |
+| **Setbacks that stay on the record** | Wang, Jones & Wang, 2019 | Among 1,184 young scientists near a funding line, those who just missed and stayed active wrote hit papers at a rate of 16.1%, against 13.3% for those who just won | More of those who missed left the field: a near miss added about a one in eight chance of disappearing from the funding system for good. The data are about careers, not study |
+
+**What this decides about AI.** The two AI studies point the same way: the design of the help matters more than having it. So the model never goes first. A problem gets 20 minutes of unaided work before any hint, unit tests and exam papers are sat closed-book, and in a recorded defence the model asks the questions and the student answers them.
+
 ## Methods in use
 
 | # | Method | What the research found | Where it is applied | How it is checked here |
@@ -11,8 +28,8 @@ Every reference in this file was checked against OpenAlex on 2026-12-29; the DOI
 | 1 | **Retrieval practice** | Testing yourself beats re-reading for retention a week later, even though re-reading feels better at the time (Roediger & Karpicke, 2006). Rated one of two high-utility techniques in a review of ten (Dunlosky et al., 2013) | Lecture notes are written from memory; recall cards in every reading guide; `make review` daily | Measured recall on due cards, from `ledger/reviews.jsonl` |
 | 2 | **Spacing** | Spreading study over time beats massing it; the best gap grows with how long you need to remember (Cepeda et al., 2006) | The scheduler in `scripts/gym_fsrs.py`; missed problems are re-solved after 1, 4 and 14 days | Predicted versus measured recall (calibration) on the dashboard |
 | 3 | **Relearning to a criterion** | Recalling an item correctly once is not enough; about three correct recalls across spaced sessions gives durable retention at reasonable cost (Rawson & Dunlosky, 2011) | A card counts as retained after 3 consecutive correct spaced recalls and a stability of 21 days | Count of retained cards per course |
-| 4 | **Interleaving** | Mixing problem types in practice lowers scores during practice and raises them on a later test (Rohrer & Taylor, 2007; Rohrer, Dedrick & Stershic, 2015) | Two different courses in each day's deep-work blocks; mixed-topic problem sets in `ALG-601` | Spread of weekly hours across courses; mock scores on mixed sets |
-| 5 | **Attempt before instruction** | Trying to answer before being taught improves learning of the answer, even when the attempt fails (Kornell, Hays & Bjork, 2009) | 20 minutes on a problem before any hint; two written questions before each reading | Share of error-log entries that recur |
+| 4 | **Interleaving** | Mixing problem types in practice lowers scores during practice and raises them on a later test (Rohrer & Taylor, 2007; Rohrer, Dedrick & Stershic, 2015; Rohrer et al., 2020) | Two different courses in each day's deep-work blocks; mixed-topic problem sets in `ALG-601` | Spread of weekly hours across courses; mock scores on mixed sets |
+| 5 | **Attempt before instruction** | Trying to answer before being taught improves learning of the answer, even when the attempt fails (Kornell, Hays & Bjork, 2009). For new concepts, a problem before the lesson beat the reverse order across 53 studies (Sinha & Kapur, 2021) | 20 minutes on a problem before any hint; two written questions before each reading | Share of error-log entries that recur |
 | 6 | **Short tests between segments** | Brief quizzes between lecture segments reduced mind-wandering and improved the final test (Szpunar, Khan & Schacter, 2013) | A 5-minute closed-book check between deep-work blocks | Not measured separately |
 | 7 | **Self-explanation** | Prompting learners to explain steps to themselves has a moderate positive effect across 64 studies (Bisra et al., 2018) | Design documents, postmortems, one-page lecture notes, `til/` entries | Whether the note can be reproduced closed-book a week later |
 | 8 | **Deliberate practice with feedback** | Expert performance is built by practice aimed at specific weaknesses with immediate feedback (Ericsson, Krampe & Tesch-Römer, 1993). Practice time alone explains a minority of skill differences, and very little in professional settings (Macnamara, Hambrick & Oswald, 2014) | Error logs per course; drills chosen from the error log, not from what is comfortable | Mock-exam scores over time, not hours |
@@ -32,7 +49,7 @@ Three cautions apply to the reading tests. Closed-book and open-book practice te
 
 Two findings shape how this program reports progress.
 
-**Performance during study is a poor guide to learning.** Conditions that make practice feel smooth often produce less durable learning, and conditions that feel harder often produce more (Soderstrom & Bjork, 2015). Learners also systematically overrate what they know when the answer is in front of them (Koriat & Bjork, 2005), and the least skilled overrate the most (Kruger & Dunning, 1999).
+**Performance during study is a poor guide to learning.** Conditions that make practice feel smooth often produce less durable learning, and conditions that feel harder often produce more (Soderstrom & Bjork, 2015). Learners also systematically overrate what they know when the answer is in front of them (Koriat & Bjork, 2005), students taught by a polished lecture felt they had learned more while scoring lower (Deslauriers et al., 2019), and the least skilled overrate the most (Kruger & Dunning, 1999).
 
 **So the program trusts delayed, closed-book and third-party measures.** In order of trust:
 
@@ -110,6 +127,18 @@ These were checked by DOI against Crossref and OpenAlex on 2026-12-30, which con
 42. Sailer, M., & Homner, L. (2020). The gamification of learning: a meta-analysis. *Educational Psychology Review*. doi:10.1007/s10648-019-09498-w
 43. Slavin, R. E. (1987). Mastery learning reconsidered. *Review of Educational Research*. doi:10.3102/00346543057002175
 44. Sweller, J., & Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*. doi:10.1207/s1532690xci0201_3
+
+### References for the case
+
+Read on 2026-12-31. The figures for Kestin, Deslauriers and Wang come from the published full text, those for Bastani from the authors' full-text preprint and the published abstract, and those for Rohrer (2020) and Sinha from the published abstracts. Freeman's come from the published abstract. The figures for Roediger & Karpicke (reference 14) come from the full text of its second experiment.
+
+45. Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). Generative AI without guardrails can harm learning: evidence from high school mathematics. *PNAS*. doi:10.1073/pnas.2422633122
+46. Deslauriers, L., McCarty, L. S., Miller, K., Callaghan, K., & Kestin, G. (2019). Measuring actual learning versus feeling of learning in response to being actively engaged in the classroom. *PNAS*. doi:10.1073/pnas.1821936116
+47. Freeman, S., Eddy, S. L., McDonough, M., et al. (2014). Active learning increases student performance in science, engineering, and mathematics. *PNAS*. doi:10.1073/pnas.1319030111
+48. Kestin, G., Miller, K., Klales, A., Milbourne, T., & Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. *Scientific Reports*. doi:10.1038/s41598-025-97652-6
+49. Rohrer, D., Dedrick, R. F., Hartwig, M. K., & Cheung, C.-N. (2020). A randomized controlled trial of interleaved mathematics practice. *Journal of Educational Psychology*. doi:10.1037/edu0000367
+50. Sinha, T., & Kapur, M. (2021). When problem solving followed by instruction works: evidence for productive failure. *Review of Educational Research*. doi:10.3102/00346543211019105
+51. Wang, Y., Jones, B. F., & Wang, D. (2019). Early-career setback and future career impact. *Nature Communications*. doi:10.1038/s41467-019-12189-3
 
 ## Public work
 

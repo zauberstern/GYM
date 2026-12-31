@@ -6,7 +6,7 @@
 
 If the university were invented tonight, nobody would start with a lecture hall. They would start with one curious mind, a machine that never tires of a question, and a list of dares.
 
-This is that list. There are nineteen, across computing, platform engineering, mathematics, finance, languages and music. Win one and its star turns gold. **[Enter the university](https://zauberstern.github.io/GYM/)**, or stay here and read the workings.
+This is that list. There are nineteen, across computing, platform engineering, mathematics, finance, languages and music. Win one and its star turns gold. The reasons are measured ones, and [the studies are listed with their doubts](00_METHODS.md#the-case-for-learning-this-way). **[Enter the university](https://zauberstern.github.io/GYM/)**, or stay here and read the workings.
 
 **Status on 2026-12-29:** Not started. No sessions are logged and no results exist yet.
 

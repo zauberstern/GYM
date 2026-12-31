@@ -196,6 +196,16 @@ Example inside code block (MUST be ignored):
             for anchor in re.findall(r'href="#([^"]+)"', txt):
                 self.assertIn(anchor, ids, f"Dead anchor #{anchor} in {page}")
 
+    def test_every_study_on_the_front_page_is_listed_with_its_limits(self) -> None:
+        root = SCRIPTS_DIR.parent
+        cited = set(re.findall(r'https://doi\.org/([^"]+)"', (root / "docs" / "index.html").read_text(encoding="utf-8")))
+        self.assertGreaterEqual(len(cited), 8)
+        methods = (root / "00_METHODS.md").read_text(encoding="utf-8")
+        listed = set(re.findall(r"doi:(\S+)", methods))
+        self.assertLessEqual(cited, listed, "A study on the front page must be in the reference list")
+        case = methods.split("## The case for learning this way")[1].split("\n## ")[0]
+        self.assertEqual(case.count("\n| **"), len(cited), "Each study on the front page needs its row, with a reason for care")
+
     def test_public_distribution_hygiene(self) -> None:
         root = SCRIPTS_DIR.parent
         forbidden = ("z-library", "z_library", "1lib.sk", "z-lib.", "copyright act", "all rights reserved")

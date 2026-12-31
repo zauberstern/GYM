@@ -53,11 +53,19 @@ h1, h2, h3, .dare, .stat { font-family: var(--display); font-weight: 400; text-w
 .old { background: var(--gold); color: var(--night); padding: 84px 0 88px; }
 .old .stat { font-size: clamp(42px, 7.7vw, 118px); line-height: 1; letter-spacing: -.024em; }
 .old p { margin: 40px 0 0 auto; font-size: 19px; max-width: 54ch; }
+.old p + p { margin-top: 1.2em; }
+.machine { background: var(--deep); padding: 130px 0 136px; }
+.machine h2 { font-size: clamp(36px, 4.9vw, 74px); line-height: 1.06; letter-spacing: -.015em; max-width: 19em; }
+.machine .two { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin: 60px 0 64px; }
+.machine .two p { color: var(--mist); font-size: 20px; max-width: 44ch; }
+.machine .rule { font: 400 clamp(26px, 2.7vw, 38px)/1.2 var(--display); color: var(--light); }
 .ways { padding: 140px 0 60px; }
-.ways div { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: baseline; padding: 34px 0; border-bottom: 1px solid var(--line); }
-.ways div:last-child { border: 0; }
+.ways div { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px 72px; align-items: baseline; padding: 34px 0; border-bottom: 1px solid var(--line); }
+.ways div:last-of-type { border: 0; }
 .ways h2 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.08; letter-spacing: -.012em; }
-.ways p { color: var(--mist); font-size: 20px; max-width: 36ch; }
+.ways p { color: var(--paper); font-size: 20px; max-width: 36ch; }
+.ways .proof { grid-column: 2; color: var(--mist); font-size: 17px; max-width: 46ch; }
+.ways .case { margin-top: 26px; color: var(--light); }
 .dares { padding: 90px 0 130px; }
 .dares > h2 { font-size: clamp(50px, 7.6vw, 118px); line-height: 1; letter-spacing: -.022em; }
 .house { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 84px 0 10px; padding-bottom: 14px; border-bottom: 1px solid var(--gold); }
@@ -107,6 +115,7 @@ footer p { max-width: 92ch; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding: 26px 0 40px; gap: 34px; }
   .hero h1 { font-size: clamp(50px, 14.2vw, 96px); }
   .creed, .ways div, .climb .grid { grid-template-columns: 1fr; gap: 26px; }
+  .machine { padding: 78px 0 84px; } .machine .two { grid-template-columns: 1fr; gap: 26px; margin: 36px 0 40px; } .ways .proof { grid-column: 1; }
   .creed { padding: 84px 0 92px; } .ways { padding: 78px 0 20px; } .ways div { gap: 10px; padding: 28px 0; }
   .dares { padding: 70px 0 80px; } .house { margin-top: 58px; } .set { grid-template-columns: 1fr; }
   .climb { padding: 84px 0; } .climb .grid { gap: 48px; } .ribbons { margin-top: 84px; } .ribbons li { width: 33.33%; } .ribbons .front li { width: 33.33%; } .ribbons .grand li { width: 100%; } .end { padding: 110px 0 90px; }
@@ -141,13 +150,23 @@ footer p { max-width: 92ch; }
 <section class="old"><div class="wrap">
   <h2 class="stat">Lectured students were one and a half times as likely to fail.</h2>
   <p>The others were in rooms where they had to do something. It comes from the largest review of its day: 225 studies of undergraduate science, engineering and mathematics, 67 of which counted the failures. <a href="https://doi.org/10.1073/pnas.1319030111">Freeman and colleagues, 2014</a>.</p>
+  <p>The lecture hides it well. At Harvard, students learned less from a polished lecture than from solving the problems themselves, and felt they had learned more. <a href="https://doi.org/10.1073/pnas.1821936116">Deslauriers and colleagues, 2019</a>.</p>
+</div></section>
+<section class="machine"><div class="wrap">
+  <h2>The right machine doubled the learning. The wrong one left students worse off than none.</h2>
+  <div class="two">
+    <p>Harvard physics students took one lesson in a lively, hands-on class and another from a carefully built AI tutor. With the tutor, the typical student gained more than twice as much, in less time. <a href="https://doi.org/10.1038/s41598-025-97652-6">Kestin and colleagues, 2025</a>.</p>
+    <p>In a Turkish high school, pupils practised mathematics with an ordinary chatbot. Then it was taken away. They scored 17% lower on the exam than classmates who never had it. <a href="https://doi.org/10.1073/pnas.2422633122">Bastani and colleagues, 2025</a>.</p>
+  </div>
+  <p class="rule">So here you try first. The machine speaks second.</p>
 </div></section>
 <section class="wrap ways">
-  <div><h2>Build it, then break it.</h2><p>You find out what you understand at about the moment it catches fire.</p></div>
-  <div><h2>Let chance ask the questions.</h2><p>The camera is running. A public lottery draws the topic. Begin.</p></div>
-  <div><h2>Forget it, then win it back.</h2><p>Every chapter returns a week later with new questions and the book shut.</p></div>
-  <div><h2>Keep the defeats.</h2><p>They stay on the record for good. Gold looks better beside them.</p></div>
+  <div><h2>Build it, then break it.</h2><p>You find out what you understand at about the moment it catches fire.</p><p class="proof">Across 53 studies, students who wrestled with a problem before the lesson tended to beat those who had the lesson first. <a href="https://doi.org/10.3102/00346543211019105">Sinha and Kapur, 2021</a>.</p></div>
+  <div><h2>Let chance ask the questions.</h2><p>The camera is running. A public lottery draws the topic. Begin.</p><p class="proof">In 54 classrooms, pupils who practised topics shuffled together scored 61% on a surprise test a month later. One topic at a time: 38%. <a href="https://doi.org/10.1037/edu0000367">Rohrer and colleagues, 2020</a>.</p></div>
+  <div><h2>Forget it, then win it back.</h2><p>Every chapter returns a week later with new questions and the book shut.</p><p class="proof">One group read a passage fourteen times. Another read it three or four times, then kept recalling it from memory. A week later the second group remembered half as much again. <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">Roediger and Karpicke, 2006</a>.</p></div>
+  <div><h2>Keep the defeats.</h2><p>They stay on the record for good. Gold looks better beside them.</p><p class="proof">Young scientists who just missed a major grant, and stayed in the game, went on to write hit papers more often than those who just won one. <a href="https://doi.org/10.1038/s41467-019-12189-3">Wang, Jones and Wang, 2019</a>.</p></div>
   <div><h2>Pass the exams, then outgrow them.</h2><p>A certificate marks a day. The craft asks for the rest of your life.</p></div>
+  <p class="case"><a href="handbook/04_methods_and_verification.pdf">Read the whole case, doubts included</a></p>
 </section>
 <section class="wrap dares" id="dares">
   <h2>Nineteen dares.</h2>
