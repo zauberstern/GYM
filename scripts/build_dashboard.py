@@ -334,7 +334,7 @@ def render_readme(stats: dict) -> str:
 
 <h1 align="center">{p['name']}</h1>
 
-<h3 align="center">The lecture had nine hundred years. Look up.</h3>
+<h3 align="center">The lecture had nine hundred years. Time's up.</h3>
 
 If the university were invented tonight, nobody would start with a lecture hall. They would start with one curious mind, a machine that never tires of a question, and a list of dares.
 
@@ -739,10 +739,10 @@ def render_home(stats: dict) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(p['name'])}</title>
-<meta name="description" content="The lecture had nine hundred years. Look up.">
+<meta name="description" content="The lecture had nine hundred years. Time's up.">
 <meta name="theme-color" content="{NIGHT}">
 <meta property="og:title" content="{e(p['name'])}">
-<meta property="og:description" content="The lecture had nine hundred years. Look up.">
+<meta property="og:description" content="The lecture had nine hundred years. Time's up.">
 <meta property="og:url" content="{e(p['site_url'])}">
 <link rel="icon" type="image/svg+xml" href="arms.svg">
 <style>{HOME_CSS}</style>
@@ -754,7 +754,7 @@ def render_home(stats: dict) -> str:
 </header>
 <main>
 <section class="wrap hero">
-  <h1>The lecture had nine hundred years.<span>Look up.</span></h1>
+  <h1>The lecture had nine hundred years.<span>Time’s up.</span></h1>
   <div>
     {star_chart(stats)}
     <p class="told" id="told"><b>{prompt}</b><i>{under}</i></p>

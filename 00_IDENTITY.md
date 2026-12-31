@@ -29,7 +29,7 @@ Motto: *Stern für Stern*, star by star. On the site and the README it appears i
 
 ## The voice
 
-One idea carries everything: **the lecture had nine hundred years. Look up.** This is the university someone would invent tonight, and it teaches by dares.
+One idea carries everything: **the lecture had nine hundred years. Time's up.** This is the university someone would invent tonight, and it teaches by dares.
 
 - **The front page makes the reader feel something. The record proves it.** `docs/index.html` holds the belief, the star and the dares. Every table, rule, percentage and hash belongs on `docs/record.html`.
 - **A course is introduced by its dare**, in the imperative and short enough to remember: *Build a database. Pull the plug. Lose nothing.* The title comes second. A dare must never contradict the course's pass bar.

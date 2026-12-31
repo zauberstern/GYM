@@ -2,7 +2,7 @@
 
 <h1 align="center">Zauberstern University</h1>
 
-<h3 align="center">The lecture had nine hundred years. Look up.</h3>
+<h3 align="center">The lecture had nine hundred years. Time's up.</h3>
 
 If the university were invented tonight, nobody would start with a lecture hall. They would start with one curious mind, a machine that never tires of a question, and a list of dares.
 
